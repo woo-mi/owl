@@ -1,18 +1,19 @@
 (() => {
   'use strict';
   const apps = [
-    {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png',connected:true},
-    {id:'notion',name:'Notion',icon:'notion.svg',connected:true},
-    {id:'slack',name:'Slack',icon:'slack.png',connected:true},
-    {id:'gong',name:'Gong',icon:'gong.png',connected:true},
-    {id:'linear',name:'Linear',icon:'linear.png'},
+    {id:'notion',name:'Notion',icon:'notion.svg'},
+    {id:'google-drive',name:'Google Drive',icon:'google-drive.png'},
+    {id:'linear',name:'Linear',icon:'linear.svg'},
+    {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png'},
     {id:'github',name:'GitHub',icon:'github.png'},
     {id:'brex',name:'Brex',icon:'brex.png'},
     {id:'gitlab',name:'GitLab',icon:'gitlab.png'},
     {id:'jira',name:'Jira',icon:'jira.png'},
-    {id:'asana',name:'Asana',icon:'asana.png'}
-  ];
-  const initialConnections = new Set(['google-calendar','notion','slack','gong']);
+    {id:'asana',name:'Asana',icon:'asana.png'},
+    {id:'slack',name:'Slack',icon:'slack.png',recommended:false},
+    {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
+  ].map(app => ({...app,writeEnabled:true}));
+  const initialConnections = new Set(['notion','google-drive','linear']);
   const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
   const current = document.querySelector('#current-apps');
   const currentSection = document.querySelector('#current-section');
@@ -25,6 +26,15 @@
   let pendingApp = null;
   let noticeTimer;
   let returnToCatalog = false;
+  const permissions = window.createPermissionsController({
+    onDisconnect(app) {
+      app.connected = false;
+      render();
+      notice(`${app.name} disconnected`);
+      const reconnect = suggestions.querySelector(`[data-app="${app.id}"] .card-action`);
+      (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
+    }
+  });
   function card(app, compact = false) {
     const article = document.createElement('article');
     article.className = `integration-card${app.connected ? ' is-current' : ''}`;
@@ -32,11 +42,17 @@
     const icon = document.createElement('img');
     icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`; icon.src = `assets/connections/${app.icon}`; icon.alt = ''; icon.width = 34; icon.height = 34;
     const title = document.createElement('span'); title.className = 'app-name'; title.textContent = app.name;
-    const action = document.createElement(app.connected ? 'span' : 'button');
-    action.className = `card-action${app.connected ? ' is-connected' : ''}`;
+    const expandable = app.connected && !compact;
+    const action = document.createElement(app.connected && compact ? 'span' : 'button');
+    action.className = `card-action${app.connected ? ' is-connected' : ''}${expandable ? ' permission-trigger' : ''}`;
     if (app.connected) {
-      action.innerHTML = '<img class="connected-check" src="assets/connections/connected.svg" alt="" width="14" height="14"><span>Connected</span>';
-      action.setAttribute('aria-label', `${app.name} connected`);
+      action.innerHTML = '<span>Connected</span>';
+      if (expandable) {
+        action.type = 'button';
+        action.setAttribute('aria-label', `${app.name} permissions`);
+        action.insertAdjacentHTML('beforeend', '<svg class="permission-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
+        permissions.attach(action, app);
+      } else action.setAttribute('aria-label', `${app.name} connected`);
     } else {
       action.type = 'button'; action.textContent = 'Connect'; action.setAttribute('aria-label', `Connect ${app.name}`);
       action.addEventListener('click', () => openConnection(app, compact));
@@ -44,20 +60,24 @@
     article.append(icon,title,action); return article;
   }
   function render() {
+    permissions.close({immediate:true});
     const connectedApps = apps.filter(app => app.connected);
     current.replaceChildren(...connectedApps.map(app => card(app)));
     currentSection.hidden = connectedApps.length === 0;
-    suggestions.replaceChildren(...apps.filter(app => !app.connected).map(app => card(app)));
-    document.querySelector('#suggested-section').hidden = apps.every(app => app.connected);
+    const suggestedApps = apps.filter(app => !app.connected && app.recommended !== false);
+    suggestions.replaceChildren(...suggestedApps.map(app => card(app)));
+    document.querySelector('#suggested-section').hidden = suggestedApps.length === 0;
     renderCatalog();
   }
   function renderCatalog() {
+    permissions.close({immediate:true});
     const query = search.value.trim().toLowerCase();
     const matches = apps.filter(app => app.name.toLowerCase().includes(query));
     catalogList.replaceChildren(...matches.map(app => card(app,true)));
     document.querySelector('#catalog-empty').hidden = matches.length > 0;
   }
   function openConnection(app, fromCatalog) {
+    permissions.close({immediate:true});
     pendingApp = app; returnToCatalog = fromCatalog;
     if (catalogDialog.open) catalogDialog.close();
     document.querySelector('#connect-title').textContent = `Connect ${app.name}`;
@@ -94,6 +114,7 @@
     else notice(`${name} is available in the Owl workspace`);
   });
   function dismissConnectionDialogs() {
+    permissions.close({immediate:true});
     returnToCatalog = false;
     pendingApp = null;
     connectDialog.close();

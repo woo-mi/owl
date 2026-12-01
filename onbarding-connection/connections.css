@@ -173,3 +173,29 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   min-width: 0;
   margin: 0 0 0 var(--pet-sidebar-width) !important;
 }
+
+/* Connected app cards follow the current Pen connection design. */
+#connections-view #current-apps .app-icon {
+  width: 18px;
+  height: 18px;
+  margin: 0 7px;
+}
+.card-action.is-connected { color: #5c8616; }
+#connections-view .permission-trigger {
+  height: 32px;
+  min-width: 0;
+  padding: 0;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+  color: #5c8616;
+  font-size: 14px;
+  line-height: 21px;
+  cursor: pointer;
+}
+#connections-view .permission-trigger:hover { color: #486c0f; }
+.permission-chevron {
+  width: 11px;
+  height: 11px;
+  color: #262720;
+}

@@ -1,0 +1,169 @@
+/* Menu, chevron, and switch motion share a short, reversible rhythm. */
+.permission-chevron {
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+  transform-origin: center;
+}
+.permission-trigger[aria-expanded="true"] .permission-chevron { transform: rotate(180deg); }
+
+.permissions-popover,
+.permissions-settings-dialog {
+  --permissions-switch-duration: 160ms;
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #161616;
+}
+.permissions-popover {
+  position: fixed;
+  z-index: 150;
+  width: 335px;
+  max-width: calc(100vw - 24px);
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #1d1d1d14;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 8px #1d1d1d12;
+  outline: none;
+}
+.permissions-popover[hidden] { display: none !important; }
+.permissions-popover[inert] { pointer-events: none; }
+.permissions-rows { display: flex; flex-direction: column; }
+.permissions-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  min-height: 97px;
+  box-sizing: border-box;
+  padding: 6px 10px 6px 8px;
+  border-radius: 8px;
+}
+.permissions-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+.permissions-label {
+  display: block;
+  margin: 0;
+  font: 400 14px/21px Inter, system-ui, sans-serif;
+  color: #161616;
+}
+.permissions-label-disabled { color: #aeaeae; }
+.permissions-write-label { cursor: pointer; }
+.permissions-copy .permissions-description {
+  margin: 0;
+  padding: 0;
+  font: 400 13.2px/19.8px Inter, system-ui, sans-serif;
+  color: #747474;
+  overflow-wrap: break-word;
+}
+.permissions-copy .permissions-manage {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: #0069e0;
+  font: 400 13.2px/19.8px Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.permissions-manage:hover { text-decoration: underline; text-underline-offset: 2px; }
+.permissions-row .permissions-switch {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #1d1d1d0f;
+  cursor: pointer;
+  transition: background-color var(--permissions-switch-duration) ease;
+}
+.permissions-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #1d1d1d14;
+  transition: transform var(--permissions-switch-duration) cubic-bezier(.22, 1, .36, 1), background-color var(--permissions-switch-duration) ease;
+}
+.permissions-row .permissions-switch[aria-checked="true"] { background: #1d1d1d; }
+.permissions-switch[aria-checked="true"] .permissions-switch-thumb { transform: translateX(10px); background: #f8f8f8; }
+.permissions-row .permissions-switch:disabled { background: #ebebeb; cursor: not-allowed; }
+.permissions-switch:disabled .permissions-switch-thumb { background: #aeaeae; }
+.permissions-popover :is(button, a):focus-visible,
+.permissions-settings-dialog :is(button, a):focus-visible {
+  outline: 2px solid #0069e0 !important;
+  outline-offset: 3px !important;
+}
+.permissions-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+dialog.permissions-settings-dialog {
+  width: min(390px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid #1d1d1d14;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 60px #1d1d1d24;
+}
+.permissions-settings-dialog::backdrop { background: #15171b38; backdrop-filter: blur(3px); }
+.permissions-settings-dialog .permissions-settings-title {
+  margin: 0;
+  padding: 0;
+  color: #161616;
+  font: 500 20px/28px Inter, system-ui, sans-serif;
+}
+.permissions-settings-dialog .permissions-settings-description {
+  margin: 8px 0 18px;
+  color: #747474;
+  font: 400 13.2px/19.8px Inter, system-ui, sans-serif;
+}
+.permissions-settings-controls { margin-inline: -8px; }
+.permissions-settings-controls .permissions-row { min-height: 82px; }
+.permissions-settings-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+.permissions-settings-actions button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e6e7e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #161616;
+  font: 400 13px/20px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.permissions-settings-actions .permissions-disconnect { margin-right: auto; color: #b42318; }
+.permissions-settings-actions button:hover { background: #f5f5f5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .permission-chevron,
+  .permissions-switch,
+  .permissions-switch-thumb { transition: none !important; }
+  .permissions-popover { animation: none !important; }
+}
