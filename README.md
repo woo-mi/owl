@@ -14,7 +14,8 @@ step is required.
   `floating-action-button-pet/v4/?version=v1`.
   Published at https://woo-mi.github.io/owl/floating-action-button-pet/.
 - `onbarding-connection/` is **Onbarding connection**, an independent copy of
-  `onboarding-loading/` with the same loading animation, sidebar, and profile interactions.
+  `onboarding-loading/` with the connected-apps canvas from `connect-your-apps/v3/`.
+  It retains the original sidebar and profile interactions; no version selector is shown.
   Published at https://woo-mi.github.io/owl/onbarding-connection/.
 - `onboarding-loading/` is **Onboarding Loading**, an independent copy of
   `floating-action-button-pet/v4/v3/` with the same sidebar and profile interactions.
