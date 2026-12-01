@@ -13,6 +13,9 @@ step is required.
   v4 (v2 + no animation) available. The original v1 is accessible at
   `floating-action-button-pet/v4/?version=v1`.
   Published at https://woo-mi.github.io/owl/floating-action-button-pet/.
+- `onboarding-loading/` is **Onboarding Loading**, an independent copy of
+  `floating-action-button-pet/v4/v3/` with the same sidebar and profile interactions.
+  Published at https://woo-mi.github.io/owl/onboarding-loading/.
 - `ui-optimization/` is **UI optimization**, a responsive copy of the Pen
   **third-party** and **third-party selected** screens, with an animated approval transition. Published at https://woo-mi.github.io/owl/ui-optimization/.
 - `reply-ux-pattern/` is **Reply UX Pattern**, an independent static copy of FTUX.
