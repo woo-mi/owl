@@ -3,7 +3,7 @@
   const sidebar = document.getElementById('sidebar');
   const toggle = document.getElementById('sidebar-close');
   const backdrop = document.getElementById('sidebar-backdrop');
-  const main = document.querySelector('[data-pencil-name="Search home content"]');
+  const main = document.getElementById('onboarding-main');
   if (!sidebar || !toggle || !backdrop || !main) return;
 
   const mobile = matchMedia('(max-width: 900px)');

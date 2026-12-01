@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="prototype.css?v=pet-interactions-25">
     <link rel="stylesheet" href="profile-menu.css?v=2">
     <link rel="stylesheet" href="sidebar.css?v=expanded-sidebar-1">
-    <link rel="stylesheet" href="version-picker.css?v=1">
+    <link rel="stylesheet" href="onboarding.css?v=1">
     <style>
       *, ::before, ::after {
         box-sizing: border-box;
@@ -26,7 +26,26 @@
       data-pencil-name="Owl affordance new"
       style="background-color: #FFFFFF; box-sizing: border-box; height: 958px; overflow: hidden; position: relative; width: 1440px"
     >
+      <main id="onboarding-main">
+        <section id="onboarding-loading" class="onboarding-canvas" aria-labelledby="onboarding-title">
+          <div class="onboarding-state">
+            <img class="onboarding-owl" src="assets/onboarding-pink-owl.png" alt="" width="108" height="108" fetchpriority="high">
+            <h1 id="onboarding-title">Woo-Mi's Owl</h1>
+            <p class="onboarding-status">Learning how you work</p>
+            <div class="onboarding-progress" role="progressbar" aria-label="Learning how you work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34">
+              <span class="onboarding-progress-fill"></span>
+            </div>
+            <span class="onboarding-percentage" aria-hidden="true">34%</span>
+            <div class="onboarding-actions">
+              <button id="skip-onboarding" class="onboarding-skip" type="button">Skip for now</button>
+              <span class="onboarding-workspace">Wisdom Internal</span>
+            </div>
+          </div>
+          <p class="onboarding-help">This can take a few minutes. You can leave and come back.<br>It'll say hello here when it's ready.</p>
+        </section>
       <div
+        id="search-home"
+        hidden
         data-pencil-id="QsYju"
         data-pencil-name="Search home content"
         style="box-sizing: border-box; height: 638.4px; left: 511.2px; position: absolute; top: 336px; width: 763.2px; z-index: 0"
@@ -584,6 +603,7 @@
           </div>
         </div>
       </div>
+      </main>
       <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
       <aside id="sidebar" class="sidebar pet-sidebar" aria-label="Main navigation">
  <div class="brand"><div class="brand-logo" role="img" aria-label="WisdomAI"><div
@@ -764,8 +784,8 @@
 
 
     </div>
-    <script src="prototype.js?v=expanded-sidebar-1"></script>
+    <script src="prototype.js?v=onboarding-loading-1"></script>
     <script src="profile-menu.js?v=expanded-sidebar-1"></script>
-    <script src="version-picker.js?v=1"></script>
+    <script src="onboarding.js?v=1"></script>
   </body>
 </html>
