@@ -73,6 +73,7 @@
   color: #0069e0;
   font: 400 13.2px/19.8px Inter, system-ui, sans-serif;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .permissions-manage:hover { text-decoration: underline; text-underline-offset: 2px; }

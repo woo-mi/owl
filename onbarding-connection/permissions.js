@@ -81,7 +81,7 @@
           <div class="permissions-copy">
             <span id="${id}-read-label" class="permissions-label permissions-label-disabled">Read data</span>
             <p id="${id}-read-description" class="permissions-description"></p>
-            ${manage ? '<button class="permissions-manage" type="button">Manage</button>' : ''}
+            ${manage ? '<a class="permissions-manage" href="https://canary.gowisdom.ai/settings/my-connections">Manage</a>' : ''}
           </div>
         </div>
         <div class="permissions-row">
@@ -101,9 +101,6 @@
         app.writeEnabled = !(app.writeEnabled !== false);
         write.setAttribute('aria-checked', String(app.writeEnabled));
         announce(`${app.name} write access ${app.writeEnabled ? 'on' : 'off'}.`);
-      });
-      rows.querySelector('.permissions-manage')?.addEventListener('click', () => {
-        if (active) openSettings(active.app, active.trigger);
       });
       return {
         update(app) {
