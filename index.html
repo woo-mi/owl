@@ -55,6 +55,13 @@
         font-weight: 500;
       }
       h2 + h2 { margin-top: 14px; }
+      .prototype-divider {
+        width: 160px;
+        max-width: 100%;
+        margin: 20px 0;
+        border: 0;
+        border-top: 1px solid #e5e5e5;
+      }
       h2:has(.new-chip) { max-width: calc(100% - 100px); }
       .new-chip {
         position: absolute;
@@ -85,8 +92,9 @@
   <body>
     <main>
       <h1 aria-label="Owl"><img class="owl-mark" src="owl-mark.svg?v=2" alt="" width="24" height="24"><span class="owl-letters">wl</span></h1>
-      <h2><a href="onbarding-connection/">Onbarding connection</a><span class="new-chip">New</span></h2>
-      <h2><a href="onboarding-loading/">Onboarding Loading</a></h2>
+      <h2><a href="onbarding-connection/">Onbarding connection</a></h2>
+      <h2><a href="onboarding-loading/">Onboarding Loading</a><span class="new-chip">New</span></h2>
+      <hr class="prototype-divider">
       <h2><a href="connect-your-apps/v3/?version=connected">Onboarding</a></h2>
       <h2><a href="ui-optimization/">UI optimization</a></h2>
       <h2><a href="animation-optimization/">Animation optimization</a></h2>
