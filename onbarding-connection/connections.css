@@ -199,3 +199,13 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   height: 11px;
   color: #262720;
 }
+
+.connection-dialog .connection-always-allow {
+  --permissions-switch-duration: 160ms;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 16px;
+  padding: 0;
+}
+.connection-dialog .connection-always-allow .permissions-switch { margin: 0; }
+.connection-always-allow .permissions-label { cursor: pointer; }

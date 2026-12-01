@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="prototype.css?v=pet-interactions-25">
     <link rel="stylesheet" href="profile-menu.css?v=2">
     <link rel="stylesheet" href="sidebar.css?v=expanded-sidebar-1">
-    <link rel="stylesheet" href="connections.css?v=permissions-1">
-    <link rel="stylesheet" href="permissions.css?v=1">
+    <link rel="stylesheet" href="connections.css?v=always-allow-1">
+    <link rel="stylesheet" href="permissions.css?v=always-allow-1">
     <style>
       *, ::before, ::after {
         box-sizing: border-box;
@@ -249,6 +249,10 @@
     <h2 id="connect-title">Connect Linear</h2>
     <p id="connect-description">Give your Owl access to Linear so it can help with your work.</p>
     <p class="permission-note">Your Owl uses your existing permissions. You stay in control of what it can access.</p>
+    <div class="permissions-row connection-always-allow">
+      <button id="connect-always-allow" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="connect-always-allow-label"><span class="permissions-switch-thumb"></span></button>
+      <label id="connect-always-allow-label" class="permissions-label" for="connect-always-allow">Always allow</label>
+    </div>
     <div class="dialog-actions"><button class="dialog-button" type="button" data-close-dialog>Cancel</button><button id="confirm-connect" class="dialog-button primary" type="button">Connect Linear</button></div>
   </dialog>
   <dialog id="catalog-dialog" class="connection-dialog catalog-dialog" aria-labelledby="catalog-title">
@@ -264,6 +268,6 @@
     <script src="prototype.js?v=onboarding-loading-1"></script>
     <script src="profile-menu.js?v=expanded-sidebar-1"></script>
     <script src="permissions.js?v=1"></script>
-    <script src="connections.js?v=permissions-1"></script>
+    <script src="connections.js?v=always-allow-1"></script>
   </body>
 </html>

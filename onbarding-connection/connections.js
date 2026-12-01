@@ -12,7 +12,7 @@
     {id:'asana',name:'Asana',icon:'asana.png'},
     {id:'slack',name:'Slack',icon:'slack.png',recommended:false},
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
-  ].map(app => ({...app,writeEnabled:true}));
+  ].map(app => ({...app,writeEnabled:true,alwaysAllow:false}));
   const initialConnections = new Set(['notion','google-drive','linear']);
   const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
   const current = document.querySelector('#current-apps');
@@ -20,6 +20,7 @@
   const account = document.querySelector('.account');
   const suggestions = document.querySelector('#suggested-apps');
   const connectDialog = document.querySelector('#connect-dialog');
+  const alwaysAllowSwitch = document.querySelector('#connect-always-allow');
   const catalogDialog = document.querySelector('#catalog-dialog');
   const catalogList = document.querySelector('#catalog-list');
   const search = document.querySelector('#catalog-search');
@@ -84,6 +85,7 @@
     document.querySelector('#connect-description').textContent = `Give your Owl access to ${app.name} so it can help with your work.`;
     document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
+    alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
     connectDialog.showModal();
   }
   function notice(message) {
@@ -91,8 +93,12 @@
     clearTimeout(noticeTimer); element.textContent = message; element.hidden = false;
     noticeTimer = setTimeout(() => { element.hidden = true; }, 3200);
   }
+  alwaysAllowSwitch.addEventListener('click', () => {
+    alwaysAllowSwitch.setAttribute('aria-checked', String(alwaysAllowSwitch.getAttribute('aria-checked') !== 'true'));
+  });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
+    pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
     returnToCatalog = false;
