@@ -1,18 +1,15 @@
 (() => {
   'use strict';
-  // Each version has its own prototype files; only this selector is shared.
-  const base = new URL('../floating-action-button-pet/v4/', document.currentScript.src);
+  const base = new URL('../', document.currentScript.src);
   const versions = [
-    { id: 'v1', label: 'v1 - before feedback', href: new URL('./?version=v1', base).href },
-    { id: 'v2', label: 'v2 - no side nav', href: new URL('v2/', base).href },
-    { id: 'v3', label: 'Onboarding Loading', href: new URL('./', document.currentScript.src).href },
-    { id: 'v4', label: 'v4 - v2+no animation', href: new URL('v4/', base).href },
+    { id: 'v1', label: 'V1', href: new URL('connect-your-apps/v3/?version=connected&step=00', base).href },
+    { id: 'v2', label: 'V2', href: new URL('onboarding-loading/', base).href },
   ];
-  const selectedVersion = versions.find(version => version.id === document.body.dataset.petVersion) || versions[0];
+  const selectedVersion = versions.find(version => new URL(version.href).pathname === location.pathname) || versions[0];
   const selected = selectedVersion.id;
   const control = document.createElement('nav');
   control.id = 'pet-version-picker';
-  control.setAttribute('aria-label', 'Onboarding Loading prototype versions');
+  control.setAttribute('aria-label', 'Onboarding prototype versions');
   control.innerHTML = `<button class="pet-version-trigger" type="button" aria-label="Prototype version, ${selectedVersion.label}" aria-haspopup="menu" aria-expanded="false" aria-controls="pet-version-menu">
     <span>${selectedVersion.label}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
   </button>
@@ -20,7 +17,6 @@
   document.body.prepend(control);
   const trigger = control.querySelector('button');
   const menu = control.querySelector('[role="menu"]');
-  menu.style.width = '240px';
   const options = versions.map(version => {
     const item = document.createElement('li');
     item.setAttribute('role', 'none');
@@ -82,4 +78,5 @@
     event.stopImmediatePropagation();
     setOpen(false, true);
   }, true);
+  window.addEventListener('owl-flow:change', () => setOpen(false));
 })();

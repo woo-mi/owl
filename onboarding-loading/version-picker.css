@@ -21,6 +21,7 @@
   box-shadow: 0 12px 40px #00000029;
 }
 .pet-version-trigger:hover { background: #3f3f3f; }
+.pet-version-trigger:focus-visible { outline: 2px solid #333444; outline-offset: 3px; }
 .pet-version-trigger svg { width: 16px; height: 16px; flex: none; transition: transform 150ms ease; }
 .pet-version-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 .pet-version-menu {
@@ -62,6 +63,8 @@
   border-width: 0 1.5px 1.5px 0;
   transform: translateY(-2px) rotate(45deg);
 }
+body.sidebar-open #pet-version-picker,
+body[data-flow-step]:not([data-flow-step="00"]) #pet-version-picker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .pet-version-trigger svg { transition: none; }
 }
