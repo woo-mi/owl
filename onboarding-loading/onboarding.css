@@ -89,7 +89,7 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 10px;
   margin-top: 12px;
   color: var(--onboarding-action);
   font-size: 13px;
