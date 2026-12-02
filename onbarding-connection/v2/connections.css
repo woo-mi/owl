@@ -175,6 +175,9 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 }
 
 /* Connected app cards follow the current Pen connection design. */
+#connections-view #current-apps {
+  grid-template-columns: minmax(0, 1fr);
+}
 #connections-view #current-apps .app-icon {
   width: 18px;
   height: 18px;
