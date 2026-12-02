@@ -54,6 +54,11 @@
   text-decoration: none;
 }
 .pet-version-menu a:is(:hover, :focus-visible) { background: #eeeef0; outline: none !important; }
+.pet-version-menu a[data-version="v1"],
+.pet-version-trigger[data-version="v1"] > span {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
 .pet-version-menu a[aria-checked="true"]::after {
   content: "";
   width: 6px;

@@ -2,16 +2,16 @@
   'use strict';
   const base = new URL('./', document.currentScript.src);
   const versions = [
-    { id: 'v1', label: 'V1', href: base.href },
+    { id: 'v1', label: 'V1', href: new URL('?prototype=v1', base).href },
     { id: 'v2', label: 'V2', href: new URL('v2/', base).href },
   ];
   const pagePath = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
-  const selectedVersion = versions.find(version => new URL(version.href).pathname === pagePath) || versions[0];
+  const selectedVersion = versions.find(version => new URL(version.href).pathname === pagePath) || versions[1];
   const selected = selectedVersion.id;
   const control = document.createElement('nav');
   control.id = 'pet-version-picker';
   control.setAttribute('aria-label', 'Onboarding prototype versions');
-  control.innerHTML = `<button class="pet-version-trigger" type="button" aria-label="Prototype version, ${selectedVersion.label}" aria-haspopup="menu" aria-expanded="false" aria-controls="pet-version-menu">
+  control.innerHTML = `<button class="pet-version-trigger" data-version="${selected}" type="button" aria-label="Prototype version, ${selectedVersion.label}" aria-haspopup="menu" aria-expanded="false" aria-controls="pet-version-menu">
     <span>${selectedVersion.label}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
   </button>
   <ul id="pet-version-menu" class="pet-version-menu" role="menu" aria-label="Prototype versions" hidden></ul>`;
