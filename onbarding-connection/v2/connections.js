@@ -12,7 +12,7 @@
     {id:'asana',name:'Asana',icon:'asana.png'},
     {id:'slack',name:'Slack',icon:'slack.png',recommended:false},
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
-  ].map(app => ({...app,writeEnabled:false,alwaysAllow:false}));
+  ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
   const initialConnections = new Set(['notion','google-drive','linear']);
   const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
   const current = document.querySelector('#current-apps');
