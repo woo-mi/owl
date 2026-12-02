@@ -79,7 +79,7 @@
         const control = document.createElement('div');
         control.className = 'permissions-row permission-inline-control';
         control.innerHTML = `
-          <button id="${id}" class="permissions-switch" type="button" role="switch" aria-label="${app.name} ${label}" aria-checked="${read || app.writeEnabled !== false}" aria-describedby="${id}-description" ${read ? 'disabled' : ''}><span class="permissions-switch-thumb"></span></button>
+          <button id="${id}" class="permissions-switch" type="button" role="switch" aria-label="${app.name} ${label}" aria-checked="${read || app.writeEnabled === true}" aria-describedby="${id}-description" ${read ? 'disabled' : ''}><span class="permissions-switch-thumb"></span></button>
           <label class="permissions-label ${read ? 'permissions-label-disabled' : 'permissions-write-label'}" for="${id}">${label}</label>
           <span class="permission-info">
             <button class="permission-info-button" type="button" aria-label="${label} information for ${app.name}" aria-controls="${id}-info" aria-expanded="false">
@@ -119,7 +119,7 @@
         });
         button.addEventListener('click', showInfo);
         if (!read) toggle.addEventListener('click', () => {
-          app.writeEnabled = app.writeEnabled === false;
+          app.writeEnabled = app.writeEnabled !== true;
           toggle.setAttribute('aria-checked', String(app.writeEnabled));
           announce(`${app.name} write access ${app.writeEnabled ? 'on' : 'off'}.`);
         });
@@ -168,7 +168,7 @@
           </div>
         </div>
         <div class="permissions-row">
-          <button id="${id}-write" class="permissions-switch" type="button" role="switch" aria-checked="true" aria-labelledby="${id}-write-label" aria-describedby="${id}-write-description"><span class="permissions-switch-thumb"></span></button>
+          <button id="${id}-write" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="${id}-write-label" aria-describedby="${id}-write-description"><span class="permissions-switch-thumb"></span></button>
           <div class="permissions-copy">
             <label id="${id}-write-label" class="permissions-label permissions-write-label" for="${id}-write">Write data</label>
             <p id="${id}-write-description" class="permissions-description"></p>
@@ -181,13 +181,13 @@
       write.addEventListener('click', () => {
         const app = getApp();
         if (!app) return;
-        app.writeEnabled = !(app.writeEnabled !== false);
+        app.writeEnabled = app.writeEnabled !== true;
         write.setAttribute('aria-checked', String(app.writeEnabled));
         announce(`${app.name} write access ${app.writeEnabled ? 'on' : 'off'}.`);
       });
       return {
         update(app) {
-          if (typeof app.writeEnabled !== 'boolean') app.writeEnabled = true;
+          if (typeof app.writeEnabled !== 'boolean') app.writeEnabled = false;
           readDescription.textContent = `Your Owl can always look things up in ${app.name}.`;
           description.textContent = writeDescription(app);
           write.setAttribute('aria-checked', String(app.writeEnabled));
