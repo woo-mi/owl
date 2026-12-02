@@ -68,7 +68,7 @@
     screen.querySelector('.owl-appearance-palette').hidden = currentTab !== 'heads';
     screen.querySelectorAll('[data-appearance-color]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.appearanceColor === draft.color)));
     const preview = screen.querySelector('.owl-appearance-preview');
-    preview.innerHTML = art.render(draft.studio,draft.color);
+    preview.innerHTML = art.render(draft.studio,draft.color,{preserveBodySize:true});
     const colorName = colors.find(([,color]) => color === draft.color)?.[0] || 'Blue';
     preview.setAttribute('aria-label',`${colorName} Owl: ${tabs.map(item => art.options[item.id].find(option => option.id === draft.studio[item.key]).label + ' ' + item.label.toLowerCase()).join(', ')}`);
     renderName();

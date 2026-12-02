@@ -73,7 +73,8 @@ body[data-flow-step="appearance"] #main.connections-main {
 .owl-appearance-preview {
   width: 175px;
   height: 175px;
-  margin-top: 8px;
+  /* Reserve the former name-tag space for accessories above the crown. */
+  margin-top: 40px;
   flex: none;
 }
 

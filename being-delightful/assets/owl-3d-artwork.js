@@ -28,18 +28,19 @@
   let sequence = 0;
   const image = (src,extra = '') => `<image href="${src}" width="68" height="68" ${extra}/>`;
 
-  function render(config, color = defaultColor) {
+  function render(config, color = defaultColor, {preserveBodySize = false} = {}) {
     const state = studio.normalize(config);
     const primary = typeof color === 'string' && Object.hasOwn(COLORS,color.toUpperCase()) ? color.toUpperCase() : defaultColor;
     const id = 'owl-plush-' + (++sequence);
     const ref = name => `url(#${id}-${name})`;
     const attributes = `data-owl-renderer="3d" data-owl-material="plush" data-owl-head="${state.head}" data-owl-eyes="${state.eyes}" data-owl-goggles="${state.goggles}" data-owl-horns="${state.horns}" data-owl-color="${primary}"`;
     const hasSantaHat = state.horns === 'santa';
-    // Give the accessory headroom in every preview, including small avatars.
+    // Compact avatars fit the whole accessory; the appearance canvas reserves
+    // headroom separately so selecting a hat does not shrink the Owl's body.
     // Keep it outside the Owl's color filter so the fabric stays red and white.
-    const viewBox = hasSantaHat ? '-3 -17 78 85' : '0 0 68 68';
+    const viewBox = hasSantaHat && !preserveBodySize ? '-3 -17 78 85' : '0 0 68 68';
     const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>` : '';
-    const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
+    const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g data-owl-body style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
 
     // Keep the approved artwork pixel-for-pixel for its original features.
     if (state.eyes === 'solid' && state.goggles === 'classic') {
