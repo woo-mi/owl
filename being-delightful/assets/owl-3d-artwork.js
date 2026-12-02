@@ -41,9 +41,9 @@
     // Compact avatars fit the whole accessory; the appearance canvas reserves
     // headroom separately so selecting a hat does not shrink the Owl's body.
     // Keep accessories outside the Owl's color filter to retain their colors.
-    const viewBox = !preserveBodySize && hasHat ? (hasCowboyHat ? '-12 -29 88 97' : '-3 -17 78 85') : '0 0 68 68';
+    const viewBox = !preserveBodySize && hasHat ? (hasCowboyHat ? '-16 -29 96 97' : '-3 -17 78 85') : '0 0 68 68';
     const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>`
-      : hasCowboyHat ? `<image data-owl-part="cowboy-hat" href="${COWBOY_HAT}" x="-10" y="-36" width="84" height="65.333" style="filter:drop-shadow(0 .65px .6px #24170e30)"/>` : '';
+      : hasCowboyHat ? `<image data-owl-part="cowboy-hat" href="${COWBOY_HAT}" x="-14" y="-38" width="92" height="71.556" style="filter:drop-shadow(0 .65px .6px #24170e30)"/>` : '';
     const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g data-owl-body style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
 
     // Keep the approved artwork pixel-for-pixel for its original features.
