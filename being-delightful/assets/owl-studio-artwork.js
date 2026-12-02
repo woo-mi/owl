@@ -22,6 +22,13 @@
     + '<path d="M7 17C22 11 43 12 55 20C58 22 59 25 57 27C56 29 53 29 51 27C39 20 23 19 9 23C6 24 3 22 4 20C4 19 5 18 7 17Z" fill="#FFFFFF" stroke="#E5E7EB" stroke-width=".8" stroke-linejoin="round"/>'
     + '<circle cx="61" cy="28" r="6.2" fill="#FFFFFF" stroke="#E5E7EB" stroke-width=".8"/>'
     + '</g>';
+  // A bolder standalone silhouette stays legible at selector-icon size.
+  const santaHatOption = '<g data-owl-option="santa">'
+    + '<path d="M13 43C16 35 18 22 25 15C31 8 39 9 44 12C50 16 53 21 55 28L47 31C44 24 39 21 35 23C35 30 40 36 43 42Z" fill="#EF3340"/>'
+    + '<path d="M35 23C40 22 45 26 47 31" stroke="#C92032" stroke-width="3" stroke-linecap="round"/>'
+    + '<rect x="8" y="40" width="40" height="12" rx="6" transform="rotate(-5 28 46)" fill="#FFFFFF" stroke="#D9DDE1" stroke-width="1.2"/>'
+    + '<circle cx="54" cy="30" r="7.5" fill="#FFFFFF" stroke="#D9DDE1" stroke-width="1.2"/>'
+    + '</g>';
   function normalize(config = {}) {
     return {head:options.heads.some(x=>x.id===config.head)?config.head:defaults.head,
       eyes:options.eyes.some(x=>x.id===config.eyes)?config.eyes:defaults.eyes,
@@ -81,7 +88,7 @@
     const items=options[group] || options.heads;
     const key=Object.hasOwn(artwork.optionBodies,group)?group:'heads';
     const item=items.find(item=>item.id===id)||items[0];
-    if (key === 'horns' && item.id === 'santa') return wrap('<g transform="translate(4 18) scale(.88)">'+santaHat+'</g>');
+    if (key === 'horns' && item.id === 'santa') return wrap(santaHatOption);
     const lineHorn = key === 'horns' && item.id === 'feathered' && typeof color === 'string' && color.toUpperCase() === '#000000';
     const body = lineHorn ? '<g transform="translate(6.8 17) scale(.8)">'+artwork.lineHorns.round+'</g>' : artwork.optionBodies[key][item.id];
     return wrap(paint(body,color,4.5));
