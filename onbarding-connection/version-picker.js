@@ -1,11 +1,12 @@
 (() => {
   'use strict';
-  const base = new URL('../', document.currentScript.src);
+  const base = new URL('./', document.currentScript.src);
   const versions = [
-    { id: 'v1', label: 'V1', href: new URL('connect-your-apps/v3/?version=connected&step=00', base).href },
-    { id: 'v2', label: 'V2', href: new URL('onbarding-connection/', base).href },
+    { id: 'v1', label: 'V1', href: base.href },
+    { id: 'v2', label: 'V2', href: new URL('v2/', base).href },
   ];
-  const selectedVersion = versions.find(version => new URL(version.href).pathname === location.pathname) || versions[0];
+  const pagePath = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+  const selectedVersion = versions.find(version => new URL(version.href).pathname === pagePath) || versions[0];
   const selected = selectedVersion.id;
   const control = document.createElement('nav');
   control.id = 'pet-version-picker';

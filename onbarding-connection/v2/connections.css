@@ -1,0 +1,211 @@
+/* Connection canvas copied from connect-your-apps/v3; sidebar styles stay local. */
+#onboarding-main, .connection-dialog {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  color: #262720;
+  --line: #ededed;
+  --muted: #838376;
+  --ink: #262626;
+  --green: #209855;
+}
+:where(#onboarding-main, .connection-dialog) :is(button, input, a) { font: inherit; }
+:where(#onboarding-main, .connection-dialog) button { cursor: pointer; color: inherit; }
+:where(#onboarding-main, .connection-dialog) button:disabled { cursor: default; }
+:where(#onboarding-main, .connection-dialog) :is(h1, h2, p) { margin: 0; }
+:where(#onboarding-main, .connection-dialog) svg { display: block; flex: none; }
+:where(#onboarding-main, .connection-dialog) img { display: block; }
+:where(#onboarding-main, .connection-dialog) :is(button, a, input):focus-visible {
+  outline: 2px solid #0069e0 !important;
+  outline-offset: 3px !important;
+}
+
+.connections-main{margin:0 48px!important;min-height:100dvh;display:flex;justify-content:center;transition:none!important}
+.onboarding{width:848px;max-width:100%;min-height:100dvh;display:flex;flex-direction:column;padding:72px 24px 0}
+.onboarding>*{flex-shrink:0}
+.heading h1{font-size:22px;line-height:28px;font-weight:400;letter-spacing:-.4px;color:#1a1a16}
+.heading p{font-size:14px;line-height:21px;color:#55554d;margin-top:8px}
+.account{margin-top:28px;min-height:72px;border:1px solid #ecece9;border-radius:16px;display:flex;align-items:center;padding:12px 16px;gap:12px}
+.account-logo{width:40px;height:40px;flex:none}
+.account-copy{font-size:14px;line-height:20px;min-width:0}
+.account-copy strong{font-weight:400}
+.account-copy p{font-size:13px;line-height:20px;color:var(--muted);margin-top:2px}
+.google-apps{width:126px;height:26px;object-fit:contain;margin-left:auto;flex:none}
+.integration-section{margin-top:28px}
+.integration-section h2{font-size:14px;line-height:20px;font-weight:400;color:var(--muted);margin-bottom:8px}
+.integration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.integration-card{min-height:64px;border:1px solid var(--line);border-radius:16px;display:flex;align-items:center;padding:11px 16px 11px 12px;gap:12px;min-width:0}
+.app-icon{width:40px;height:40px;object-fit:contain;flex:none}
+.integration-card.is-current .app-icon,.integration-card .app-icon-small{width:24px;height:24px;margin:0 8px}
+.app-name{font-size:14px;line-height:20px;min-width:0;overflow-wrap:anywhere}
+.card-action{margin-left:auto;flex:none;min-width:76px;height:32px;border:1px solid #e6e7e1;border-radius:8px;background:#fff;font-size:12px;line-height:18px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:4px}
+.card-action:hover{background:#f7f7f7;border-color:#c8c9c3}
+.card-action.is-connected{padding:0;min-width:auto;border-color:transparent;font-weight:400;cursor:default}
+.connected-check{width:16px;height:16px;flex:none}
+.integration-section.suggested{margin-top:28px}
+.browse-all{width:100%;min-height:72px;border:1px solid #ecece9;border-radius:16px;display:flex;align-items:center;margin-top:24px;padding:12px 16px;gap:16px;text-align:left}
+.browse-all:hover{background:#fafafa}
+.more-logos{width:141px;height:28px;object-fit:contain;flex:none}
+.browse-copy{font-size:14px;line-height:20px}
+.browse-copy strong{display:block;font-weight:400}
+.browse-copy span{display:block;font-size:13px;line-height:20px;color:var(--muted);margin-top:2px}
+.browse-label{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;white-space:nowrap}
+.browse-label svg{width:14px;height:14px}
+.flow-footer{box-shadow:inset 0 1px 0 #00000033;min-height:80px;margin:48px 0 0;padding:20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}
+.footer-spacer{flex:1;min-height:0}
+.footer-action{height:40px;border-radius:8px;font-size:14px;line-height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 16px;white-space:nowrap}
+.footer-action.secondary{background:#f5f5f5;color:#44453c;min-width:112px;justify-self:start}
+.footer-action.primary{background:var(--ink);color:#fff;min-width:112px;justify-self:end}
+.footer-action:hover{filter:brightness(.94)}
+.progress{display:flex;align-items:center;gap:4px;list-style:none;padding:0;margin:0;flex:none}
+.progress li{height:8px;width:8px;border-radius:50%;background:#e9ebe4}
+.progress li.is-current{background:#b6b7ae}
+dialog{border:1px solid #e6e7e1;border-radius:20px;padding:28px;width:min(440px,calc(100vw - 36px));box-shadow:0 24px 80px #15171b24;color:#262720;background:#fff}dialog::backdrop{background:#15171b38;backdrop-filter:blur(3px)}.dialog-close{position:absolute;right:12px;top:12px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:#63666d}.dialog-close:hover{background:#f3f3f3}.dialog-close svg{width:18px;height:18px}.dialog-app-icon{height:44px;width:44px;object-fit:contain;margin-bottom:18px}dialog h2{font-size:20px;line-height:28px;font-weight:500;padding-right:20px}dialog p{font-size:14px;line-height:21px;color:#63666d;margin-top:10px}.permission-note{padding:14px;background:#f7f7f7;border-radius:10px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}.dialog-button{border:1px solid #e6e7e1;background:#fff;border-radius:8px;height:36px;padding:0 14px;font-size:13px}.dialog-button.primary{background:#262626;border-color:#262626;color:#fff}.catalog-dialog{width:min(760px,calc(100vw - 36px));max-height:80dvh}.catalog-search{width:100%;height:40px;border:1px solid #dedee0;border-radius:9px;padding:0 12px;margin:20px 0 14px;color:#262720;background:#fff}.catalog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:45dvh;overflow:auto;padding:3px}.catalog-list .integration-card{border-radius:12px}.catalog-empty{font-size:14px;color:#63666d;text-align:center;padding:30px}.notice{position:fixed;z-index:90;bottom:30px;left:50%;transform:translateX(-50%);padding:11px 16px;background:#262626;color:#fff;border-radius:10px;box-shadow:0 4px 24px #0002;font-size:12px;line-height:18px;max-width:calc(100vw - 100px);text-align:center}
+
+@media(max-height:900px) and (min-width:701px){.onboarding{padding-top:72px}}
+@media(max-width:900px){.connections-main{margin-right:24px!important}.onboarding{padding-top:80px}}
+@media(max-width:700px){
+  .connections-main{margin-left:48px!important;margin-right:0!important}
+  .onboarding{padding:80px 16px 12px}
+  .account{margin-top:24px;padding:12px;flex-wrap:wrap}
+  .google-apps{margin-left:52px}
+  .integration-grid{grid-template-columns:1fr;gap:12px}
+  .integration-card{padding:11px 12px;min-height:64px}
+  .integration-section,.integration-section.suggested{margin-top:24px}
+  .browse-all{gap:12px;flex-wrap:wrap;padding:12px}
+  .more-logos{width:112px;height:23px}
+  .browse-label{margin-left:auto}
+  .flow-footer{margin:40px 0 0;padding:16px 0;min-height:72px;column-gap:4px}
+  .footer-action{padding:0 8px}
+  .footer-action.secondary,.footer-action.primary{min-width:0}
+  .catalog-list{grid-template-columns:1fr}
+  .catalog-dialog{padding:24px 16px}
+  .notice{bottom:20px;left:calc(50% + 20px)}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Latest onboarding headers and footer areas from the 1440 × 958 Pen frames. */
+/* Center the bounded stage on tall displays; longer content may still grow. */
+.connections-main > .onboarding {
+  min-height:min(100dvh,960px);
+  align-self:flex-start;
+  margin-block:auto;
+}
+.connections-main > .onboarding > .heading { text-align:center; }
+.connections-main > .onboarding > .heading h1 {
+  font-size:22px;
+  font-weight:500;
+  line-height:28px;
+  letter-spacing:-.4px;
+}
+.connections-main > .onboarding > .heading p {
+  margin-top:8px;
+  font-size:14px;
+  line-height:21px;
+}
+:is(#connections-view,#appearance-view,#personality-view) .flow-footer {
+  min-height:62px;
+  padding:11px 20px;
+  border:0;
+  box-shadow:none;
+}
+:is(#connections-view,#appearance-view,#personality-view) .footer-action {
+  height:40px;
+  border-radius:8px;
+  padding:0 12px;
+  font-size:14px;
+  line-height:20px;
+}
+:is(#connections-view,#appearance-view,#personality-view) .footer-action.secondary,
+:is(#connections-view,#appearance-view,#personality-view) .footer-action.primary { min-width:112px; }
+:is(#connections-view,#appearance-view,#personality-view) .progress { gap:4px; }
+
+#connections-view {
+  width:728px;
+  min-width:0;
+  padding:60px 24px 72px;
+}
+#connections-view .account {
+  min-height:56px;
+  margin-top:40.83333px;
+  padding:8px 10.83333px;
+  gap:9.16667px;
+  border-radius:14.16667px;
+}
+#connections-view .account-logo { width:33.33333px;height:33.33333px; }
+#connections-view .account-copy,#connections-view .account-copy p { line-height:18px; }
+#connections-view .google-apps { width:105px;height:21.66667px; }
+#connections-view .integration-section { margin-top:28px; }
+#connections-view .integration-section h2 { margin-bottom:4px;line-height:20px; }
+#connections-view .integration-grid { gap:10px; }
+#connections-view .integration-card { min-height:54px;padding:9px 14px 9px 10px;gap:10px; }
+#connections-view .integration-card .app-icon { width:20px;height:20px;margin:0 6.66667px; }
+#connections-view .integration-section.suggested { margin-top:32px; }
+body[data-connections-version="no"] #connections-view .integration-section.suggested { margin-top:39px; }
+#connections-view .browse-all { min-height:56px;margin-top:21px;padding:8px 10.83333px;gap:14.16667px; }
+#connections-view .more-logos { width:117.5px;height:23.33333px; }
+#connections-view .browse-copy,#connections-view .browse-copy span { line-height:18px; }
+#connections-view .browse-label { gap:6px;font-size:12px;line-height:18px; }
+#connections-view .flow-footer { margin-top:40px; }
+
+@media(max-width:700px) {
+  #connections-view { padding:80px 16px 24px; }
+  #connections-view .account { margin-top:28px;padding:12px;gap:12px; }
+  #connections-view .google-apps { margin-left:45.33333px; }
+  #connections-view .integration-section,
+  #connections-view .integration-section.suggested,
+  body[data-connections-version="no"] #connections-view .integration-section.suggested { margin-top:24px; }
+  #connections-view .integration-card { min-height:64px;padding:11px 12px; }
+  #connections-view .browse-all { gap:12px;padding:12px;margin-top:24px; }
+  :is(#connections-view,#appearance-view,#personality-view) .flow-footer { min-height:72px;padding:16px 0;column-gap:4px; }
+  :is(#connections-view,#appearance-view,#personality-view) .footer-action { width:100%;max-width:112px;height:40px;padding:0 8px;font-size:14px;line-height:20px; }
+  :is(#connections-view,#appearance-view,#personality-view) .footer-action.secondary,
+  :is(#connections-view,#appearance-view,#personality-view) .footer-action.primary { min-width:0; }
+}
+
+/* Keep the copied canvas centered beside this prototype's responsive sidebar. */
+body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
+  padding: 0 !important;
+  background: #fff;
+}
+#onboarding-main.connections-main {
+  min-width: 0;
+  margin: 0 0 0 var(--pet-sidebar-width) !important;
+}
+
+/* Connected app cards follow the current Pen connection design. */
+#connections-view #current-apps .app-icon {
+  width: 18px;
+  height: 18px;
+  margin: 0 7px;
+}
+.card-action.is-connected { color: #5c8616; }
+#connections-view .permission-trigger {
+  height: 32px;
+  min-width: 0;
+  padding: 0;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+  color: #5c8616;
+  font-size: 14px;
+  line-height: 21px;
+  cursor: pointer;
+}
+#connections-view .permission-trigger:hover { color: #486c0f; }
+.permission-chevron {
+  width: 11px;
+  height: 11px;
+  color: #262720;
+}
+
+.connection-dialog .connection-always-allow {
+  --permissions-switch-duration: 160ms;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 16px;
+  padding: 0;
+}
+.connection-dialog .connection-always-allow .permissions-switch { margin: 0; }
+.connection-always-allow .permissions-label { cursor: pointer; }
