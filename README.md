@@ -6,6 +6,10 @@ This repository publishes its `main` branch root through GitHub Pages. No build
 step is required.
 
 - `index.html` and `owl-mark.svg` provide the overview page.
+- `being-delightful/` is **Being delightful**, an independent copy of the
+  `connect-your-apps/v3/` prototype. It opens the connected appearance step by
+  default, retains the onboarding interactions, and saves its appearance separately.
+  Published at https://woo-mi.github.io/owl/being-delightful/.
 - `floating-action-button-pet/` and `floating-action-button-pet/v4/` open
   **FAB (pet) v3 — side nav only** at `floating-action-button-pet/v4/v3/`
   by default, with the 3D Owl in the sidebar above the new chat button.
