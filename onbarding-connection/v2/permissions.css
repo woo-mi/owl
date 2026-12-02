@@ -16,7 +16,7 @@
 }
 .permissions-inline .permission-inline-control .permissions-switch { margin: 0; }
 .permission-inline-control .permissions-label { font-size: 13px; }
-.permission-info { display: inline-flex; }
+.permission-info { display: inline-flex; margin-left: -6px; }
 .permission-info-button {
   display: grid;
   place-items: center;
