@@ -8,6 +8,7 @@
   const defaultColor = '#1E86FC';
   const SOURCE = 'assets/owl-soft-blue.png';
   const SANTA_HAT = 'assets/santa-hat-plush.png';
+  const COWBOY_HAT = 'assets/cowboy-hat-plush.png';
   const HEADS = {
     round:{none:SOURCE,feathered:'assets/owl-soft-round-feathered-blue.png'},
     rounded:{none:'assets/owl-soft-rounded-blue.png',feathered:'assets/owl-soft-rounded-feathered-blue.png'},
@@ -35,16 +36,19 @@
     const ref = name => `url(#${id}-${name})`;
     const attributes = `data-owl-renderer="3d" data-owl-material="plush" data-owl-head="${state.head}" data-owl-eyes="${state.eyes}" data-owl-goggles="${state.goggles}" data-owl-horns="${state.horns}" data-owl-color="${primary}"`;
     const hasSantaHat = state.horns === 'santa';
+    const hasCowboyHat = state.horns === 'cowboy';
+    const hasHat = hasSantaHat || hasCowboyHat;
     // Compact avatars fit the whole accessory; the appearance canvas reserves
     // headroom separately so selecting a hat does not shrink the Owl's body.
-    // Keep it outside the Owl's color filter so the fabric stays red and white.
-    const viewBox = hasSantaHat && !preserveBodySize ? '-3 -17 78 85' : '0 0 68 68';
-    const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>` : '';
+    // Keep accessories outside the Owl's color filter to retain their colors.
+    const viewBox = !preserveBodySize && hasHat ? (hasCowboyHat ? '-7 -23 82 91' : '-3 -17 78 85') : '0 0 68 68';
+    const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>`
+      : hasCowboyHat ? `<image data-owl-part="cowboy-hat" href="${COWBOY_HAT}" x="-6" y="-22" width="80" height="40.959"/>` : '';
     const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g data-owl-body style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
 
     // Keep the approved artwork pixel-for-pixel for its original features.
     if (state.eyes === 'solid' && state.goggles === 'classic') {
-      return wrap(image(HEADS[state.head][hasSantaHat ? 'none' : state.horns],'data-owl-part="complete"'));
+      return wrap(image(HEADS[state.head][hasHat ? 'none' : state.horns],'data-owl-part="complete"'));
     }
 
     const blank = `assets/owl-soft-${state.head}-blank-blue.png`;
