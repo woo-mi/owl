@@ -74,7 +74,7 @@
       group.setAttribute('aria-label', `${app.name} permissions`);
       for (const kind of ['read', 'write']) {
         const read = kind === 'read';
-        const label = read ? 'Read data' : 'Write data';
+        const label = read ? 'Read' : 'Write';
         const id = `${prefix}-${app.id}-${kind}`;
         const control = document.createElement('div');
         control.className = 'permissions-row permission-inline-control';
@@ -162,7 +162,7 @@
         <div class="permissions-row">
           <button id="${id}-read" class="permissions-switch" type="button" role="switch" aria-checked="true" aria-labelledby="${id}-read-label" aria-describedby="${id}-read-description" disabled><span class="permissions-switch-thumb"></span></button>
           <div class="permissions-copy">
-            <span id="${id}-read-label" class="permissions-label permissions-label-disabled">Read data</span>
+            <span id="${id}-read-label" class="permissions-label permissions-label-disabled">Read</span>
             <p id="${id}-read-description" class="permissions-description"></p>
             ${manage ? '<a class="permissions-manage" href="https://canary.gowisdom.ai/settings/my-connections">Manage</a>' : ''}
           </div>
@@ -170,7 +170,7 @@
         <div class="permissions-row">
           <button id="${id}-write" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="${id}-write-label" aria-describedby="${id}-write-description"><span class="permissions-switch-thumb"></span></button>
           <div class="permissions-copy">
-            <label id="${id}-write-label" class="permissions-label permissions-write-label" for="${id}-write">Write data</label>
+            <label id="${id}-write-label" class="permissions-label permissions-write-label" for="${id}-write">Write</label>
             <p id="${id}-write-description" class="permissions-description"></p>
           </div>
         </div>`;
