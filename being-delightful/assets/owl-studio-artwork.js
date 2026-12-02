@@ -23,12 +23,7 @@
     + '<circle cx="61" cy="28" r="6.2" fill="#FFFFFF" stroke="#E5E7EB" stroke-width=".8"/>'
     + '</g>';
   // A bolder standalone silhouette stays legible at selector-icon size.
-  const santaHatOption = '<g data-owl-option="santa">'
-    + '<path d="M13 43C16 35 18 22 25 15C31 8 39 9 44 12C50 16 53 21 55 28L47 31C44 24 39 21 35 23C35 30 40 36 43 42Z" fill="#EF3340"/>'
-    + '<path d="M35 23C40 22 45 26 47 31" stroke="#C92032" stroke-width="3" stroke-linecap="round"/>'
-    + '<rect x="8" y="40" width="40" height="12" rx="6" transform="rotate(-5 28 46)" fill="#FFFFFF" stroke="#D9DDE1" stroke-width="1.2"/>'
-    + '<circle cx="54" cy="30" r="7.5" fill="#FFFFFF" stroke="#D9DDE1" stroke-width="1.2"/>'
-    + '</g>';
+  const santaHatOption = '<image data-owl-option="santa" href="assets/santa-hat-icon.png" x="4" y="4" width="60" height="60" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 .45px #9ca3af)"/>';
   function normalize(config = {}) {
     return {head:options.heads.some(x=>x.id===config.head)?config.head:defaults.head,
       eyes:options.eyes.some(x=>x.id===config.eyes)?config.eyes:defaults.eyes,
