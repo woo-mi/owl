@@ -43,22 +43,18 @@
     const icon = document.createElement('img');
     icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`; icon.src = `assets/connections/${app.icon}`; icon.alt = ''; icon.width = 34; icon.height = 34;
     const title = document.createElement('span'); title.className = 'app-name'; title.textContent = app.name;
-    const expandable = app.connected && !compact;
-    const action = document.createElement(app.connected && compact ? 'span' : 'button');
-    action.className = `card-action${app.connected ? ' is-connected' : ''}${expandable ? ' permission-trigger' : ''}`;
+    const action = document.createElement(app.connected ? 'span' : 'button');
+    action.className = `card-action${app.connected ? ' is-connected' : ''}`;
     if (app.connected) {
-      action.innerHTML = '<span>Connected</span>';
-      if (expandable) {
-        action.type = 'button';
-        action.setAttribute('aria-label', `${app.name} permissions`);
-        action.insertAdjacentHTML('beforeend', '<svg class="permission-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');
-        permissions.attach(action, app);
-      } else action.setAttribute('aria-label', `${app.name} connected`);
+      action.textContent = 'Connected';
+      action.setAttribute('aria-label', `${app.name} connected`);
     } else {
       action.type = 'button'; action.textContent = 'Connect'; action.setAttribute('aria-label', `Connect ${app.name}`);
       action.addEventListener('click', () => openConnection(app, compact));
     }
-    article.append(icon,title,action); return article;
+    article.append(icon,title);
+    if (app.connected && !compact) article.append(permissions.createInline(app));
+    article.append(action); return article;
   }
   function render() {
     permissions.close({immediate:true});

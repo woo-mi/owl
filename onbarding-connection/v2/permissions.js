@@ -58,6 +58,89 @@
     let settings = null;
     let settingsRows = null;
     const attached = new WeakSet();
+    let activeInfo = null;
+
+    function closeInfo() {
+      if (!activeInfo) return;
+      activeInfo.panel.hidden = true;
+      activeInfo.button.setAttribute('aria-expanded', 'false');
+      activeInfo = null;
+    }
+
+    function createInline(app) {
+      const group = document.createElement('div');
+      group.className = 'permissions-inline';
+      group.setAttribute('role', 'group');
+      group.setAttribute('aria-label', `${app.name} permissions`);
+      for (const kind of ['read', 'write']) {
+        const read = kind === 'read';
+        const label = read ? 'Read data' : 'Write data';
+        const id = `${prefix}-${app.id}-${kind}`;
+        const control = document.createElement('div');
+        control.className = 'permissions-row permission-inline-control';
+        control.innerHTML = `
+          <button id="${id}" class="permissions-switch" type="button" role="switch" aria-label="${app.name} ${label}" aria-checked="${read || app.writeEnabled !== false}" aria-describedby="${id}-description" ${read ? 'disabled' : ''}><span class="permissions-switch-thumb"></span></button>
+          <label class="permissions-label ${read ? 'permissions-label-disabled' : 'permissions-write-label'}" for="${id}">${label}</label>
+          <span class="permission-info">
+            <button class="permission-info-button" type="button" aria-label="${label} information for ${app.name}" aria-controls="${id}-info" aria-expanded="false">
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7v4"/><circle cx="8" cy="4.75" r=".65" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <span id="${id}-info" class="permission-info-panel" role="region" aria-label="${label} information for ${app.name}" hidden>
+              <span id="${id}-description" class="permission-info-description"></span>
+              ${read ? '<a class="permissions-manage" href="https://canary.gowisdom.ai/settings/my-connections">Manage</a>' : ''}
+            </span>
+          </span>`;
+        const toggle = control.querySelector('.permissions-switch');
+        const wrap = control.querySelector('.permission-info');
+        const button = control.querySelector('.permission-info-button');
+        const panel = control.querySelector('.permission-info-panel');
+        control.querySelector('.permission-info-description').textContent = read
+          ? `Your Owl can always look things up in ${app.name}.`
+          : writeDescription(app);
+        function showInfo() {
+          if (activeInfo?.button !== button) closeInfo();
+          panel.hidden = false;
+          button.setAttribute('aria-expanded', 'true');
+          const anchor = button.getBoundingClientRect();
+          const box = panel.getBoundingClientRect();
+          const inset = 12;
+          const top = anchor.top - box.height - 8;
+          panel.style.left = `${Math.max(inset, Math.min(anchor.left + anchor.width / 2 - box.width / 2, innerWidth - box.width - inset))}px`;
+          panel.style.top = `${top >= inset ? top : Math.min(anchor.bottom + 8, innerHeight - box.height - inset)}px`;
+          activeInfo = {button, panel, wrap};
+        }
+        wrap.addEventListener('pointerenter', showInfo);
+        wrap.addEventListener('pointerleave', () => {
+          if (activeInfo?.button === button && !wrap.contains(document.activeElement)) closeInfo();
+        });
+        wrap.addEventListener('focusin', showInfo);
+        wrap.addEventListener('focusout', event => {
+          if (activeInfo?.button === button && !wrap.contains(event.relatedTarget)) closeInfo();
+        });
+        button.addEventListener('click', showInfo);
+        if (!read) toggle.addEventListener('click', () => {
+          app.writeEnabled = app.writeEnabled === false;
+          toggle.setAttribute('aria-checked', String(app.writeEnabled));
+          announce(`${app.name} write access ${app.writeEnabled ? 'on' : 'off'}.`);
+        });
+        group.append(control);
+      }
+      return group;
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (activeInfo && !activeInfo.wrap.contains(event.target)) closeInfo();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && activeInfo) {
+        const button = activeInfo.button;
+        button.focus({preventScroll: true});
+        closeInfo();
+        event.preventDefault();
+      }
+    });
+    window.addEventListener('resize', closeInfo);
+    window.addEventListener('scroll', closeInfo, true);
 
     function announce(text) {
       clearTimeout(announcementTimer);
@@ -125,6 +208,7 @@
     }
 
     function close({ immediate = false, restoreFocus = false } = {}) {
+      closeInfo();
       if (settingsDialog?.open) {
         if (settings) settings.restoreFocus = restoreFocus;
         settingsDialog.close();
@@ -323,6 +407,7 @@
     }
 
     return {
+      createInline,
       attach(trigger, app) {
         if (attached.has(trigger)) return;
         attached.add(trigger);
