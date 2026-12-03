@@ -8,7 +8,7 @@
   const defaultColor = '#1E86FC';
   const SOURCE = 'assets/owl-soft-blue.png';
   const SANTA_HAT = 'assets/santa-hat-plush.png';
-  const COWBOY_HAT = 'assets/cowboy-hat-beige.png';
+  const COWBOY_HAT = 'assets/cowboy-hat-beige-fit.png';
   const HEADS = {
     round:{none:SOURCE,feathered:'assets/owl-soft-round-feathered-blue.png'},
     rounded:{none:'assets/owl-soft-rounded-blue.png',feathered:'assets/owl-soft-rounded-feathered-blue.png'},
