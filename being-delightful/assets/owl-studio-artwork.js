@@ -26,13 +26,12 @@
   const santaHatOption = '<image data-owl-option="santa" href="assets/santa-hat-icon.png" x="4" y="4" width="60" height="60" preserveAspectRatio="xMidYMid meet" style="filter:drop-shadow(0 0 .45px #9ca3af)"/>';
   // A level felt crown, center crease, and curled brim read clearly at 52px.
   // Accessory colors stay literal in both the selector and flat Owl overlay.
-  const cowboyHatArt = '<path d="M17 37L21 17Q22 12 27 14L34 17L41 14Q46 12 47 17L51 37Z" fill="#9B643D" stroke="#603C28" stroke-width="1.2" stroke-linejoin="round"/>'
-    + '<path d="M27 15L34 19L41 15L39 29Q34 27 29 29Z" fill="#7B4B2D"/>'
-    + '<path d="M24 18L21.5 29" stroke="#BC8759" stroke-width="1.8" stroke-linecap="round"/>'
-    + '<path d="M18 31Q34 35 50 31L51 38Q34 42 17 38Z" fill="#272321"/>'
-    + '<path d="M4 34C11 40 20 42 34 42C48 42 57 40 64 34C65 38 63 43 58 45C43 50 25 50 10 45C5 43 3 38 4 34Z" fill="#AC764A" stroke="#603C28" stroke-width="1.2" stroke-linejoin="round"/>'
-    + '<path d="M8 39C18 45 50 45 60 39" fill="none" stroke="#CC9968" stroke-width="1.3" stroke-linecap="round"/>'
-    + '<path d="M34 32.2L35 34.2L37.2 34.6L35.6 36.1L36 38.3L34 37.2L32 38.3L32.4 36.1L30.8 34.6L33 34.2Z" fill="#D8DADD" stroke="#9DA1A5" stroke-width=".5" stroke-linejoin="round"/>';
+  const cowboyHatArt = '<path d="M18 38L20 22C20 16 22 13 26 13C29 13 31 19 34 19C37 19 39 13 42 13C46 13 48 16 48 22L50 38Z" fill="#D9C8A9" stroke="#AA977A" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M25 16C27 16 30 22 34 22C38 22 41 16 43 16" fill="none" stroke="#C1AC89" stroke-width="1.4" stroke-linecap="round"/>'
+    + '<path d="M23 23L21.5 31" stroke="#EEE2CD" stroke-width="1.8" stroke-linecap="round"/>'
+    + '<path d="M18.7 33Q34 36 49.3 33L50 38Q34 41 18 38Z" fill="#C3AC86"/>'
+    + '<path d="M4 29C8 31 8 36 15 38C25 42 43 42 53 38C60 36 60 31 64 29C66 36 62 43 54 47C43 51 25 51 14 47C6 43 2 36 4 29Z" fill="#DDCDB0" stroke="#AA977A" stroke-width="1.2" stroke-linejoin="round"/>'
+    + '<path d="M6 33C12 41 23 44 34 44C45 44 56 41 62 33" fill="none" stroke="#B9A180" stroke-width="1.3" stroke-linecap="round"/>';
   const cowboyHat = '<g data-owl-accessory="cowboy" transform="translate(0 -10) scale(1 .78)">'+cowboyHatArt+'</g>';
   const cowboyHatOption = '<g data-owl-option="cowboy" transform="translate(0 2)">'+cowboyHatArt+'</g>';
   function normalize(config = {}) {
