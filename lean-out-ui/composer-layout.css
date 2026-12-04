@@ -1,0 +1,13 @@
+/* Short conversations start at the composer, then grow upward. */
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) #chat-scroll > .conversation {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: var(--lean-out-composer-clearance, 77px);
+}
+
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
+  flex: 0 0 auto;
+  width: 100%;
+}
