@@ -35,10 +35,6 @@
   transition: opacity 150ms ease;
 }
 .agent-profile:hover .agent-profile-chevron { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .agent-profile .agent-profile-chevron,
-  .agent-profile:not(.is-compact) .agent-profile-label { transition: none; }
-}
 
 /* Compact header: 32px high, 20px owl, 8px gap. */
 body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
@@ -55,6 +51,12 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact {
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 2px 8px #14181f1f;
+  transition: padding 200ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact:hover {
+  padding-right: 20px;
+  padding-left: 20px;
 }
 
 /* Override the exported inline styles only in the compact presentation. */
@@ -73,6 +75,7 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label {
+  position: relative;
   padding: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -85,7 +88,17 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
   line-height: 20px !important;
 }
 
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron,
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron {
+  right: -16px;
+  pointer-events: none;
+}
+
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-status {
   display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-profile .agent-profile-chevron,
+  .agent-profile:not(.is-compact) .agent-profile-label,
+  body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact { transition: none; }
 }
