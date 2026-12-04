@@ -1,7 +1,18 @@
+/* Let the owl fill the expanded avatar, like the larger companion reference. */
+.agent-profile:not(.is-compact) .agent-profile-mark {
+  width: 48px !important;
+  height: 48px !important;
+}
+
 /* Keep the expanded identity centered while its chevron fades in on hover. */
 .agent-profile:not(.is-compact) .agent-profile-label {
   align-items: center !important;
   padding: 6px 12px !important;
+  transition: padding 200ms cubic-bezier(.22, 1, .36, 1);
+}
+.agent-profile:not(.is-compact):hover .agent-profile-label {
+  padding-right: 20px !important;
+  padding-left: 20px !important;
 }
 .agent-profile:not(.is-compact) .agent-profile-label > div:first-child {
   position: relative;
@@ -18,7 +29,8 @@
 }
 .agent-profile:hover .agent-profile-chevron { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .agent-profile .agent-profile-chevron { transition: none; }
+  .agent-profile .agent-profile-chevron,
+  .agent-profile:not(.is-compact) .agent-profile-label { transition: none; }
 }
 
 /* Pen frame HiwUu, “when scroll up”: 138 × 32, 18px owl, 8px gap. */
