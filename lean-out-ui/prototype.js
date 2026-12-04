@@ -36,15 +36,39 @@
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
     const agentProfile = byId('chief-profile');
     const agentHeader = agentProfile?.closest('.agent-header');
+    const HEADER_SCROLL_IDLE = 300;
+    let headerScrolling = false;
+    let headerScrollTimer = 0;
     function syncAgentHeader() {
       if (!agentProfile) return;
       // Separate thresholds prevent flicker near the top of the conversation.
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const compact = !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
+      const compact = headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
+        !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
       agentHeader?.classList.toggle('is-compact', compact);
     }
-    ui['chat-scroll'].addEventListener('scroll', syncAgentHeader, { passive: true });
+    function expandAgentHeader() {
+      clearTimeout(headerScrollTimer);
+      headerScrolling = false;
+      syncAgentHeader();
+    }
+    ui['chat-scroll'].addEventListener('scroll', () => {
+      if (ui.messages.classList.contains('is-animation-paused')) {
+        expandAgentHeader();
+        return;
+      }
+      clearTimeout(headerScrollTimer);
+      headerScrolling = true;
+      syncAgentHeader();
+      headerScrollTimer = window.setTimeout(expandAgentHeader, HEADER_SCROLL_IDLE);
+    }, { passive: true });
+    ui.messages.addEventListener('animation-playback-state', expandAgentHeader);
+    window.addEventListener('mvp-workspace-open', expandAgentHeader);
+    window.addEventListener('animation-timeline-open', expandAgentHeader);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) expandAgentHeader();
+    });
     function viewPresentation(view) {
       const definition = window.MVPViews?.[view];
       if (replyBase(view) !== 'multiple-bubbles') return { key: view, html: definition?.html };

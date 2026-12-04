@@ -74,6 +74,7 @@
       control.setAttribute('aria-label', `${label} animation`);
       control.title = `${label} animation`;
       messages.classList.toggle('is-animation-paused', paused);
+      messages.dispatchEvent(new Event('animation-playback-state'));
     }
 
     function suspend() {
