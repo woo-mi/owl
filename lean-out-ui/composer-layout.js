@@ -1,4 +1,4 @@
-/* Keep the last message flush with the composer as its height changes. */
+/* Measure the space occupied by the composer as its height changes. */
 (() => {
   'use strict';
 
