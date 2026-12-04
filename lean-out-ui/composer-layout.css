@@ -12,7 +12,7 @@ body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
   width: 100%;
 }
 
-body.ftux-prototype .message.user-message {
+body.ftux-prototype .message:is(.user-message, .assistant-message) {
   border-radius: 24px;
 }
 
