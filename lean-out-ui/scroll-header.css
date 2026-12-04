@@ -1,7 +1,7 @@
-/* Let the owl fill the expanded avatar, like the larger companion reference. */
+/* Give the expanded owl a little breathing room inside its round avatar. */
 .agent-profile:not(.is-compact) .agent-profile-mark {
-  width: 48px !important;
-  height: 48px !important;
+  width: 36px !important;
+  height: 36px !important;
 }
 
 /* Keep the expanded identity centered while its chevron fades in on hover. */
