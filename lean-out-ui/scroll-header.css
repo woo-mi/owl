@@ -40,7 +40,7 @@
   .agent-profile:not(.is-compact) .agent-profile-label { transition: none; }
 }
 
-/* Pen frame HiwUu, “when scroll up”: 138 × 32, 18px owl, 8px gap. */
+/* Compact header: 32px high, 20px owl, 8px gap. */
 body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
   height: 64px;
   background: linear-gradient(to bottom, #fffffff5 0, #ffffffad 32px, #ffffff00 64px);
@@ -59,8 +59,8 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact {
 
 /* Override the exported inline styles only in the compact presentation. */
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-avatar {
-  width: 18px !important;
-  height: 18px !important;
+  width: 20px !important;
+  height: 20px !important;
   border-radius: 0 !important;
   outline: none !important;
   box-shadow: none !important;
@@ -68,7 +68,8 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-mark {
-  transform: scale(.75);
+  width: 20px !important;
+  height: 20px !important;
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label {
