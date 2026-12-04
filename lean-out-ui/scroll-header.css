@@ -1,4 +1,8 @@
 /* Give the expanded owl a little breathing room inside its round avatar. */
+.agent-profile:not(.is-compact) .agent-profile-avatar {
+  position: relative;
+  z-index: 1;
+}
 .agent-profile:not(.is-compact) .agent-profile-mark {
   width: 36px !important;
   height: 36px !important;
@@ -6,6 +10,9 @@
 
 /* Keep the expanded identity centered while its chevron fades in on hover. */
 .agent-profile:not(.is-compact) .agent-profile-label {
+  position: relative;
+  z-index: 0;
+  transform: translateY(-2px);
   align-items: center !important;
   padding: 6px 12px !important;
   transition: padding 200ms cubic-bezier(.22, 1, .36, 1);
