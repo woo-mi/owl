@@ -2,6 +2,7 @@
  * ANIMATION STORYBOARD — automatic, once per fresh conversation
  *    0ms   hide upcoming bubbles; show the three-dot typing indicator
  *  900ms   first bubble and its date rise together and settle from scale .96 → 1
+ *  560ms   existing messages glide upward when the next bubble needs space
  * +700ms   pause after each arrival, then type for 1300–1700ms
  *          normal bubbles arrive about two seconds apart
  * +850ms   after a reacted-to message, its emoji pops in separately
@@ -21,6 +22,8 @@
     userArrival: 1300,     // Blue outgoing bubbles follow the same two-second pace.
     previewArrival: 1000,  // Links and cards follow their message.
     entrance: 360,         // Soft iMessage-style rise and settle.
+    layoutShift: 560,      // Make room smoothly while the short chat grows upward.
+    spaceBeforeEntrance: 320, // Let existing bubbles clear the incoming message.
     reactionDelay: 850,    // Let the message arrive before its reaction.
     reactionEntrance: 650, // A separate tapback-style bounce and tilt.
     reactionHold: 1500,    // Keep the settled emoji in view before continuing.
@@ -47,6 +50,7 @@
     let paused = false;
     const scrollFollow = window.OwlScrollFollow.create({ scroll, reducedMotion });
     const accentAnimations = new Set();
+    const layoutAnimations = new Map();
     const typing = document.createElement('div');
     typing.className = 'bubble-typing';
     typing.setAttribute('role', 'status');
@@ -111,14 +115,48 @@
 
     const followLatest = (options) => paused ? Promise.resolve(false) : scrollFollow.followLatest(options);
 
-    function enter(node) {
+    function updateLayout(update) {
+      if (!sequence || reducedMotion.matches) { update(); return false; }
+      const positions = sequence.units
+        .filter(node => !node.closest('[hidden]'))
+        .map(node => [node, node.getBoundingClientRect().top + scroll.scrollTop]);
+      update();
+      let shifted = false;
+      positions.forEach(([node, previousTop]) => {
+        if (!node.isConnected || node.closest('[hidden]')) return;
+        const previous = layoutAnimations.get(node);
+        if (previous) {
+          previous.cancel();
+          accentAnimations.delete(previous);
+          layoutAnimations.delete(node);
+        }
+        // Document coordinates isolate layout movement from the scroll spring.
+        const offset = previousTop - (node.getBoundingClientRect().top + scroll.scrollTop);
+        if (Math.abs(offset) < .5) return;
+        shifted = true;
+        const animation = node.animate([
+          { translate: `0 ${offset}px` },
+          { translate: '0 0' }
+        ], { duration: TIMING.layoutShift, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+        layoutAnimations.set(node, animation);
+        accentAnimations.add(animation);
+        animation.onfinish = () => {
+          accentAnimations.delete(animation);
+          if (layoutAnimations.get(node) === animation) layoutAnimations.delete(node);
+        };
+        if (paused || document.hidden) animation.pause();
+      });
+      return shifted;
+    }
+
+    function enter(node, { delay = 0 } = {}) {
       if (reducedMotion.matches) return;
       const outgoing = node.matches(OUTGOING);
       const animation = node.animate([
         { opacity: 0, transform: `translateY(${BUBBLE.offsetY}px) scale(${BUBBLE.initialScale})`, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: `translateY(${BUBBLE.settleY}px) scale(${BUBBLE.settleScale})`, offset: .8, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: 'translateY(0) scale(1)', transformOrigin: outgoing ? 'bottom right' : 'bottom left' }
-      ], { duration: TIMING.entrance, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      ], { duration: TIMING.entrance, delay, fill: 'backwards', easing: 'cubic-bezier(.22, 1, .36, 1)' });
       accentAnimations.add(animation);
       animation.onfinish = () => accentAnimations.delete(animation);
       if (paused || document.hidden) animation.pause();
@@ -140,6 +178,7 @@
       hideTyping();
       accentAnimations.forEach(animation => animation.cancel());
       accentAnimations.clear();
+      layoutAnimations.clear();
       if (sequence) {
         sequence.units.forEach(node => { node.hidden = false; });
         sequence.wrappers.forEach(node => { node.hidden = false; });
@@ -162,8 +201,8 @@
 
     function revealConnectors(connectors) {
       if (!sequence) return;
+      updateLayout(() => connectors.forEach(node => node.removeAttribute('hidden')));
       connectors.forEach(node => {
-        node.removeAttribute('hidden');
         if (reducedMotion.matches) return;
         node.querySelectorAll('path').forEach(path => {
           const length = path.getTotalLength();
@@ -181,8 +220,8 @@
 
     function revealReactions(reactions, connectors) {
       if (!sequence) return;
+      updateLayout(() => reactions.forEach(node => { node.hidden = false; }));
       reactions.forEach(node => {
-        node.hidden = false;
         if (reducedMotion.matches) return;
         const animation = node.animate([
           { opacity: 0, transform: `translateY(${REACTION.offsetY}px) scale(${REACTION.initialScale}) rotate(${REACTION.initialTilt}deg)` },
@@ -210,11 +249,14 @@
     function reveal() {
       if (!sequence) return;
       const { node, date, count } = nextReveal();
-      hideTyping();
-      if (date) date.hidden = false;
-      node.hidden = false;
-      if (date) enter(date);
-      enter(node);
+      const shifted = updateLayout(() => {
+        hideTyping();
+        if (date) date.hidden = false;
+        node.hidden = false;
+      });
+      const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
+      if (date) enter(date, { delay });
+      enter(node, { delay });
       sequence.stage += count;
       followLatest();
       const reactions = [...node.querySelectorAll('.unfurl-reaction')];
@@ -227,11 +269,14 @@
     function prepareNext() {
       if (!sequence) return;
       const { node, date } = nextReveal();
-      sequence.wrappers.forEach(wrapper => {
-        if (wrapper.contains(node) || (date && wrapper.contains(date))) wrapper.hidden = false;
-      });
       const assistant = isAssistant(node);
-      if (assistant) showTyping(node);
+      const shifted = updateLayout(() => {
+        sequence.wrappers.forEach(wrapper => {
+          if (wrapper.contains(node) || (date && wrapper.contains(date))) wrapper.hidden = false;
+        });
+        if (assistant) showTyping(node);
+      });
+      if (assistant && shifted) enter(typing, { delay: TIMING.spaceBeforeEntrance });
       const delay = sequence.stage === 0 ? TIMING.firstArrival : assistant
         ? Math.min(TIMING.typingMaximum, TIMING.typingMinimum + node.textContent.trim().length * TIMING.characterDelay)
         : node.matches(OUTGOING) ? TIMING.userArrival : TIMING.previewArrival;
