@@ -19,7 +19,7 @@
     {id:'phone',label:'Phone',connected:false}
   ];
   const initialState = {
-    name:'Chief of Staff',
+    name:'Minimi',
     memory:'Requested a revenue analysis app, report, and slide deck for leadership.',
     personality:'Proactive, thoughtful, and direct. Clear updates and practical next steps.',
     activity:'daily',
@@ -27,17 +27,29 @@
     color:null,
     studio:null
   };
-  const states = {v1:{...initialState},v2:{...initialState,name:"Woomi's Owl"}};
+  const states = {v1:{...initialState},v2:{...initialState}};
   const activeVariant = () => window.MVPVersions.getVariant();
   let state = states[activeVariant()];
   const artwork = () => state.studio ? window.OwlStudioArtwork.render(state.studio,state.color) : window.OwlArtwork.render(state.variant,state.color);
   const headerName = document.querySelector('#chief-profile .agent-profile-name');
   const headerMark = document.querySelector('#chief-profile .agent-profile-mark');
-  const sidebarMark = document.querySelector('#sidebar [data-nav="Owls"] .nav-icon');
+  const sidebarNav = document.querySelector('#sidebar [data-nav="Owls"]');
+  const sidebarMark = sidebarNav?.querySelector('.nav-icon');
   const originalName = headerName?.textContent;
   const originalMark = headerMark?.innerHTML;
   const originalSidebarMark = sidebarMark?.innerHTML;
+  // Preserve the prototype's name when the shared index refreshes unread counts.
+  function syncSidebarName() {
+    if (!sidebarNav) return;
+    const name = sidebarNav.querySelector('.nav-label').textContent.trim();
+    for (const attribute of ['aria-label', 'title']) {
+      const label = sidebarNav.getAttribute(attribute) || 'Owls';
+      sidebarNav.setAttribute(attribute, label.replace(/^Owls(?=,|$)/, name));
+    }
+  }
+  window.addEventListener('ftux-index-change', syncSidebarName);
   function syncIdentity() {
+    syncSidebarName();
     state = states[activeVariant()];
     const active = document.body.dataset.prototypeView === 'latest-oct-28' && (state.variant || state.studio);
     if (sidebarMark && !sidebarMark.hasAttribute('data-fixed-sidebar-artwork')) sidebarMark.innerHTML = active ? artwork() : originalSidebarMark;
