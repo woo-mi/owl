@@ -11,3 +11,25 @@ body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
   flex: 0 0 auto;
   width: 100%;
 }
+
+/* Keep the attachment plus beside the text at every composer width. */
+#message-form.composer {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) max-content;
+  column-gap: 12px;
+}
+#message-form > textarea { width: 100%; }
+#message-form > .composer-actions { width: auto; }
+
+.composer > .composer-attach {
+  width: 26px;
+  height: 26px;
+  padding: 1px;
+  color: #14181f;
+  border-radius: 50%;
+}
+.composer > .composer-attach svg { width: 24px; height: 24px; }
+.composer > .composer-attach:focus-visible {
+  outline: 2px solid #0069e0;
+  outline-offset: 3px;
+}
