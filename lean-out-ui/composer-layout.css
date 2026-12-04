@@ -34,8 +34,8 @@ body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
   outline-offset: 3px;
 }
 
-/* Use the same outline icon treatment for all composer controls. */
-body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button) {
+/* Keep the microphone small beside a filled Send control. */
+body.ftux-prototype .composer .composer-actions > .icon-button {
   width: 26px;
   height: 26px;
   padding: 1px;
@@ -43,13 +43,29 @@ body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button
   color: #14181f;
   background: transparent;
 }
-body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button) svg {
-  width: 24px;
-  height: 24px;
+body.ftux-prototype .composer .composer-actions > .icon-button svg {
+  width: 18px;
+  height: 18px;
   stroke-width: 1.75;
 }
-body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):enabled:hover {
+body.ftux-prototype .composer .composer-actions > .icon-button:enabled:hover {
   background: #f0f1f4;
+}
+body.ftux-prototype .composer .composer-actions > .send-button {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: #000;
+}
+body.ftux-prototype .composer .composer-actions > .send-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+body.ftux-prototype .composer .composer-actions > .send-button:enabled:hover {
+  background: #252525;
 }
 body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):focus-visible {
   outline: 2px solid #0069e0;
