@@ -12,6 +12,10 @@ body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
   width: 100%;
 }
 
+body.ftux-prototype .message.user-message {
+  border-radius: 24px;
+}
+
 /* Keep the attachment plus beside the text at every composer width. */
 #message-form.composer {
   display: grid;
