@@ -61,7 +61,11 @@
       clearTimeout(headerScrollTimer);
       headerScrolling = true;
       syncAgentHeader();
-      headerScrollTimer = window.setTimeout(expandAgentHeader, HEADER_SCROLL_IDLE);
+      headerScrollTimer = window.setTimeout(() => {
+        // Keep the pill steady between animated messages; expand at completion.
+        if (ui.messages.dataset.playback === 'playing') return;
+        expandAgentHeader();
+      }, HEADER_SCROLL_IDLE);
     }, { passive: true });
     ui.messages.addEventListener('animation-playback-state', expandAgentHeader);
     window.addEventListener('mvp-workspace-open', expandAgentHeader);

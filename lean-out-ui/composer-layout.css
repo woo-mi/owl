@@ -33,3 +33,25 @@ body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
   outline: 2px solid #0069e0;
   outline-offset: 3px;
 }
+
+/* Use the same outline icon treatment for all composer controls. */
+body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button) {
+  width: 26px;
+  height: 26px;
+  padding: 1px;
+  border-radius: 50%;
+  color: #14181f;
+  background: transparent;
+}
+body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button) svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.75;
+}
+body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):enabled:hover {
+  background: #f0f1f4;
+}
+body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):focus-visible {
+  outline: 2px solid #0069e0;
+  outline-offset: 3px;
+}
