@@ -47,16 +47,10 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact {
   align-items: center;
   gap: 8px;
   height: 32px;
-  padding: 0 12px;
+  padding: 6px 12px;
   border-radius: 24px;
   background: #fff;
   box-shadow: 0 2px 8px #14181f1f;
-  transition: padding 200ms cubic-bezier(.22, 1, .36, 1);
-}
-
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact:hover {
-  padding-right: 20px;
-  padding-left: 20px;
 }
 
 /* Override the exported inline styles only in the compact presentation. */
@@ -66,7 +60,7 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
   border-radius: 0 !important;
   outline: none !important;
   box-shadow: none !important;
-  transform: translateY(1px);
+  transform: none;
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-mark {
@@ -80,7 +74,11 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
-  transform: translateY(1px);
+  transform: none;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label > div:first-child {
+  align-items: center !important;
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-name {
@@ -89,8 +87,25 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron {
-  right: -16px;
+  position: relative !important;
+  right: auto;
+  top: auto;
+  transform: none;
+  width: 0 !important;
+  margin-left: 0;
   pointer-events: none;
+  transition: width 200ms cubic-bezier(.22, 1, .36, 1), margin-left 200ms cubic-bezier(.22, 1, .36, 1), opacity 150ms ease;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact:hover .agent-profile-chevron {
+  width: 12px !important;
+  margin-left: 4px;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron svg {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
 }
 
 body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-status {
@@ -100,5 +115,5 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
 @media (prefers-reduced-motion: reduce) {
   .agent-profile .agent-profile-chevron,
   .agent-profile:not(.is-compact) .agent-profile-label,
-  body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact { transition: none; }
+  body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron { transition: none; }
 }
