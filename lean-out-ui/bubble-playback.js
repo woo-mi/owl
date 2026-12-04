@@ -43,6 +43,8 @@
     let timer = 0;
     let pendingStep = null;
     let pendingDelay = 0;
+    let deadline = 0;
+    let paused = false;
     const scrollFollow = window.OwlScrollFollow.create({ scroll, reducedMotion });
     const accentAnimations = new Set();
     const typing = document.createElement('div');
@@ -50,28 +52,76 @@
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-label', 'Owl is typing');
     typing.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+    const control = document.createElement('button');
+    control.id = 'animation-playback-toggle';
+    control.className = 'animation-playback-toggle';
+    control.type = 'button';
+    control.hidden = true;
+    control.setAttribute('aria-controls', messages.id);
+    document.querySelector('.main').append(control);
+
+    function syncControl() {
+      control.hidden = reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
+      const label = sequence ? paused ? 'Resume' : 'Pause' : 'Replay';
+      const icon = sequence && !paused
+        ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+        : '<path d="M7 4.5v15L19 12z"/>';
+      control.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${label}</span>`;
+      control.setAttribute('aria-label', `${label} animation`);
+      control.title = `${label} animation`;
+      messages.classList.toggle('is-animation-paused', paused);
+    }
+
+    function suspend() {
+      if (timer) pendingDelay = Math.max(0, deadline - performance.now());
+      clearTimeout(timer);
+      timer = 0;
+      scrollFollow.cancel();
+      accentAnimations.forEach(animation => animation.pause());
+    }
+
+    function resumePending() {
+      if (paused || document.hidden) return;
+      accentAnimations.forEach(animation => animation.play());
+      if (pendingStep) schedule(pendingStep, pendingDelay);
+      if (sequence) scrollFollow.followLatest();
+    }
+
+    control.addEventListener('click', () => {
+      if (!sequence) { play(); return; }
+      paused = !paused;
+      if (paused) suspend();
+      else resumePending();
+      syncControl();
+    });
 
     function schedule(step, delay) {
       clearTimeout(timer);
       pendingStep = step;
       pendingDelay = delay;
-      if (document.hidden) return;
+      timer = 0;
+      if (document.hidden || paused) return;
+      deadline = performance.now() + delay;
       timer = setTimeout(() => {
+        timer = 0;
         pendingStep = null;
         step();
       }, delay);
     }
 
-    const followLatest = (options) => scrollFollow.followLatest(options);
+    const followLatest = (options) => paused ? Promise.resolve(false) : scrollFollow.followLatest(options);
 
     function enter(node) {
       if (reducedMotion.matches) return;
       const outgoing = node.matches(OUTGOING);
-      node.animate([
+      const animation = node.animate([
         { opacity: 0, transform: `translateY(${BUBBLE.offsetY}px) scale(${BUBBLE.initialScale})`, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: `translateY(${BUBBLE.settleY}px) scale(${BUBBLE.settleScale})`, offset: .8, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: 'translateY(0) scale(1)', transformOrigin: outgoing ? 'bottom right' : 'bottom left' }
       ], { duration: TIMING.entrance, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      accentAnimations.add(animation);
+      animation.onfinish = () => accentAnimations.delete(animation);
+      if (paused || document.hidden) animation.pause();
     }
 
     function hideTyping() { typing.remove(); }
@@ -84,18 +134,22 @@
     function finish() {
       scrollFollow.cancel();
       clearTimeout(timer);
+      timer = 0;
       pendingStep = null;
+      paused = false;
       hideTyping();
       accentAnimations.forEach(animation => animation.cancel());
       accentAnimations.clear();
-      if (!sequence) return;
-      sequence.units.forEach(node => { node.hidden = false; });
-      sequence.wrappers.forEach(node => { node.hidden = false; });
-      sequence.reactions.forEach(node => { node.hidden = false; });
-      sequence.connectors.forEach(node => node.removeAttribute('hidden'));
+      if (sequence) {
+        sequence.units.forEach(node => { node.hidden = false; });
+        sequence.wrappers.forEach(node => { node.hidden = false; });
+        sequence.reactions.forEach(node => { node.hidden = false; });
+        sequence.connectors.forEach(node => node.removeAttribute('hidden'));
+      }
       sequence = null;
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
+      syncControl();
     }
 
     function continueSequence(delay) {
@@ -195,6 +249,8 @@
       connectors.forEach(node => node.setAttribute('hidden', ''));
       messages.dataset.playback = 'playing';
       scroll.classList.add('is-bubble-playback');
+      syncControl();
+      scroll.scrollTop = 0;
       scrollFollow.resetFollowing(true);
       prepareNext();
     }
@@ -204,16 +260,15 @@
     }, true);
     window.addEventListener('mvp-workspace-open', finish);
     window.addEventListener('animation-timeline-open', () => finish());
-    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finish(); });
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        clearTimeout(timer);
-        accentAnimations.forEach(animation => animation.pause());
-      } else {
-        accentAnimations.forEach(animation => animation.play());
-        if (pendingStep) schedule(pendingStep, pendingDelay);
-      }
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) finish();
+      else syncControl();
     });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) suspend();
+      else resumePending();
+    });
+    window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
     return Object.freeze({ play, finish, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
   }
