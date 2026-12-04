@@ -1,7 +1,7 @@
 /*
  * ANIMATION STORYBOARD — automatic, once per fresh conversation
  *    0ms   hide upcoming bubbles; show the three-dot typing indicator
- *  900ms   first bubble rises 14px and settles from scale .96 → 1
+ *  900ms   first bubble and its date rise together and settle from scale .96 → 1
  * +700ms   pause after each arrival, then type for 1300–1700ms
  *          normal bubbles arrive about two seconds apart
  * +850ms   after a reacted-to message, its emoji pops in separately
@@ -198,13 +198,24 @@
       else continueSequence(delay);
     }
 
+    function nextReveal() {
+      const first = sequence.units[sequence.stage];
+      const next = sequence.units[sequence.stage + 1];
+      const section = first.closest('.timeline-section');
+      const paired = first.matches('.timeline-date') && next?.matches('.timeline-message') &&
+        section && section === next.closest('.timeline-section');
+      return { node: paired ? next : first, date: paired ? first : null, count: paired ? 2 : 1 };
+    }
+
     function reveal() {
       if (!sequence) return;
-      const node = sequence.units[sequence.stage];
+      const { node, date, count } = nextReveal();
       hideTyping();
+      if (date) date.hidden = false;
       node.hidden = false;
+      if (date) enter(date);
       enter(node);
-      sequence.stage += 1;
+      sequence.stage += count;
       followLatest();
       const reactions = [...node.querySelectorAll('.unfurl-reaction')];
       const connectors = [...node.querySelectorAll('.unfurl-thread-connector')];
@@ -215,9 +226,9 @@
 
     function prepareNext() {
       if (!sequence) return;
-      const node = sequence.units[sequence.stage];
+      const { node, date } = nextReveal();
       sequence.wrappers.forEach(wrapper => {
-        if (wrapper.contains(node)) wrapper.hidden = false;
+        if (wrapper.contains(node) || (date && wrapper.contains(date))) wrapper.hidden = false;
       });
       const assistant = isAssistant(node);
       if (assistant) showTyping(node);
