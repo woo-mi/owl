@@ -16,7 +16,7 @@ body.ftux-prototype .message:is(.user-message, .assistant-message) {
   border-radius: 20px;
 }
 
-/* Grow upward from the fixed dock, with controls anchored to its bottom edge. */
+/* Grow upward from the fixed dock, keeping text and controls on one centerline. */
 #message-form.composer {
   position: relative;
   display: block;
@@ -30,30 +30,30 @@ body.ftux-prototype .message:is(.user-message, .assistant-message) {
 #message-form > textarea {
   position: absolute;
   left: 56px;
-  top: 19.5px;
+  top: 50%;
+  transform: translateY(-50%);
   width: calc(100% - 150px);
   padding: 0;
-  transition: top 320ms cubic-bezier(.22, 1, .36, 1), height 320ms cubic-bezier(.22, 1, .36, 1);
-}
-#message-form.is-expanded > textarea {
-  top: 14px;
+  transition: height 320ms cubic-bezier(.22, 1, .36, 1);
 }
 #message-form > .composer-attach {
   position: absolute;
   left: 14px;
-  bottom: 14px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 #message-form > .composer-actions {
   position: absolute;
   right: 14px;
-  bottom: 14px;
+  top: 50%;
+  transform: translateY(-50%);
   width: auto;
 }
 
 .composer > .composer-attach {
-  width: 26px;
-  height: 26px;
-  padding: 1px;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
   color: #14181f;
   border-radius: 50%;
 }
