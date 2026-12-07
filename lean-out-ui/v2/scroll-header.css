@@ -36,6 +36,42 @@
 }
 .agent-profile:hover .agent-profile-chevron { opacity: 1; }
 
+/* Match each progress label with its status or service icon. */
+.agent-profile-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.agent-profile-status::before {
+  content: none;
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.agent-profile-status[data-status-icon]:not([data-status-icon=""])::before {
+  content: '';
+}
+.agent-profile-status[data-status-icon="active"]::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #22a06b;
+}
+.agent-profile-status[data-status-icon="globe"]::before {
+  background-image: url('assets/status-globe.svg');
+}
+.agent-profile-status[data-status-icon="github"]::before {
+  background-image: url('assets/status-github.png');
+}
+.agent-profile-status[data-status-icon="notion"]::before {
+  background-image: url('assets/status-notion.svg');
+}
+
 /* Compact header: 32px high, 20px owl, 8px gap. */
 body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
   height: 64px;

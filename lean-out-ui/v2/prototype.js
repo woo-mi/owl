@@ -206,8 +206,11 @@
       }
     }
 
-    function updateWorkingStatus(label) {
-      if (agentStatus) agentStatus.textContent = label;
+    function updateWorkingStatus(label, icon = label === 'Active now' ? 'active' : '') {
+      if (agentStatus) {
+        agentStatus.textContent = label;
+        agentStatus.dataset.statusIcon = icon;
+      }
       document.body.dataset.owlWorking = String(working);
       updateSendButtons();
       expandAgentHeader();
@@ -334,14 +337,26 @@
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;
       const steps = isFollowUp
-        ? ['Working', 'Checking pull request', 'Checking CI results', 'Reviewing approvals']
-        : ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
+        ? [
+          { label: 'Working' },
+          { label: 'Checking pull request', icon: 'github' },
+          { label: 'Checking CI results', icon: 'github' },
+          { label: 'Reviewing approvals', icon: 'github' }
+        ]
+        : [
+          { label: 'Working' },
+          { label: 'Searching examples', icon: 'globe' },
+          { label: 'Reviewing Notion', icon: 'notion' },
+          { label: 'Searching official ...', icon: 'globe' },
+          { label: 'Gathering Github ...', icon: 'github' }
+        ];
       const response = isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
       function advance() {
         if (generation !== workGeneration) return;
         if (step < steps.length) {
-          updateWorkingStatus(steps[step++]);
+          const status = steps[step++];
+          updateWorkingStatus(status.label, status.icon);
           bubblePlayback.wait(advance, 1500);
           return;
         }
