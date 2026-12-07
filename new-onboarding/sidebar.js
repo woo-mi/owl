@@ -11,9 +11,12 @@
     const main = document.getElementById('main');
     const searchButton = document.getElementById('recent-search-button');
     const mobile = window.matchMedia('(max-width: 900px)');
-    let desktopCollapsed = true;
+    const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
+    toggle?.setAttribute('aria-keyshortcuts', 'Meta+B Control+B');
+    let desktopCollapsed = false;
     let mobileOpen = false;
     let returnFocus = null;
+    let closeSearch = () => {};
 
     function render() {
       const expanded = mobile.matches ? mobileOpen : !desktopCollapsed;
@@ -26,7 +29,7 @@
       toggle?.setAttribute('aria-expanded', String(expanded));
       toggle?.setAttribute('aria-controls', 'sidebar');
       toggle?.setAttribute('aria-label', expanded ? 'Collapse sidebar' : 'Expand sidebar');
-      if (toggle) toggle.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+      if (toggle) toggle.title = `${expanded ? 'Collapse' : 'Expand'} sidebar (${shortcut})`;
       if (backdrop) backdrop.hidden = !(mobile.matches && mobileOpen);
       if (main) main.inert = mobile.matches && mobileOpen;
       if (mobile.matches && mobileOpen) {
@@ -36,6 +39,8 @@
         sidebar.removeAttribute('role');
         sidebar.removeAttribute('aria-modal');
       }
+      if (!expanded) closeSearch();
+      window.dispatchEvent(new Event('pet-sidebar-change'));
     }
 
     function setExpanded(expanded, restoreFocus = false) {
@@ -77,8 +82,12 @@
 
     toggle?.addEventListener('click', () => setExpanded(!isExpanded()));
     backdrop?.addEventListener('click', () => setExpanded(false, true));
-    sidebar.querySelectorAll('[data-nav]').forEach(button => {
-      button.addEventListener('click', () => {
+    sidebar.querySelectorAll('[data-nav]:not([data-nav="Profile"])').forEach(button => {
+      button.addEventListener('click', event => {
+        if (button.matches('a[href]')) {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+        }
         const name = button.dataset.nav;
         closeOverlay();
         if (name === 'Connections') {
@@ -116,6 +125,12 @@
           item.hidden = !item.textContent.toLowerCase().includes(query);
         });
       };
+      closeSearch = () => {
+        filter.hidden = true;
+        filter.value = '';
+        searchButton.setAttribute('aria-expanded', 'false');
+        filterRecents();
+      };
       searchButton.addEventListener('click', () => {
         const compact = !isExpanded();
         if (compact) setExpanded(true);
@@ -137,6 +152,13 @@
     }
 
     document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
+          !event.target.closest('input, textarea, [contenteditable="true"]')) {
+        event.preventDefault();
+        setExpanded(!isExpanded());
+        toggle?.focus({ preventScroll:true });
+        return;
+      }
       if (!mobile.matches || !mobileOpen) return;
       if (event.key === 'Escape') {
         event.preventDefault();
@@ -144,14 +166,19 @@
         return;
       }
       if (event.key !== 'Tab') return;
-      const focusable = [...sidebar.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]')]
+      const popup = document.getElementById('owl-profile-menu');
+      const containers = [sidebar, ...(popup && !popup.hidden ? [popup] : [])];
+      const focusable = containers.flatMap(container => [...container.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), [tabindex="0"]')])
         .filter(node => !node.hidden && node.getClientRects().length > 0);
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !sidebar.contains(document.activeElement))) {
+      if (!focusable.includes(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last?.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !sidebar.contains(document.activeElement))) {
+      } else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
         first?.focus();
       }

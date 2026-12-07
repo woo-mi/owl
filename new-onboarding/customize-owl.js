@@ -31,7 +31,7 @@
 
   function renderSidebarOwl(appearance) {
     const icon = sidebarOwl?.querySelector('.nav-icon');
-    if (!icon) return;
+    if (!icon || icon.hasAttribute('data-fixed-sidebar-artwork')) return;
     const art = window.Owl3DArtwork;
     icon.innerHTML = art.render(appearance?.studio || art.defaults,appearance?.color || art.defaultColor);
   }
