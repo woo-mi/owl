@@ -4,7 +4,8 @@
   const base = new URL('.', document.currentScript.src);
   const versions = [
     { id: 'v1', path: './' },
-    { id: 'v2', path: 'v2/' }
+    { id: 'v2', path: 'v2/' },
+    { id: 'v3', path: 'v3/' }
   ];
   const current = versions.find(version => version.id === document.body.dataset.leanOutVersion);
   if (!current) return;
