@@ -6,6 +6,10 @@ This repository publishes its `main` branch root through GitHub Pages. No build
 step is required.
 
 - `index.html` and `owl-mark.svg` provide the overview page.
+- `new-onboarding/` is **New Onboarding**, a standalone copy of the
+  `connect-your-apps/v3/` onboarding prototype. It opens in the connected state
+  and retains its screens, animations, and simulated integrations. Published at
+  https://woo-mi.github.io/owl/new-onboarding/?version=connected.
 - `being-delightful/` is **Being delightful**, an independent copy of the
   `connect-your-apps/v3/` prototype. It opens the connected appearance step by
   default, retains the onboarding interactions, and saves its appearance separately.
