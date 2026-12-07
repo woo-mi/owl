@@ -2,7 +2,7 @@
 
 Prototype URL: https://woo-mi.github.io/owl/lean-out-ui/v2/
 
-Independent copy of Lean-out UI v1, created December 7, 2026. It starts with one Owl welcome message: “Hi, I'm your Owl. Ask me to look something up, draft something, or keep an eye on something for you.” The original sample conversation, its playback controls, and its unread threads are removed. The layout, composer, workspace, and customization remain available.
+Independent copy of Lean-out UI v1, created December 7, 2026. It starts with one Owl welcome message: “Hi, I'm your Owl. Ask me to look something up, draft something, or keep an eye on something for you.” The greeting uses v1's typing dots, bubble entrance, Pause/Resume/Replay controls, and timestamp styling. Its timestamp is set to the visitor's local time when the page opens. The original sample conversation and its unread threads are removed. The layout, composer, workspace, and customization remain available.
 
 Use the bottom-right version selector to return to v1 at https://woo-mi.github.io/owl/lean-out-ui/.
 
