@@ -23,11 +23,14 @@
   <link rel="stylesheet" href="owl-chat.css?v=plush-avatar-2">
   <link rel="stylesheet" href="egg-animation.css?v=egg-size-105-1">
   <link rel="stylesheet" href="onboarding-layout.css?v=matching-ready-headings-1">
+  <link rel="stylesheet" href="connections.css?v=connection-screen-v2-1">
+  <link rel="stylesheet" href="permissions.css?v=connection-screen-v2-1">
   <link rel="stylesheet" href="onboarding-version-picker.css?v=onboarding-versions-1">
   <script src="sidebar.js?v=reference-sidebar-1" defer></script>
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=v3-smaller-hatch-owl-2" defer></script>
-  <script src="app.js?v=customize-1" defer></script>
+  <script src="permissions.js?v=connection-screen-v2-1" defer></script>
+  <script src="app.js?v=connection-screen-v2-1" defer></script>
   <script src="assets/owl-studio-artwork.js?v=v3-3d-1" defer></script>
   <script src="assets/owl-3d-artwork.js?v=3-squared-eyes" defer></script>
   <script src="owl-appearance.js?v=sidebar-sync-4" defer></script>
@@ -228,9 +231,9 @@
         <p>Integrations help your Owl do more work, all optional.</p>
       </header>
       <section class="account" aria-label="Primary Google account">
-        <img class="account-logo" src="assets/google.png" width="34" height="34" alt="Google">
+        <img class="account-logo" src="assets/connections/google.png" width="34" height="34" alt="Google">
         <div class="account-copy"><strong>woo-mi@wisdom.ai</strong><p>Primary account</p></div>
-        <img class="google-apps" src="assets/google-apps.png" width="105" height="22" alt="Gmail, Calendar, Drive, Docs, Sheets, and Slides">
+        <img class="google-apps" src="assets/connections/google-apps.png" width="105" height="22" alt="Gmail, Calendar, Drive, Docs, Sheets, and Slides">
       </section>
       <section id="current-section" class="integration-section" aria-labelledby="current-heading">
         <h2 id="current-heading">Current</h2>
@@ -241,7 +244,7 @@
         <div id="suggested-apps" class="integration-grid"></div>
       </section>
       <button id="browse-all" class="browse-all" type="button" aria-haspopup="dialog">
-        <img class="more-logos" src="assets/more-apps.png" width="118" height="24" alt="">
+        <img class="more-logos" src="assets/connections/more-apps.png" width="118" height="24" alt="">
         <span class="browse-copy"><strong>All integrations</strong><span>72 more apps</span></span>
         <span class="browse-label">Browse all<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
       </button>
@@ -309,15 +312,19 @@
     <section id="chat-view" class="owl-chat" aria-labelledby="chat-title" hidden></section>
   </main>
   <p id="hatch-status" class="sr-only" role="status" aria-live="polite"></p>
-  <dialog id="connect-dialog" aria-labelledby="connect-title" aria-describedby="connect-description">
+  <dialog class="connection-dialog" id="connect-dialog" aria-labelledby="connect-title" aria-describedby="connect-description">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Close connection dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    <img id="connect-icon" class="dialog-app-icon" alt="" src="assets/linear.png" width="44" height="44">
+    <img id="connect-icon" class="dialog-app-icon" alt="" src="assets/connections/linear.png" width="44" height="44">
     <h2 id="connect-title">Connect Linear</h2>
     <p id="connect-description">Give your Owl access to Linear so it can help with your work.</p>
     <p class="permission-note">Your Owl uses your existing permissions. You stay in control of what it can access.</p>
+    <div class="permissions-row connection-always-allow">
+      <button id="connect-always-allow" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="connect-always-allow-label"><span class="permissions-switch-thumb"></span></button>
+      <label id="connect-always-allow-label" class="permissions-label" for="connect-always-allow">Always allow</label>
+    </div>
     <div class="dialog-actions"><button class="dialog-button" type="button" data-close-dialog>Cancel</button><button id="confirm-connect" class="dialog-button primary" type="button">Connect Linear</button></div>
   </dialog>
-  <dialog id="catalog-dialog" class="catalog-dialog" aria-labelledby="catalog-title">
+  <dialog id="catalog-dialog" class="connection-dialog catalog-dialog" aria-labelledby="catalog-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="Close integrations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <h2 id="catalog-title">All integrations</h2>
     <label class="sr-only" for="catalog-search">Search integrations</label>

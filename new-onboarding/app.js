@@ -1,69 +1,87 @@
 (() => {
   'use strict';
   const apps = [
-    {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png',connected:true},
-    {id:'notion',name:'Notion',icon:'notion.svg',connected:true},
-    {id:'slack',name:'Slack',icon:'slack.png',connected:true},
-    {id:'gong',name:'Gong',icon:'gong.png',connected:true},
-    {id:'linear',name:'Linear',icon:'linear.png'},
+    {id:'notion',name:'Notion',icon:'notion.svg'},
+    {id:'google-drive',name:'Google Drive',icon:'google-drive.png'},
+    {id:'linear',name:'Linear',icon:'linear.svg'},
+    {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png'},
     {id:'github',name:'GitHub',icon:'github.png'},
     {id:'brex',name:'Brex',icon:'brex.png'},
     {id:'gitlab',name:'GitLab',icon:'gitlab.png'},
     {id:'jira',name:'Jira',icon:'jira.png'},
-    {id:'asana',name:'Asana',icon:'asana.png'}
-  ];
-  const initialConnections = new Set(['google-calendar','notion','slack','gong']);
+    {id:'asana',name:'Asana',icon:'asana.png'},
+    {id:'slack',name:'Slack',icon:'slack.png',recommended:false},
+    {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
+  ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
+  const initialConnections = new Set(['notion','google-drive','linear']);
   const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
   const current = document.querySelector('#current-apps');
   const currentSection = document.querySelector('#current-section');
   const account = document.querySelector('.account');
   const suggestions = document.querySelector('#suggested-apps');
   const connectDialog = document.querySelector('#connect-dialog');
+  const alwaysAllowSwitch = document.querySelector('#connect-always-allow');
   const catalogDialog = document.querySelector('#catalog-dialog');
   const catalogList = document.querySelector('#catalog-list');
   const search = document.querySelector('#catalog-search');
   let pendingApp = null;
   let noticeTimer;
   let returnToCatalog = false;
+  const permissions = window.createPermissionsController({
+    onDisconnect(app) {
+      app.connected = false;
+      render();
+      notice(`${app.name} disconnected`);
+      const reconnect = suggestions.querySelector(`[data-app="${app.id}"] .card-action`);
+      (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
+    }
+  });
   function card(app, compact = false) {
     const article = document.createElement('article');
     article.className = `integration-card${app.connected ? ' is-current' : ''}`;
     article.dataset.app = app.id;
     const icon = document.createElement('img');
-    icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`; icon.src = `assets/${app.icon}`; icon.alt = ''; icon.width = 34; icon.height = 34;
+    icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`; icon.src = `assets/connections/${app.icon}`; icon.alt = ''; icon.width = 34; icon.height = 34;
     const title = document.createElement('span'); title.className = 'app-name'; title.textContent = app.name;
     const action = document.createElement(app.connected ? 'span' : 'button');
     action.className = `card-action${app.connected ? ' is-connected' : ''}`;
     if (app.connected) {
-      action.innerHTML = '<img class="connected-check" src="assets/connected.svg" alt="" width="14" height="14"><span>Connected</span>';
+      action.textContent = 'Connected';
       action.setAttribute('aria-label', `${app.name} connected`);
     } else {
       action.type = 'button'; action.textContent = 'Connect'; action.setAttribute('aria-label', `Connect ${app.name}`);
       action.addEventListener('click', () => openConnection(app, compact));
     }
-    article.append(icon,title,action); return article;
+    article.append(icon,title);
+    if (app.connected && !compact) article.append(permissions.createInline(app));
+    article.append(action); return article;
   }
   function render() {
+    permissions.close({immediate:true});
     const connectedApps = apps.filter(app => app.connected);
     current.replaceChildren(...connectedApps.map(app => card(app)));
     currentSection.hidden = connectedApps.length === 0;
-    suggestions.replaceChildren(...apps.filter(app => !app.connected).map(app => card(app)));
-    document.querySelector('#suggested-section').hidden = apps.every(app => app.connected);
+    const suggestedApps = apps.filter(app => !app.connected && app.recommended !== false);
+    suggestions.replaceChildren(...suggestedApps.map(app => card(app)));
+    document.querySelector('#suggested-section').hidden = suggestedApps.length === 0;
     renderCatalog();
   }
   function renderCatalog() {
+    permissions.close({immediate:true});
     const query = search.value.trim().toLowerCase();
     const matches = apps.filter(app => app.name.toLowerCase().includes(query));
     catalogList.replaceChildren(...matches.map(app => card(app,true)));
     document.querySelector('#catalog-empty').hidden = matches.length > 0;
   }
   function openConnection(app, fromCatalog) {
+    permissions.close({immediate:true});
     pendingApp = app; returnToCatalog = fromCatalog;
     if (catalogDialog.open) catalogDialog.close();
     document.querySelector('#connect-title').textContent = `Connect ${app.name}`;
     document.querySelector('#connect-description').textContent = `Give your Owl access to ${app.name} so it can help with your work.`;
-    document.querySelector('#connect-icon').src = `assets/${app.icon}`;
+    document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
+    alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
     connectDialog.showModal();
   }
   function notice(message) {
@@ -71,8 +89,12 @@
     clearTimeout(noticeTimer); element.textContent = message; element.hidden = false;
     noticeTimer = setTimeout(() => { element.hidden = true; }, 3200);
   }
+  alwaysAllowSwitch.addEventListener('click', () => {
+    alwaysAllowSwitch.setAttribute('aria-checked', String(alwaysAllowSwitch.getAttribute('aria-checked') !== 'true'));
+  });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
+    pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
     returnToCatalog = false;
@@ -95,6 +117,7 @@
     else notice(`${name} is available in the Owl workspace`);
   });
   function dismissConnectionDialogs() {
+    permissions.close({immediate:true});
     returnToCatalog = false;
     pendingApp = null;
     connectDialog.close();
