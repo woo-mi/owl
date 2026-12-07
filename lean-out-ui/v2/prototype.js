@@ -25,6 +25,30 @@
     let currentView = 'text-only';
     let currentStateKey = 'text-only';
     const viewStates = new Map();
+    let prefillPending = Boolean(ui['message-input'].dataset.prefill);
+    let prefillReady = false;
+    let prefillTimer;
+    function cancelPrefill() {
+      prefillPending = false;
+      clearTimeout(prefillTimer);
+    }
+    function schedulePrefill() {
+      clearTimeout(prefillTimer);
+      if (!prefillReady || !prefillPending || ui.messages.dataset.playback === 'playing') return;
+      // Give the completed welcome message a brief reading pause.
+      prefillTimer = setTimeout(() => {
+        if (ui.messages.dataset.playback === 'playing') return;
+        if (!prefillPending || currentView !== 'latest-oct-28' || ui['message-input'].value || attachmentNames.length) {
+          cancelPrefill();
+          return;
+        }
+        cancelPrefill();
+        ui['message-input'].value = ui['message-input'].dataset.prefill;
+        autosize(ui['message-input']);
+        updateSendButtons();
+      }, 700);
+    }
+    ui.messages.addEventListener('animation-playback-state', schedulePrefill);
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
       'multiple-bubbles': 'multiple-bubbles-replies',
@@ -258,6 +282,7 @@
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
       if ((!value && !attachmentNames.length) || !ui.messages) return;
+      cancelPrefill();
       bubblePlayback?.finish();
       const userMessage = makeMessage('user', value, attachmentNames);
       ui.messages.append(userMessage);
@@ -378,7 +403,7 @@
       syncReplyLinks();
       sources.clear();
       ui.messages.querySelectorAll('.message-source').forEach(registerSource);
-      ui['message-input'].value = previous?.draft ?? (nextView === 'latest-oct-28' ? ui['message-input'].defaultValue : '');
+      ui['message-input'].value = previous?.draft ?? '';
       attachmentNames = previous?.attachments || [];
       renderAttachments();
       autosize(ui['message-input']);
@@ -395,6 +420,7 @@
     }
 
     function resetConversation() {
+      cancelPrefill();
       bubblePlayback?.finish();
       timers.forEach((origin, timer) => {
         if (origin !== currentStateKey) return;
@@ -417,6 +443,7 @@
 
     ui['message-form']?.addEventListener('submit', sendMain);
     ui['message-input']?.addEventListener('input', () => {
+      cancelPrefill();
       autosize(ui['message-input']);
       updateSendButtons();
     });
@@ -632,6 +659,9 @@
     });
     const initialView = window.MVPVersions?.getCurrent();
     if (initialView) renderView(initialView.view, initialView.label);
+    // play() emits an initial finish event; arm only after rendering starts it.
+    prefillReady = true;
+    schedulePrefill();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
