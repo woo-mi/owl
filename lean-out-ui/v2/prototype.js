@@ -338,13 +338,13 @@
       const isFollowUp = value === followUp;
       const steps = isFollowUp
         ? [
-          { label: 'Working' },
+          { label: 'Working', icon: 'working' },
           { label: 'Checking pull request', icon: 'github' },
           { label: 'Checking CI results', icon: 'github' },
           { label: 'Reviewing approvals', icon: 'github' }
         ]
         : [
-          { label: 'Working' },
+          { label: 'Working', icon: 'working' },
           { label: 'Searching examples', icon: 'globe' },
           { label: 'Reviewing Notion', icon: 'notion' },
           { label: 'Searching official ...', icon: 'globe' },
