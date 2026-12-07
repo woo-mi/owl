@@ -181,6 +181,10 @@
 
     function autosize(input) {
       if (!input) return;
+      if (input === ui['message-input'] && window.LeanOutComposer) {
+        window.LeanOutComposer.resize(input);
+        return;
+      }
       const minimum = 17;
       input.style.height = `${minimum}px`;
       const cssMaximum = Number.parseFloat(window.getComputedStyle(input).maxHeight);

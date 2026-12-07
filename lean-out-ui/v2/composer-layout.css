@@ -16,14 +16,41 @@ body.ftux-prototype .message:is(.user-message, .assistant-message) {
   border-radius: 20px;
 }
 
-/* Keep the attachment plus beside the text at every composer width. */
+/* Grow upward from the fixed dock, with controls anchored to its bottom edge. */
 #message-form.composer {
-  display: grid;
-  grid-template-columns: 26px minmax(0, 1fr) max-content;
-  column-gap: 12px;
+  position: relative;
+  display: block;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 28px;
+  transition: height 320ms cubic-bezier(.22, 1, .36, 1), border-radius 320ms cubic-bezier(.22, 1, .36, 1);
 }
-#message-form > textarea { width: 100%; }
-#message-form > .composer-actions { width: auto; }
+#message-form.composer.is-expanded { border-radius: 18px; }
+#message-form > textarea {
+  position: absolute;
+  left: 56px;
+  top: 19.5px;
+  width: calc(100% - 150px);
+  padding: 0;
+  transition: top 320ms cubic-bezier(.22, 1, .36, 1), left 320ms cubic-bezier(.22, 1, .36, 1), width 320ms cubic-bezier(.22, 1, .36, 1), height 320ms cubic-bezier(.22, 1, .36, 1);
+}
+#message-form.is-expanded > textarea {
+  top: 16px;
+  left: 16px;
+  width: calc(100% - 32px);
+}
+#message-form > .composer-attach {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+}
+#message-form > .composer-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: auto;
+}
 
 .composer > .composer-attach {
   width: 26px;
@@ -74,4 +101,9 @@ body.ftux-prototype .composer .composer-actions > .send-button:enabled:hover {
 body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):focus-visible {
   outline: 2px solid #0069e0;
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #message-form.composer,
+  #message-form > textarea { transition: none; }
 }
