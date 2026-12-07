@@ -25,13 +25,13 @@
       measurementInput.style.width = `${Math.max(1, targetWidth)}px`;
       return Math.max(lineHeight, measurementInput.scrollHeight);
     };
-    // A stable compact width avoids oscillating as the expanded text gets wider.
-    const expanded = Boolean(input.value) && measure(width - 150) > lineHeight + 1;
-    const naturalHeight = measure(width - (expanded ? 32 : 150));
+    // Keep every line between the attachment and action buttons.
+    const naturalHeight = measure(width - 150);
+    const expanded = Boolean(input.value) && naturalHeight > lineHeight + 1;
     const maximum = Math.min(140, parseFloat(style.maxHeight) || 140);
     const textHeight = Math.min(naturalHeight, maximum);
     form.classList.toggle('is-expanded', expanded);
-    form.style.height = `${expanded ? Math.max(104, textHeight + 70) : 56}px`;
+    form.style.height = `${Math.max(56, textHeight + 28)}px`;
     input.style.height = `${textHeight}px`;
     input.style.overflowY = naturalHeight > maximum ? 'auto' : 'hidden';
   }

@@ -33,12 +33,10 @@ body.ftux-prototype .message:is(.user-message, .assistant-message) {
   top: 19.5px;
   width: calc(100% - 150px);
   padding: 0;
-  transition: top 320ms cubic-bezier(.22, 1, .36, 1), left 320ms cubic-bezier(.22, 1, .36, 1), width 320ms cubic-bezier(.22, 1, .36, 1), height 320ms cubic-bezier(.22, 1, .36, 1);
+  transition: top 320ms cubic-bezier(.22, 1, .36, 1), height 320ms cubic-bezier(.22, 1, .36, 1);
 }
 #message-form.is-expanded > textarea {
-  top: 16px;
-  left: 16px;
-  width: calc(100% - 32px);
+  top: 14px;
 }
 #message-form > .composer-attach {
   position: absolute;
