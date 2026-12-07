@@ -11,12 +11,18 @@
       'sidebar', 'sidebar-close', 'toast',
     ].map((id) => [id, byId(id)]));
     const sources = new Map();
-    const timers = new Map();
     const mobile = window.matchMedia('(max-width: 900px)');
     const sidebarShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const bubblePlayback = window.MVPBubblePlayback?.create({ messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion });
+    const bubblePlayback = window.MVPBubblePlayback.create({
+      messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
+      onStatus: updateWorkingStatus,
+      onReplay: () => resetConversation({ replay: true })
+    });
     let attachmentNames = [];
+    let working = false;
+    let progressActive = false;
+    let workGeneration = 0;
     let sourceSequence = 0;
     let toastTimer;
     let mode = 'Thinking';
@@ -35,6 +41,7 @@
     const replyBase = (view = currentView) => Object.keys(replyViews).find(base => base === view || replyViews[base] === view);
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
     const agentProfile = byId('chief-profile');
+    const agentStatus = agentProfile?.querySelector('.agent-profile-status');
     const agentHeader = agentProfile?.closest('.agent-header');
     const HEADER_SCROLL_IDLE = 300;
     let headerScrolling = false;
@@ -43,7 +50,7 @@
       if (!agentProfile) return;
       // Separate thresholds prevent flicker near the top of the conversation.
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const compact = headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
+      const compact = !progressActive && headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
         !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
       agentHeader?.classList.toggle('is-compact', compact);
@@ -160,8 +167,25 @@
 
     function updateSendButtons() {
       if (ui['message-send']) {
-        ui['message-send'].disabled = !ui['message-input']?.value.trim() && !attachmentNames.length;
+        ui['message-send'].disabled = working || (!ui['message-input']?.value.trim() && !attachmentNames.length);
       }
+    }
+
+    function updateWorkingStatus(label, icon = 'active') {
+      progressActive = icon !== 'active';
+      if (agentStatus) {
+        agentStatus.textContent = label;
+        agentStatus.dataset.statusIcon = icon;
+      }
+      document.body.dataset.owlWorking = String(progressActive);
+      updateSendButtons();
+      expandAgentHeader();
+    }
+
+    function cancelWork() {
+      workGeneration++;
+      working = false;
+      bubblePlayback.finish();
     }
 
     function scrollToBottom(container, { force = false } = {}) {
@@ -265,38 +289,42 @@
     function sendMain(event) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
-      if ((!value && !attachmentNames.length) || !ui.messages) return;
-      bubblePlayback?.finish();
+      if (working || (!value && !attachmentNames.length) || !ui.messages) return;
+      bubblePlayback.finish();
+      bubblePlayback.hold();
+      working = true;
+      const generation = ++workGeneration;
       const userMessage = makeMessage('user', value, attachmentNames);
       ui.messages.append(userMessage);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback?.enter(userMessage);
+      if (animateMessages) bubblePlayback.enter(userMessage);
+      bubblePlayback.showTyping();
       attachmentNames = [];
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
-      updateSendButtons();
       ui['message-input'].focus();
       const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const sentFromState = currentStateKey;
-      if (animateMessages && !reducedMotion.matches) bubblePlayback?.showTyping();
-      scrollToBottom(ui['chat-scroll'], { force:true });
-      const timer = window.setTimeout(() => {
-        timers.delete(timer);
+      const followUp = value === 'Thanks. Anything left to do on that pull request?';
+      scrollToBottom(ui['chat-scroll'], { force: true });
+      bubblePlayback.progress(() => {
+        if (generation !== workGeneration) return;
+        bubblePlayback.hideTyping();
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
-          bubblePlayback?.hideTyping();
           ui.messages.append(message);
-          if (animateMessages) bubblePlayback?.enter(message);
+          if (animateMessages) bubblePlayback.enter(message);
           registerSource(message);
-          if (animateMessages && !reducedMotion.matches && [...timers.values()].includes(currentStateKey)) bubblePlayback?.showTyping();
           scrollToBottom(ui['chat-scroll']);
         } else {
           viewStates.get(sentFromState)?.nodes.push(message);
         }
-      }, reducedMotion.matches ? 0 : animateMessages ? bubblePlayback?.replyDelay || 320 : 320);
-      timers.set(timer, sentFromState);
+        working = false;
+        updateWorkingStatus('Active now');
+        bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+      }, { followUp });
     }
 
     function closeMenu() {
@@ -365,7 +393,7 @@
       const leavingReplies = isReplyView();
       const definition = window.MVPViews?.[nextView];
       if (view !== 'text-only' && !definition) return;
-      bubblePlayback?.finish();
+      cancelWork();
       closeMenu();
       viewStates.set(currentStateKey, {
         nodes: [...ui.messages.childNodes],
@@ -402,13 +430,8 @@
       }
     }
 
-    function resetConversation() {
-      bubblePlayback?.finish();
-      timers.forEach((origin, timer) => {
-        if (origin !== currentStateKey) return;
-        clearTimeout(timer);
-        timers.delete(timer);
-      });
+    function resetConversation({ replay = false } = {}) {
+      cancelWork();
       ui.messages?.querySelectorAll('[data-demo-message]').forEach((message) => {
         sources.delete(message.dataset.sourceId);
         message.remove();
@@ -420,7 +443,8 @@
       updateSendButtons();
       setSidebarOpen(false);
       ui['message-input']?.focus();
-      announce('New conversation started. The reference report is ready.');
+      if (replay) bubblePlayback.play();
+      else announce('New conversation started. The reference report is ready.');
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);

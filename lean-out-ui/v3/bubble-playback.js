@@ -3,8 +3,8 @@
  *    0ms   hide upcoming bubbles; show the three-dot typing indicator
  *  900ms   first bubble and its date rise together and settle from scale .96 → 1
  *  560ms   existing messages glide upward when the next bubble needs space
- * +700ms   pause after each arrival, then type for 1300–1700ms
- *          normal bubbles arrive about two seconds apart
+ * +700ms   pause after each arrival; assistant replies run five 1500ms
+ *          progress stages with typing dots before the next bubble arrives
  * +850ms   after a reacted-to message, its emoji pops in separately
  * +650ms   emoji bounces and tilts into place, then stays for another 1500ms
  * +650ms   curved connector draws toward the reply, then holds for 400ms
@@ -16,9 +16,6 @@
   const TIMING = Object.freeze({
     firstArrival: 900,     // Initial typing pause.
     afterArrival: 700,     // Combined with typing, approximately two seconds per bubble.
-    typingMinimum: 1300,   // Short assistant messages.
-    typingMaximum: 1700,   // Slightly more reading time for longer report bubbles.
-    characterDelay: 1.2,   // Extra milliseconds per character.
     userArrival: 1300,     // Blue outgoing bubbles follow the same two-second pace.
     previewArrival: 1000,  // Links and cards follow their message.
     entrance: 360,         // Soft iMessage-style rise and settle.
@@ -41,8 +38,9 @@
   const isAssistant = node => node.matches('.pen-bubble, .assistant-message') ||
     (node.matches('.timeline-message') && !node.matches(OUTGOING));
 
-  function create({ messages, scroll, reducedMotion }) {
+  function create({ messages, scroll, reducedMotion, onComplete, onReplay, onStatus }) {
     let sequence = null;
+    let continuation = false;
     let timer = 0;
     let pendingStep = null;
     let pendingDelay = 0;
@@ -66,8 +64,9 @@
 
     function syncControl() {
       control.hidden = reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
-      const label = sequence ? paused ? 'Resume' : 'Pause' : 'Replay';
-      const icon = sequence && !paused
+      const active = sequence || continuation;
+      const label = active ? paused ? 'Resume' : 'Pause' : 'Replay';
+      const icon = active && !paused
         ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
         : '<path d="M7 4.5v15L19 12z"/>';
       control.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${label}</span>`;
@@ -89,11 +88,11 @@
       if (paused || document.hidden) return;
       accentAnimations.forEach(animation => animation.play());
       if (pendingStep) schedule(pendingStep, pendingDelay);
-      if (sequence) scrollFollow.followLatest();
+      if (sequence || continuation) scrollFollow.followLatest();
     }
 
     control.addEventListener('click', () => {
-      if (!sequence) { play(); return; }
+      if (!sequence && !continuation) { (onReplay || play)(); return; }
       paused = !paused;
       if (paused) suspend();
       else resumePending();
@@ -112,6 +111,47 @@
         pendingStep = null;
         step();
       }, delay);
+    }
+
+    // Sent replies share the timeline playback clock and controls.
+    function hold() {
+      continuation = true;
+      messages.dataset.playback = 'playing';
+      scroll.classList.add('is-bubble-playback');
+      syncControl();
+    }
+
+    function completePlayback() {
+      if (continuation) { scrollFollow.cancel(); return; }
+      const hadSequence = Boolean(sequence);
+      finish();
+      if (hadSequence) onComplete?.();
+    }
+
+    // One clock keeps every progress stage and its eventual reply pausable.
+    function progress(done, { followUp = false } = {}) {
+      const steps = followUp
+        ? [
+          { label: 'Working', icon: 'working' },
+          { label: 'Checking pull request', icon: 'github' },
+          { label: 'Checking CI results', icon: 'github' },
+          { label: 'Reviewing approvals', icon: 'github' }
+        ]
+        : [
+          { label: 'Working', icon: 'working' },
+          { label: 'Searching examples', icon: 'globe' },
+          { label: 'Reviewing Notion', icon: 'notion' },
+          { label: 'Searching official ...', icon: 'globe' },
+          { label: 'Gathering Github ...', icon: 'github' }
+        ];
+      let step = 0;
+      function advance() {
+        if (step === steps.length) { done(); return; }
+        const status = steps[step++];
+        onStatus?.(status.label, status.icon);
+        schedule(advance, 1500);
+      }
+      advance();
     }
 
     const followLatest = (options) => paused ? Promise.resolve(false) : scrollFollow.followLatest(options);
@@ -187,8 +227,10 @@
         sequence.connectors.forEach(node => node.removeAttribute('hidden'));
       }
       sequence = null;
+      continuation = false;
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
+      onStatus?.('Active now', 'active');
       syncControl();
     }
 
@@ -197,7 +239,10 @@
       const hasNext = sequence.stage < sequence.units.length;
       // Let the last reply's slower glide finish before playback cleanup.
       const finalPause = Math.max(delay, window.OwlScrollFollow.TIMING.settle + 50);
-      schedule(hasNext ? prepareNext : finish, hasNext ? delay : finalPause);
+      schedule(hasNext ? prepareNext : () => {
+        finish();
+        onComplete?.();
+      }, hasNext ? delay : finalPause);
     }
 
     function revealConnectors(connectors) {
@@ -255,6 +300,7 @@
         if (date) date.hidden = false;
         node.hidden = false;
       });
+      onStatus?.('Active now', 'active');
       const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
       if (date) enter(date, { delay });
       enter(node, { delay });
@@ -278,11 +324,11 @@
         if (assistant) showTyping(node);
       });
       if (assistant && shifted) enter(typing, { delay: TIMING.spaceBeforeEntrance });
-      const delay = sequence.stage === 0 ? TIMING.firstArrival : assistant
-        ? Math.min(TIMING.typingMaximum, TIMING.typingMinimum + node.textContent.trim().length * TIMING.characterDelay)
+      const delay = sequence.stage === 0 ? TIMING.firstArrival
         : node.matches(OUTGOING) ? TIMING.userArrival : TIMING.previewArrival;
       followLatest();
-      schedule(reveal, delay);
+      if (assistant) progress(reveal);
+      else schedule(reveal, delay);
     }
 
     function play() {
@@ -313,13 +359,16 @@
     }
 
     messages.addEventListener('click', event => {
-      if (event.target.closest('.unfurl-show-more')) finish();
+      if (event.target.closest('.unfurl-show-more')) completePlayback();
     }, true);
-    window.addEventListener('mvp-workspace-open', finish);
-    window.addEventListener('animation-timeline-open', () => finish());
+    window.addEventListener('mvp-workspace-open', completePlayback);
+    window.addEventListener('animation-timeline-open', completePlayback);
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) finish();
-      else syncControl();
+      if (reducedMotion.matches && !continuation) completePlayback();
+      else {
+        if (reducedMotion.matches && paused) { paused = false; resumePending(); }
+        syncControl();
+      }
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) suspend();
@@ -327,7 +376,7 @@
     });
     window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
-    return Object.freeze({ play, finish, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, hold, wait: schedule, progress, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

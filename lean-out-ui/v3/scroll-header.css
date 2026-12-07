@@ -36,19 +36,53 @@
 }
 .agent-profile:hover .agent-profile-chevron { opacity: 1; }
 
+/* Match each progress label with its status or service icon. */
 .agent-profile-status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
 }
-.agent-profile-status[data-status-icon="active"]::before {
-  content: '';
+.agent-profile-status::before {
+  content: none;
+  display: block;
   flex: none;
+  width: 16px;
+  height: 16px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.agent-profile-status[data-status-icon]:not([data-status-icon=""])::before {
+  content: '';
+}
+.agent-profile-status[data-status-icon="active"]::before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22a06b;
+  background-color: #22a06b;
+}
+.agent-profile-status[data-status-icon="globe"]::before {
+  background-image: url('assets/status-globe.svg');
+}
+.agent-profile-status[data-status-icon="github"]::before {
+  background-image: url('assets/status-github.svg');
+}
+.agent-profile-status[data-status-icon="notion"]::before {
+  background-image: url('assets/status-notion.svg');
+}
+.agent-profile-status[data-status-icon="working"]::before {
+  box-sizing: border-box;
+  border: 2px solid #dddde1;
+  border-top-color: #707079;
+  border-radius: 50%;
+  animation: status-working-spin 800ms linear infinite;
+}
+body:has(#messages.is-animation-paused) .agent-profile-status[data-status-icon="working"]::before {
+  animation-play-state: paused;
+}
+@keyframes status-working-spin {
+  to { transform: rotate(360deg); }
 }
 
 /* Compact header: 32px high, 20px owl, 8px gap. */
@@ -128,6 +162,7 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .agent-profile-status[data-status-icon="working"]::before { animation: none; }
   .agent-profile .agent-profile-chevron,
   .agent-profile:not(.is-compact) .agent-profile-label,
   body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron { transition: none; }
