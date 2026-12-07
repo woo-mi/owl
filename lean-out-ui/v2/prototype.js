@@ -275,16 +275,15 @@
         });
         article.append(list);
       }
-      const time = document.createElement('time');
-      time.className = 'timeline-stamp';
-      const now = new Date();
-      time.dateTime = now.toISOString();
-      time.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-      if (outgoing) {
-        time.style.alignSelf = 'flex-end';
-        time.style.paddingRight = '13px';
+      group.append(article);
+      if (!outgoing) {
+        const time = document.createElement('time');
+        time.className = 'timeline-stamp';
+        const now = new Date();
+        time.dateTime = now.toISOString();
+        time.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        group.append(time);
       }
-      group.append(article, time);
       wrapper.append(group);
       return wrapper;
     }
