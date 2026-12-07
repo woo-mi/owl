@@ -36,6 +36,21 @@
 }
 .agent-profile:hover .agent-profile-chevron { opacity: 1; }
 
+.agent-profile-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.agent-profile-status[data-status-icon="active"]::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a06b;
+}
+
 /* Compact header: 32px high, 20px owl, 8px gap. */
 body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
   height: 64px;
