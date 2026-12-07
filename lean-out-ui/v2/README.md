@@ -6,7 +6,9 @@ Independent copy of Lean-out UI v1, created December 7, 2026. It starts with one
 
 Use the bottom-right version selector to return to v1 at https://woo-mi.github.io/owl/lean-out-ui/.
 
-The chat input starts empty. After the welcome animation finishes and a short reading pause, it shows this unsent draft: “Search my Notion for the Owls design doc and read its first section, check my latest open Github PR, and search the web for how other assistants show progress. Then one short line.” Typing, sending, or starting a new conversation cancels the pending prefill. Reloading restarts the sequence.
+The chat input starts empty. After the welcome animation finishes and a short reading pause, it shows this draft: “Search my Notion for the Owls design doc and read its first section, check my latest open Github PR, and search the web for how other assistants show progress. Then one short line.” The draft sends automatically after 1.2 seconds. Editing the draft or starting a new conversation cancels the pending automatic action. Reloading restarts the sequence.
+
+After Send, the user bubble appears without an interim Owl typing bubble. The Owl header cycles through Working → Searching examples → Reviewing Notion → Searching official ... → Gathering Github ..., spending 1.5 seconds on each step. It then shows the scripted response: “Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.” The status returns to Active now. New cancels an in-progress sequence; Send and Replay are unavailable while working. These progress labels are a local simulation, with no Notion, GitHub, or web requests.
 
 This directory owns its prototype files and assets. `welcome-conversation.js` initializes the greeting from `index.html`. The selector loads from `../lean-out-versions.js` and `../lean-out-versions.css`; shared workspace code and styles load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
 

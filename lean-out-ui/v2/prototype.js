@@ -17,6 +17,8 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bubblePlayback = window.MVPBubblePlayback?.create({ messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion });
     let attachmentNames = [];
+    let working = false;
+    let workGeneration = 0;
     let sourceSequence = 0;
     let toastTimer;
     let mode = 'Thinking';
@@ -28,9 +30,11 @@
     let prefillPending = Boolean(ui['message-input'].dataset.prefill);
     let prefillReady = false;
     let prefillTimer;
+    let autoSendTimer;
     function cancelPrefill() {
       prefillPending = false;
       clearTimeout(prefillTimer);
+      clearTimeout(autoSendTimer);
     }
     function schedulePrefill() {
       clearTimeout(prefillTimer);
@@ -46,6 +50,9 @@
         ui['message-input'].value = ui['message-input'].dataset.prefill;
         autosize(ui['message-input']);
         updateSendButtons();
+        autoSendTimer = setTimeout(() => {
+          if (currentView === 'latest-oct-28' && ui['message-input'].value === ui['message-input'].dataset.prefill) sendMain();
+        }, 1200);
       }, 700);
     }
     ui.messages.addEventListener('animation-playback-state', schedulePrefill);
@@ -59,6 +66,7 @@
     const replyBase = (view = currentView) => Object.keys(replyViews).find(base => base === view || replyViews[base] === view);
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
     const agentProfile = byId('chief-profile');
+    const agentStatus = agentProfile?.querySelector('.agent-profile-status');
     const agentHeader = agentProfile?.closest('.agent-header');
     const HEADER_SCROLL_IDLE = 300;
     let headerScrolling = false;
@@ -67,7 +75,7 @@
       if (!agentProfile) return;
       // Separate thresholds prevent flicker near the top of the conversation.
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const compact = headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
+      const compact = !working && headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
         !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
       agentHeader?.classList.toggle('is-compact', compact);
@@ -184,8 +192,25 @@
 
     function updateSendButtons() {
       if (ui['message-send']) {
-        ui['message-send'].disabled = !ui['message-input']?.value.trim() && !attachmentNames.length;
+        ui['message-send'].disabled = working || (!ui['message-input']?.value.trim() && !attachmentNames.length);
       }
+    }
+
+    function updateWorkingStatus(label) {
+      if (agentStatus) agentStatus.textContent = label;
+      document.body.dataset.owlWorking = String(working);
+      const playbackControl = byId('animation-playback-toggle');
+      if (playbackControl) playbackControl.disabled = working;
+      updateSendButtons();
+      expandAgentHeader();
+    }
+
+    function cancelWork() {
+      workGeneration++;
+      timers.forEach((origin, timer) => clearTimeout(timer));
+      timers.clear();
+      working = false;
+      updateWorkingStatus('Active now');
     }
 
     function scrollToBottom(container, { force = false } = {}) {
@@ -219,24 +244,20 @@
     }
 
     function makeMessage(role, value, files = []) {
+      const outgoing = role === 'user';
+      const wrapper = document.createElement('div');
+      wrapper.className = `ftux-flow reply-timeline${outgoing ? ' timeline-outgoing' : ''}`;
+      wrapper.dataset.demoMessage = 'true';
+      const group = document.createElement('div');
+      group.className = `timeline-message timeline-stack${outgoing ? ' timeline-outgoing' : ''}`;
+      group.style.setProperty('--timeline-gap', '4px');
+      group.setAttribute('aria-label', `Message from ${outgoing ? 'You' : 'Owl'}`);
       const article = document.createElement('article');
-      article.className = `message ${role === 'user' ? 'user-message' : 'assistant-message'}`;
-      article.dataset.demoMessage = 'true';
-      const meta = document.createElement('div');
-      meta.className = 'message-meta';
-      const author = document.createElement('span');
-      author.className = 'message-author';
-      author.textContent = role === 'user' ? 'You' : 'Owl';
-      const time = document.createElement('time');
-      time.className = 'message-time';
-      const now = new Date();
-      time.dateTime = now.toISOString();
-      time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      meta.append(author, time);
-      const copy = document.createElement('div');
-      copy.className = 'message-copy';
+      article.className = `message timeline-bubble ${outgoing ? 'user-message ftux-user-bubble' : 'assistant-message ftux-bubble'}`;
+      const copy = document.createElement('p');
+      copy.className = 'message-copy timeline-text';
       copy.textContent = value;
-      article.append(meta, copy);
+      article.append(copy);
       if (files.length) {
         const list = document.createElement('ul');
         list.className = 'message-attachments';
@@ -247,11 +268,18 @@
         });
         article.append(list);
       }
-      return article;
-    }
-
-    function responseFor() {
-      return 'Got it. Tell me a little more about what you need.';
+      const time = document.createElement('time');
+      time.className = 'timeline-stamp';
+      const now = new Date();
+      time.dateTime = now.toISOString();
+      time.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      if (outgoing) {
+        time.style.alignSelf = 'flex-end';
+        time.style.paddingRight = '13px';
+      }
+      group.append(article, time);
+      wrapper.append(group);
+      return wrapper;
     }
 
     function renderAttachments() {
@@ -281,9 +309,11 @@
     function sendMain(event) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
-      if ((!value && !attachmentNames.length) || !ui.messages) return;
+      if (working || (!value && !attachmentNames.length) || !ui.messages) return;
       cancelPrefill();
       bubblePlayback?.finish();
+      working = true;
+      const generation = ++workGeneration;
       const userMessage = makeMessage('user', value, attachmentNames);
       ui.messages.append(userMessage);
       const animateMessages = replyBase() === 'latest-oct-28';
@@ -292,28 +322,37 @@
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
-      updateSendButtons();
       ui['message-input'].focus();
-      const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
-      const sentFromState = currentStateKey;
-      if (animateMessages && !reducedMotion.matches) bubblePlayback?.showTyping();
       scrollToBottom(ui['chat-scroll'], { force:true });
-      const timer = window.setTimeout(() => {
-        timers.delete(timer);
+      const sentFromState = currentStateKey;
+      const steps = ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
+      const response = "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
+      let step = 0;
+      function advance() {
+        if (generation !== workGeneration) return;
+        if (step < steps.length) {
+          updateWorkingStatus(steps[step++]);
+          const timer = setTimeout(() => {
+            timers.delete(timer);
+            advance();
+          }, 1500);
+          timers.set(timer, sentFromState);
+          return;
+        }
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
-          bubblePlayback?.hideTyping();
           ui.messages.append(message);
           if (animateMessages) bubblePlayback?.enter(message);
           registerSource(message);
-          if (animateMessages && !reducedMotion.matches && [...timers.values()].includes(currentStateKey)) bubblePlayback?.showTyping();
           scrollToBottom(ui['chat-scroll']);
         } else {
           viewStates.get(sentFromState)?.nodes.push(message);
         }
-      }, reducedMotion.matches ? 0 : animateMessages ? bubblePlayback?.replyDelay || 320 : 320);
-      timers.set(timer, sentFromState);
+        working = false;
+        updateWorkingStatus('Active now');
+      }
+      advance();
     }
 
     function closeMenu() {
@@ -422,11 +461,7 @@
     function resetConversation() {
       cancelPrefill();
       bubblePlayback?.finish();
-      timers.forEach((origin, timer) => {
-        if (origin !== currentStateKey) return;
-        clearTimeout(timer);
-        timers.delete(timer);
-      });
+      cancelWork();
       ui.messages?.querySelectorAll('[data-demo-message]').forEach((message) => {
         sources.delete(message.dataset.sourceId);
         message.remove();
