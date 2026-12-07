@@ -34,6 +34,7 @@ body.ftux-prototype .message:is(.user-message, .assistant-message) {
   transform: translateY(-50%);
   width: calc(100% - 150px);
   padding: 0;
+  line-height: 20px;
   transition: height 320ms cubic-bezier(.22, 1, .36, 1);
 }
 #message-form > .composer-attach {

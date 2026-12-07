@@ -31,7 +31,7 @@
     const maximum = Math.min(140, parseFloat(style.maxHeight) || 140);
     const textHeight = Math.min(naturalHeight, maximum);
     form.classList.toggle('is-expanded', expanded);
-    form.style.height = `${Math.max(56, textHeight + 28)}px`;
+    form.style.height = `${Math.max(56, textHeight + (expanded ? 32 : 28))}px`;
     input.style.height = `${textHeight}px`;
     input.style.overflowY = naturalHeight > maximum ? 'auto' : 'hidden';
   }
