@@ -333,7 +333,9 @@
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;
-      const steps = isFollowUp ? ['Working'] : ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
+      const steps = isFollowUp
+        ? ['Working', 'Checking pull request', 'Checking CI results', 'Reviewing approvals']
+        : ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
       const response = isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
       function advance() {
