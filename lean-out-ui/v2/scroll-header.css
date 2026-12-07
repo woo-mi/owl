@@ -66,8 +66,6 @@
   background-image: url('assets/status-globe.svg');
 }
 .agent-profile-status[data-status-icon="github"]::before {
-  width: 20px;
-  height: 20px;
   background-image: url('assets/status-github.svg');
 }
 .agent-profile-status[data-status-icon="notion"]::before {
