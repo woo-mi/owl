@@ -328,6 +328,7 @@
       ui.messages.append(userMessage);
       const animateMessages = replyBase() === 'latest-oct-28';
       if (animateMessages) bubblePlayback?.enter(userMessage);
+      bubblePlayback.showTyping();
       attachmentNames = [];
       renderAttachments();
       ui['message-input'].value = '';
@@ -360,6 +361,7 @@
           bubblePlayback.wait(advance, 1500);
           return;
         }
+        bubblePlayback.hideTyping();
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
