@@ -226,16 +226,8 @@
       return article;
     }
 
-    function responseFor(question) {
-      const report = [...sources.values()].filter((entry) => !entry.node.dataset.demoMessage);
-      const words = question.toLowerCase().match(/[a-z0-9]+/g) || [];
-      const usefulWords = words.filter((word) => word.length > 3 || /sql|api|seo|mql/.test(word));
-      const match = report.map((entry) => ({
-        ...entry,
-        score: usefulWords.reduce((score, word) => score + (entry.text.toLowerCase().includes(word) ? 1 : 0), 0)
-      })).sort((a, b) => b.score - a.score)[0];
-      if (match?.score) return `From the displayed report: ${match.text}`;
-      return 'I can help you review the findings shown above. Ask about a metric in the report to explore it further. This preview uses the displayed report only.';
+    function responseFor() {
+      return 'Got it. Tell me a little more about what you need.';
     }
 
     function renderAttachments() {
@@ -420,7 +412,7 @@
       updateSendButtons();
       setSidebarOpen(false);
       ui['message-input']?.focus();
-      announce('New conversation started. The reference report is ready.');
+      announce('New conversation started.');
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);
