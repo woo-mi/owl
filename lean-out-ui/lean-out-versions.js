@@ -3,7 +3,7 @@
   // Each version owns its prototype files; only this navigation is shared.
   const base = new URL('.', document.currentScript.src);
   const versions = [
-    { id: 'v1', path: './' },
+    { id: 'v1', path: 'v1/' },
     { id: 'v2', path: 'v2/' },
     { id: 'v3', path: 'v3/' }
   ];

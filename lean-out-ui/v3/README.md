@@ -2,7 +2,7 @@
 
 Prototype URL: https://woo-mi.github.io/owl/lean-out-ui/v3/
 
-Independent copy of [Lean-out UI v1](https://woo-mi.github.io/owl/lean-out-ui/), created December 7, 2026. Preserves v1's original layout, sample conversation, playback, typing dots, bubble entrances, auto-scroll, composer, workspace, and customization.
+Independent copy of [Lean-out UI v1](https://woo-mi.github.io/owl/lean-out-ui/v1/), created December 7, 2026. Preserves v1's original layout, sample conversation, playback, typing dots, bubble entrances, auto-scroll, composer, workspace, and customization.
 
 The expanded Minimi header uses v2's complete progress treatment. Before each assistant message in the original demo, and when a new message is sent, it cycles through Working → Searching examples → Reviewing Notion → Searching official ... → Gathering Github ... at 1.5 seconds per step. The gray three-dot bubble stays visible throughout. Working has a spinner; search steps have a globe; Notion and GitHub use their logos. Icons are 16px. When the reply arrives, the dots disappear and the header returns to Active now with its 8px green dot.
 
