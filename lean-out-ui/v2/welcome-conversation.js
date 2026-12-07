@@ -2,7 +2,10 @@
 (() => {
   'use strict';
   const timestamp = document.getElementById('welcome-timestamp');
+  const date = document.getElementById('welcome-date');
   const now = new Date();
+  date.dateTime = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+  date.textContent = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   timestamp.dateTime = now.toISOString();
   timestamp.textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
   const html = document.getElementById('messages').innerHTML;
