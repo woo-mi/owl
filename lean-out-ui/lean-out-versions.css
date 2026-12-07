@@ -1,0 +1,6 @@
+/* Leave a footer lane for the selector when it would overlap the composer. */
+@media (max-width: 1200px) {
+  body[data-lean-out-version].ftux-prototype.has-mvp-versions[data-prototype-view="latest-oct-28"]:not(.replies-open) .composer-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

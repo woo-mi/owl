@@ -6,7 +6,9 @@ Duplicate of [Animation optimization · v3](https://woo-mi.github.io/owl/animati
 
 Preserves the original layout, conversation playback, bubble entrances, gentle auto-scroll with reader interruption, reduced-motion support, workspace, and customization. The original prototype remains unchanged.
 
-Use **Pause** at the top right to freeze the prototype animation in place, including message reveals, typing dots, and automatic scrolling. **Resume** continues from the same point. **Replay** starts the animation again after it finishes. The composer retains its original send behavior, and the version selector is omitted.
+Use **Pause** at the top right to freeze the prototype animation in place, including message reveals, typing dots, and automatic scrolling. **Resume** continues from the same point. **Replay** starts the animation again after it finishes. The composer retains its original send behavior.
+
+The bottom-right version selector switches between **v1**, the original at this URL, and **v2**, an independent copy at https://woo-mi.github.io/owl/lean-out-ui/v2/. V2 starts with the same design and interactions. Each version owns its prototype files and assets; `lean-out-versions.js` and `lean-out-versions.css` provide their shared navigation.
 
 This directory owns its prototype files and assets. Shared timeline adapters load from `../animation-optimization/`; shared timeline and workspace content loads from `../reply-ux-pattern/`.
 
