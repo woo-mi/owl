@@ -41,8 +41,9 @@
   const isAssistant = node => node.matches('.pen-bubble, .assistant-message') ||
     (node.matches('.timeline-message') && !node.matches(OUTGOING));
 
-  function create({ messages, scroll, reducedMotion }) {
+  function create({ messages, scroll, reducedMotion, onComplete, onReplay }) {
     let sequence = null;
+    let continuation = false;
     let timer = 0;
     let pendingStep = null;
     let pendingDelay = 0;
@@ -66,8 +67,9 @@
 
     function syncControl() {
       control.hidden = reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
-      const label = sequence ? paused ? 'Resume' : 'Pause' : 'Replay';
-      const icon = sequence && !paused
+      const active = sequence || continuation;
+      const label = active ? paused ? 'Resume' : 'Pause' : 'Replay';
+      const icon = active && !paused
         ? '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
         : '<path d="M7 4.5v15L19 12z"/>';
       control.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg><span>${label}</span>`;
@@ -89,11 +91,11 @@
       if (paused || document.hidden) return;
       accentAnimations.forEach(animation => animation.play());
       if (pendingStep) schedule(pendingStep, pendingDelay);
-      if (sequence) scrollFollow.followLatest();
+      if (sequence || continuation) scrollFollow.followLatest();
     }
 
     control.addEventListener('click', () => {
-      if (!sequence) { play(); return; }
+      if (!sequence && !continuation) { (onReplay || play)(); return; }
       paused = !paused;
       if (paused) suspend();
       else resumePending();
@@ -112,6 +114,21 @@
         pendingStep = null;
         step();
       }, delay);
+    }
+
+    // Scripted v2 turns share v1's playback clock and controls.
+    function hold() {
+      continuation = true;
+      messages.dataset.playback = 'playing';
+      scroll.classList.add('is-bubble-playback');
+      syncControl();
+    }
+
+    function completeWelcome() {
+      if (continuation) { scrollFollow.cancel(); return; }
+      const hadSequence = Boolean(sequence);
+      finish();
+      if (hadSequence) onComplete?.();
     }
 
     const followLatest = (options) => paused ? Promise.resolve(false) : scrollFollow.followLatest(options);
@@ -187,6 +204,7 @@
         sequence.connectors.forEach(node => node.removeAttribute('hidden'));
       }
       sequence = null;
+      continuation = false;
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
       syncControl();
@@ -197,7 +215,10 @@
       const hasNext = sequence.stage < sequence.units.length;
       // Let the last reply's slower glide finish before playback cleanup.
       const finalPause = Math.max(delay, window.OwlScrollFollow.TIMING.settle + 50);
-      schedule(hasNext ? prepareNext : finish, hasNext ? delay : finalPause);
+      schedule(hasNext ? prepareNext : () => {
+        finish();
+        onComplete?.();
+      }, hasNext ? delay : finalPause);
     }
 
     function revealConnectors(connectors) {
@@ -313,13 +334,16 @@
     }
 
     messages.addEventListener('click', event => {
-      if (event.target.closest('.unfurl-show-more')) finish();
+      if (event.target.closest('.unfurl-show-more')) completeWelcome();
     }, true);
-    window.addEventListener('mvp-workspace-open', finish);
-    window.addEventListener('animation-timeline-open', () => finish());
+    window.addEventListener('mvp-workspace-open', completeWelcome);
+    window.addEventListener('animation-timeline-open', completeWelcome);
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches) finish();
-      else syncControl();
+      if (reducedMotion.matches && !continuation) completeWelcome();
+      else {
+        if (reducedMotion.matches && paused) { paused = false; resumePending(); }
+        syncControl();
+      }
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) suspend();
@@ -327,7 +351,7 @@
     });
     window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
-    return Object.freeze({ play, finish, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, hold, wait: schedule, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

@@ -1,6 +1,4 @@
 /* Give the expanded owl a little breathing room inside its round avatar. */
-body[data-owl-working="true"] .animation-playback-toggle { display: none; }
-
 .agent-profile:not(.is-compact) .agent-profile-avatar {
   position: relative;
   z-index: 1;

@@ -11,11 +11,14 @@
       'sidebar', 'sidebar-close', 'toast',
     ].map((id) => [id, byId(id)]));
     const sources = new Map();
-    const timers = new Map();
     const mobile = window.matchMedia('(max-width: 900px)');
     const sidebarShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const bubblePlayback = window.MVPBubblePlayback?.create({ messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion });
+    const bubblePlayback = window.MVPBubblePlayback.create({
+      messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
+      onComplete: schedulePrefill,
+      onReplay: () => resetConversation({ replay: true })
+    });
     let attachmentNames = [];
     let working = false;
     let workGeneration = 0;
@@ -29,33 +32,36 @@
     const viewStates = new Map();
     let prefillPending = Boolean(ui['message-input'].dataset.prefill);
     let prefillReady = false;
-    let prefillTimer;
-    let autoSendTimer;
+    let automaticConversation = true;
+    const followUp = 'Thanks. Anything left to do on that pull request?';
+    const followUpResponse = "it's checks are green; it is waiting on review.";
     function cancelPrefill() {
       prefillPending = false;
-      clearTimeout(prefillTimer);
-      clearTimeout(autoSendTimer);
+      automaticConversation = false;
+      if (!working) bubblePlayback.finish();
     }
-    function schedulePrefill() {
-      clearTimeout(prefillTimer);
-      if (!prefillReady || !prefillPending || ui.messages.dataset.playback === 'playing') return;
-      // Give the completed welcome message a brief reading pause.
-      prefillTimer = setTimeout(() => {
-        if (ui.messages.dataset.playback === 'playing') return;
-        if (!prefillPending || currentView !== 'latest-oct-28' || ui['message-input'].value || attachmentNames.length) {
+    function queueDraft(text, delay) {
+      bubblePlayback.hold();
+      bubblePlayback.wait(() => {
+        if (!automaticConversation || currentView !== 'latest-oct-28' || ui['message-input'].value || attachmentNames.length) {
           cancelPrefill();
           return;
         }
-        cancelPrefill();
-        ui['message-input'].value = ui['message-input'].dataset.prefill;
+        ui['message-input'].value = text;
         autosize(ui['message-input']);
         updateSendButtons();
-        autoSendTimer = setTimeout(() => {
-          if (currentView === 'latest-oct-28' && ui['message-input'].value === ui['message-input'].dataset.prefill) sendMain();
+        bubblePlayback.wait(() => {
+          if (automaticConversation && currentView === 'latest-oct-28' && ui['message-input'].value === text) sendMain(undefined, { automatic: true });
+          else cancelPrefill();
         }, 1200);
-      }, 700);
+      }, delay);
     }
-    ui.messages.addEventListener('animation-playback-state', schedulePrefill);
+    function schedulePrefill() {
+      if (!prefillReady || !prefillPending || currentView !== 'latest-oct-28' || ui.messages.dataset.playback === 'playing') return;
+      prefillPending = false;
+      // Give the completed welcome message a brief reading pause.
+      queueDraft(ui['message-input'].dataset.prefill, 700);
+    }
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
       'multiple-bubbles': 'multiple-bubbles-replies',
@@ -203,16 +209,13 @@
     function updateWorkingStatus(label) {
       if (agentStatus) agentStatus.textContent = label;
       document.body.dataset.owlWorking = String(working);
-      const playbackControl = byId('animation-playback-toggle');
-      if (playbackControl) playbackControl.disabled = working;
       updateSendButtons();
       expandAgentHeader();
     }
 
     function cancelWork() {
       workGeneration++;
-      timers.forEach((origin, timer) => clearTimeout(timer));
-      timers.clear();
+      bubblePlayback.finish();
       working = false;
       updateWorkingStatus('Active now');
     }
@@ -310,12 +313,13 @@
       ui.attachments.hidden = !attachmentNames.length;
     }
 
-    function sendMain(event) {
+    function sendMain(event, { automatic = false } = {}) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
       if (working || (!value && !attachmentNames.length) || !ui.messages) return;
-      cancelPrefill();
+      if (!automatic) cancelPrefill();
       bubblePlayback?.finish();
+      bubblePlayback.hold();
       working = true;
       const generation = ++workGeneration;
       const userMessage = makeMessage('user', value, attachmentNames);
@@ -329,18 +333,15 @@
       ui['message-input'].focus();
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
-      const steps = ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
-      const response = "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
+      const isFollowUp = value === followUp;
+      const steps = isFollowUp ? ['Working'] : ['Working', 'Searching examples', 'Reviewing Notion', 'Searching official ...', 'Gathering Github ...'];
+      const response = isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
       function advance() {
         if (generation !== workGeneration) return;
         if (step < steps.length) {
           updateWorkingStatus(steps[step++]);
-          const timer = setTimeout(() => {
-            timers.delete(timer);
-            advance();
-          }, 1500);
-          timers.set(timer, sentFromState);
+          bubblePlayback.wait(advance, 1500);
           return;
         }
         const message = makeMessage('assistant', response);
@@ -355,6 +356,8 @@
         }
         working = false;
         updateWorkingStatus('Active now');
+        if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
+        else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }
       advance();
     }
@@ -454,7 +457,10 @@
       ui['chat-scroll'].scrollTop = previous?.scrollTop || 0;
       syncAgentHeader();
       document.title = `Lean-out UI · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
-      if (!previous && nextView === 'latest-oct-28' && !location.hash) bubblePlayback?.play();
+      if (!previous && nextView === 'latest-oct-28') {
+        if (!location.hash) bubblePlayback?.play();
+        schedulePrefill();
+      }
       if (repliesOpen) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && replyViews[view]) {
         const replyOpener = replyOpeners.get(currentStateKey);
@@ -462,7 +468,7 @@
       }
     }
 
-    function resetConversation() {
+    function resetConversation({ replay = false } = {}) {
       cancelPrefill();
       bubblePlayback?.finish();
       cancelWork();
@@ -477,7 +483,12 @@
       updateSendButtons();
       setSidebarOpen(false);
       ui['message-input']?.focus();
-      announce('New conversation started.');
+      if (replay) {
+        automaticConversation = true;
+        prefillPending = true;
+        bubblePlayback.play();
+        schedulePrefill();
+      } else announce('New conversation started.');
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);
