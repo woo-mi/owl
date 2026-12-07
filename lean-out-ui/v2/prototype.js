@@ -378,7 +378,7 @@
       syncReplyLinks();
       sources.clear();
       ui.messages.querySelectorAll('.message-source').forEach(registerSource);
-      ui['message-input'].value = previous?.draft || '';
+      ui['message-input'].value = previous?.draft ?? (nextView === 'latest-oct-28' ? ui['message-input'].defaultValue : '');
       attachmentNames = previous?.attachments || [];
       renderAttachments();
       autosize(ui['message-input']);
