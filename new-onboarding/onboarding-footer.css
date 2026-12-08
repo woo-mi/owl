@@ -1,0 +1,45 @@
+/* One viewport anchor for every three-stage setup footer. */
+#main {
+  --onboarding-stage-width:728px;
+  --onboarding-stage-inset:24px;
+  --onboarding-footer-bottom:max(32px,env(safe-area-inset-bottom));
+}
+body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-step="personality"],[data-flow-step="ready"]) #main.connections-main {
+  margin:0 0 0 var(--sidebar-width,48px)!important;
+}
+#main > :is(#connections-view,#appearance-view,#personality-view,#ready-view) {
+  width:var(--onboarding-stage-width);
+  padding-inline:var(--onboarding-stage-inset);
+  /* At maximum scroll, leave 40px between the content and fixed buttons. */
+  padding-bottom:calc(var(--onboarding-footer-bottom) + 80px);
+}
+#main :is(#connections-view,#appearance-view,#personality-view,#ready-view) > .flow-footer {
+  position:fixed;
+  z-index:20;
+  isolation:isolate;
+  left:var(--sidebar-width,48px);
+  right:0;
+  bottom:var(--onboarding-footer-bottom);
+  width:min(
+    calc(var(--onboarding-stage-width) - var(--onboarding-stage-inset) - var(--onboarding-stage-inset)),
+    calc(100% - var(--sidebar-width,48px) - var(--onboarding-stage-inset) - var(--onboarding-stage-inset))
+  );
+  height:40px;
+  min-height:40px;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  box-shadow:none;
+}
+/* Cover scrolling content beneath the controls without adding a visible panel. */
+#main .flow-footer::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-16px calc(0px - var(--onboarding-stage-inset)) calc(0px - var(--onboarding-footer-bottom));
+  background:#fff;
+  pointer-events:none;
+}
+@media(max-width:700px) {
+  #main { --onboarding-stage-inset:16px; }
+}

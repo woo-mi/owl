@@ -148,6 +148,7 @@
   const easeOut = value=>1-Math.pow(1-value,3);
   const mix = (from,to,amount)=>from+(to-from)*amount;
   let host,scene,svg,body,closedShell,openShell,shadow,reveal,crackNodes,chipNodes,shellNodes,gap,fragmentNodes,fragmentShadows;
+  let layoutObserver;
   let mode='stopped',stage=0,elapsed=0,lastTick=null,frame=0;
   let hatchPromise=null,resolveHatch=null,seedCracks=[],seedChips=[],seedAngle=0,seedGapProgress=0,seedFragment=0;
 
@@ -180,6 +181,15 @@
   function readBounds() {
     const {left,top,width,height}=reveal.getBoundingClientRect();
     return {left,top,width,height};
+  }
+  function updateNameSpacing() {
+    if(!host.getClientRects().length)return;
+    // Use untransformed layout heights so the hatch animation cannot move
+    // the name. The intact shell ends at y=449 in the 530-unit SVG.
+    const stageHeight=parseFloat(getComputedStyle(host).height);
+    const sceneHeight=parseFloat(getComputedStyle(scene).height);
+    const shellBottom=(stageHeight-sceneHeight)/2+sceneHeight*(IMAGE.placement.y+IMAGE.placement.height)/530;
+    host.parentElement.style.setProperty('--owl-egg-bottom-space',`${stageHeight-shellBottom}px`);
   }
   function mount() {
     if(host?.isConnected)return true;
@@ -244,6 +254,11 @@
     fragmentNodes=[...host.querySelectorAll('.owl-egg-strip-fragment')];
     fragmentShadows=[...host.querySelectorAll('.owl-egg-strip-shadow')];
     resetPose();
+    layoutObserver?.disconnect();
+    layoutObserver=new ResizeObserver(updateNameSpacing);
+    layoutObserver.observe(host);
+    layoutObserver.observe(scene);
+    updateNameSpacing();
     return true;
   }
   function setWobble(angle) {

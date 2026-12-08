@@ -18,6 +18,16 @@ body[data-flow-step="connections"] #main.connections-main {
 }
 #connections-view > * { flex-shrink: 0; }
 #connections-view > .heading { text-align: center; }
+#connections-view > .heading h1 {
+  font-size: 32px;
+  line-height: 40px;
+}
+#connections-view > .heading p {
+  margin-top: 8px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 27px;
+}
 
 #connections-view .account {
   min-height: 56px;
@@ -57,6 +67,48 @@ body[data-flow-step="connections"] #main.connections-main {
   width: 20px;
   height: 20px;
   margin: 0 6.66667px;
+}
+
+/* Wisdom Secondary XS, shared by suggested integrations and Browse all. */
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, oklch(.23 .012907 274) 16%, transparent);
+  border-radius: 6px;
+  background: oklch(.994048 .00119 274);
+  color: var(--wisdom-fg-primary, oklch(.200193 0 0));
+  font-size: 12.4px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px color-mix(in srgb, oklch(.23 .012907 274) 4%, transparent);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, scale 160ms cubic-bezier(.2, .8, .2, 1);
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:hover {
+  background: linear-gradient(color-mix(in srgb, oklch(.23 .012907 274) 6%, transparent), color-mix(in srgb, oklch(.23 .012907 274) 6%, transparent)), oklch(.994048 .00119 274);
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:active {
+  background: oklch(.9 .006963 274);
+  border-color: color-mix(in srgb, oklch(.23 .012907 274) 64%, transparent);
+  scale: .99;
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:focus-visible {
+  outline: 2px solid oklch(.4 .019811 274);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#connections-view, #catalog-dialog) .integration-card > button.card-action { transition: none; }
+}
+@media (forced-colors: active) {
+  :is(#connections-view, #catalog-dialog) .integration-card > button.card-action { border-color: ButtonText; }
 }
 
 /* Current integrations keep both permission controls on one full-width row. */
