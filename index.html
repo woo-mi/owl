@@ -117,10 +117,79 @@
       a { color: inherit; text-decoration: none; }
       a:hover { text-decoration: underline; text-underline-offset: 4px; }
       a:focus-visible { outline: 2px solid #333444; outline-offset: 4px; border-radius: 2px; }
+      .onboarding-group {
+        position: relative;
+        max-width: calc(100% - 100px);
+        margin-top: 14px;
+      }
+      .onboarding-group + h2 { margin-top: 14px; }
+      .onboarding-group h2 {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        max-width: 100%;
+      }
+      .onboarding-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: 0;
+        border-radius: 5px;
+        color: inherit;
+        background: transparent;
+        cursor: pointer;
+      }
+      .onboarding-toggle:hover { background: rgb(104 104 104 / 0.08); }
+      .onboarding-toggle:focus-visible { outline: 2px solid #333444; outline-offset: 2px; }
+      .onboarding-toggle svg { transition: transform 150ms ease; }
+      .onboarding-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+      .onboarding-options {
+        position: absolute;
+        z-index: 3;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: calc(100vw - 48px);
+        margin: 0;
+        padding: 6px;
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgb(28 28 28 / 0.1);
+        color: #686868;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.4;
+        list-style: none;
+        text-align: left;
+      }
+      .onboarding-options a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 6px;
+      }
+      .onboarding-options a:hover { background: #f6f7f9; text-decoration: none; }
+      .onboarding-options a:focus-visible { outline-offset: -2px; }
+      .onboarding-options .new-chip {
+        position: static;
+        flex-shrink: 0;
+        margin-left: auto;
+        transform: none;
+      }
       @media (max-width: 600px) {
         body { padding: 32px 24px; }
         h1 { font-size: 48px; }
-        h2 { font-size: 14px; }
+        h2, .onboarding-options { font-size: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .onboarding-toggle svg { transition: none; }
       }
     </style>
     <script src="snow.js" defer></script>
@@ -131,9 +200,19 @@
     <main>
       <h1 aria-label="Owl"><span class="owl-mark"><img src="assets/owl-santa.png" alt="" width="1254" height="1254"></span><span class="owl-letters">wl</span></h1>
       <h2><a href="lean-out-ui/">Lean-out UI</a><span class="new-chip">New</span></h2>
-      <h2><a href="onbarding-connection/">Onbarding connection</a><span class="new-chip">New</span></h2>
-      <h2><a href="onboarding-loading/">Onboarding Loading</a><span class="new-chip">New</span></h2>
-      <h2><a href="new-onboarding/?version=connected">New Onboarding</a></h2>
+      <div class="onboarding-group">
+        <h2>
+          <a href="new-onboarding/?version=connected">New Onboarding</a>
+          <button class="onboarding-toggle" type="button" aria-label="More New Onboarding options" aria-expanded="false" aria-controls="onboarding-options">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="new-chip">New</span>
+        </h2>
+        <ul class="onboarding-options" id="onboarding-options" hidden>
+          <li><a href="onbarding-connection/"><span>Onbarding connection</span><span class="new-chip">New</span></a></li>
+          <li><a href="onboarding-loading/"><span>Onboarding Loading</span><span class="new-chip">New</span></a></li>
+        </ul>
+      </div>
       <h2><a href="being-delightful/">Being delightful</a></h2>
       <hr class="prototype-divider">
       <h2><a href="connect-your-apps/v3/?version=connected">Onboarding</a></h2>
@@ -151,5 +230,39 @@
       <h2><a href="for-dev/">For dev</a></h2>
       <h2><a href="mvp-animated/">MVP with animation</a></h2>
     </main>
+    <script>
+      const onboardingGroup = document.querySelector('.onboarding-group');
+      const onboardingToggle = document.querySelector('.onboarding-toggle');
+      const onboardingOptions = document.querySelector('.onboarding-options');
+      const onboardingLinks = onboardingOptions.querySelectorAll('a');
+
+      function setOnboardingOpen(open) {
+        onboardingToggle.setAttribute('aria-expanded', String(open));
+        onboardingOptions.hidden = !open;
+      }
+
+      onboardingToggle.addEventListener('click', () => {
+        setOnboardingOpen(onboardingOptions.hidden);
+      });
+      onboardingToggle.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          setOnboardingOpen(true);
+          onboardingLinks[event.key === 'ArrowDown' ? 0 : onboardingLinks.length - 1].focus();
+        }
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !onboardingOptions.hidden) {
+          setOnboardingOpen(false);
+          onboardingToggle.focus();
+        }
+      });
+      document.addEventListener('pointerdown', (event) => {
+        if (!onboardingGroup.contains(event.target)) setOnboardingOpen(false);
+      });
+      onboardingGroup.addEventListener('focusout', (event) => {
+        if (!onboardingGroup.contains(event.relatedTarget)) setOnboardingOpen(false);
+      });
+    </script>
   </body>
 </html>
