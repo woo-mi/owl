@@ -174,7 +174,7 @@
     homeView.hidden = step !== '00';
     chatView.hidden = step !== 'chat';
     document.body.dataset.flowStep = step;
-    const activeNavigation = step === 'connections' ? 'Connections' : step === 'chat' ? 'New Chat' : 'Owls';
+    const activeNavigation = step === 'connections' ? 'Connections' : 'Owls';
     document.querySelectorAll('#sidebar [data-nav]').forEach(item => {
       const active = item.dataset.nav === activeNavigation;
       item.classList.toggle('is-active', active);
