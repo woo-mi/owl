@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Connect your apps · New Onboarding</title>
-  <meta name="description" content="Connect your apps to Owl. An interactive onboarding prototype.">
+  <title>Meet your AI agent Owl · New Onboarding</title>
+  <meta name="description" content="Meet your AI agent Owl, connect your apps, and make it your own. An interactive onboarding prototype.">
   <link rel="canonical" href="https://woo-mi.github.io/owl/new-onboarding/">
   <link rel="icon" href="assets/owl-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/owl-soft-preview.png" as="image">
   <link rel="stylesheet" href="styles.css?v=customize-1">
   <link rel="stylesheet" href="profile-menu.css?v=reference-sidebar-1">
-  <link rel="stylesheet" href="sidebar.css?v=reference-sidebar-1">
+  <link rel="stylesheet" href="sidebar.css?v=meet-owl-intro-1">
   <link rel="stylesheet" href="version-picker.css?v=customize-versions-1">
   <link rel="stylesheet" href="customize-owl.css?v=hatch-controls-up-24-1">
   <link rel="stylesheet" href="owl-appearance.css?v=delightful-appearance-1">
@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="onboarding-layout.css?v=matching-ready-headings-1">
   <link rel="stylesheet" href="connections.css?v=connection-screen-v2-1">
   <link rel="stylesheet" href="permissions.css?v=connection-screen-v2-1">
+  <link rel="stylesheet" href="owl-intro.css?v=meet-owl-intro-1">
   <script src="sidebar.js?v=reference-sidebar-1" defer></script>
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=v3-smaller-hatch-owl-2" defer></script>
@@ -38,12 +39,12 @@
   <script src="owl-home.js?v=loading-v2-default-1" defer></script>
   <script src="owl-chat.js?v=v3-composer-2" defer></script>
   <script src="owl-chat-transition.js?v=full-plush-appearance-2" defer></script>
-  <script src="customize-owl.js?v=sidebar-name-blue-1" defer></script>
-  <script src="version-picker.js?v=customize-1" defer></script>
+  <script src="customize-owl.js?v=meet-owl-intro-1" defer></script>
+  <script src="version-picker.js?v=meet-owl-intro-1" defer></script>
   <script src="chat-version-picker.js?v=chat-1" defer></script>
 </head>
 <body class="sidebar-expanded" data-customize-version="v3">
-  <a class="skip-link" href="#main">Skip to connections</a>
+  <a class="skip-link" href="#main">Skip to content</a>
   <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation" hidden></button>
       <aside id="sidebar" class="sidebar pet-sidebar" aria-label="Main navigation">
  <div class="brand"><div class="brand-logo" role="img" aria-label="WisdomAI"><div
@@ -222,8 +223,26 @@
           </div></span><span class="nav-label">Woomi Jeong</span></button></div>
 </aside>
 
-  <main id="main" class="main connections-main" aria-labelledby="page-title">
-    <div id="connections-view" class="onboarding">
+  <main id="main" class="main connections-main" aria-labelledby="intro-title">
+    <section id="intro-view" class="owl-intro" aria-labelledby="intro-title">
+      <div class="owl-intro-content">
+        <header class="owl-intro-heading">
+          <h1 id="intro-title" tabindex="-1">Meet your AI agent Owl</h1>
+          <p>Understanding business and keeping an eye on what matters.</p>
+        </header>
+        <div class="owl-intro-details">
+          <div class="owl-intro-feature">
+            <img class="owl-intro-mascot" src="assets/owl-soft-blue.png" width="120" height="120" alt="Blue Owl" draggable="false">
+            <div class="owl-intro-feature-copy">
+              <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a2 2 0 0 1-2 2H6L2 16V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/><path d="M20 8a2 2 0 0 1 2 2v12l-4-4h-8a2 2 0 0 1-2-2"/></svg>Find answers in your business</h2>
+              <p>Ask questions across your domains and live apps.</p>
+            </div>
+          </div>
+          <button id="intro-start" class="owl-intro-start" type="button">Start with Owl</button>
+        </div>
+      </div>
+    </section>
+    <div id="connections-view" class="onboarding" hidden>
       <header class="heading">
         <h1 id="page-title" tabindex="-1">Connect your apps</h1>
         <p>Integrations help your Owl do more work, all optional.</p>

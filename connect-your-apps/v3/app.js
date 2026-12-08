@@ -92,7 +92,7 @@
   window.addEventListener('prototype:nav', event => {
     const name = event.detail?.name;
     if (name === 'Connections') {
-      if (continuationEntry) window.location.href = '../../new-onboarding/?version=connected';
+      if (continuationEntry) window.location.href = '../../new-onboarding/?version=connected&step=connections';
       else window.OwlFlow?.connections();
     }
     else if (name === 'Owls') {

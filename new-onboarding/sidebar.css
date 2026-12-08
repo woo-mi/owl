@@ -1,4 +1,4 @@
-/* Side navigation copied from floating-action-button-pet/v4/v3. */
+/* Side navigation from Owl Intro 01 — Meet Owl. */
 body { --sidebar-width: 260px; }
 body.sidebar-collapsed { --sidebar-width: 48px; }
 
@@ -87,7 +87,7 @@ body.sidebar-open { overflow: hidden; }
   align-items: center;
   flex-shrink: 0;
   gap: 12px;
-  width: 248px;
+  width: 100%;
   height: 36px;
   padding: 8px;
   border-radius: 8px;
@@ -98,7 +98,7 @@ body.sidebar-open { overflow: hidden; }
   white-space: nowrap;
   transition: width 220ms ease;
 }
-.pet-sidebar .nav-item.is-active { background: transparent; }
+.pet-sidebar .nav-item.is-active { background: #edeeee; }
 .pet-sidebar .nav-item:hover,
 .pet-sidebar .recent-item:hover { background: #ebeced; }
 .pet-sidebar .nav-icon {
@@ -137,7 +137,7 @@ body.sidebar-open { overflow: hidden; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 20px;
+  height: 24px;
   margin: 0 0 6px;
   padding: 0 4px;
   color: #63666d;
@@ -157,7 +157,7 @@ body.sidebar-open { overflow: hidden; }
 .pet-sidebar .recent-list { overflow: visible; }
 .pet-sidebar .recent-item {
   display: block;
-  width: 248px;
+  width: 100%;
   height: 32px;
   padding: 6px 4px;
   overflow: hidden;

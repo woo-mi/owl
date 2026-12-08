@@ -1,0 +1,72 @@
+/* Owl Intro 01 — Meet Owl, from the selected 1440 × 960 design. */
+.owl-intro {
+  --intro-heading: #1a1a16;
+  --intro-copy: #55554d;
+  --intro-ink: #262720;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 48px 24px;
+  text-align: center;
+}
+body[data-flow-step="intro"] #main.connections-main { margin-right: 0 !important; }
+.owl-intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  max-width: 100%;
+}
+.owl-intro-heading h1 {
+  color: var(--intro-heading);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -.6px;
+}
+.owl-intro-heading p {
+  color: var(--intro-copy);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.owl-intro-details, .owl-intro-feature, .owl-intro-feature-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+}
+.owl-intro-details { gap: 56px; }
+.owl-intro-feature { gap: 8px; }
+.owl-intro-mascot { width: 120px; height: 120px; object-fit: contain; }
+.owl-intro-feature-copy { gap: 4px; }
+.owl-intro-feature h2 {
+  position: relative;
+  max-width: calc(100% - 24px);
+  color: var(--intro-ink);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.owl-intro-feature h2 svg { position: absolute; left: -24px; top: 0; width: 18px; height: 18px; }
+.owl-intro-feature p { color: var(--intro-copy); font-size: 13px; line-height: 1.3; }
+.owl-intro-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.owl-intro-start:hover { background: #3c3c3c; }
+@media (max-width: 600px) {
+  .owl-intro { padding-inline: 20px; }
+  .owl-intro-heading h1 { font-size: 25px; line-height: 1.3; }
+  .owl-intro-heading p { margin-top: 8px; }
+}

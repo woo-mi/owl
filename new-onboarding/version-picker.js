@@ -35,10 +35,10 @@
   }
   function select(version) {
     const url = new URL(location.href);
-    const changed = selected !== version || url.searchParams.has('step');
+    const changed = selected !== version || url.searchParams.get('step') !== 'connections';
     selected = version;
-    if (url.searchParams.get('version') !== selected || url.searchParams.has('step')) {
-      url.searchParams.delete('step');
+    if (url.searchParams.get('version') !== selected || url.searchParams.get('step') !== 'connections') {
+      url.searchParams.set('step', 'connections');
       url.searchParams.set('version', selected);
       history.pushState(history.state, '', url.pathname + url.search + url.hash);
     }
