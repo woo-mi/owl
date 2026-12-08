@@ -9,6 +9,43 @@
   const percentage = document.querySelector('.onboarding-percentage');
   if (!canvas || !loading || !home || !skip || !progress || !fill || !percentage) return;
 
+  function applyCustomizedOwl() {
+    const art = window.Owl3DArtwork;
+    if (!art) return;
+    let appearance;
+    const handoff = new URLSearchParams(location.hash.slice(1));
+    try {
+      const stored = handoff.get('owl') || localStorage.getItem('new-onboarding-appearance');
+      if (stored) appearance = JSON.parse(stored);
+    } catch {
+      // Direct visits still show the original V2 Owl when nothing was saved.
+    }
+    if (handoff.has('owl')) {
+      handoff.delete('owl');
+      history.replaceState(history.state, '', location.pathname + location.search + (handoff.size ? '#' + handoff : ''));
+    }
+    if (!appearance || typeof appearance !== 'object' || Array.isArray(appearance)) return;
+    const name = typeof appearance.name === 'string' ? appearance.name.trim().slice(0, 32) : '';
+    const color = /^#[0-9a-f]{6}$/i.test(appearance.color) ? appearance.color : art.defaultColor;
+    const studio = art.normalize(appearance.studio);
+    const owl = document.createElement('div');
+    owl.className = 'onboarding-owl';
+    owl.setAttribute('role', 'img');
+    owl.setAttribute('aria-label', name || 'Your customized Owl');
+    owl.innerHTML = art.render(studio, color);
+    owl.querySelectorAll('image[href^="assets/"]').forEach(image => {
+      image.setAttribute('href', new URL('../new-onboarding/' + image.getAttribute('href'), location.href).href);
+    });
+    loading.querySelector('.onboarding-owl').replaceWith(owl);
+    if (name) document.getElementById('onboarding-title').textContent = name;
+    try {
+      localStorage.setItem('new-onboarding-appearance', JSON.stringify({name, color, studio}));
+    } catch {
+      // The URL handoff also supports storage-blocked browser sessions.
+    }
+  }
+  applyCustomizedOwl();
+
   const durationMs = 30000;
   let elapsedMs = 0;
   let lastFrameTime = null;
