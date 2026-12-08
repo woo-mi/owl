@@ -1,12 +1,12 @@
 {
   "library": "central-icon-system-v1.35",
   "fileKey": "DHvlntO88oQJCoiawCCr3d",
-  "export": "SVG exported from Figma; paths and dimensions unchanged. Stroke width updated to 2 px.",
+  "export": "SVG exported from Figma; paths and intrinsic dimensions unchanged. Strokes use 2 px with non-scaling-stroke to preserve their width when displayed at 28 px.",
   "icons": {
     "magic-wand-2.svg": {
       "component": "magic-wand-2, magic stick, star",
       "nodeId": "13615:26427",
-      "sha256": "d96b7b9201f810452ac34b3bfa41234febd9ee941dc486b4a4f93b01a3a90231",
+      "sha256": "c61a2be96ff8ab5c3e1741067f6c67d8c2aed3aeba677719bd1479d51116f1b5",
       "dimensions": {
         "width": 24,
         "height": 24
@@ -17,12 +17,16 @@
         "radius": 2,
         "join": "round"
       },
-      "renderedStroke": 2
+      "renderedStroke": 2,
+      "renderedDimensions": {
+        "width": 28,
+        "height": 28
+      }
     },
     "electrocardiogram.svg": {
       "component": "electrocardiogram, activity, notification, pulse, heartbeat, beat",
       "nodeId": "5559:1938",
-      "sha256": "4ffb7dde25b0f581cbba821a9903a0469a05ca5ab4960efb51d34150e716707d",
+      "sha256": "d847c310bd8cc8f1fff9603afb85a2b56881115e71f0171ec105c7f45e11ebfc",
       "dimensions": {
         "width": 24,
         "height": 24
@@ -33,7 +37,11 @@
         "radius": 2,
         "join": "round"
       },
-      "renderedStroke": 2
+      "renderedStroke": 2,
+      "renderedDimensions": {
+        "width": 28,
+        "height": 28
+      }
     }
   }
 }
