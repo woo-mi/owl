@@ -54,11 +54,11 @@
       </section>
       <section class="personality-replies" aria-labelledby="personality-replies-title">
         <h2 id="personality-replies-title" class="personality-section-title">Reply style</h2>
-        <fieldset class="personality-choice-group personality-length-group"><legend class="sr-only">Length</legend>
+        <fieldset class="personality-choice-group personality-inline-group"><legend class="sr-only">Length</legend>
           <p class="personality-field-label" aria-hidden="true">Length</p>
           <div class="personality-radio-options">${choices('length',[['short','Short'],['standard','Standard'],['detailed','Detailed']])}</div>
         </fieldset>
-        <fieldset class="personality-choice-group"><legend class="sr-only">Personality</legend>
+        <fieldset class="personality-choice-group personality-inline-group"><legend class="sr-only">Personality</legend>
           <p class="personality-field-label" aria-hidden="true">Personality</p>
           <div class="personality-radio-options">${choices('personality',[['direct','Direct'],['friendly','Friendly']])}</div>
         </fieldset>
