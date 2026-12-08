@@ -12,6 +12,10 @@
 .ready-identity-copy p { overflow-wrap:anywhere; }
 #ready-role { color:#191919;font-size:14px;line-height:20px; }
 .ready-secondary { margin-top:4px;color:#777;font-size:13px;line-height:19px; }
+/* V1 identity follows the preferences field typography. */
+body[data-ready-version="v1"] #ready-role { font-size:15px;font-weight:600;line-height:20px; }
+body[data-ready-version="v1"] #ready-work-summary { font-size:15px;font-weight:400;line-height:20px; }
+body[data-ready-version="v1"] .ready-identity-row { border-bottom:0; }
 .ready-edit { flex:none;padding:6px 0;color:#0069e0;font-size:12px;font-weight:500;line-height:19px; }
 .owl-ready-priority { margin-top:24px; }
 #ready-current-priority { max-width:100%;margin-top:8px;padding-bottom:8px;border-bottom:1px solid #eee;color:#191919;font-size:14px;line-height:20px;white-space:pre-line;overflow-wrap:anywhere; }
