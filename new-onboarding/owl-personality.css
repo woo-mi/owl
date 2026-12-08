@@ -40,12 +40,12 @@ body[data-flow-step="personality"] #main.connections-main {
 .owl-personality-settings { margin-top:40px; }
 .personality-section-title {
   color:#777;
-  font-size:13px;
+  font-size:14px;
   font-weight:400;
   line-height:19px;
 }
 .personality-field-label { color:#191919;font-size:14px;line-height:20px; }
-.personality-secondary { margin-top:4px;color:#777;font-size:13px;line-height:19px; }
+.personality-secondary { margin-top:4px;color:#777;font-size:14px;line-height:19px; }
 .personality-delivery-row {
   display:flex;
   align-items:flex-start;
@@ -71,7 +71,7 @@ body[data-flow-step="personality"] #main.connections-main {
   background:transparent;
   appearance:none;
   color:#191919;
-  font-size:13px;
+  font-size:14px;
   line-height:19px;
 }
 .personality-destination:focus { outline:none;box-shadow:none; }
@@ -111,10 +111,10 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
 .personality-choice-group + .personality-choice-group { margin-top:1px; }
 .personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px; }
-.personality-radio { display:inline-flex;align-items:center;gap:6px;color:#777;font-size:13px;line-height:19px;cursor:pointer; }
+.personality-radio { display:inline-flex;align-items:center;gap:6px;color:#777;font-size:14px;line-height:19px;cursor:pointer; }
 .personality-radio input { flex:none;width:12px;height:12px;margin:0;accent-color:#191919;cursor:pointer; }
 .personality-example { margin-top:12px;padding:14px;border:1px solid #e6e6e6;border-radius:20px;background:#fafafa; }
-.personality-example-label { color:#666;font-size:12px;line-height:18px; }
+.personality-example-label { color:#666;font-size:14px;line-height:18px; }
 #personality-example-copy { color:#171717;font-size:14px;line-height:22px;overflow-wrap:anywhere; }
 .owl-personality-onboarding .personality-footer { min-height:62px;margin:32px 0 0;padding:16px 20px; }
 @media(max-width:700px) {
