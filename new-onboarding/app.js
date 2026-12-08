@@ -8,8 +8,8 @@
     {id:'github',name:'GitHub',icon:'github.png'},
     {id:'brex',name:'Brex',icon:'brex.png'},
     {id:'gitlab',name:'GitLab',icon:'gitlab.png'},
-    {id:'jira',name:'Jira',icon:'jira.png'},
-    {id:'asana',name:'Asana',icon:'asana.png'},
+    {id:'jira',name:'Jira',icon:'jira.png',recommended:false},
+    {id:'asana',name:'Asana',icon:'asana.png',recommended:false},
     {id:'slack',name:'Slack',icon:'slack.png',recommended:false},
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
   ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
