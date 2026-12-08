@@ -93,7 +93,7 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 27px;
   margin-top: 12px;
   color: var(--onboarding-action);
   font-size: 13px;
@@ -111,7 +111,11 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   white-space: nowrap;
 }
 
-.onboarding-skip { color: inherit; }
+.onboarding-skip {
+  color: inherit;
+  /* Center the visible text-and-pill group on the Owl's vertical axis. */
+  padding-inline: 0;
+}
 .onboarding-skip:hover { background: var(--onboarding-pill); }
 .onboarding-workspace { background: var(--onboarding-pill); }
 
