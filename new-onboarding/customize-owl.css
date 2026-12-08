@@ -49,6 +49,8 @@ body[data-flow-step="customize"] #main.connections-main {
   font:600 26.66667px/36px Inter,system-ui,sans-serif;
   text-align:center;
 }
+.owl-name:placeholder-shown { font-weight:400; }
+.owl-name::placeholder { color:#8b8d88;font-weight:400;opacity:1; }
 .edit-owl-name {
   position:absolute;
   right:0;

@@ -12,7 +12,8 @@
   const advanceLinks = [...document.querySelectorAll('[data-customize-link]')];
   const nameInput = document.querySelector('#owl-name');
   const status = document.querySelector('#hatch-status');
-  const defaultName = nameInput.value;
+  const defaultName = 'Owl';
+  const currentName = () => nameInput.value.trim() || defaultName;
   const hatchButton = document.querySelector('#hatch-owl');
   const eggStage = document.querySelector('#egg-stage');
   const hatchedStage = document.querySelector('#hatched-owl-stage');
@@ -28,7 +29,8 @@
   let savedPreferences = window.OwlPersonality.snapshot();
   const routeAnimations = new Set();
   const pausedRouteAnimations = new Set();
-  if (savedOwl) nameInput.value = savedOwl.name;
+  const entryStep = new URL(location.href).searchParams.get('step');
+  if (savedOwl && ['appearance','personality','ready','00','chat'].includes(entryStep)) nameInput.value = savedOwl.name;
 
   function renderSidebarOwl(appearance) {
     const icon = sidebarOwl?.querySelector('.nav-icon');
@@ -178,7 +180,7 @@
     document.body.dataset.flowStep = step;
     const titleId = {intro:'intro-title',connections:'page-title',customize:'customize-title',appearance:'appearance-title',personality:'personality-title',ready:'ready-title','00':'home-title',chat:'chat-title'}[step];
     main.setAttribute('aria-labelledby',titleId);
-    document.title = (step === 'intro' ? 'Meet your AI agent Owl' : isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || nameInput.value : 'Make your Owl') + ' · New Onboarding';
+    document.title = (step === 'intro' ? 'Meet your AI agent Owl' : isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || currentName() : 'Make your Owl') + ' · New Onboarding';
     const activeNav = step === 'connections' ? 'Connections' : step === 'chat' ? 'New Chat' : 'Owls';
     document.querySelectorAll('#sidebar nav [data-nav]').forEach(item => {
       const active = item.dataset.nav === activeNav;
@@ -202,19 +204,19 @@
           color:window.Owl3DArtwork.defaultColor,
           studio:{...window.Owl3DArtwork.defaults}
         };
-        window.OwlAppearance.open({...appearance,name:nameInput.value});
-        renderSidebarOwl({...appearance,name:nameInput.value});
+        window.OwlAppearance.open({...appearance,name:currentName()});
+        renderSidebarOwl({...appearance,name:currentName()});
       }
       if (step === 'personality') {
-        savedOwl ||= {name:nameInput.value,color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
-        window.OwlPersonality.open({...savedOwl,name:nameInput.value});
+        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
+        window.OwlPersonality.open({...savedOwl,name:currentName()});
       }
       if (step === 'ready') {
-        savedOwl ||= {name:nameInput.value,color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
-        window.OwlReady.open({...savedOwl,name:nameInput.value,preferences:savedPreferences});
+        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
+        window.OwlReady.open({...savedOwl,name:currentName(),preferences:savedPreferences});
       }
-      if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
-      if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value,preferences:savedPreferences});
+      if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value.trim() || savedOwl?.name || defaultName,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
+      if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value.trim() || savedOwl?.name || defaultName,preferences:savedPreferences});
       const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
       if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
       if (step === 'intro' && !useCustomizedOwl) {
@@ -266,10 +268,10 @@
   });
   window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate(currentStep === 'intro' ? 'intro' : '00'), chat:() => navigate('chat')};
 
-  function sizeName() { nameInput.size = Math.min(24, Math.max(8, nameInput.value.length)); }
+  function sizeName() { nameInput.size = Math.min(24, Math.max(8, (nameInput.value || nameInput.placeholder).length)); }
   nameInput.addEventListener('input', sizeName);
   nameInput.addEventListener('blur', () => {
-    nameInput.value = nameInput.value.trim() || defaultName;
+    nameInput.value = nameInput.value.trim();
     sizeName();
   });
   nameInput.addEventListener('keydown', event => {
