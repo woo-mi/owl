@@ -1,6 +1,7 @@
 #connections-version-picker,
 #ready-version-picker,
 #chat-version-picker,
+#personality-version-picker,
 #customize-version-picker {
   position:fixed;
   top:calc(16px + env(safe-area-inset-top));
@@ -78,6 +79,8 @@ body.sidebar-open #ready-version-picker,
 body:not([data-flow-step="ready"]) #ready-version-picker { display:none; }
 body.sidebar-open #chat-version-picker,
 body:not([data-flow-step="chat"]) #chat-version-picker { display:none; }
+body.sidebar-open #personality-version-picker,
+body:not([data-flow-step="personality"]) #personality-version-picker { display:none; }
 body.sidebar-open #customize-version-picker,
 body:not([data-flow-step="customize"]) #customize-version-picker { display:none; }
 #chat-version-menu { width:248px; }

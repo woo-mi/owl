@@ -19,6 +19,7 @@
     }
   };
   let host;
+  let events;
   const snapshot = () => ({...settings});
   const choices = (key, items) => items.map(([value,label]) => `<label class="personality-radio"><input type="radio" name="owl-personality-${key}" value="${value}" data-personality-setting="${key}"><span>${label}</span></label>`).join('');
   const deliveryRow = (key, label) => {
@@ -38,6 +39,7 @@
   function build() {
     host = document.getElementById('personality-view');
     if (!host) return false;
+    events = new AbortController();
     host.setAttribute('aria-labelledby', 'personality-title');
     host.innerHTML = `<header class="heading">
       <h1 id="personality-title" tabindex="-1">How should we work together?</h1>
@@ -90,17 +92,17 @@
       }
       const action = event.target.closest('#personality-continue, #personality-skip');
       if (action) window.dispatchEvent(new CustomEvent(action.id === 'personality-continue' ? 'owl-personality:save' : 'owl-personality:skip', {detail:snapshot()}));
-    });
+    }, {signal:events.signal});
     host.addEventListener('input', event => {
       const input = event.target.closest('[data-personality-destination]');
       if (input) settings[destinations[input.dataset.personalityDestination].setting] = input.value;
-    });
+    }, {signal:events.signal});
     host.addEventListener('change', event => {
       const input = event.target.closest('[data-personality-setting]');
       if (!input?.checked) return;
       settings[input.dataset.personalitySetting] = input.value;
       renderExample();
-    });
+    }, {signal:events.signal});
     return true;
   }
   function renderDelivery(key) {
@@ -128,5 +130,9 @@
     host.querySelectorAll('[data-personality-setting]').forEach(input => { input.checked = settings[input.dataset.personalitySetting] === input.value; });
     renderExample();
   }
-  window.OwlPersonality = Object.freeze({open, snapshot});
+  function close() {
+    events?.abort();
+    host = undefined;
+  }
+  window.OwlPersonalityV1 = Object.freeze({open, snapshot, close});
 })();
