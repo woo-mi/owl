@@ -29,7 +29,7 @@
 .connections-main > .onboarding > .heading h1 {
   font-family:"Inter Display","Inter Variable",Inter,system-ui,sans-serif;
   font-size:24px;
-  font-weight:550;
+  font-weight:700;
   line-height:32px;
   letter-spacing:-.005em;
   color:var(--wisdom-fg-primary);
