@@ -129,7 +129,7 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-switch[aria-checked="true"] .personality-switch-track > span { transform:translateX(16px);border-color:#fff; }
 .personality-replies { margin-top:37.5px; }
 .personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
-.personality-choice-group + .personality-choice-group { margin-top:0;padding-top:4px; }
+.personality-choice-group + .personality-choice-group { margin-top:0;padding-top:4px;padding-bottom:0; }
 .personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px; }
 /* Plain Wisdom radio choices; keep native inputs for keyboard and form behavior. */
 .personality-radio { display:inline-flex;align-items:center;gap:10px;min-height:28px;color:var(--wisdom-fg-primary);font-size:14px;font-weight:400;line-height:21px;cursor:pointer; }
@@ -164,7 +164,7 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-radio input:checked::before { opacity:1;transform:scale(1); }
 .personality-radio:hover input:not(:disabled):not(:checked) { background:var(--wisdom-bg-interactive-hover);border-color:var(--wisdom-fg-secondary); }
 .personality-radio input:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
-.personality-example { margin-top:12px;padding:14px;border:1px solid #e6e6e6;border-radius:20px;background:#fafafa; }
+.personality-example { margin-top:8px;padding:14px;border:0;border-radius:16px;background:#fafafa; }
 .personality-example-label { color:var(--wisdom-fg-secondary);font-size:14px;line-height:18px; }
 #personality-example-copy { color:var(--wisdom-fg-primary);font-size:14px;line-height:22px;overflow-wrap:anywhere; }
 .owl-personality-onboarding .personality-footer { min-height:62px;margin:32px 0 0;padding:16px 20px; }
