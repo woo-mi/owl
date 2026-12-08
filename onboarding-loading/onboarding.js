@@ -56,7 +56,7 @@
   applyCustomizedOwl();
 
   const chatUrl = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=live', document.currentScript.src);
-  const durationMs = 3000;
+  const durationMs = 20000;
   let elapsedMs = 0;
   let lastFrameTime = null;
   let animationFrame = 0;
@@ -64,6 +64,7 @@
 
   function renderProgress(value) {
     fill.style.width = `${value}%`;
+    window.OnboardingDetails?.render(value);
     const wholePercentage = Math.floor(value);
     if (wholePercentage === lastPercentage) return;
     lastPercentage = wholePercentage;
