@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  const entryQuery = new URL(location.href).searchParams;
+  const continuationEntry = entryQuery.get('version') === 'connected' && entryQuery.get('step') === 'chat' && entryQuery.get('chatVersion') === 'live';
   const apps = [
     {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png',connected:true},
     {id:'notion',name:'Notion',icon:'notion.svg',connected:true},
@@ -89,8 +91,15 @@
   }));
   window.addEventListener('prototype:nav', event => {
     const name = event.detail?.name;
-    if (name === 'Connections') { window.OwlFlow?.connections(); }
-    else if (name === 'Owls' || name === 'New Chat' || name === 'Chat') window.location.href = '../../reply-ux-pattern/';
+    if (name === 'Connections') {
+      if (continuationEntry) window.location.href = '../../new-onboarding/?version=connected';
+      else window.OwlFlow?.connections();
+    }
+    else if (name === 'Owls') {
+      if (continuationEntry) window.OwlFlow?.chat();
+      else window.OwlFlow?.home();
+    }
+    else if (name === 'New Chat' || name === 'Chat') window.OwlFlow?.chat();
     else notice(`${name} is available in the Owl workspace`);
   });
   function dismissConnectionDialogs() {

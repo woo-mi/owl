@@ -174,6 +174,13 @@
     homeView.hidden = step !== '00';
     chatView.hidden = step !== 'chat';
     document.body.dataset.flowStep = step;
+    const activeNavigation = step === 'connections' ? 'Connections' : step === 'chat' ? 'New Chat' : 'Owls';
+    document.querySelectorAll('#sidebar [data-nav]').forEach(item => {
+      const active = item.dataset.nav === activeNavigation;
+      item.classList.toggle('is-active', active);
+      if (active) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
     const titleId = {connections:'page-title',customize:'customize-title',appearance:'appearance-title',personality:'personality-title',ready:'ready-title','00':'home-title',chat:'chat-title'}[step];
     main.setAttribute('aria-labelledby',titleId);
     document.title = (isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || nameInput.value : 'Make your Owl') + ' · Owl';
@@ -248,7 +255,11 @@
     const chatEntry = window.OwlChatTransition?.capture(homeView);
     navigate('chat', {chatVersion:'live',chatEntry});
   });
-  window.OwlFlow = {connections:() => navigate('connections')};
+  window.OwlFlow = {
+    connections:() => navigate('connections'),
+    home:() => navigate('00'),
+    chat:() => navigate('chat', {chatVersion:'live'})
+  };
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, nameInput.value.length)); }
   nameInput.addEventListener('input', sizeName);
