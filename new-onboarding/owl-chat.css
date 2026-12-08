@@ -11,7 +11,7 @@ body[data-flow-step="chat"] #main.connections-main { margin-left:var(--sidebar-w
 #chat-profile-button svg { width:15px;height:15px;color:#b5b5b5; }
 .owl-chat-profile > p { color:#63666d;font-size:13px;line-height:18px; }
 .owl-chat-status { display:flex;align-items:center;justify-content:center;gap:6px; }
-.owl-chat-status::before { content:"";display:block;flex:none;width:8px;height:8px;border-radius:50%;background:#22a06b; }
+.owl-chat-status-dot { display:block;flex:none;width:8px;height:8px; }
 .owl-chat-conversation { position:relative;left:-2px;width:764px;max-width:100%; }
 .owl-chat-date { padding:10px 0 4px;margin:0 0 12px;color:#63666d;font-size:14px;line-height:20px;text-align:center; }
 .owl-chat-opening { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
