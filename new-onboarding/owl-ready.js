@@ -27,7 +27,7 @@
     preferences:{...state.preferences}, identity:{...state.identity}, selection:[...selected]
   });
   const icon = kind => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kind === 'routine' ? '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 11h16"/>' : '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'}</svg>`;
-  const leadingIcon = kind => kind === 'routine' ? icon(kind) : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.75a9.25 9.25 0 1 0 9.25 9.25M12 6.75a5.25 5.25 0 1 0 5.25 5.25M12 12l7.5-7.5M14.25 5.25V2.75l4.5 2.5 2.5 4.5h-2.5"/></svg>';
+  const leadingIcon = kind => kind === 'routine' ? icon(kind) : '<span class="ready-goal-icon" aria-hidden="true"></span><svg class="ready-goal-icon-legacy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.75a9.25 9.25 0 1 0 9.25 9.25M12 6.75a5.25 5.25 0 1 0 5.25 5.25M12 12l7.5-7.5M14.25 5.25V2.75l4.5 2.5 2.5 4.5h-2.5"/></svg>';
 
   function renderIdentity() {
     host.querySelector('#ready-role').textContent = state.identity.role;

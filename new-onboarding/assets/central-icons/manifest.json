@@ -56,6 +56,27 @@
       "sourceSha256": "8dea83f74f9a101e5668084d0e750b35a72230a3eba189ab8b19158cfc2b9400",
       "rendered": "pencil-1.5.svg",
       "adaptation": "Original exported paths and 1.5 stroke preserved; non-scaling-stroke keeps the stroke 1.5 CSS px at the existing 16 px display size."
+    },
+    "target-2.svg": {
+      "component": "target-2, zoom, crosshair",
+      "nodeId": "5537:1175",
+      "source": "target-2.svg",
+      "sha256": "1f593901894d8421ae228a970e20761a34d420336ff625fd5603251a172ebeb7",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedDimensions": {
+        "width": 20,
+        "height": 20
+      },
+      "adaptation": "Unmodified SVG export from Figma. CSS mask applies the card icon color and requested 20px display size."
     }
   }
 }
