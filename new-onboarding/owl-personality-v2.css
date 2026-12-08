@@ -77,15 +77,15 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-delivery-copy p { overflow-wrap:anywhere; }
 .personality-delivery-heading { display:flex;align-items:center;gap:10px;height:20px; }
 .personality-delivery-heading .personality-field-label { flex:none; }
-.personality-destination-trigger { display:block;flex:0 1 24ch;min-width:0;width:24ch;margin:0;padding:0;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text; }
+.personality-destination-trigger { display:block;min-width:0;width:24ch;max-width:100%;margin:4px 0 0;padding:0;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text; }
 .personality-destination-trigger:focus-visible { outline:none;text-decoration:underline;text-underline-offset:3px; }
 .personality-destination {
   display:block;
-  flex:0 1 24ch;
   width:24ch;
+  max-width:100%;
   min-width:0;
   height:19px;
-  margin:0;
+  margin:4px 0 0;
   padding:0;
   border:0;
   border-radius:0;
@@ -132,8 +132,6 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
 .personality-choice-group + .personality-choice-group { margin-top:0;padding-top:4px;padding-bottom:0; }
 .personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px; }
-.personality-inline-group { display:flex;align-items:center;flex-wrap:wrap;gap:4px 32px; }
-.personality-inline-group .personality-radio-options { margin-top:0; }
 /* Plain Wisdom radio choices; keep native inputs for keyboard and form behavior. */
 .personality-radio { display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--wisdom-fg-primary);font-size:15px;font-weight:400;line-height:21px;cursor:pointer; }
 .personality-radio input {

@@ -28,10 +28,10 @@
       <div class="personality-delivery-copy" data-personality-edit="${key}">
         <div class="personality-delivery-heading">
           <p class="personality-field-label" id="personality-${key}-label">${label}</p>
-          <button type="button" class="personality-secondary personality-destination-trigger" id="personality-${key}-hint" aria-label="Add ${destination.label.toLowerCase()}" aria-controls="personality-${key}-destination">${destination.placeholder}</button>
-          <input class="personality-destination" id="personality-${key}-destination" type="${destination.type}" aria-label="${destination.label}" placeholder="${destination.placeholder}" autocomplete="${destination.autocomplete}" autocapitalize="none" spellcheck="false" data-personality-destination="${key}" hidden disabled>
           <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" aria-controls="personality-${key}-destination" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
         </div>
+        <button type="button" class="personality-secondary personality-destination-trigger" id="personality-${key}-hint" aria-label="Add ${destination.label.toLowerCase()}" aria-controls="personality-${key}-destination">${destination.placeholder}</button>
+        <input class="personality-destination" id="personality-${key}-destination" type="${destination.type}" aria-label="${destination.label}" placeholder="${destination.placeholder}" autocomplete="${destination.autocomplete}" autocapitalize="none" spellcheck="false" data-personality-destination="${key}" hidden disabled>
       </div>
     </div>`;
   };
@@ -56,11 +56,11 @@
       </section>
       <section class="personality-replies" aria-labelledby="personality-replies-title">
         <h2 id="personality-replies-title" class="personality-section-title">Reply style</h2>
-        <fieldset class="personality-choice-group personality-inline-group"><legend class="sr-only">Length</legend>
+        <fieldset class="personality-choice-group"><legend class="sr-only">Length</legend>
           <p class="personality-field-label" aria-hidden="true">Length</p>
           <div class="personality-radio-options">${choices('length',[['short','Short'],['standard','Standard'],['detailed','Detailed']])}</div>
         </fieldset>
-        <fieldset class="personality-choice-group personality-inline-group"><legend class="sr-only">Personality</legend>
+        <fieldset class="personality-choice-group"><legend class="sr-only">Personality</legend>
           <p class="personality-field-label" aria-hidden="true">Personality</p>
           <div class="personality-radio-options">${choices('personality',[['direct','Direct'],['friendly','Friendly']])}</div>
         </fieldset>
