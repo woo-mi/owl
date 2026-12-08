@@ -13,7 +13,7 @@
 #ready-role { color:#191919;font-size:14px;line-height:20px; }
 .ready-secondary { margin-top:4px;color:#777;font-size:13px;line-height:19px; }
 /* V1 identity follows the preferences field typography. */
-body[data-ready-version="v1"] #ready-view { --wisdom-fg-secondary:oklch(.558969 0 0); }
+body[data-ready-version="v1"] #ready-view { --wisdom-fg-primary:oklch(.200193 0 0);--wisdom-fg-secondary:oklch(.558969 0 0); }
 body[data-ready-version="v1"] .owl-ready-identity { margin-top:41.5px; }
 body[data-ready-version="v1"] .ready-section-label { color:var(--wisdom-fg-secondary);font-size:13.2px;font-weight:400;line-height:20px;letter-spacing:normal; }
 body[data-ready-version="v1"] #ready-role { grid-column:1 / -1;font-size:15px;font-weight:600;line-height:20px; }
@@ -58,6 +58,8 @@ body[data-ready-version="v1"] .ready-suggestions-subtitle { margin-top:12px;colo
 .ready-card-metadata { display:flex;align-items:flex-start;gap:6px;margin-top:10px;color:#616061;font-size:13px;line-height:1.25; }
 .ready-card-metadata svg { width:16px;height:16px;flex:none; }
 .ready-card-metadata span { min-width:0;overflow-wrap:anywhere; }
+body[data-ready-version="v1"] #ready-view :is(.ready-card-description,.ready-card-metadata) { color:var(--wisdom-fg-secondary); }
+body[data-ready-version="v1"] #ready-view :is(.ready-card-leading-icon,.ready-card h3) { color:var(--wisdom-fg-primary); }
 .owl-ready-onboarding .ready-footer { min-height:62px;margin:13px 0 0;padding:11px 20px;box-shadow:none; }
 .owl-ready-dialog { width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto; }
 .ready-edit-field { display:flex;flex-direction:column;gap:6px;margin-top:20px;color:#262626;font-size:14px;line-height:20px; }
