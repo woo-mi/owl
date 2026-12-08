@@ -55,7 +55,7 @@ body[data-flow-step="personality"] #main.connections-main {
   padding:12px 0;
 }
 .personality-delivery-row + .personality-delivery-row { margin-top:1px; }
-.personality-delivery-row:not(:last-child) { box-shadow:inset 0 -1px 0 #c4c4c4; }
+.personality-delivery-row { box-shadow:inset 0 -1px 0 #c4c4c4; }
 .personality-delivery-copy { flex:1;min-width:0;cursor:text; }
 .personality-delivery-copy p { overflow-wrap:anywhere; }
 .personality-destination-trigger { display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:text; }
