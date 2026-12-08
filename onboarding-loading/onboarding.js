@@ -46,6 +46,7 @@
   }
   applyCustomizedOwl();
 
+  const chatUrl = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=live', document.currentScript.src);
   const durationMs = 30000;
   let elapsedMs = 0;
   let lastFrameTime = null;
@@ -68,7 +69,12 @@
     lastFrameTime = now;
     const value = Math.min(elapsedMs / durationMs, 1) * 100;
     renderProgress(value);
-    if (value < 100) animationFrame = requestAnimationFrame(animateProgress);
+    if (value < 100) {
+      animationFrame = requestAnimationFrame(animateProgress);
+    } else {
+      document.removeEventListener('visibilitychange', updateAnimationVisibility);
+      window.location.replace(chatUrl.href);
+    }
   }
 
   function updateAnimationVisibility() {
