@@ -131,7 +131,7 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
 .personality-choice-group + .personality-choice-group { margin-top:0;padding-top:4px;padding-bottom:0; }
 .personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px; }
-.personality-inline-group { display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px; }
+.personality-inline-group { display:flex;align-items:center;flex-wrap:wrap;gap:4px 32px; }
 .personality-inline-group .personality-radio-options { margin-top:0; }
 /* Plain Wisdom radio choices; keep native inputs for keyboard and form behavior. */
 .personality-radio { display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--wisdom-fg-primary);font-size:15px;font-weight:400;line-height:21px;cursor:pointer; }
