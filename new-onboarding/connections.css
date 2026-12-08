@@ -20,12 +20,18 @@ body[data-flow-step="connections"] #main.connections-main {
 #connections-view > .heading { text-align: center; }
 
 #connections-view .account {
-  min-height: 56px;
+  display: block;
+  min-height: 0;
   margin-top: 40px;
-  padding: 8px 10.83333px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#connections-view .account-row {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
   gap: 9.16667px;
-  border: 1px solid #ecece9;
-  border-radius: 14.16667px;
 }
 #connections-view .account-logo { width: 33.33333px; height: 33.33333px; }
 #connections-view .account-copy,
@@ -188,7 +194,8 @@ body[data-connections-version="no"] #connections-view .integration-section.sugge
 
 @media (max-width: 700px) {
   #connections-view { padding: 80px 16px 24px; }
-  #connections-view .account { margin-top: 40px; padding: 12px; gap: 12px; }
+  #connections-view .account { margin-top: 40px; padding: 0; }
+  #connections-view .account-row { flex-wrap: wrap; gap: 12px; }
   #connections-view .google-apps { margin-left: 45.33333px; }
   #connections-view .integration-grid { grid-template-columns: minmax(0, 1fr); }
   #connections-view .integration-section,
