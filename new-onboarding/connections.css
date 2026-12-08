@@ -33,7 +33,15 @@ body[data-flow-step="connections"] #main.connections-main {
 #connections-view .google-apps { width: 105px; height: 21.66667px; }
 
 #connections-view .integration-section { margin-top: 40px; }
-#connections-view .integration-section h2 { margin-bottom: 4px; line-height: 20px; }
+#connections-view .integration-section h2 {
+  /* Match the Delivery section's text-label-s typography and content spacing. */
+  margin-bottom: 12px;
+  color: oklch(.558969 0 0);
+  font-size: 13.2px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+}
 #connections-view .integration-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -53,6 +61,18 @@ body[data-flow-step="connections"] #main.connections-main {
 
 /* Current integrations keep both permission controls on one full-width row. */
 #connections-view #current-apps { grid-template-columns: minmax(0, 1fr); }
+#connections-view #current-apps > .integration-card {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+/* The first app name sits 12px below its label, like Delivery's Slack row.
+   Its 20px text is centered inside the 32px connected-status control. */
+#connections-view #current-heading { margin-bottom: 0; }
+#connections-view #current-apps > .integration-card:first-child {
+  min-height: 0;
+  padding-top: 6px;
+}
 #connections-view #current-apps .app-icon {
   width: 18px;
   height: 18px;
