@@ -7,6 +7,8 @@
   const studio = window.OwlStudioArtwork;
   const defaultColor = '#1E86FC';
   const SOURCE = 'assets/owl-soft-blue.png';
+  const SANTA_HAT = 'assets/santa-hat-plush.png';
+  const COWBOY_HAT = 'assets/cowboy-hat-beige.png';
   const HEADS = {
     round:{none:SOURCE,feathered:'assets/owl-soft-round-feathered-blue.png'},
     rounded:{none:'assets/owl-soft-rounded-blue.png',feathered:'assets/owl-soft-rounded-feathered-blue.png'},
@@ -27,17 +29,26 @@
   let sequence = 0;
   const image = (src,extra = '') => `<image href="${src}" width="68" height="68" ${extra}/>`;
 
-  function render(config, color = defaultColor) {
+  function render(config, color = defaultColor, {preserveBodySize = false} = {}) {
     const state = studio.normalize(config);
     const primary = typeof color === 'string' && Object.hasOwn(COLORS,color.toUpperCase()) ? color.toUpperCase() : defaultColor;
     const id = 'owl-plush-' + (++sequence);
     const ref = name => `url(#${id}-${name})`;
     const attributes = `data-owl-renderer="3d" data-owl-material="plush" data-owl-head="${state.head}" data-owl-eyes="${state.eyes}" data-owl-goggles="${state.goggles}" data-owl-horns="${state.horns}" data-owl-color="${primary}"`;
-    const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g style="filter:${COLORS[primary]}">${body}</g></svg>`;
+    const hasSantaHat = state.horns === 'santa';
+    const hasCowboyHat = state.horns === 'cowboy';
+    const hasHat = hasSantaHat || hasCowboyHat;
+    // Compact avatars fit the whole accessory; the appearance canvas reserves
+    // headroom separately so selecting a hat does not shrink the Owl's body.
+    // Keep accessories outside the Owl's color filter to retain their colors.
+    const viewBox = !preserveBodySize && hasHat ? (hasCowboyHat ? '-16 -29 96 97' : '-3 -17 78 85') : '0 0 68 68';
+    const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>`
+      : hasCowboyHat ? `<image data-owl-part="cowboy-hat" href="${COWBOY_HAT}" x="-16" y="-30" width="100" height="61.196" preserveAspectRatio="none" style="filter:drop-shadow(0 .65px .6px #24170e30)"/>` : '';
+    const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g data-owl-body style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
 
     // Keep the approved artwork pixel-for-pixel for its original features.
     if (state.eyes === 'solid' && state.goggles === 'classic') {
-      return wrap(image(HEADS[state.head][state.horns],'data-owl-part="complete"'));
+      return wrap(image(HEADS[state.head][hasHat ? 'none' : state.horns],'data-owl-part="complete"'));
     }
 
     const blank = `assets/owl-soft-${state.head}-blank-blue.png`;
@@ -51,7 +62,7 @@
     const eyes = {solid:solidEyes,ring:ringEyes,squared:squaredEyes}[state.eyes];
     const face = state.goggles === 'none' ? '' : `<g clip-path="${ref('face-clip')}" data-owl-part="goggles">${image(blank,`filter="${ref('face-fur')}"`)}</g>`;
     const beak = `<svg x="30.4" y="40.2" width="6.6" height="10.7" viewBox="560 742 122 197" overflow="hidden"><image href="${SOURCE}" width="1254" height="1254" filter="${ref('dark-parts')}"/></svg>`;
-    const horns = state.horns === 'none' ? '' : `<g clip-path="${ref('horn-clip')}">${image(HEADS[state.head].feathered,`filter="${ref('dark-parts')}"`)}</g>`;
+    const horns = state.horns === 'feathered' ? `<g clip-path="${ref('horn-clip')}">${image(HEADS[state.head].feathered,`filter="${ref('dark-parts')}"`)}</g>` : '';
     return wrap(`<defs>
       <filter id="${id}-dark-parts" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -5 0 2" result="dark"/>

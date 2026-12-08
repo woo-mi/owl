@@ -131,9 +131,13 @@
     const target = document.querySelector('#personality-owl-preview');
     if (!target) return;
     const bounds = target.getBoundingClientRect();
+    const bodyBounds = (target.querySelector('[data-owl-body]') || target).getBoundingClientRect();
+    const scale = sourceBounds.width / bodyBounds.width;
+    const translateX = sourceBounds.left - bounds.left - (bodyBounds.left - bounds.left) * scale;
+    const translateY = sourceBounds.top - bounds.top - (bodyBounds.top - bounds.top) * scale;
     main.dataset.transitionStage = '1';
     const animation = target.animate([
-      {transformOrigin:'top left',transform:`translate(${sourceBounds.left-bounds.left}px,${sourceBounds.top-bounds.top}px) scale(${sourceBounds.width/bounds.width})`},
+      {transformOrigin:'top left',transform:`translate(${translateX}px,${translateY}px) scale(${scale})`},
       {transformOrigin:'top left',transform:'translate(0,0) scale(1)'}
     ],{duration:TRANSITION.shrink,easing:TRANSITION.easing});
     routeAnimations.add(animation);
@@ -209,7 +213,7 @@
   }
 
   function navigate(step, {shrinkOwl = false, hatchBounds = null, chatVersion = null, chatEntry = null} = {}) {
-    const sourceBounds = shrinkOwl ? appearanceView.querySelector('.owl-appearance-preview').getBoundingClientRect() : null;
+    const sourceBounds = shrinkOwl ? (appearanceView.querySelector('[data-owl-body]') || appearanceView.querySelector('.owl-appearance-preview')).getBoundingClientRect() : null;
     const url = new URL(location.href);
     if (step !== 'connections') url.searchParams.set('step', step);
     else url.searchParams.delete('step');

@@ -7,3 +7,5 @@ The connection screen is copied from [Onbarding connection v2](https://woo-mi.gi
 Continue and Skip for now stay in New Onboarding and advance to the existing Owl customization flow. The existing sidebar, appearance, personality, ready, home, and chat screens remain available. Navigation away from the connection screen closes its dialogs and permission popovers.
 
 Connections and permissions are a local interaction simulation. The copied Manage links retain the source prototype's settings destination. No live service authorization or data access is performed by these controls.
+
+The appearance screen is copied from [Being delightful](https://woo-mi.github.io/owl/being-delightful/?version=connected&step=appearance), including its preview spacing, hidden name row, feature/color choices, and Santa/cowboy hats. The selected appearance continues into the existing personality, ready, home, and chat flow. Its artwork renderer keeps the Owl body steady when trying hats and fits accessories into compact previews.
