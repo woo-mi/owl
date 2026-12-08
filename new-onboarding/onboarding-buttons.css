@@ -1,4 +1,17 @@
 /* Wisdom Design XL (40px): Primary, onboarding Secondary, and Start chatting Ghost. */
+/* Keep the action edges flush with each stage's content, at either sidebar width. */
+#main :is(#connections-view, #appearance-view, #personality-view, #ready-view) > .flow-footer {
+  padding-inline: 0;
+  --wisdom-bg-action-primary-pressed: oklch(.40912 0 0);
+  --wisdom-fg-on-action-primary: oklch(.979129 0 0);
+}
+#main .flow-footer .progress li {
+  background: var(--wisdom-fg-on-action-primary);
+}
+#main .flow-footer .progress li:is(.is-current, [aria-current="step"]) {
+  background: var(--wisdom-bg-action-primary-pressed);
+}
+
 #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting) {
   display: inline-flex;
   align-items: center;
