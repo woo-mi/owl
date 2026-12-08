@@ -1,6 +1,10 @@
 (() => {
   'use strict';
-  const settings = {slack:false, email:false, length:'short', personality:'direct'};
+  const settings = {slack:false, email:false, slackRecipient:'', emailAddress:'', length:'short', personality:'direct'};
+  const destinations = {
+    slack:{setting:'slackRecipient', label:'Slack recipient', placeholder:'e.g. DM to @ayush', type:'text', autocomplete:'off'},
+    email:{setting:'emailAddress', label:'Email address', placeholder:'e.g. you@company.com', type:'email', autocomplete:'email'}
+  };
   const identity = {name:"Ayush's Owl", studio:null, color:window.OwlStudioArtwork.defaultColor};
   const examples = {
     direct: {
@@ -17,10 +21,17 @@
   let host;
   const snapshot = () => ({...settings});
   const choices = (key, items) => items.map(([value,label]) => `<label class="personality-radio"><input type="radio" name="owl-personality-${key}" value="${value}" data-personality-setting="${key}"><span>${label}</span></label>`).join('');
-  const deliveryRow = (key, label) => `<div class="personality-delivery-row">
-    <div class="personality-delivery-copy"><p class="personality-field-label" id="personality-${key}-label">${label}</p><p class="personality-secondary">e.g. DM to @ayush</p></div>
-    <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
-  </div>`;
+  const deliveryRow = (key, label) => {
+    const destination = destinations[key];
+    return `<div class="personality-delivery-row">
+      <div class="personality-delivery-copy">
+        <p class="personality-field-label" id="personality-${key}-label">${label}</p>
+        <p class="personality-secondary" id="personality-${key}-hint">${destination.placeholder}</p>
+        <input class="personality-destination" id="personality-${key}-destination" type="${destination.type}" aria-label="${destination.label}" placeholder="${destination.placeholder}" autocomplete="${destination.autocomplete}" autocapitalize="none" spellcheck="false" data-personality-destination="${key}" hidden disabled>
+      </div>
+      <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" aria-controls="personality-${key}-destination" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
+    </div>`;
+  };
 
   function build() {
     host = document.getElementById('personality-view');
@@ -63,10 +74,15 @@
       if (toggle) {
         const key = toggle.dataset.personalityDelivery;
         settings[key] = !settings[key];
-        toggle.setAttribute('aria-checked', String(settings[key]));
+        renderDelivery(key);
+        if (settings[key]) host.querySelector(`#personality-${key}-destination`).focus();
       }
       const action = event.target.closest('#personality-continue, #personality-skip');
       if (action) window.dispatchEvent(new CustomEvent(action.id === 'personality-continue' ? 'owl-personality:save' : 'owl-personality:skip', {detail:snapshot()}));
+    });
+    host.addEventListener('input', event => {
+      const input = event.target.closest('[data-personality-destination]');
+      if (input) settings[destinations[input.dataset.personalityDestination].setting] = input.value;
     });
     host.addEventListener('change', event => {
       const input = event.target.closest('[data-personality-setting]');
@@ -75,6 +91,15 @@
       renderExample();
     });
     return true;
+  }
+  function renderDelivery(key) {
+    const enabled = settings[key];
+    const input = host.querySelector(`#personality-${key}-destination`);
+    host.querySelector(`[data-personality-delivery="${key}"]`).setAttribute('aria-checked', String(enabled));
+    host.querySelector(`#personality-${key}-hint`).hidden = enabled;
+    input.hidden = !enabled;
+    input.disabled = !enabled;
+    input.value = settings[destinations[key].setting];
   }
   function renderExample() {
     host.querySelector('#personality-example-copy').textContent = examples[settings.personality][settings.length];
@@ -88,7 +113,7 @@
     const preview = host.querySelector('#personality-owl-preview');
     preview.innerHTML = window.Owl3DArtwork.render(identity.studio || window.OwlStudioArtwork.defaults, identity.color);
     preview.setAttribute('aria-label', `${identity.name} preview`);
-    host.querySelectorAll('[data-personality-delivery]').forEach(button => button.setAttribute('aria-checked', String(settings[button.dataset.personalityDelivery])));
+    Object.keys(destinations).forEach(renderDelivery);
     host.querySelectorAll('[data-personality-setting]').forEach(input => { input.checked = settings[input.dataset.personalitySetting] === input.value; });
     renderExample();
   }
