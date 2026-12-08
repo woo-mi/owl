@@ -28,8 +28,8 @@
   <link rel="stylesheet" href="connections.css?v=restored-heading-xs-connect-6">
   <link rel="stylesheet" href="permissions.css?v=connection-screen-v2-1">
   <link rel="stylesheet" href="owl-intro.css?v=central-icons-28">
-  <link rel="stylesheet" href="onboarding-buttons.css?v=aligned-footer-stage-colors-11">
-  <link rel="stylesheet" href="onboarding-footer.css?v=customize-bottom-actions-2">
+  <link rel="stylesheet" href="onboarding-buttons.css?v=customize-matching-footer-13">
+  <link rel="stylesheet" href="onboarding-footer.css?v=customize-horizontal-actions-3">
   <script src="sidebar.js?v=reference-sidebar-1" defer></script>
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=intact-egg-name-gap-3" defer></script>
@@ -45,7 +45,7 @@
   <script src="owl-home.js?v=loading-v2-default-1" defer></script>
   <script src="owl-chat.js?v=v3-composer-2" defer></script>
   <script src="owl-chat-transition.js?v=full-plush-appearance-2" defer></script>
-  <script src="customize-owl.js?v=owl-selected-navigation-2" defer></script>
+  <script src="customize-owl.js?v=text-only-hatch-action-3" defer></script>
   <script src="version-picker.js?v=meet-owl-intro-1" defer></script>
   <script src="chat-version-picker.js?v=chat-1" defer></script>
   <script src="personality-version-picker.js?v=personality-versions-1" defer></script>
@@ -303,11 +303,16 @@
           <input id="owl-name" class="owl-name" type="text" placeholder="Name your owl" maxlength="32" size="13" autocomplete="off" spellcheck="false">
           <button id="edit-owl-name" class="edit-owl-name" type="button" aria-label="Edit Owl name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 5 5M3 21l5-1 13-13a2.1 2.1 0 0 0-5-5L3 15v6Z"/></svg></button>
         </div>
-        <div class="owl-personalization-actions">
-          <button id="hatch-owl" class="hatch-owl" type="button">Hatch your Owl<svg class="onboarding-button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 5.75L20.25 12L14 18.25M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <a class="start-chatting" href="?version=connected&amp;step=chat">Start chatting</a>
-        </div>
       </div>
+      <footer class="flow-footer owl-personalization-actions">
+        <a class="footer-action secondary start-chatting" href="?version=connected&amp;step=chat">Start chatting</a>
+        <ol class="progress" aria-label="Setup progress: step 1 of 3">
+          <li class="is-current" aria-current="step" aria-label="Step 1: Name your Owl"></li>
+          <li aria-label="Step 2"></li>
+          <li aria-label="Step 3"></li>
+        </ol>
+        <button id="hatch-owl" class="footer-action primary hatch-owl" type="button">Hatch your Owl</button>
+      </footer>
     </section>
     <section id="appearance-view" class="onboarding owl-appearance-onboarding" aria-labelledby="appearance-title" hidden>
       <header class="heading">

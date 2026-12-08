@@ -13,7 +13,7 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
   /* At maximum scroll, leave 40px between the content and fixed buttons. */
   padding-bottom:calc(var(--onboarding-footer-bottom) + 80px);
 }
-#main :is(#connections-view,#appearance-view,#personality-view,#ready-view) > .flow-footer {
+#main :is(#connections-view,#customize-view,#appearance-view,#personality-view,#ready-view) > .flow-footer {
   position:fixed;
   z-index:20;
   isolation:isolate;
@@ -42,35 +42,9 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
 }
 /* Keep the naming actions in the same bottom area as the setup footers. */
 #main > #customize-view {
-  /* Two 40px buttons, their 12px gap, then 40px of content clearance. */
-  padding-bottom:calc(var(--onboarding-footer-bottom) + 132px);
+  padding-bottom:calc(var(--onboarding-footer-bottom) + 80px);
 }
-#main #customize-view .owl-personalization-actions {
-  position:fixed;
-  z-index:20;
-  isolation:isolate;
-  left:var(--sidebar-width,48px);
-  right:0;
-  bottom:var(--onboarding-footer-bottom);
-  width:max-content;
-  max-width:calc(100% - var(--sidebar-width,48px) - var(--onboarding-stage-inset) - var(--onboarding-stage-inset));
-  margin:0 auto;
-  gap:12px;
-}
-#main #customize-view .owl-personalization-actions::before {
-  content:"";
-  position:absolute;
-  z-index:-1;
-  left:50%;
-  top:-16px;
-  bottom:calc(0px - var(--onboarding-footer-bottom));
-  width:min(var(--onboarding-stage-width),calc(100vw - var(--sidebar-width,48px)));
-  transform:translateX(-50%);
-  background:#fff;
-  pointer-events:none;
-}
-/* Hatch transforms the parent name group; remove its fixed controls before
-   that transition creates a new containing block. */
+/* Keep the controls hidden while the egg hands off to the next stage. */
 #main #customize-view[aria-busy="true"] .owl-personalization-actions {
   visibility:hidden;
 }
