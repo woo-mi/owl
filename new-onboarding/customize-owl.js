@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const main = document.querySelector('#main');
+  const introView = document.querySelector('#intro-onboarding');
   const connectionsView = document.querySelector('#connections-view');
   const customizeView = document.querySelector('#customize-view');
   const appearanceView = document.querySelector('#appearance-view');
@@ -8,6 +9,7 @@
   const readyView = document.querySelector('#ready-view');
   const homeView = document.querySelector('#home-view');
   const chatView = document.querySelector('#chat-view');
+  const introContinue = [...document.querySelectorAll('[data-intro-continue]')];
   const advanceLinks = [...document.querySelectorAll('[data-customize-link]')];
   const nameInput = document.querySelector('#owl-name');
   const status = document.querySelector('#hatch-status');
@@ -163,15 +165,12 @@
   function renderRoute(focusHeading = false) {
     const url = new URL(location.href);
     const requestedStep = url.searchParams.get('step');
-    const step = ['connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'connections';
-    if (requestedStep === 'intro') {
-      url.searchParams.delete('step');
-      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
-    }
+    const step = ['intro','connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'intro';
     const isCustomize = step === 'customize';
     const changed = currentStep !== step;
     if (changed) { clearTransition();window.OwlReady.close();window.OwlChat.close();window.OwlHome.close(); }
     if (changed && step !== 'connections') window.dispatchEvent(new CustomEvent('connections:leave'));
+    introView.hidden = step !== 'intro';
     connectionsView.hidden = step !== 'connections';
     customizeView.hidden = !isCustomize;
     appearanceView.hidden = step !== 'appearance';
@@ -180,9 +179,9 @@
     homeView.hidden = step !== '00';
     chatView.hidden = step !== 'chat';
     document.body.dataset.flowStep = step;
-    const titleId = {connections:'page-title',customize:'customize-title',appearance:'appearance-title',personality:'personality-title',ready:'ready-title','00':'home-title',chat:'chat-title'}[step];
+    const titleId = {intro:'intro-title',connections:'page-title',customize:'customize-title',appearance:'appearance-title',personality:'personality-title',ready:'ready-title','00':'home-title',chat:'chat-title'}[step];
     main.setAttribute('aria-labelledby',titleId);
-    document.title = (isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || currentName() : 'Make your Owl') + ' · New Onboarding';
+    document.title = (step === 'intro' ? 'Get started with Owl' : isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || currentName() : 'Make your Owl') + ' · New Onboarding';
     const activeNav = step === 'connections' ? 'Connections' : step === 'chat' ? 'New Chat' : 'Owls';
     document.querySelectorAll('#sidebar nav [data-nav]').forEach(item => {
       const active = item.dataset.nav === activeNav;
@@ -191,8 +190,11 @@
       else item.removeAttribute('aria-current');
     });
     const owlNavUrl = new URL(location.href);
-    owlNavUrl.searchParams.set('step','00');
+    if (step === 'intro') owlNavUrl.searchParams.delete('step');
+    else owlNavUrl.searchParams.set('step','00');
     sidebarOwl.href = owlNavUrl.pathname + owlNavUrl.search;
+    url.searchParams.set('step', 'connections');
+    introContinue.forEach(control => { if (control.matches('a')) control.href = url.pathname + url.search; });
     url.searchParams.set('step', 'customize');
     advanceLinks.forEach(link => { link.href = url.pathname + url.search; });
     if (changed) {
@@ -219,7 +221,10 @@
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value.trim() || savedOwl?.name || defaultName,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value.trim() || savedOwl?.name || defaultName,preferences:savedPreferences});
       const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
-      if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
+      if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : step === 'intro' ? {
+        name:'Owls', color:window.Owl3DArtwork.defaultColor,
+        studio:{...window.Owl3DArtwork.defaults,horns:'none'}
+      } : undefined);
     }
     if (step === 'chat') window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
     eggStage.hidden = hasCustomizedThisVisit;
@@ -237,7 +242,7 @@
   function navigate(step, {shrinkOwl = false, hatchBounds = null, chatVersion = null, chatEntry = null} = {}) {
     const sourceBounds = shrinkOwl ? (appearanceView.querySelector('[data-owl-body]') || appearanceView.querySelector('.owl-appearance-preview')).getBoundingClientRect() : null;
     const url = new URL(location.href);
-    if (step !== 'connections') url.searchParams.set('step', step);
+    if (step !== 'intro') url.searchParams.set('step', step);
     else url.searchParams.delete('step');
     if (chatVersion) url.searchParams.set('chatVersion', chatVersion);
     if (url.href !== location.href) history.pushState(history.state, '', url.pathname + url.search + url.hash);
@@ -247,6 +252,11 @@
     if (chatEntry) window.OwlChatTransition?.start(chatEntry, chatView);
   }
 
+  introContinue.forEach(control => control.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate('connections');
+  }));
   advanceLinks.forEach(link => link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -263,7 +273,7 @@
     const chatEntry = window.OwlChatTransition?.capture(homeView);
     navigate('chat', {chatVersion:'live',chatEntry});
   });
-  window.OwlFlow = {connections:() => navigate('connections'), home:() => navigate('00'), chat:() => navigate('chat')};
+  window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate(currentStep === 'intro' ? 'intro' : '00'), chat:() => navigate('chat')};
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, (nameInput.value || nameInput.placeholder).length)); }
   nameInput.addEventListener('input', sizeName);
