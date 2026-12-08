@@ -230,7 +230,7 @@
     eggStage.hidden = hasCustomizedThisVisit;
     hatchedStage.hidden = !hasCustomizedThisVisit;
     if (hasCustomizedThisVisit && savedOwl) hatchedStage.innerHTML = window.OwlStudioArtwork.render(savedOwl.studio,savedOwl.color);
-    hatchButton.innerHTML = `${hasCustomizedThisVisit ? 'Customize your Owl' : 'Hatch your Owl'}<span aria-hidden="true">→</span>`;
+    hatchButton.innerHTML = `${hasCustomizedThisVisit ? 'Customize your Owl' : 'Hatch your Owl'}<svg class="onboarding-button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 5.75L20.25 12L14 18.25M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     currentStep = step;
     window.dispatchEvent(new CustomEvent('owl-flow:change', {detail:{step}}));
     if (focusHeading) {
