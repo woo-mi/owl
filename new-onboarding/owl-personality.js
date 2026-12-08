@@ -31,8 +31,8 @@
       <p>Choose how I reply and where I send important updates.</p>
     </header>
     <div class="owl-personality-identity">
-      <span id="personality-name-pill" class="owl-personality-name-pill"></span>
       <div id="personality-owl-preview" class="owl-personality-preview" role="img" aria-label="Your Owl preview"></div>
+      <span id="personality-name-pill" class="owl-personality-name-pill"></span>
     </div>
     <div class="owl-personality-settings">
       <section class="personality-notify" aria-labelledby="personality-notify-title">
