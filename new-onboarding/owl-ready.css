@@ -59,7 +59,7 @@ body[data-ready-version="v1"] .ready-suggestions-subtitle { margin-top:12px;colo
 .ready-card-metadata svg { width:16px;height:16px;flex:none; }
 .ready-card-metadata span { min-width:0;overflow-wrap:anywhere; }
 body[data-ready-version="v1"] #ready-view :is(.ready-card-description,.ready-card-metadata) { color:var(--wisdom-fg-secondary); }
-body[data-ready-version="v1"] #ready-view .ready-card { min-height:0;padding-bottom:12px; }
+body[data-ready-version="v1"] #ready-view .ready-card { min-height:0;padding-bottom:8px; }
 body[data-ready-version="v1"] #ready-view .ready-card-summary { gap:4px; }
 body[data-ready-version="v1"] #ready-view .ready-card-metadata { margin-top:12px;font-size:12px; }
 .ready-card-description-short { display:none; }
