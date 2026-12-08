@@ -24,9 +24,9 @@
   const deliveryRow = (key, label) => {
     const destination = destinations[key];
     return `<div class="personality-delivery-row">
-      <div class="personality-delivery-copy">
+      <div class="personality-delivery-copy" data-personality-edit="${key}">
         <p class="personality-field-label" id="personality-${key}-label">${label}</p>
-        <p class="personality-secondary" id="personality-${key}-hint">${destination.placeholder}</p>
+        <button type="button" class="personality-secondary personality-destination-trigger" id="personality-${key}-hint" aria-label="Add ${destination.label.toLowerCase()}" aria-controls="personality-${key}-destination">${destination.placeholder}</button>
         <input class="personality-destination" id="personality-${key}-destination" type="${destination.type}" aria-label="${destination.label}" placeholder="${destination.placeholder}" autocomplete="${destination.autocomplete}" autocapitalize="none" spellcheck="false" data-personality-destination="${key}" hidden disabled>
       </div>
       <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" aria-controls="personality-${key}-destination" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
@@ -70,12 +70,21 @@
       <button id="personality-continue" class="footer-action primary" type="button">Continue</button>
     </footer>`;
     host.addEventListener('click', event => {
+      const edit = event.target.closest('[data-personality-edit]');
+      if (edit && !event.target.closest('[data-personality-destination]')) {
+        const key = edit.dataset.personalityEdit;
+        if (!settings[key]) {
+          settings[key] = true;
+          renderDelivery(key);
+        }
+        host.querySelector(`#personality-${key}-destination`).focus({preventScroll:true});
+      }
       const toggle = event.target.closest('[data-personality-delivery]');
       if (toggle) {
         const key = toggle.dataset.personalityDelivery;
         settings[key] = !settings[key];
         renderDelivery(key);
-        if (settings[key]) host.querySelector(`#personality-${key}-destination`).focus();
+        if (settings[key]) host.querySelector(`#personality-${key}-destination`).focus({preventScroll:true});
       }
       const action = event.target.closest('#personality-continue, #personality-skip');
       if (action) window.dispatchEvent(new CustomEvent(action.id === 'personality-continue' ? 'owl-personality:save' : 'owl-personality:skip', {detail:snapshot()}));
