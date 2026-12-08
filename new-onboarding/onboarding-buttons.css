@@ -48,6 +48,12 @@
   cursor: not-allowed;
 }
 
+#main #connections-view .footer-action.primary {
+  width: max-content;
+  min-width: 0;
+  max-width: none;
+}
+
 :is(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary {
   --onboarding-button-bg: oklch(.994048 0 0);
   --onboarding-button-fg: oklch(.200193 0 0);
