@@ -48,7 +48,7 @@
   cursor: not-allowed;
 }
 
-#main #connections-view .footer-action.primary {
+#main :is(#connections-view, #appearance-view, #personality-view) .footer-action.primary {
   width: max-content;
   min-width: 0;
   max-width: none;
