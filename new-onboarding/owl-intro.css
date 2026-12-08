@@ -44,6 +44,8 @@ body[data-flow-step="intro"] #main.connections-main {
   padding-left: 19.2px;
 }
 .owl-intro-feature-icon {
+  display: grid;
+  place-items: center;
   width: 27.6px;
   height: 28.8px;
   margin-top: 1.8px;
