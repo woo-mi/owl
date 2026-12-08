@@ -13,8 +13,8 @@
   min-width: 0;
   height: 192px;
   margin-top: 24px;
-  /* The row's 4px inset keeps its icon aligned with the Skip text. */
-  margin-left: -4px;
+  /* Skip's 10px padding + 1px border, minus the row's 4px icon inset. */
+  margin-left: 7px;
   text-align: left;
 }
 
@@ -23,6 +23,12 @@
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10px, #000 calc(100% - 6px), transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 10px, #000 calc(100% - 6px), transparent);
+}
+
+@media (max-width: 380px) {
+  .loading-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  .loading-detail-layout > .onboarding-actions { grid-column: 1; justify-self: start; }
+  .loading-details { grid-column: 1; }
 }
 
 .loading-detail-list {

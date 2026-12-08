@@ -139,19 +139,36 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 32px;
-  padding: 4px 9px;
-  border-radius: 9px;
+  flex-shrink: 0;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: 400 14px/20px Inter, system-ui, sans-serif;
   white-space: nowrap;
 }
 
 .onboarding-skip {
-  color: inherit;
-  /* Center the visible text-and-pill group on the Owl's vertical axis. */
-  padding-inline: 0;
+  background: transparent;
+  color: oklch(.558969 0 0);
+  box-shadow: none;
+  transition: background-color 120ms ease, color 120ms ease;
 }
-.onboarding-skip:hover { background: var(--onboarding-pill); }
-.onboarding-workspace { background: var(--onboarding-pill); }
+.onboarding-skip:hover {
+  background: rgb(0 0 0 / 6%);
+  color: oklch(.200193 0 0);
+}
+.onboarding-skip:active {
+  background: oklch(.900601 0 0);
+  color: oklch(.200193 0 0);
+}
+.onboarding-workspace {
+  background: oklch(.994048 0 0);
+  color: oklch(.200193 0 0);
+  border-color: color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
+  box-shadow: 0 2px 3px -1px color-mix(in srgb, oklch(.23075 0 0) 3%, transparent);
+}
 
 .onboarding-help {
   grid-row: 3;
@@ -178,5 +195,14 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #onboarding-main { transition: none; }
+  #onboarding-main,
+  .onboarding-skip { transition: none; }
+}
+
+@media (max-width: 380px) {
+  .onboarding-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
