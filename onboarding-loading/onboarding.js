@@ -28,6 +28,7 @@
     const name = typeof appearance.name === 'string' ? appearance.name.trim().slice(0, 32) : '';
     const color = /^#[0-9a-f]{6}$/i.test(appearance.color) ? appearance.color : art.defaultColor;
     const studio = art.normalize(appearance.studio);
+    loading.style.setProperty('--onboarding-progress', color);
     const owl = document.createElement('div');
     owl.className = 'onboarding-owl';
     owl.setAttribute('role', 'img');
