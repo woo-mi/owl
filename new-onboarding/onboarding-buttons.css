@@ -57,6 +57,20 @@
   --onboarding-button-border-pressed: color-mix(in srgb, oklch(.23075 0 0) 64%, transparent);
 }
 
+.owl-personalization-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  width: max-content;
+  max-width: 100%;
+  margin-top: 24px;
+}
+
+#main .owl-personalization-actions > :is(.hatch-owl, .start-chatting) {
+  width: 100%;
+  margin-top: 0;
+}
+
 #main #customize-view .start-chatting {
   --onboarding-button-bg: transparent;
   --onboarding-button-fg: oklch(.200193 0 0);
