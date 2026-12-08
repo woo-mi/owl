@@ -1,5 +1,5 @@
-/* Wisdom Design XL (40px): Primary, Connections/Preferences Secondary, and Start chatting Ghost. */
-#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting) {
+/* Wisdom Design XL (40px): Primary, onboarding Secondary, and Start chatting Ghost. */
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -25,22 +25,22 @@
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1);
 }
 
-#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):hover {
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):hover {
   background: var(--onboarding-button-hover, oklch(.321093 0 0));
 }
 
-#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):active {
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):active {
   background: var(--onboarding-button-pressed, oklch(.40912 0 0));
   border-color: var(--onboarding-button-border-pressed, transparent);
   transform: scale(.99);
 }
 
-#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting):focus-visible {
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):focus-visible {
   outline: 2px solid oklch(.401667 0 0);
   outline-offset: 3px;
 }
 
-#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting):is(:disabled, [aria-disabled="true"]) {
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):is(:disabled, [aria-disabled="true"]) {
   background: oklch(.94007 0 0);
   border-color: transparent;
   color: oklch(.750824 0 0);
@@ -48,7 +48,7 @@
   cursor: not-allowed;
 }
 
-:is(#connections-view, #personality-view) .footer-action.secondary {
+:is(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary {
   --onboarding-button-bg: oklch(.994048 0 0);
   --onboarding-button-fg: oklch(.200193 0 0);
   --onboarding-button-border: color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
@@ -75,13 +75,13 @@
 
 @media (max-width: 700px) {
   /* Keep XL padding around the longer Skip label on narrow screens. */
-  :is(#connections-view, #personality-view) .flow-footer { grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr); }
+  :is(#connections-view, #appearance-view, #personality-view, #ready-view) .flow-footer { grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting) { transition: none; }
+  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting) { transition: none; }
 }
 
 @media (forced-colors: active) {
-  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting) { border-color: ButtonText; }
+  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting) { border-color: ButtonText; }
 }
