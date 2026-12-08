@@ -34,6 +34,11 @@
     if (!icon) return;
     const art = window.Owl3DArtwork;
     const continuation = window.NewOnboardingChatAppearance?.read();
+    const name = continuation?.name || 'Owls';
+    const label = sidebarOwl.querySelector('.nav-label');
+    if (label) label.textContent = name;
+    sidebarOwl.setAttribute('aria-label', name);
+    sidebarOwl.title = name;
     icon.innerHTML = continuation
       ? window.NewOnboardingChatAppearance.render(continuation)
       : art.render(appearance?.studio || art.defaults,appearance?.color || art.defaultColor);

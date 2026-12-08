@@ -40,6 +40,12 @@
     loading.querySelector('.onboarding-owl').replaceWith(owl);
     const sidebarIcon = document.querySelector('#sidebar [data-nav="Owls"] .nav-icon');
     if (sidebarIcon) sidebarIcon.innerHTML = owl.innerHTML;
+    if (name && sidebarIcon) {
+      const sidebarOwl = sidebarIcon.closest('[data-nav="Owls"]');
+      sidebarOwl.querySelector('.nav-label').textContent = name;
+      sidebarOwl.setAttribute('aria-label',name);
+      sidebarOwl.title = name;
+    }
     if (name) document.getElementById('onboarding-title').textContent = name;
     try {
       localStorage.setItem('new-onboarding-appearance', JSON.stringify({name, color, studio}));

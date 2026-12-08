@@ -34,6 +34,10 @@
     if (!icon) return;
     const art = window.Owl3DArtwork;
     icon.innerHTML = art.render(appearance?.studio || {...art.defaults,horns:'none'},appearance?.color || '#959595');
+    const name = appearance?.name?.trim() || 'Owls';
+    sidebarOwl.querySelector('.nav-label').textContent = name;
+    sidebarOwl.setAttribute('aria-label',name);
+    sidebarOwl.title = name;
   }
 
   function normalizeAppearance(value) {
@@ -186,6 +190,7 @@
           studio:{...window.Owl3DArtwork.defaults}
         };
         window.OwlAppearance.open({...appearance,name:nameInput.value});
+        renderSidebarOwl({...appearance,name:nameInput.value});
       }
       if (step === 'personality') {
         savedOwl ||= {name:nameInput.value,color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
@@ -198,7 +203,7 @@
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value,preferences:savedPreferences});
       const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
-      renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
+      if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
     }
     if (step === 'chat') window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
     eggStage.hidden = hasCustomizedThisVisit;
