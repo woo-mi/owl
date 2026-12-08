@@ -13,6 +13,8 @@
 #ready-role { color:#191919;font-size:14px;line-height:20px; }
 .ready-secondary { margin-top:4px;color:#777;font-size:13px;line-height:19px; }
 /* V1 identity follows the preferences field typography. */
+body[data-ready-version="v1"] #ready-view { --wisdom-fg-secondary:oklch(.558969 0 0); }
+body[data-ready-version="v1"] .ready-section-label { color:var(--wisdom-fg-secondary);font-size:13.2px;font-weight:400;line-height:20px;letter-spacing:normal; }
 body[data-ready-version="v1"] #ready-role { font-size:15px;font-weight:600;line-height:20px; }
 body[data-ready-version="v1"] #ready-work-summary { font-size:15px;font-weight:400;line-height:20px; }
 body[data-ready-version="v1"] .ready-identity-row { border-bottom:0; }
