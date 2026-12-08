@@ -4,6 +4,9 @@
   const loading = document.getElementById('onboarding-loading');
   const home = document.getElementById('search-home');
   const skip = document.getElementById('skip-onboarding');
+  const pause = document.getElementById('pause-onboarding');
+  const playbackStatus = document.getElementById('onboarding-playback-status');
+  const details = document.getElementById('onboarding-details');
   const progress = document.querySelector('.onboarding-progress');
   const fill = document.querySelector('.onboarding-progress-fill');
   const percentage = document.querySelector('.onboarding-percentage');
@@ -61,6 +64,23 @@
   let lastFrameTime = null;
   let animationFrame = 0;
   let lastPercentage = -1;
+  let manuallyPaused = false;
+  const suspendedDetailAnimations = new Set();
+
+  function pauseDetailAnimations() {
+    for (const animation of details?.getAnimations?.({subtree: true}) || []) {
+      if (animation.playState !== 'running') continue;
+      animation.pause();
+      suspendedDetailAnimations.add(animation);
+    }
+  }
+
+  function resumeDetailAnimations() {
+    for (const animation of suspendedDetailAnimations) {
+      if (animation.playState === 'paused') animation.play();
+    }
+    suspendedDetailAnimations.clear();
+  }
 
   function renderProgress(value) {
     fill.style.width = `${value}%`;
@@ -74,7 +94,7 @@
 
   function animateProgress(now) {
     animationFrame = 0;
-    if (loading.hidden || document.hidden) return;
+    if (manuallyPaused || loading.hidden || document.hidden) return;
     if (lastFrameTime !== null) elapsedMs += Math.max(0, now - lastFrameTime);
     lastFrameTime = now;
     const value = Math.min(elapsedMs / durationMs, 1) * 100;
@@ -91,9 +111,25 @@
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     lastFrameTime = null;
-    if (!document.hidden && !loading.hidden && elapsedMs < durationMs) {
+    if (!manuallyPaused && !document.hidden && !loading.hidden && elapsedMs < durationMs) {
+      resumeDetailAnimations();
       animationFrame = requestAnimationFrame(animateProgress);
+    } else {
+      pauseDetailAnimations();
     }
+  }
+
+  function togglePause() {
+    if (loading.hidden || elapsedMs >= durationMs) return;
+    manuallyPaused = !manuallyPaused;
+    pause.dataset.paused = String(manuallyPaused);
+    pause.setAttribute('aria-label', manuallyPaused ? 'Resume loading' : 'Pause loading');
+    pause.title = manuallyPaused ? 'Resume loading' : 'Pause loading';
+    percentage.textContent = `${lastPercentage}%${manuallyPaused ? ' · Paused' : ''}`;
+    if (manuallyPaused) progress.setAttribute('aria-valuetext', `${lastPercentage}%, paused`);
+    else progress.removeAttribute('aria-valuetext');
+    if (playbackStatus) playbackStatus.textContent = manuallyPaused ? 'Loading paused.' : 'Loading resumed.';
+    updateAnimationVisibility();
   }
 
   function showHome() {
@@ -101,6 +137,7 @@
     animationFrame = 0;
     document.removeEventListener('visibilitychange', updateAnimationVisibility);
     loading.hidden = true;
+    suspendedDetailAnimations.clear();
     home.hidden = false;
     canvas.classList.add('is-skipped');
     const greeting = home.querySelector('[data-pencil-name="Personalized greeting"]');
@@ -112,6 +149,7 @@
   }
 
   skip.addEventListener('click', showHome);
+  pause?.addEventListener('click', togglePause);
   document.querySelector('#sidebar [data-nav="New"]')?.addEventListener('click', showHome);
   document.addEventListener('visibilitychange', updateAnimationVisibility);
   renderProgress(0);

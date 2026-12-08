@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="prototype.css?v=pet-interactions-25">
     <link rel="stylesheet" href="profile-menu.css?v=2">
     <link rel="stylesheet" href="sidebar.css?v=expanded-sidebar-1">
-    <link rel="stylesheet" href="onboarding.css?v=loading-details-1">
+    <link rel="stylesheet" href="onboarding.css?v=pause-loading-1">
     <link rel="stylesheet" href="loading-details.css?v=skip-alignment-2">
     <style>
       *, ::before, ::after {
@@ -33,10 +33,19 @@
             <img class="onboarding-owl" src="assets/onboarding-pink-owl.png" alt="" width="120" height="120" fetchpriority="high">
             <h1 id="onboarding-title">Woo-Mi's Owl</h1>
             <p class="onboarding-status">Learning how you work</p>
-            <div class="onboarding-progress" role="progressbar" aria-label="Learning how you work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-              <span class="onboarding-progress-fill"></span>
+            <div class="onboarding-progress-controls">
+              <div id="onboarding-progress" class="onboarding-progress" role="progressbar" aria-label="Learning how you work" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span class="onboarding-progress-fill"></span>
+              </div>
+              <button id="pause-onboarding" class="onboarding-pause" type="button" aria-label="Pause loading" title="Pause loading" aria-controls="onboarding-progress onboarding-details" data-paused="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path class="onboarding-pause-icon" d="M7 5v10m6-10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path class="onboarding-resume-icon" d="m7 4 8 6-8 6Z" fill="currentColor"/>
+                </svg>
+              </button>
             </div>
             <span class="onboarding-percentage" aria-hidden="true">0%</span>
+            <span id="onboarding-playback-status" class="onboarding-playback-status" role="status" aria-live="polite" aria-atomic="true"></span>
             <div class="loading-detail-layout">
               <div class="onboarding-actions">
                 <button id="skip-onboarding" class="onboarding-skip" type="button">Skip for now</button>
@@ -793,6 +802,6 @@
     <script src="../new-onboarding/assets/owl-studio-artwork.js?v=delightful-appearance-1"></script>
     <script src="../new-onboarding/assets/owl-3d-artwork.js?v=consistent-eye-face-1"></script>
     <script src="loading-details.js?v=1"></script>
-    <script src="onboarding.js?v=loading-details-20s-1"></script>
+    <script src="onboarding.js?v=pause-loading-1"></script>
   </body>
 </html>

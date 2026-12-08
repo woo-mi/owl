@@ -66,11 +66,16 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   line-height: 1.6;
 }
 
-.onboarding-progress {
+.onboarding-progress-controls {
+  position: relative;
   width: 180px;
   max-width: 100%;
-  height: 6px;
   margin-top: 12px;
+}
+
+.onboarding-progress {
+  width: 100%;
+  height: 6px;
   overflow: hidden;
   border-radius: 50px;
   background: var(--onboarding-track);
@@ -81,6 +86,34 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
   width: 0%;
   height: 100%;
   background: var(--onboarding-progress);
+}
+
+.onboarding-pause {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  color: var(--onboarding-action);
+  background: var(--onboarding-pill);
+}
+.onboarding-pause:hover { background: #e9e9ec; }
+.onboarding-pause svg { display: block; width: 18px; height: 18px; }
+.onboarding-resume-icon,
+.onboarding-pause[data-paused="true"] .onboarding-pause-icon { display: none; }
+.onboarding-pause[data-paused="true"] .onboarding-resume-icon { display: block; }
+.onboarding-playback-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .onboarding-percentage {
