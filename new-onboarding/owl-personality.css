@@ -41,16 +41,24 @@ body[data-flow-step="personality"] #main.connections-main {
   /* Wisdom Design: https://wisdom-design-preview.vercel.app/#/colors */
   --wisdom-fg-primary:oklch(.200193 0 0);
   --wisdom-fg-secondary:oklch(.558969 0 0);
+  --wisdom-border-strong:color-mix(in srgb, oklch(.23075 0 0) 24%, transparent);
+  --wisdom-bg-input:oklch(1 0 0);
+  --wisdom-bg-action-primary:oklch(.23075 0 0);
+  --wisdom-fg-on-action-primary:oklch(.979129 0 0);
+  --wisdom-bg-interactive-hover:color-mix(in srgb, oklch(0 0 0) 6%, transparent);
+  --wisdom-focus-ring:oklch(.401667 0 0);
+  --wisdom-motion-fast:.16s;
+  --wisdom-motion-ease:cubic-bezier(.2,.8,.2,1);
   margin-top:40px;
   color:var(--wisdom-fg-primary);
 }
 .personality-section-title {
   color:var(--wisdom-fg-secondary);
   font-size:14px;
-  font-weight:400;
+  font-weight:600;
   line-height:19px;
 }
-.personality-field-label { color:var(--wisdom-fg-primary);font-size:14px;line-height:20px; }
+.personality-field-label { color:var(--wisdom-fg-primary);font-size:16px;font-weight:600;line-height:20px; }
 .personality-secondary { margin-top:4px;color:var(--wisdom-fg-secondary);font-size:14px;line-height:19px; }
 .personality-delivery-row {
   display:flex;
@@ -117,8 +125,39 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
 .personality-choice-group + .personality-choice-group { margin-top:1px; }
 .personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:4px; }
-.personality-radio { display:inline-flex;align-items:center;gap:6px;color:var(--wisdom-fg-secondary);font-size:14px;line-height:19px;cursor:pointer; }
-.personality-radio input { flex:none;width:12px;height:12px;margin:0;accent-color:#191919;cursor:pointer; }
+/* Plain Wisdom radio choices; keep native inputs for keyboard and form behavior. */
+.personality-radio { display:inline-flex;align-items:center;gap:10px;min-height:28px;color:var(--wisdom-fg-primary);font-size:14px;font-weight:400;line-height:21px;cursor:pointer; }
+.personality-radio input {
+  appearance:none;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:16px;
+  height:16px;
+  margin:0;
+  padding:0;
+  border:1px solid var(--wisdom-border-strong);
+  border-radius:50%;
+  background:var(--wisdom-bg-input);
+  color:var(--wisdom-fg-on-action-primary);
+  cursor:inherit;
+  transition:background-color var(--wisdom-motion-fast) var(--wisdom-motion-ease),border-color var(--wisdom-motion-fast) var(--wisdom-motion-ease),box-shadow var(--wisdom-motion-fast) var(--wisdom-motion-ease);
+}
+.personality-radio input::before {
+  content:"";
+  display:block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--wisdom-fg-on-action-primary);
+  opacity:0;
+  transform:scale(.5);
+  transition:transform var(--wisdom-motion-fast) var(--wisdom-motion-ease),opacity var(--wisdom-motion-fast) var(--wisdom-motion-ease);
+}
+.personality-radio input:checked { background:var(--wisdom-bg-action-primary);border-color:var(--wisdom-bg-action-primary); }
+.personality-radio input:checked::before { opacity:1;transform:scale(1); }
+.personality-radio:hover input:not(:disabled):not(:checked) { background:var(--wisdom-bg-interactive-hover);border-color:var(--wisdom-fg-secondary); }
+.personality-radio input:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
 .personality-example { margin-top:12px;padding:14px;border:1px solid #e6e6e6;border-radius:20px;background:#fafafa; }
 .personality-example-label { color:var(--wisdom-fg-secondary);font-size:14px;line-height:18px; }
 #personality-example-copy { color:var(--wisdom-fg-primary);font-size:14px;line-height:22px;overflow-wrap:anywhere; }
@@ -130,5 +169,12 @@ body[data-flow-step="personality"] #main.connections-main {
   .owl-personality-onboarding .personality-footer { min-height:62px;margin-top:32px;padding:16px 0; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .personality-switch-track,.personality-switch-track > span { transition:none; }
+  .personality-switch-track,.personality-switch-track > span,.personality-radio input,.personality-radio input::before { transition:none; }
+}
+@media(forced-colors:active) {
+  .personality-radio input,
+  .personality-radio input:checked,
+  .personality-radio:hover input:not(:disabled):not(:checked) { appearance:auto;border:revert;background:revert;color:CanvasText;accent-color:auto; }
+  .personality-radio input::before { display:none; }
+  .personality-radio input:focus-visible { outline-color:Highlight; }
 }
