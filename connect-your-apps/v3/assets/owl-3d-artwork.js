@@ -35,9 +35,11 @@
     const attributes = `data-owl-renderer="3d" data-owl-material="plush" data-owl-head="${state.head}" data-owl-eyes="${state.eyes}" data-owl-goggles="${state.goggles}" data-owl-horns="${state.horns}" data-owl-color="${primary}"`;
     const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 68" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g style="filter:${COLORS[primary]}">${body}</g></svg>`;
 
+    const classic = state.goggles === 'classic';
+    const completeSource = HEADS[state.head][state.horns];
     // Keep the approved artwork pixel-for-pixel for its original features.
-    if (state.eyes === 'solid' && state.goggles === 'classic') {
-      return wrap(image(HEADS[state.head][state.horns],'data-owl-part="complete"'));
+    if (state.eyes === 'solid' && classic) {
+      return wrap(image(completeSource,'data-owl-part="complete"'));
     }
 
     const blank = `assets/owl-soft-${state.head}-blank-blue.png`;
@@ -49,6 +51,9 @@
     // Keep the original mirrored Squared contours and head-specific fit.
     const squaredEyes = `<g filter="${ref('depth')}">${layers.eyes.replaceAll('#191C1F',ref('eye-fur'))}</g>`;
     const eyes = {solid:solidEyes,ring:ringEyes,squared:squaredEyes}[state.eyes];
+    // Reuse clean fur between the eyes, repairing only the original eye disks.
+    // The complete classic PNG keeps its exact face, silhouette, beak and horns.
+    const eyeRepairs = classic ? [20.85,47.12].map(cx => `<svg x="${cx-6.8}" y="25.75" width="13.6" height="13.6" viewBox="28 26 12 12" overflow="hidden" style="width:13.6px;height:13.6px">${image(completeSource)}</svg>`).join('') : '';
     // Light the clipped face silhouette so its fur reads as a padded layer.
     const face = state.goggles === 'none' ? '' : `<g filter="${ref('face-depth')}" data-owl-part="goggles"><g clip-path="${ref('face-clip')}">${image(blank,`filter="${ref('face-fur')}"`)}</g></g>`;
     const beak = `<svg x="30.4" y="40.2" width="6.6" height="10.7" viewBox="560 742 122 197" overflow="hidden"><image href="${SOURCE}" width="1254" height="1254" filter="${ref('dark-parts')}"/></svg>`;
@@ -82,15 +87,19 @@
         <feDropShadow dx=".1" dy=".35" stdDeviation=".25" flood-color="#18202a" flood-opacity=".25"/>
       </filter>
       <radialGradient id="${id}-eye-white" cx=".3" cy=".25" r=".8"><stop stop-color="#fff"/><stop offset=".7" stop-color="#e2e6eb"/><stop offset="1" stop-color="#99a4b0"/></radialGradient>
+      ${classic ? `<radialGradient id="${id}-eye-repair-fade"><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="${id}-eye-repair-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="68" height="68" style="mask-type:alpha"><circle cx="20.85" cy="32.55" r="6.8" fill="${ref('eye-repair-fade')}"/><circle cx="47.12" cy="32.55" r="6.8" fill="${ref('eye-repair-fade')}"/></mask>` : ''}
       <pattern id="${id}-eye-fur" width="1" height="1" patternContentUnits="objectBoundingBox" viewBox="325 535 110 115" preserveAspectRatio="none"><image href="${SOURCE}" width="1254" height="1254"/></pattern>
       <clipPath id="${id}-face-clip">${faceMask}</clipPath>
       <clipPath id="${id}-horn-clip"><rect width="68" height="27"/></clipPath>
     </defs>
-      <g data-owl-part="head">${image(blank)}</g>
+      ${classic ? `${image(completeSource,'data-owl-part="complete"')}
+      <g data-owl-part="eye-repair" mask="${ref('eye-repair-mask')}">${eyeRepairs}</g>
+      <g data-owl-part="eyes">${eyes}</g>` : `<g data-owl-part="head">${image(blank)}</g>
       ${face}
       <g data-owl-part="eyes">${eyes}</g>
       <g data-owl-part="beak" filter="${ref('depth')}">${beak}</g>
-      <g data-owl-part="horns">${horns}</g>`);
+      <g data-owl-part="horns">${horns}</g>`}`);
   }
   function renderOption(group, value, color, config = studio.defaults) {
     const key = {heads:'head',eyes:'eyes',goggles:'goggles',horns:'horns'}[group] || 'head';
