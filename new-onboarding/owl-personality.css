@@ -37,7 +37,7 @@ body[data-flow-step="personality"] #main.connections-main {
   flex:none;
 }
 .owl-personality-preview svg { display:block;width:100%;height:100%; }
-.owl-personality-settings { margin-top:24px; }
+.owl-personality-settings { margin-top:40px; }
 .personality-section-title {
   color:#777;
   font-size:13px;
