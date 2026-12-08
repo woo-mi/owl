@@ -166,7 +166,7 @@ body[data-flow-step="personality"] #main.connections-main {
 .personality-radio input:checked::before { opacity:1;transform:scale(1); }
 .personality-radio:hover input:not(:disabled):not(:checked) { background:var(--wisdom-bg-interactive-hover);border-color:var(--wisdom-fg-secondary); }
 .personality-radio input:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
-.personality-example { margin-top:8px;padding:14px;border:0;border-radius:16px;background:#fafafa; }
+.personality-example { margin-top:16px;padding:14px;border:0;border-radius:16px;background:#fafafa; }
 .personality-example-label { color:var(--wisdom-fg-secondary);font-size:15px;line-height:18px; }
 #personality-example-copy { color:var(--wisdom-fg-primary);font-size:15px;line-height:22px;overflow-wrap:anywhere; }
 .owl-personality-onboarding .personality-footer { min-height:62px;margin:32px 0 0;padding:16px 20px; }
