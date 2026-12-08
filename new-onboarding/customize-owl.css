@@ -24,9 +24,9 @@ body[data-flow-step="customize"] #main.connections-main {
   margin-top:-2px;
 }
 /* The SVG includes transparent space below the intact egg. Its measured
-   inset keeps the name field 40px below the shell at every viewport size. */
+   inset keeps the name field 56px below the shell at every viewport size. */
 #egg-stage:not([hidden]) ~ .owl-personalization {
-  margin-top:calc(40px - var(--owl-egg-bottom-space,98.3px));
+  margin-top:calc(56px - var(--owl-egg-bottom-space,98.3px));
 }
 .owl-name-field {
   position:relative;
@@ -124,6 +124,6 @@ body[data-flow-step="customize"] #main.connections-main {
   .onboarding.customize-onboarding { padding:80px 16px 32px; }
   .egg-stage { aspect-ratio:auto;min-height:320px;margin-top:0; }
   .owl-personalization { margin-top:-8px; }
-  #egg-stage:not([hidden]) ~ .owl-personalization { margin-top:calc(40px - var(--owl-egg-bottom-space,54.2px)); }
+  #egg-stage:not([hidden]) ~ .owl-personalization { margin-top:calc(56px - var(--owl-egg-bottom-space,54.2px)); }
   .owl-name { font-size:18px;line-height:34px; }
 }

@@ -70,7 +70,7 @@
     <div class="footer-spacer"></div>
     <footer class="flow-footer personality-footer">
       <button id="personality-skip" class="footer-action secondary" type="button">Skip for now</button>
-      <ol class="progress" aria-label="Setup progress: step 3 of 3"><li aria-label="Step 1 completed"></li><li aria-label="Step 2 completed"></li><li class="is-current" aria-current="step" aria-label="Step 3: Owl preferences"></li></ol>
+      <ol class="progress" aria-label="Setup progress: step 4 of 4"><li aria-label="Step 1 completed"></li><li aria-label="Step 2 completed"></li><li aria-label="Step 3 completed"></li><li class="is-current" aria-current="step" aria-label="Step 4: Owl preferences"></li></ol>
       <button id="personality-continue" class="footer-action primary" type="button">Continue</button>
     </footer>`;
     host.addEventListener('click', event => {
