@@ -23,9 +23,9 @@
   const svg = (paths,extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${paths}</svg>`;
   const icons = {
     chevron:svg('<path d="m9 6 6 6-6 6"/>'),
-    clip:svg('<path d="m21.4 11.6-9.2 9.2a6 6 0 0 1-8.5-8.5l10-10a4 4 0 0 1 5.7 5.7l-10 10a2 2 0 0 1-2.8-2.8L16 6"/>'),
+    plus:svg('<path d="M5 12h14M12 5v14"/>'),
     mic:svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3m-4 0h8"/>'),
-    arrow:svg('<path d="M12 19V5m-6 6 6-6 6 6"/>'),
+    arrow:svg('<path d="m5 12 7-7 7 7M12 5v15"/>'),
     link:svg('<path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'),
     close:svg('<path d="m6 6 12 12M18 6 6 18"/>')
   };
@@ -134,9 +134,9 @@
   }
 
   function resizeInput() {
-    input.style.height = '20px';
-    input.style.height = `${Math.min(112,Math.max(20,input.scrollHeight))}px`;
-    input.style.overflowY = input.scrollHeight > 112 ? 'auto' : 'hidden';
+    input.style.height = '17px';
+    input.style.height = `${Math.min(120,Math.max(17,input.scrollHeight))}px`;
+    input.style.overflowY = input.scrollHeight > 120 ? 'auto' : 'hidden';
   }
 
   function renderComposer() {
@@ -185,7 +185,7 @@
     if (!host) return false;
     host.innerHTML = `<header class="owl-chat-header"><div class="owl-chat-avatar" aria-hidden="true"></div><div class="owl-chat-profile"><h1 id="chat-title" tabindex="-1"><button id="chat-profile-button" type="button" aria-haspopup="dialog"><span></span>${icons.chevron}</button></h1><p class="owl-chat-status"><svg class="owl-chat-status-dot" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="4" fill="#22a06b"/></svg><span>Active now</span></p></div></header>
       <div class="owl-chat-conversation"><p class="owl-chat-date">Sat, Oct 3, 2026</p><div id="chat-opening" class="owl-chat-opening"></div><p class="owl-chat-timestamp">9:38 AM</p><div id="chat-live-messages" class="owl-chat-live-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div></div>
-      <div class="owl-chat-composer-wrap"><div id="chat-draft-attachments" class="owl-chat-draft-attachments" aria-label="Local attachments" hidden></div><form class="owl-chat-composer" aria-label="Message composer"><textarea id="chat-message" rows="1" maxlength="8000" aria-label="Message your Owl" placeholder="What can I help you with today?"></textarea><div class="owl-chat-composer-actions"><button id="chat-attach" class="owl-chat-icon-button" type="button" aria-label="Attach a local file" title="Attach a local file">${icons.clip}</button><button id="chat-dictate" class="owl-chat-icon-button" type="button" aria-label="Try sample dictation" title="Try sample dictation">${icons.mic}</button><button id="chat-send" class="owl-chat-send" type="submit" aria-label="Send message" disabled>${icons.arrow}</button></div></form><input id="chat-attachment-input" type="file" multiple hidden><p id="chat-local-status" class="sr-only" role="status" aria-live="polite"></p></div>
+      <div class="owl-chat-composer-wrap"><div id="chat-draft-attachments" class="owl-chat-draft-attachments" aria-label="Local attachments" hidden></div><form class="owl-chat-composer" aria-label="Message composer"><button id="chat-attach" class="owl-chat-icon-button owl-chat-attach" type="button" aria-label="Attach a local file" title="Add files">${icons.plus}</button><textarea id="chat-message" rows="1" maxlength="8000" aria-label="Message your Owl" placeholder="Message Owl"></textarea><div class="owl-chat-composer-actions"><button id="chat-dictate" class="owl-chat-icon-button" type="button" aria-label="Try sample dictation" title="Try sample dictation">${icons.mic}</button><button id="chat-send" class="owl-chat-send" type="submit" aria-label="Send message" disabled>${icons.arrow}</button></div></form><input id="chat-attachment-input" type="file" multiple hidden><p id="chat-local-status" class="sr-only" role="status" aria-live="polite"></p></div>
       <dialog id="chat-info-dialog" class="owl-chat-dialog" aria-labelledby="chat-info-title"><button class="dialog-close" data-chat-dismiss type="button" aria-label="Close details">${icons.close}</button><h2 id="chat-info-title"></h2><div class="owl-chat-info-body"></div><div class="dialog-actions"><button class="dialog-button primary" data-chat-dismiss type="button">Close</button></div></dialog>
       <dialog id="chat-draft-dialog" class="owl-chat-dialog" aria-labelledby="chat-draft-title"><form><button class="dialog-close" data-chat-dismiss type="button" aria-label="Close routine draft">${icons.close}</button><h2 id="chat-draft-title">Routine draft</h2><p class="owl-chat-draft-note">This draft stays in this prototype.</p><label class="owl-chat-draft-field">Name<input name="name" maxlength="120" required></label><label class="owl-chat-draft-field">Schedule<input name="schedule" maxlength="120" required></label><div class="dialog-actions"><button class="dialog-button" data-chat-dismiss type="button">Cancel</button><button class="dialog-button primary" type="submit">Save draft</button></div></form></dialog>`;
     composer = host.querySelector('.owl-chat-composer');

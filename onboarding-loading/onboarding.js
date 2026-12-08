@@ -56,7 +56,7 @@
   applyCustomizedOwl();
 
   const chatUrl = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=live', document.currentScript.src);
-  const durationMs = 30000;
+  const durationMs = 3000;
   let elapsedMs = 0;
   let lastFrameTime = null;
   let animationFrame = 0;
