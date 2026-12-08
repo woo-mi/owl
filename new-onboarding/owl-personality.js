@@ -27,8 +27,8 @@
     if (!host) return false;
     host.setAttribute('aria-labelledby', 'personality-title');
     host.innerHTML = `<header class="heading">
-      <h1 id="personality-title" tabindex="-1">Make your Owl</h1>
-      <p>Name it, connect your apps, and choose what it can help with.</p>
+      <h1 id="personality-title" tabindex="-1">How should we work together?</h1>
+      <p>Choose how I reply and where I send important updates.</p>
     </header>
     <div class="owl-personality-identity">
       <span id="personality-name-pill" class="owl-personality-name-pill"></span>

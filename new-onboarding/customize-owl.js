@@ -181,7 +181,7 @@
     document.body.dataset.flowStep = step;
     const titleId = {intro:'intro-title',connections:'page-title',customize:'customize-title',appearance:'appearance-title',personality:'personality-title',ready:'ready-title','00':'home-title',chat:'chat-title'}[step];
     main.setAttribute('aria-labelledby',titleId);
-    document.title = (step === 'intro' ? 'Get started with Owl' : isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || currentName() : 'Make your Owl') + ' · New Onboarding';
+    document.title = (step === 'intro' ? 'Get started with Owl' : isCustomize ? 'Meet your Owl' : step === 'connections' ? 'Connect your apps' : step === 'personality' ? 'How should we work together?' : step === 'ready' ? 'Your Owl is ready' : step === 'chat' ? 'Chat' : step === '00' ? savedSetup?.name || currentName() : 'Make your Owl') + ' · New Onboarding';
     const activeNav = step === 'connections' ? 'Connections' : step === 'chat' ? 'New Chat' : 'Owls';
     document.querySelectorAll('#sidebar nav [data-nav]').forEach(item => {
       const active = item.dataset.nav === activeNav;
