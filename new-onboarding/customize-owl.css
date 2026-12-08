@@ -51,7 +51,7 @@ body[data-flow-step="customize"] #main.connections-main {
   outline-offset:5px;
   background:transparent;
   color:#1a1a16;
-  font:600 26.66667px/36px Inter,system-ui,sans-serif;
+  font:600 18px/36px Inter,system-ui,sans-serif;
   text-align:center;
 }
 .owl-name:placeholder-shown { font-weight:400; }
@@ -125,5 +125,5 @@ body[data-flow-step="customize"] #main.connections-main {
   .egg-stage { aspect-ratio:auto;min-height:320px;margin-top:0; }
   .owl-personalization { margin-top:-8px; }
   #egg-stage:not([hidden]) ~ .owl-personalization { margin-top:calc(40px - var(--owl-egg-bottom-space,54.2px)); }
-  .owl-name { font-size:24px;line-height:34px; }
+  .owl-name { font-size:18px;line-height:34px; }
 }
