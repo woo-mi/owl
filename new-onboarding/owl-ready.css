@@ -40,6 +40,7 @@ body[data-ready-version="v1"] #ready-priority-title { display:block;margin:8px 0
 body[data-ready-version="v1"] #ready-current-priority { margin-top:4px;padding-bottom:0;border-bottom:0;color:#777;font-size:15px;font-weight:400;line-height:20px;white-space:normal; }
 body[data-ready-version="v1"] .ready-priority-title-field { display:flex; }
 .owl-ready-suggestions { margin-top:78px; }
+body[data-ready-version="v1"] #ready-view .owl-ready-suggestions { margin-top:41.5px; }
 #ready-suggestions-title { color:#1a1a16;font-size:22px;font-weight:500;line-height:28px;letter-spacing:-.41667px; }
 .ready-suggestions-subtitle { margin:8px 0 0;color:#55554d;font-size:14px;font-weight:400;line-height:21px; }
 #ready-suggestions-title,.ready-suggestions-subtitle { text-align:center; }
