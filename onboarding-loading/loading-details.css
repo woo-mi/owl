@@ -1,10 +1,20 @@
-.loading-details {
-  flex: none;
+.loading-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   width: 304px;
   max-width: 100%;
   min-width: 0;
+}
+
+.loading-detail-layout > .onboarding-actions { grid-column: 2; }
+
+.loading-details {
+  grid-column: 2 / -1;
+  min-width: 0;
   height: 192px;
   margin-top: 24px;
+  /* The row's 4px inset keeps its icon aligned with the Skip text. */
+  margin-left: -4px;
   text-align: left;
 }
 
