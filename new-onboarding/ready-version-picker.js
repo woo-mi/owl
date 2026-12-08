@@ -32,7 +32,9 @@
     else if (restoreFocus) trigger.focus({preventScroll:true});
   }
   function sync() {
-    selected = readVersion();
+    const next = readVersion();
+    if (next !== selected) window.OwlReady.close();
+    selected = next;
     document.body.dataset.readyVersion = selected;
     label.textContent = names[selected];
     trigger.setAttribute('aria-label', `Ready version, ${names[selected]}`);

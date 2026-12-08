@@ -13,6 +13,7 @@
     identity:{
       role:'Product at WisdomAI',
       workSummary:'Working on launch readiness and customer follow-ups.',
+      priorityTitle:'Wednesday’s launch review',
       currentPriority:'Get Wednesday’s launch review ready. Bring positioning,\ndemo readiness and next owners together.'
     }
   };
@@ -31,6 +32,7 @@
   function renderIdentity() {
     host.querySelector('#ready-role').textContent = state.identity.role;
     host.querySelector('#ready-work-summary').textContent = state.identity.workSummary;
+    host.querySelector('#ready-priority-title').textContent = state.identity.priorityTitle;
     host.querySelector('#ready-current-priority').textContent = state.identity.currentPriority;
   }
 
@@ -60,7 +62,7 @@
         <h2 id="ready-identity-label" class="ready-section-label">Personal Identity</h2>
         <div class="ready-identity-row"><div class="ready-identity-copy"><p id="ready-role"></p><p id="ready-work-summary" class="ready-secondary"></p></div><button id="ready-edit" class="ready-edit" type="button" aria-haspopup="dialog">Review and edit ↗</button></div>
       </section>
-      <section class="owl-ready-priority" aria-labelledby="ready-priority-label"><h2 id="ready-priority-label" class="ready-section-label">What matters now</h2><p id="ready-current-priority"></p></section>
+      <section class="owl-ready-priority" aria-labelledby="ready-priority-label"><h2 id="ready-priority-label" class="ready-section-label">What Matters Now</h2><h3 id="ready-priority-title"></h3><p id="ready-current-priority"></p></section>
       <section class="owl-ready-suggestions" aria-labelledby="ready-suggestions-title"><h2 id="ready-suggestions-title">Useful start</h2><p class="ready-suggestions-subtitle">Set up the personalized goals and routines</p><div class="ready-card-grid">
         ${cards.map(card => `<article class="ready-card" aria-labelledby="ready-card-title-${card.id}"><div class="ready-card-leading-icon" aria-hidden="true">${leadingIcon(card.kind)}</div><div class="ready-card-summary"><h3 id="ready-card-title-${card.id}">${card.title}</h3><p class="ready-card-description">${card.description}</p></div><p class="ready-card-metadata">${leadingIcon(card.kind)}<span data-ready-metadata="${card.id}">${card.metadata}</span></p><button class="ready-use" type="button" data-ready-card="${card.id}" aria-pressed="false" aria-label="Use ${card.title}">Use</button></article>`).join('')}
       </div></section>
@@ -71,6 +73,7 @@
         <h2 id="ready-dialog-title">Review and edit</h2>
         <label class="ready-edit-field">Role<input name="role" type="text" required maxlength="120" autocomplete="organization-title"></label>
         <label class="ready-edit-field">Work summary<textarea name="workSummary" required maxlength="280" rows="3"></textarea></label>
+        <label class="ready-edit-field ready-priority-title-field">Priority title<input name="priorityTitle" type="text" required maxlength="120"></label>
         <label class="ready-edit-field">Current priority<textarea name="currentPriority" required maxlength="400" rows="3"></textarea></label>
         <div class="dialog-actions"><button class="dialog-button" data-ready-dismiss type="button">Cancel</button><button class="dialog-button primary" type="submit">Save changes</button></div>
       </form></dialog>`;
