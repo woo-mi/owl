@@ -54,7 +54,7 @@ body[data-flow-step="personality"] #main.connections-main {
   color:var(--wisdom-fg-primary);
 }
 .personality-section-title {
-  color:var(--wisdom-fg-tertiary);
+  color:var(--wisdom-fg-secondary);
   /* Wisdom typography: text-label-s. */
   font-size:13.2px;
   font-weight:400;
@@ -95,7 +95,7 @@ body[data-flow-step="personality"] #main.connections-main {
   line-height:19px;
 }
 .personality-destination:focus { outline:none;box-shadow:none; }
-.personality-destination::placeholder { color:var(--wisdom-fg-secondary);opacity:1; }
+.personality-destination-trigger,.personality-destination::placeholder { color:var(--wisdom-fg-tertiary);opacity:1; }
 .personality-switch {
   display:grid;
   place-items:center;
