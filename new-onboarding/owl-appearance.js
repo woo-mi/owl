@@ -53,7 +53,7 @@
     if (focus) nameButton.focus({preventScroll:true});
     return true;
   }
-  function render() {
+  function render({notify = false} = {}) {
     const tab = tabs.find(item => item.id === currentTab);
     screen.dataset.appearanceTab = currentTab;
     screen.querySelectorAll('[data-appearance-tab]').forEach(button => {
@@ -72,7 +72,7 @@
     const colorName = colors.find(([,color]) => color === draft.color)?.[0] || 'Blue';
     preview.setAttribute('aria-label',`${colorName} Owl: ${tabs.map(item => art.options[item.id].find(option => option.id === draft.studio[item.key]).label + ' ' + item.label.toLowerCase()).join(', ')}`);
     renderName();
-    window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
+    if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
   }
   function open({name,studio,color} = {}) {
     draft = {name:name?.trim() || "Ayush's Owl",color:colors.some(([,value]) => value === color) ? color : defaultColor,studio:art.normalize(studio)};
@@ -98,12 +98,12 @@
     if (option) {
       const id = option.dataset.appearanceOption;
       draft.studio[tabs.find(item => item.id === currentTab).key] = id;
-      render();
+      render({notify:true});
       screen.querySelector(`[data-appearance-option="${id}"]`).focus({preventScroll:true});
       return;
     }
     const color = event.target.closest('[data-appearance-color]');
-    if (color) { draft.color = color.dataset.appearanceColor;render();return; }
+    if (color) { draft.color = color.dataset.appearanceColor;render({notify:true});return; }
     if (event.target.closest('#appearance-continue')) {
       if (!finishName({focus:true})) return;
       window.dispatchEvent(new CustomEvent('owl-appearance:save',{detail:copy(draft)}));

@@ -33,7 +33,10 @@
     const icon = sidebarOwl?.querySelector('.nav-icon');
     if (!icon) return;
     const art = window.Owl3DArtwork;
-    icon.innerHTML = art.render(appearance?.studio || art.defaults,appearance?.color || art.defaultColor);
+    const continuation = window.NewOnboardingChatAppearance?.read();
+    icon.innerHTML = continuation
+      ? window.NewOnboardingChatAppearance.render(continuation)
+      : art.render(appearance?.studio || art.defaults,appearance?.color || art.defaultColor);
   }
 
   function normalizeAppearance(value) {
@@ -193,9 +196,12 @@
       }
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value,preferences:savedPreferences});
-      if (step !== 'appearance') renderSidebarOwl(savedSetup || savedOwl);
+      if (step !== 'appearance' && step !== 'chat') renderSidebarOwl(savedSetup || savedOwl);
     }
-    if (step === 'chat') window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
+    if (step === 'chat') {
+      window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
+      renderSidebarOwl(savedSetup || savedOwl);
+    }
     eggStage.hidden = hasCustomizedThisVisit;
     hatchedStage.hidden = !hasCustomizedThisVisit;
     if (hasCustomizedThisVisit && savedOwl) hatchedStage.innerHTML = window.OwlStudioArtwork.render(savedOwl.studio,savedOwl.color);

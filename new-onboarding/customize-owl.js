@@ -31,9 +31,9 @@
 
   function renderSidebarOwl(appearance) {
     const icon = sidebarOwl?.querySelector('.nav-icon');
-    if (!icon || icon.hasAttribute('data-fixed-sidebar-artwork')) return;
+    if (!icon) return;
     const art = window.Owl3DArtwork;
-    icon.innerHTML = art.render(appearance?.studio || art.defaults,appearance?.color || art.defaultColor);
+    icon.innerHTML = art.render(appearance?.studio || {...art.defaults,horns:'none'},appearance?.color || '#959595');
   }
 
   function normalizeAppearance(value) {
@@ -197,7 +197,8 @@
       }
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value,preferences:savedPreferences});
-      if (step !== 'appearance') renderSidebarOwl(savedSetup || savedOwl);
+      const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
+      renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
     }
     if (step === 'chat') window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
     eggStage.hidden = hasCustomizedThisVisit;

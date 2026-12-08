@@ -68,7 +68,7 @@
       title.textContent = 'Saved goal';
       lines = ['Launch readiness and customer follow-ups.','Bring positioning, demo readiness and next owners together.'];
     } else {
-      title.textContent = kind === 'profile' ? context.name : 'Saved context';
+      title.textContent = kind === 'profile' ? window.NewOnboardingChatAppearance?.read()?.name || context.name : 'Saved context';
       lines = [context.identity.role || 'Product owner at WisdomAI',context.identity.workSummary || 'Launch readiness and customer follow-ups.',context.identity.currentPriority || 'Short review notes. Working with Kapil on the launch review.'];
     }
     lines.forEach(text => { const p = document.createElement('p');p.textContent = text;body.append(p); });
@@ -274,6 +274,14 @@
     return true;
   }
 
+  function renderIdentity() {
+    const continuation = window.NewOnboardingChatAppearance?.read();
+    host.querySelector('.owl-chat-avatar').innerHTML = continuation
+      ? window.NewOnboardingChatAppearance.render(continuation)
+      : art.render(context.studio || art.defaults,context.color);
+    host.querySelector('#chat-profile-button span').textContent = continuation?.name || context.name;
+  }
+
   function open({name,studio,color,preferences,identity,selection} = {}) {
     if (!host?.isConnected && !build()) return;
     if (typeof name === 'string' && name.trim()) context.name = name.trim();
@@ -282,8 +290,7 @@
     if (preferences && typeof preferences === 'object') context.preferences = {...preferences};
     if (identity && typeof identity === 'object') context.identity = {...identity};
     if (Array.isArray(selection)) context.selection = [...selection];
-    host.querySelector('.owl-chat-avatar').innerHTML = art.render(context.studio || art.defaults,context.color);
-    host.querySelector('#chat-profile-button span').textContent = context.name;
+    renderIdentity();
     renderConversation();
   }
 
@@ -292,7 +299,7 @@
     if (version === normalized) return version;
     close();
     version = normalized;
-    if (host?.isConnected) renderConversation();
+    if (host?.isConnected) { renderIdentity();renderConversation(); }
     return version;
   }
 
