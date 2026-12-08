@@ -1,8 +1,14 @@
 (() => {
   'use strict';
   const versions = ['v1', 'v2'];
-  const names = {v1:'Your Owl is ready v1',v2:'Your Owl is ready v2'};
-  const readVersion = () => new URL(location.href).searchParams.get('readyVersion') === 'v2' ? 'v2' : 'v1';
+  const names = {v1:'V1',v2:'V2'};
+  const readVersion = () => {
+    const params = new URL(location.href).searchParams;
+    const version = params.get('readyVersion');
+    if (versions.includes(version)) return version;
+    // Keep existing shared links on their current design until explicitly switched.
+    return params.get('personalityVersion') === 'v2' ? 'v2' : 'v1';
+  };
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'ready-version-picker';
@@ -27,8 +33,9 @@
   }
   function sync() {
     selected = readVersion();
-    label.textContent = selected;
-    trigger.setAttribute('aria-label', `Owl ready version, ${selected}`);
+    document.body.dataset.readyVersion = selected;
+    label.textContent = names[selected];
+    trigger.setAttribute('aria-label', `Ready version, ${names[selected]}`);
     options.forEach(option => option.setAttribute('aria-checked', String(option.dataset.readyVersion === selected)));
   }
   function select(version) {
