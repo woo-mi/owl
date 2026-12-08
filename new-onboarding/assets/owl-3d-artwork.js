@@ -55,12 +55,13 @@
     const layers = studio.getLayers(state);
     const faceMask = layers.face.replaceAll('__SECONDARY__','#fff');
     const pupil = (x,y,size=10.4) => `<svg x="${x}" y="${y}" width="${size}" height="${size * 1.03}" viewBox="290 500 192 198" overflow="hidden"><image href="${SOURCE}" width="1254" height="1254" filter="${ref('dark-parts')}"/></svg>`;
-    const solidEyes = pupil(15.55,27.2) + pupil(41.9,27.2);
+    const solidEyes = `<g filter="${ref('depth')}">${pupil(15.55,27.2) + pupil(41.9,27.2)}</g>`;
     const ringEyes = [20.75,47.1].map(cx => `<circle cx="${cx}" cy="32.55" r="5.3" fill="${ref('eye-white')}" filter="${ref('depth')}"/>${pupil(cx-2.8,29.7,5.6)}`).join('');
     // Keep the original mirrored Squared contours and head-specific fit.
     const squaredEyes = `<g filter="${ref('depth')}">${layers.eyes.replaceAll('#191C1F',ref('eye-fur'))}</g>`;
     const eyes = {solid:solidEyes,ring:ringEyes,squared:squaredEyes}[state.eyes];
-    const face = state.goggles === 'none' ? '' : `<g clip-path="${ref('face-clip')}" data-owl-part="goggles">${image(blank,`filter="${ref('face-fur')}"`)}</g>`;
+    // Light the clipped face silhouette so its fur reads as a padded layer.
+    const face = state.goggles === 'none' ? '' : `<g filter="${ref('face-depth')}" data-owl-part="goggles"><g clip-path="${ref('face-clip')}">${image(blank,`filter="${ref('face-fur')}"`)}</g></g>`;
     const beak = `<svg x="30.4" y="40.2" width="6.6" height="10.7" viewBox="560 742 122 197" overflow="hidden"><image href="${SOURCE}" width="1254" height="1254" filter="${ref('dark-parts')}"/></svg>`;
     const horns = state.horns === 'feathered' ? `<g clip-path="${ref('horn-clip')}">${image(HEADS[state.head].feathered,`filter="${ref('dark-parts')}"`)}</g>` : '';
     return wrap(`<defs>
@@ -70,10 +71,23 @@
       </filter>
       <filter id="${id}-face-fur" color-interpolation-filters="sRGB">
         <feComponentTransfer>
-          <feFuncR type="linear" slope=".6" intercept=".4"/>
-          <feFuncG type="linear" slope=".6" intercept=".4"/>
-          <feFuncB type="linear" slope=".6" intercept=".4"/>
+          <feFuncR type="linear" slope=".5" intercept=".5"/>
+          <feFuncG type="linear" slope=".5" intercept=".5"/>
+          <feFuncB type="linear" slope=".5" intercept=".5"/>
         </feComponentTransfer>
+      </filter>
+      <filter id="${id}-face-depth" filterUnits="userSpaceOnUse" x="-6" y="-6" width="80" height="84" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="soft-edge"/>
+        <feOffset in="soft-edge" dx=".45" dy=".65" result="lower-edge"/>
+        <feComposite in="SourceAlpha" in2="lower-edge" operator="out" result="highlight-edge"/>
+        <feFlood flood-color="#ffffff" flood-opacity=".56" result="highlight-color"/>
+        <feComposite in="highlight-color" in2="highlight-edge" operator="in" result="soft-highlight"/>
+        <feOffset in="soft-edge" dx="-.4" dy="-.7" result="upper-edge"/>
+        <feComposite in="SourceAlpha" in2="upper-edge" operator="out" result="shade-edge"/>
+        <feFlood flood-color="#18222c" flood-opacity=".26" result="shade-color"/>
+        <feComposite in="shade-color" in2="shade-edge" operator="in" result="soft-shade"/>
+        <feDropShadow in="SourceGraphic" dx=".15" dy=".65" stdDeviation=".65" flood-color="#18222c" flood-opacity=".27" result="lifted-face"/>
+        <feMerge><feMergeNode in="lifted-face"/><feMergeNode in="soft-shade"/><feMergeNode in="soft-highlight"/></feMerge>
       </filter>
       <filter id="${id}-depth" x="-30%" y="-30%" width="170%" height="180%" color-interpolation-filters="sRGB">
         <feDropShadow dx=".1" dy=".35" stdDeviation=".25" flood-color="#18202a" flood-opacity=".25"/>
@@ -86,7 +100,7 @@
       <g data-owl-part="head">${image(blank)}</g>
       ${face}
       <g data-owl-part="eyes">${eyes}</g>
-      <g data-owl-part="beak">${beak}</g>
+      <g data-owl-part="beak" filter="${ref('depth')}">${beak}</g>
       <g data-owl-part="horns">${horns}</g>`);
   }
   function renderOption(group, value, color, config = studio.defaults) {
