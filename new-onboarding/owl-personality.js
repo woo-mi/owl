@@ -60,7 +60,7 @@
     <footer class="flow-footer personality-footer">
       <button id="personality-skip" class="footer-action secondary" type="button">Skip for now</button>
       <ol class="progress" aria-label="Setup progress: step 3 of 3"><li aria-label="Step 1 completed"></li><li aria-label="Step 2 completed"></li><li class="is-current" aria-current="step" aria-label="Step 3: Owl preferences"></li></ol>
-      <button id="personality-continue" class="footer-action primary" type="button">Continue<svg class="onboarding-button-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 5.75L20.25 12L14 18.25M19.5 12H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="personality-continue" class="footer-action primary" type="button">Continue</button>
     </footer>`;
     host.addEventListener('click', event => {
       const toggle = event.target.closest('[data-personality-delivery]');

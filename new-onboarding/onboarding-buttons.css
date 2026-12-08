@@ -78,19 +78,6 @@
   :is(#connections-view, #personality-view) .flow-footer { grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr); }
 }
 
-@media (max-width: 360px) {
-  :is(#connections-view, #personality-view) .flow-footer {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 16px;
-  }
-  :is(#connections-view, #personality-view) .flow-footer .progress {
-    grid-column: 1 / -1;
-    grid-row: 1;
-    justify-self: center;
-  }
-  :is(#connections-view, #personality-view) .footer-action { grid-row: 2; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #personality-view) .footer-action.secondary, :where(#customize-view) .start-chatting) { transition: none; }
 }
