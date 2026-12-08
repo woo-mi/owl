@@ -1,4 +1,13 @@
 /* Latest onboarding headers and footer areas from the 1440 × 958 Pen frames. */
+/* Wisdom Design text-heading-m, including its variable Inter Display font. */
+@font-face {
+  font-family:"Inter Display";
+  src:url("assets/InterDisplay-latin.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 /* Center the bounded stage on tall displays; longer content may still grow. */
 .connections-main > .onboarding {
   min-height:min(100dvh,960px);
@@ -6,16 +15,23 @@
   margin-block:auto;
 }
 .connections-main > .onboarding > .heading { text-align:center; }
+.connections-main > .onboarding > .heading {
+  --wisdom-fg-primary:oklch(.200193 0 0);
+  --wisdom-fg-secondary:oklch(.558969 0 0);
+}
 .connections-main > .onboarding > .heading h1 {
-  font-size:22px;
-  font-weight:500;
-  line-height:28px;
-  letter-spacing:-.4px;
+  font-family:"Inter Display","Inter Variable",Inter,system-ui,sans-serif;
+  font-size:24px;
+  font-weight:550;
+  line-height:32px;
+  letter-spacing:-.005em;
+  color:var(--wisdom-fg-primary);
 }
 .connections-main > .onboarding > .heading p {
   margin-top:8px;
   font-size:14px;
   line-height:21px;
+  color:var(--wisdom-fg-secondary);
 }
 :is(#connections-view,#appearance-view,#personality-view) .flow-footer {
   min-height:62px;

@@ -18,19 +18,6 @@ body[data-flow-step="connections"] #main.connections-main {
 }
 #connections-view > * { flex-shrink: 0; }
 #connections-view > .heading { text-align: center; }
-#connections-view > .heading h1 {
-  font-size: 22px;
-  font-weight: 500;
-  line-height: 28px;
-  letter-spacing: -.4px;
-  color: #1a1a16;
-}
-#connections-view > .heading p {
-  margin-top: 8px;
-  font-size: 14px;
-  line-height: 21px;
-  color: #55554d;
-}
 
 #connections-view .account {
   min-height: 56px;
