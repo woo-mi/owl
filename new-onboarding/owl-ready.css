@@ -18,7 +18,7 @@ body[data-ready-version="v1"] .owl-ready-identity { margin-top:41.5px; }
 body[data-ready-version="v1"] .ready-section-label { color:var(--wisdom-fg-secondary);font-size:13.2px;font-weight:400;line-height:20px;letter-spacing:normal; }
 body[data-ready-version="v1"] #ready-role { grid-column:1 / -1;font-size:15px;font-weight:600;line-height:20px; }
 body[data-ready-version="v1"] #ready-work-summary { grid-column:1;grid-row:2;margin-top:0;font-size:15px;font-weight:400;line-height:20px; }
-body[data-ready-version="v1"] .ready-identity-row { display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:baseline;gap:4px 24px;padding-top:12px;border-bottom:0; }
+body[data-ready-version="v1"] .ready-identity-row { display:grid;grid-template-columns:minmax(0,max-content) max-content;align-items:baseline;gap:4px 8px;padding-top:12px;border-bottom:0; }
 body[data-ready-version="v1"] .ready-identity-copy { display:contents; }
 .ready-edit { flex:none;padding:6px 0;color:#0069e0;font-size:12px;font-weight:500;line-height:19px; }
 .ready-edit-icon { display:none; }
@@ -62,6 +62,7 @@ body[data-ready-version="v1"] #ready-view :is(.ready-card-description,.ready-car
 body[data-ready-version="v1"] #ready-view .ready-card { min-height:0;padding-bottom:15px; }
 body[data-ready-version="v1"] #ready-view .ready-card-summary { gap:4px; }
 body[data-ready-version="v1"] #ready-view .ready-card-metadata { margin-top:12px;font-size:12px; }
+body[data-ready-version="v1"] .ready-card-metadata-extra { display:none; }
 .ready-card-description-short { display:none; }
 body[data-ready-version="v1"] .ready-card-description-short { display:inline; }
 body[data-ready-version="v1"] .ready-card-description-full { display:none; }
@@ -94,8 +95,6 @@ body[data-ready-version="v1"] #ready-view .ready-use:focus-visible { outline:2px
 .owl-ready-onboarding[data-ready-version="v2"] .ready-use { top:12px;right:12px;min-width:38px;padding:5px 8px;transform:none; }
 .owl-ready-onboarding[data-ready-version="v2"] .ready-card-metadata :is(svg,.ready-goal-icon) { display:none; }
 @media(max-width:700px) {
-  body[data-ready-version="v1"] .ready-identity-row { grid-template-columns:minmax(0,1fr); }
-  body[data-ready-version="v1"] .ready-edit { grid-column:1;grid-row:3;justify-self:start;margin-block:0; }
   .onboarding.owl-ready-onboarding { padding:80px 16px 12px; }
   .ready-identity-row { flex-wrap:wrap;gap:4px 16px; }
   .ready-identity-copy { flex-basis:100%; }
