@@ -27,9 +27,9 @@
       <div class="personality-delivery-copy" data-personality-edit="${key}">
         <div class="personality-delivery-heading">
           <p class="personality-field-label" id="personality-${key}-label">${label}</p>
+          <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" aria-controls="personality-${key}-destination" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
           <button type="button" class="personality-secondary personality-destination-trigger" id="personality-${key}-hint" aria-label="Add ${destination.label.toLowerCase()}" aria-controls="personality-${key}-destination">${destination.placeholder}</button>
           <input class="personality-destination" id="personality-${key}-destination" type="${destination.type}" aria-label="${destination.label}" placeholder="${destination.placeholder}" autocomplete="${destination.autocomplete}" autocapitalize="none" spellcheck="false" data-personality-destination="${key}" hidden disabled>
-          <button class="personality-switch" type="button" role="switch" aria-checked="false" aria-labelledby="personality-${key}-label" aria-controls="personality-${key}-destination" data-personality-delivery="${key}"><span class="personality-switch-track" aria-hidden="true"><span></span></span></button>
         </div>
       </div>
     </div>`;
