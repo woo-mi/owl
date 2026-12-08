@@ -41,6 +41,7 @@ body[data-flow-step="personality"] #main.connections-main {
   /* Wisdom Design: https://wisdom-design-preview.vercel.app/#/colors */
   --wisdom-fg-primary:oklch(.200193 0 0);
   --wisdom-fg-secondary:oklch(.558969 0 0);
+  --wisdom-fg-tertiary:oklch(.750824 0 0);
   --wisdom-border-strong:color-mix(in srgb, oklch(.23075 0 0) 24%, transparent);
   --wisdom-bg-input:oklch(1 0 0);
   --wisdom-bg-action-primary:oklch(.23075 0 0);
@@ -53,7 +54,7 @@ body[data-flow-step="personality"] #main.connections-main {
   color:var(--wisdom-fg-primary);
 }
 .personality-section-title {
-  color:var(--wisdom-fg-secondary);
+  color:var(--wisdom-fg-tertiary);
   /* Wisdom typography: text-label-s. */
   font-size:13.2px;
   font-weight:400;
