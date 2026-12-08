@@ -186,6 +186,10 @@
       if (active) item.setAttribute('aria-current','page');
       else item.removeAttribute('aria-current');
     });
+    const owlNavUrl = new URL(location.href);
+    if (step === 'intro') owlNavUrl.searchParams.delete('step');
+    else owlNavUrl.searchParams.set('step','00');
+    sidebarOwl.href = owlNavUrl.pathname + owlNavUrl.search;
     url.searchParams.set('step', 'customize');
     advanceLinks.forEach(link => { link.href = url.pathname + url.search; });
     if (changed) {
@@ -213,8 +217,7 @@
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value,preferences:savedPreferences});
       const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
       if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
-      if (step === 'intro') {
-        renderSidebarOwl();
+      if (step === 'intro' && !useCustomizedOwl) {
         sidebarOwl.querySelector('.nav-icon').innerHTML = '<img src="assets/owl-soft-blue.png" width="20" height="20" alt="" draggable="false">';
       }
     }
@@ -261,7 +264,7 @@
     const chatEntry = window.OwlChatTransition?.capture(homeView);
     navigate('chat', {chatVersion:'live',chatEntry});
   });
-  window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate('00'), chat:() => navigate('chat')};
+  window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate(currentStep === 'intro' ? 'intro' : '00'), chat:() => navigate('chat')};
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, nameInput.value.length)); }
   nameInput.addEventListener('input', sizeName);
