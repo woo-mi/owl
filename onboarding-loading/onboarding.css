@@ -41,8 +41,8 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 
 .onboarding-owl {
   display: block;
-  width: 120px;
-  height: 120px;
+  width: 100px;
+  height: 100px;
   object-fit: contain;
   margin-bottom: 8px;
 }
@@ -89,16 +89,16 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 }
 
 .onboarding-pause {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 8px);
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 50;
   display: grid;
   place-items: center;
   width: 28px;
   height: 28px;
   padding: 5px;
   border-radius: 50%;
-  transform: translateY(-50%);
   color: var(--onboarding-action);
   background: var(--onboarding-pill);
 }
