@@ -46,8 +46,6 @@ body[data-flow-step="personality"] #main.connections-main {
 }
 .personality-field-label { color:#191919;font-size:14px;line-height:20px; }
 .personality-secondary { margin-top:4px;color:#777;font-size:13px;line-height:19px; }
-.personality-notify-copy { padding:12px 0; }
-.personality-delivery { margin-top:32px; }
 .personality-delivery-row {
   display:flex;
   align-items:center;

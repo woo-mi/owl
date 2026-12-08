@@ -35,10 +35,6 @@
       <span id="personality-name-pill" class="owl-personality-name-pill"></span>
     </div>
     <div class="owl-personality-settings">
-      <section class="personality-notify" aria-labelledby="personality-notify-title">
-        <h2 id="personality-notify-title" class="personality-section-title">Notify</h2>
-        <div class="personality-notify-copy"><p class="personality-field-label">Where should I notify you?</p><p class="personality-secondary">Only important updates</p></div>
-      </section>
       <section class="personality-delivery" aria-labelledby="personality-delivery-title">
         <h2 id="personality-delivery-title" class="personality-section-title">Delivery</h2>
         ${deliveryRow('slack','Slack')}${deliveryRow('email','Email')}
