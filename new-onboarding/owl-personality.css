@@ -68,9 +68,10 @@ body[data-flow-step="personality"] #main.connections-main {
   padding:12px 0 4px;
 }
 .personality-delivery-row + .personality-delivery-row { margin-top:1px;padding-top:24px; }
-.personality-delivery-row { box-shadow:inset 0 -1px 0 #c4c4c4; }
+.personality-delivery-row:has(.personality-destination:focus) { box-shadow:inset 0 -1px 0 #c4c4c4; }
 .personality-delivery-copy { flex:1;min-width:0;cursor:text; }
 .personality-delivery-copy p { overflow-wrap:anywhere; }
+.personality-delivery-heading { display:flex;align-items:center;gap:8px;height:20px; }
 .personality-destination-trigger { display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:text; }
 .personality-destination-trigger:focus-visible { outline:none;text-decoration:underline;text-underline-offset:3px; }
 .personality-destination {
@@ -95,8 +96,8 @@ body[data-flow-step="personality"] #main.connections-main {
   place-items:center;
   flex:none;
   width:44px;
-  height:44px;
-  margin-top:-12px;
+  height:24px;
+  margin:0;
   padding:0;
   border-radius:8px;
 }
