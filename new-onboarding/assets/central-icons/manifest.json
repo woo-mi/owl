@@ -80,15 +80,15 @@
     },
     "check-circle-2.svg": {
       "component": "check-circle-2, done, confirm, save, success",
-      "nodeId": "13609:26286",
+      "nodeId": "13609:26283",
       "source": "check-circle-2.svg",
-      "sha256": "d873533cfc3f60ce25708bec65c464dba1782069fb065b8bfcd48daeb4b54ceb",
+      "sha256": "9d1c3e723b4cda76921213baa9990aeb74526dfe0d13af6b3d0f15cd13d22c44",
       "dimensions": {
         "width": 24,
         "height": 24
       },
       "sourceVariant": {
-        "filled": "on",
+        "filled": "off",
         "stroke": 1.5,
         "radius": 2,
         "join": "round"
