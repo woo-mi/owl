@@ -6,6 +6,7 @@ body[data-flow-step="intro"] #main.connections-main {
 
 .owl-intro {
   --owl-intro-section-gap: 47.4px;
+  --owl-intro-button-gap: 64px;
   --owl-intro-content-inset: 19.2px;
   --owl-intro-button-end-inset: 1.25px;
   display: flex;
@@ -109,7 +110,7 @@ body[data-flow-step="intro"] #main.connections-main {
   width: calc(100% - var(--owl-intro-content-inset) - var(--owl-intro-button-end-inset));
   max-width: 100%;
   min-height: 43.2px;
-  margin: var(--owl-intro-section-gap) 0 0 var(--owl-intro-content-inset);
+  margin: var(--owl-intro-button-gap) 0 0 var(--owl-intro-content-inset);
   padding: 10px 20px;
   border-radius: 24px;
   background: #015abf;
@@ -124,7 +125,7 @@ body[data-flow-step="intro"] #main.connections-main {
 #main #intro-onboarding .owl-intro-continue { display: flex; }
 
 @media (max-width: 700px) {
-  .owl-intro { --owl-intro-section-gap: 36px; --owl-intro-content-inset: 0px; --owl-intro-button-end-inset: 0px; padding: 40px 22px; }
+  .owl-intro { --owl-intro-section-gap: 36px; --owl-intro-button-gap: 48px; --owl-intro-content-inset: 0px; --owl-intro-button-end-inset: 0px; padding: 40px 22px; }
   .owl-intro-mascot { width: 100px; height: 100px; }
   .owl-intro h1 { margin-top: 24px; font-size: 28px; line-height: 36px; min-height: 36px; }
   .owl-intro-features { gap: 28px; }
