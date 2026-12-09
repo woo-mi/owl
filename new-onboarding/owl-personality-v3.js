@@ -9,7 +9,6 @@
     'Marketing Analyst', 'Sales Analyst', 'Customer Success Manager',
     'Executive (C-Suite, VP, Director)', 'Consultant', 'Researcher'
   ];
-  const identity = {name:"Ayush's Owl", studio:null, color:window.OwlStudioArtwork.defaultColor};
   let host;
   let events;
   const snapshot = () => ({...settings, role:splitRoles(settings.role).join(', ')});
@@ -64,10 +63,6 @@
         ${roles.map(role => `<button class="personality-role-chip" type="button" aria-pressed="false" data-role="${role}">${role}</button>`).join('')}
       </div>
     </section>
-    <div class="owl-personality-identity">
-      <div id="personality-owl-preview" class="owl-personality-preview" role="img" aria-label="Your Owl preview"></div>
-      <span id="personality-name-pill" class="owl-personality-name-pill"></span>
-    </div>
     <footer class="flow-footer personality-footer">
       <button id="personality-skip" class="footer-action secondary" type="button">Skip for now</button>
       <ol class="progress" aria-label="Setup progress: step 4 of 4"><li aria-label="Step 1 completed"></li><li aria-label="Step 2 completed"></li><li aria-label="Step 3 completed"></li><li class="is-current" aria-current="step" aria-label="Step 4: Owl preferences"></li></ol>
@@ -119,15 +114,8 @@
   function renderRoleWidth() {
     host.querySelector('.personality-role-mirror').textContent = settings.role || 'Type your roles';
   }
-  function open({name, studio, color} = {}) {
+  function open() {
     if (!host?.isConnected && !build()) return;
-    if (typeof name === 'string' && name.trim()) identity.name = name.trim();
-    if (studio) identity.studio = window.OwlStudioArtwork.normalize(studio);
-    if (typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color)) identity.color = color;
-    host.querySelector('#personality-name-pill').textContent = identity.name;
-    const preview = host.querySelector('#personality-owl-preview');
-    preview.innerHTML = window.Owl3DArtwork.render(identity.studio || window.OwlStudioArtwork.defaults, identity.color);
-    preview.setAttribute('aria-label', `${identity.name} preview`);
     renderRole();
   }
   function close() {
