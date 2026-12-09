@@ -94,8 +94,8 @@
         "join": "round"
       },
       "renderedDimensions": {
-        "width": 24,
-        "height": 24
+        "width": 20,
+        "height": 20
       },
       "adaptation": "Unmodified SVG exported from the selected Figma variant. CSS mask applies the existing Connected status color (#5c8616)."
     }

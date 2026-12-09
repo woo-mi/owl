@@ -163,8 +163,8 @@ body[data-flow-step="connections"] #main.connections-main {
 .connection-dialog .card-action.is-connected { color: #5c8616; background: transparent; }
 .card-action.is-connected .connected-check {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   flex: none;
   background-color: currentColor;
   -webkit-mask: url('assets/central-icons/check-circle-2.svg?v=outline-1') center / contain no-repeat;
@@ -203,7 +203,34 @@ body[data-connections-version="no"] #connections-view .integration-section.sugge
 #connections-view .more-logos { width: 117.5px; height: 23.33333px; }
 #connections-view .browse-copy,
 #connections-view .browse-copy span { line-height: 18px; }
-#connections-view .browse-label { gap: 6px; font-size: 12px; line-height: 18px; }
+#connections-view .browse-all:hover { background: transparent; }
+/* Wisdom Tertiary icon button, M: 32px target, 16px icon, 8px radius. */
+#connections-view .browse-icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wisdom-fg-primary, oklch(.200193 0 0));
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1);
+}
+#connections-view .browse-icon-button svg { width: 16px; height: 16px; }
+#connections-view .browse-icon-button:hover { background: color-mix(in srgb, oklch(0 0 0) 6%, transparent); }
+#connections-view .browse-icon-button:active { background: oklch(.900601 0 0); transform: scale(.99); }
+#connections-view .browse-icon-button:focus-visible { outline: 2px solid oklch(.401667 0 0); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #connections-view .browse-icon-button { transition: none; }
+}
+@media (forced-colors: active) {
+  #connections-view .browse-icon-button { border-color: ButtonText; color: ButtonText; }
+}
 
 #connections-view .footer-spacer { flex: 1; min-height: 0; }
 #connections-view .flow-footer {
