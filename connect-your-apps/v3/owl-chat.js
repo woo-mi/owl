@@ -32,8 +32,8 @@
   };
   const bullet = text => `<div class="owl-chat-bullet"><span aria-hidden="true">•</span><p>${text}</p></div>`;
   const contextBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Saved context"><h2>Saved context</h2><p>Product owner at WisdomAI</p>${bullet('Launch readiness and customer follow-ups.')}${bullet('Short review notes. Working with Kapil on the launch review.')}<button class="owl-chat-link" data-chat-action="context" type="button">View what Owl kept</button></section>`;
-  const personalIdentityBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Personal identity"><h2>Personal identity</h2><p>Product at WisdomAI</p>${bullet('Working on launch readiness and customer follow-ups')}<p>You can review it on <button class="owl-chat-link" data-chat-action="profile" type="button" aria-haspopup="dialog">profile</button></p></section>`;
-  const whatMattersNowBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="What Matters Now"><h2>What Matters Now</h2><p>Wednesday’s launch review</p>${bullet('Get Wednesday’s launch review ready. Bring positioning, demo readiness and next owners together.')}<p>I can do more when you connect more apps <button class="owl-chat-link" data-chat-action="connections" type="button">here</button>.</p></section>`;
+  const personalIdentityBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Personal identity"><h2>Personal identity</h2><p>Product at WisdomAI</p>${bullet('Working on launch readiness and customer follow-ups')}<p>You can review it on <button class="owl-chat-link" data-chat-action="profile" type="button" aria-haspopup="dialog">profile</button>.</p></section>`;
+  const whatMattersNowBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="What matters now"><h2>What matters now</h2><p>Wednesday’s launch review</p>${bullet('Get Wednesday’s launch review ready. Bring positioning, demo readiness and next owners together.')}<p>I can do more when you connect more apps <button class="owl-chat-link" data-chat-action="connections" type="button">here</button>.</p></section>`;
   const opening = () => version === 'live'
     ? `<p class="owl-chat-bubble">Your context and setup are saved with your Owl.</p>
        <p class="owl-chat-bubble">What would you like to work on first?</p>
@@ -43,6 +43,7 @@
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
     : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
        ${version === 'v3' ? personalIdentityBubble() + whatMattersNowBubble() : ''}
+       ${version === 'v3' ? '<p class="owl-chat-bubble">Would you like to start with setting up the recommended routines?</p>' : ''}
        <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
        ${version === 'v3' ? '' : contextBubble()}
        <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
