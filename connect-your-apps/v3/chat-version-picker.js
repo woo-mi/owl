@@ -5,7 +5,7 @@
   const names = {'live':'Chat becomes live', 'no-work':'Chat. No work selected', 'v3':'For our product', 'v4':'For other message apps'};
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('chatVersion');
-    return versions.includes(version) ? version : 'no-work';
+    return versions.includes(version) ? version : 'v3';
   };
   let selected = readVersion();
   const control = document.createElement('nav');

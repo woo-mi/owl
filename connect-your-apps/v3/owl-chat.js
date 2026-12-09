@@ -10,7 +10,7 @@
   const context = {name:"Ayush's Owl",studio:null,color:art.defaultColor,preferences:{},identity:{},selection:[]};
   const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{},routineCardChoice:null});
   const conversations = {live:freshConversation(),'no-work':freshConversation(),v3:freshConversation(),v4:freshConversation()};
-  const normalizeVersion = value => ['live','no-work','v3','v4'].includes(value) ? value : 'no-work';
+  const normalizeVersion = value => ['live','no-work','v3','v4'].includes(value) ? value : 'v3';
   let version = normalizeVersion(new URL(location.href).searchParams.get('chatVersion'));
   let host,composer,input,sendButton,attachmentInput,infoDialog,draftDialog,status;
   let draftRoutineId = null;
@@ -194,6 +194,13 @@
     host.querySelector('#chat-live-messages').replaceChildren(...current().messages.map(messageElement));
     updateDraftButtons();
     renderComposer();
+    if (isContextChat()) {
+      cancelAnimationFrame(scrollFrame);
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (!host.hidden) host.scrollIntoView({block:'end',behavior:'instant'});
+      });
+    }
   }
 
   function send() {

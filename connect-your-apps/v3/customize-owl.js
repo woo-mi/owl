@@ -253,12 +253,12 @@
   window.addEventListener('owl-home:start-chat', () => {
     if (currentStep !== '00') return;
     const chatEntry = window.OwlChatTransition?.capture(homeView);
-    navigate('chat', {chatVersion:'no-work',chatEntry});
+    navigate('chat', {chatVersion:'v3',chatEntry});
   });
   window.OwlFlow = {
     connections:() => navigate('connections'),
     home:() => navigate('00'),
-    chat:() => navigate('chat', {chatVersion:'no-work'})
+    chat:() => navigate('chat', {chatVersion:'v3'})
   };
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, nameInput.value.length)); }

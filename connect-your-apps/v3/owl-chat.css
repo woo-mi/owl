@@ -22,6 +22,9 @@ body[data-flow-step="chat"] #main.connections-main { margin-left:var(--sidebar-w
 .owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button .owl-chat-status-dot { width:8px;height:8px; }
 .owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-profile-chevron { display:flex;align-items:center;justify-content:center;flex:none;width:12px;height:15px;color:#8e8e93; }
 .owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button .owl-chat-profile-chevron svg { display:block;flex:none;width:3.906px;height:7.812px;overflow:visible;color:inherit; }
+/* Match V5: short conversations sit 24px above the composer and grow upward. */
+.owl-chat:is([data-chat-version="v3"], [data-chat-version="v4"]) { --chat-composer-gap:24px;display:flex;flex-direction:column;padding-bottom:calc(var(--chat-composer-height,55px) + var(--chat-composer-offset) + var(--chat-composer-gap)); }
+.owl-chat:is([data-chat-version="v3"], [data-chat-version="v4"]) > .owl-chat-conversation { flex:0 0 auto;margin-top:auto; }
 .owl-chat-conversation { position:relative;left:-2px;width:764px;max-width:100%; }
 .owl-chat-date { padding:10px 0 4px;margin:0 0 12px;color:#63666d;font-size:14px;line-height:20px;text-align:center; }
 .owl-chat-opening { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
