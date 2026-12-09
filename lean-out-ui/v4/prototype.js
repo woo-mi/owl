@@ -206,9 +206,9 @@
       }
     }
 
-    function updateWorkingStatus(label, icon = label === 'Active now' ? 'active' : '') {
+    function updateWorkingStatus(label, icon = label === 'Online' ? 'active' : '') {
       if (agentStatus) {
-        agentStatus.textContent = 'Active now';
+        agentStatus.textContent = 'Online';
         agentStatus.dataset.statusIcon = 'active';
       }
       bubblePlayback.setStatus(working ? label : '', working ? icon : '');
@@ -221,7 +221,7 @@
       workGeneration++;
       bubblePlayback.finish();
       working = false;
-      updateWorkingStatus('Active now');
+      updateWorkingStatus('Online');
     }
 
     function scrollToBottom(container, { force = false } = {}) {
@@ -374,7 +374,7 @@
           viewStates.get(sentFromState)?.nodes.push(message);
         }
         working = false;
-        updateWorkingStatus('Active now');
+        updateWorkingStatus('Online');
         if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
         else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }
