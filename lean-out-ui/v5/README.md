@@ -2,7 +2,7 @@
 
 Prototype URL: https://woo-mi.github.io/owl/lean-out-ui/v5/
 
-Independent copy of the updated V4, created December 8, 2026. It preserves V4’s conversation, interactions, assets, layout, and workspace. The bottom-right selector links to all five independent versions; the default Lean-out UI route still opens V3.
+Independent copy of the updated V4, created December 8, 2026. It preserves V4’s conversation, interactions, assets, layout, and workspace. The bottom-right selector links to all five independent versions; the default Lean-out UI route opens this V5.
 
 The header shows an 8px green online dot before bold Minimi and an always-visible 2px chevron in #8e8e93. Each response starts with the typing-dot bubble instead of a Working label. Search and app progress then replace the dots with 14px text; all progress clears when the reply arrives. Pause, Resume, Replay, and New retain V4’s behavior.
 
