@@ -55,7 +55,7 @@
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
     : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
        ${version === 'v3' ? personalIdentityBubble() + whatMattersNowBubble() : ''}
-       ${version === 'v3' ? '<p class="owl-chat-bubble">Would you like to start with setting up the recommended routines?</p>' : ''}
+       ${version === 'v3' ? '<p class="owl-chat-bubble">Would you like to start with setting up the recommended routine?</p>' : ''}
        ${version === 'v3' ? `<div class="owl-chat-approval-slot">${approvalCard()}</div>` : ''}
        <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
        ${version === 'v3' ? '' : contextBubble()}
