@@ -61,7 +61,7 @@
        ${version === 'v3' ? `<div class="owl-chat-approval-slot">${routineCard()}</div>` : ''}
        ${version === 'v3' ? '' : '<p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>'}
        ${version === 'v3' ? '' : contextBubble()}
-       <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
+       <section class="owl-chat-bubble owl-chat-routines" aria-label="${version === 'v3' ? 'Recommended routines' : 'Start with a useful routine'}"><h2>${version === 'v3' ? 'Recommended routines' : 'Start with a useful routine'}</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
 
   function setStatus(message) { status.textContent = message; }
 
