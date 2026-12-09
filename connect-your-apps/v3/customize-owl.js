@@ -211,7 +211,7 @@
       if (step !== 'appearance' && step !== 'chat') renderSidebarOwl(savedSetup || savedOwl);
     }
     if (step === 'chat') {
-      window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work');
+      window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion'));
       renderSidebarOwl(savedSetup || savedOwl);
     }
     eggStage.hidden = hasCustomizedThisVisit;

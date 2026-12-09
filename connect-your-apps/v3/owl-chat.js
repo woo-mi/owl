@@ -9,8 +9,9 @@
   const art = window.Owl3DArtwork;
   const context = {name:"Ayush's Owl",studio:null,color:art.defaultColor,preferences:{},identity:{},selection:[]};
   const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{}});
-  const conversations = {live:freshConversation(),'no-work':freshConversation()};
-  let version = new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work';
+  const conversations = {live:freshConversation(),'no-work':freshConversation(),v3:freshConversation()};
+  const normalizeVersion = value => ['live','no-work','v3'].includes(value) ? value : 'no-work';
+  let version = normalizeVersion(new URL(location.href).searchParams.get('chatVersion'));
   let host,composer,input,sendButton,attachmentInput,infoDialog,draftDialog,status;
   let draftRoutineId = null;
   let dialogOpener = null;
@@ -154,7 +155,7 @@
     window.OwlChatReady.unmount();
     const openingHost = host.querySelector('#chat-opening');
     openingHost.innerHTML = opening();
-    if (version === 'no-work') {
+    if (version !== 'live') {
       const readyHost = document.createElement('div');
       readyHost.className = 'owl-chat-ready-mount';
       openingHost.append(readyHost);
@@ -293,13 +294,13 @@
       : art.render(context.studio || art.defaults,context.color);
     const onlineDot = '<svg class="owl-chat-status-dot" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="4" fill="#22a06b"/></svg>';
     const profileChevron = '<span class="owl-chat-profile-chevron" aria-hidden="true"><svg viewBox="0 0 6.25 12.5" preserveAspectRatio="none"><path d="M0 12.5l6.25-6.25-6.25-6.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>';
-    const compactLabel = version === 'no-work';
+    const compactLabel = version !== 'live';
     host.querySelector('.owl-chat-profile').innerHTML = `<h1 id="chat-title" tabindex="-1"><button id="chat-profile-button" type="button" aria-haspopup="dialog"${compactLabel ? ' aria-describedby="chat-profile-online"' : ''}>${compactLabel ? onlineDot : ''}<span class="owl-chat-profile-name"></span>${compactLabel ? profileChevron : icons.chevron}</button></h1>${compactLabel ? '<span id="chat-profile-online" class="sr-only">Online</span>' : `<p class="owl-chat-status">${onlineDot}<span>Active now</span></p>`}`;
     host.querySelector('.owl-chat-profile-name').textContent = continuation?.name || context.name;
   }
 
   function applyReadyHandoff() {
-    if (version !== 'no-work') return;
+    if (version === 'live') return;
     const handoff = window.OwlChatReady.readHandoff();
     if (!handoff) return;
     Object.assign(context,handoff);
@@ -320,7 +321,7 @@
   }
 
   function setVersion(next) {
-    const normalized = next === 'live' ? 'live' : 'no-work';
+    const normalized = normalizeVersion(next);
     if (version === normalized) return version;
     close();
     version = normalized;

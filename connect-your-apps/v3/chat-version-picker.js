@@ -1,9 +1,12 @@
 (() => {
   'use strict';
-  const versions = ['live', 'no-work'];
-  const labels = {'live':'v1', 'no-work':'v2'};
-  const names = {'live':'Chat becomes live', 'no-work':'Chat. No work selected'};
-  const readVersion = () => new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work';
+  const versions = ['live', 'no-work', 'v3'];
+  const labels = {'live':'v1', 'no-work':'v2', 'v3':'v3'};
+  const names = {'live':'Chat becomes live', 'no-work':'Chat. No work selected', 'v3':'Chat. No work selected'};
+  const readVersion = () => {
+    const version = new URL(location.href).searchParams.get('chatVersion');
+    return versions.includes(version) ? version : 'no-work';
+  };
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'chat-version-picker';
@@ -57,7 +60,7 @@
     else if (event.key === 'ArrowUp') index = (index + options.length - 1) % options.length;
     else if (event.key === 'Home') index = 0;
     else if (event.key === 'End') index = options.length - 1;
-    else if (['1', '2'].includes(event.key)) index = Number(event.key) - 1;
+    else if (['1', '2', '3'].includes(event.key)) index = Number(event.key) - 1;
     else {
       if (event.key === 'Tab') setOpen(false, true);
       return;
