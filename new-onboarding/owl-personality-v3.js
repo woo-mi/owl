@@ -42,8 +42,8 @@
     events = new AbortController();
     host.setAttribute('aria-labelledby', 'personality-title');
     host.innerHTML = `<header class="heading">
-      <h1 id="personality-title" tabindex="-1">How should we work together?</h1>
-      <p>Choose how I reply and where I send important updates.</p>
+      <h1 id="personality-title" tabindex="-1">What do you do?</h1>
+      <p>Is this right? We support you to work out what matters to you.</p>
     </header>
     <div class="owl-personality-identity">
       <div id="personality-owl-preview" class="owl-personality-preview" role="img" aria-label="Your Owl preview"></div>
