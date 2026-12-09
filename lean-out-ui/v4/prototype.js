@@ -208,9 +208,10 @@
 
     function updateWorkingStatus(label, icon = label === 'Active now' ? 'active' : '') {
       if (agentStatus) {
-        agentStatus.textContent = label;
-        agentStatus.dataset.statusIcon = icon;
+        agentStatus.textContent = 'Active now';
+        agentStatus.dataset.statusIcon = 'active';
       }
+      bubblePlayback.setStatus(working ? label : '', working ? icon : '');
       document.body.dataset.owlWorking = String(working);
       updateSendButtons();
       expandAgentHeader();
@@ -446,7 +447,7 @@
       const leavingReplies = isReplyView();
       const definition = window.MVPViews?.[nextView];
       if (view !== 'text-only' && !definition) return;
-      bubblePlayback?.finish();
+      cancelWork();
       closeMenu();
       viewStates.set(currentStateKey, {
         nodes: [...ui.messages.childNodes],

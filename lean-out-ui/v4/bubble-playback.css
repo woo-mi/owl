@@ -33,6 +33,22 @@
 /* The reaction grows from its small thought-bubble tail. */
 .unfurl-reaction { transform-origin: 20% 90%; }
 
+.bubble-typing-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.bubble-work-status {
+  color: #8e8e93;
+  font: 400 11px/17px Inter, system-ui, sans-serif;
+  text-align: left;
+}
+.bubble-work-status[hidden] { display: none; }
+
 .bubble-typing {
   display: flex;
   align-items: center;

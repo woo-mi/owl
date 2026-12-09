@@ -53,10 +53,16 @@
     const accentAnimations = new Set();
     const layoutAnimations = new Map();
     const typing = document.createElement('div');
-    typing.className = 'bubble-typing';
+    typing.className = 'bubble-typing-group';
     typing.setAttribute('role', 'status');
+    typing.setAttribute('aria-live', 'polite');
+    typing.setAttribute('aria-atomic', 'true');
     typing.setAttribute('aria-label', 'Owl is typing');
-    typing.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+    typing.innerHTML = '<div class="bubble-typing" aria-hidden="true"><span></span><span></span><span></span></div>';
+    const workStatus = document.createElement('div');
+    workStatus.className = 'bubble-work-status';
+    workStatus.hidden = true;
+    typing.append(workStatus);
     const control = document.createElement('button');
     control.id = 'animation-playback-toggle';
     control.className = 'animation-playback-toggle';
@@ -180,7 +186,18 @@
       if (paused || document.hidden) animation.pause();
     }
 
-    function hideTyping() { typing.remove(); }
+    function setStatus(label = '', icon = '') {
+      workStatus.textContent = label;
+      workStatus.dataset.statusIcon = icon;
+      workStatus.hidden = !label;
+      if (label) typing.removeAttribute('aria-label');
+      else typing.setAttribute('aria-label', 'Owl is typing');
+    }
+
+    function hideTyping() {
+      typing.remove();
+      setStatus();
+    }
     function showTyping(before) {
       hideTyping();
       if (before) before.before(typing);
@@ -351,7 +368,7 @@
     });
     window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
-    return Object.freeze({ play, finish, hold, wait: schedule, enter, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, hold, wait: schedule, enter, showTyping, hideTyping, setStatus, followLatest, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();
