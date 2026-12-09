@@ -195,7 +195,7 @@
   function build() {
     host = document.getElementById('chat-view');
     if (!host) return false;
-    host.innerHTML = `<header class="owl-chat-header"><div class="owl-chat-avatar" aria-hidden="true"></div><div class="owl-chat-profile"><h1 id="chat-title" tabindex="-1"><button id="chat-profile-button" type="button" aria-haspopup="dialog"><span></span>${icons.chevron}</button></h1><p class="owl-chat-status"><svg class="owl-chat-status-dot" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="4" fill="#22a06b"/></svg><span>Active now</span></p></div></header>
+    host.innerHTML = `<header class="owl-chat-header"><div class="owl-chat-avatar" aria-hidden="true"></div><div class="owl-chat-profile"></div></header>
       <div class="owl-chat-conversation"><p class="owl-chat-date">Sat, Oct 3, 2026</p><div id="chat-opening" class="owl-chat-opening"></div><p class="owl-chat-timestamp">9:38 AM</p><div id="chat-live-messages" class="owl-chat-live-messages" role="log" aria-label="Conversation" aria-live="polite" aria-relevant="additions"></div></div>
       <div class="owl-chat-composer-wrap"><div id="chat-draft-attachments" class="owl-chat-draft-attachments" aria-label="Local attachments" hidden></div><form class="owl-chat-composer" aria-label="Message composer"><button id="chat-attach" class="owl-chat-icon-button owl-chat-attach" type="button" aria-label="Attach a local file" title="Add files">${icons.plus}</button><textarea id="chat-message" rows="1" maxlength="8000" aria-label="Message your Owl" placeholder="Message Owl"></textarea><div class="owl-chat-composer-actions"><button id="chat-dictate" class="owl-chat-icon-button" type="button" aria-label="Try sample dictation" title="Try sample dictation">${icons.mic}</button><button id="chat-send" class="owl-chat-send" type="submit" aria-label="Send message" disabled>${icons.arrow}</button></div></form><input id="chat-attachment-input" type="file" multiple hidden><p id="chat-local-status" class="sr-only" role="status" aria-live="polite"></p></div>
       <dialog id="chat-info-dialog" class="owl-chat-dialog" aria-labelledby="chat-info-title"><button class="dialog-close" data-chat-dismiss type="button" aria-label="Close details">${icons.close}</button><h2 id="chat-info-title"></h2><div class="owl-chat-info-body"></div><div class="dialog-actions"><button class="dialog-button primary" data-chat-dismiss type="button">Close</button></div></dialog>
@@ -291,7 +291,11 @@
     host.querySelector('.owl-chat-avatar').innerHTML = continuation
       ? window.NewOnboardingChatAppearance.render(continuation)
       : art.render(context.studio || art.defaults,context.color);
-    host.querySelector('#chat-profile-button span').textContent = continuation?.name || context.name;
+    const onlineDot = '<svg class="owl-chat-status-dot" width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" focusable="false"><circle cx="4" cy="4" r="4" fill="#22a06b"/></svg>';
+    const profileChevron = '<span class="owl-chat-profile-chevron" aria-hidden="true"><svg viewBox="0 0 6.25 12.5" preserveAspectRatio="none"><path d="M0 12.5l6.25-6.25-6.25-6.25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>';
+    const compactLabel = version === 'no-work';
+    host.querySelector('.owl-chat-profile').innerHTML = `<h1 id="chat-title" tabindex="-1"><button id="chat-profile-button" type="button" aria-haspopup="dialog"${compactLabel ? ' aria-describedby="chat-profile-online"' : ''}>${compactLabel ? onlineDot : ''}<span class="owl-chat-profile-name"></span>${compactLabel ? profileChevron : icons.chevron}</button></h1>${compactLabel ? '<span id="chat-profile-online" class="sr-only">Online</span>' : `<p class="owl-chat-status">${onlineDot}<span>Active now</span></p>`}`;
+    host.querySelector('.owl-chat-profile-name').textContent = continuation?.name || context.name;
   }
 
   function applyReadyHandoff() {
