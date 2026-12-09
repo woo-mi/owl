@@ -57,10 +57,15 @@
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-live', 'polite');
     typing.setAttribute('aria-atomic', 'true');
+    const typingDots = document.createElement('div');
+    typingDots.className = 'bubble-typing';
+    typingDots.hidden = true;
+    typingDots.setAttribute('aria-hidden', 'true');
+    typingDots.innerHTML = '<span></span><span></span><span></span>';
     const workStatus = document.createElement('div');
     workStatus.className = 'bubble-work-status';
     workStatus.hidden = true;
-    typing.append(workStatus);
+    typing.append(typingDots, workStatus);
     const control = document.createElement('button');
     control.id = 'animation-playback-toggle';
     control.className = 'animation-playback-toggle';
@@ -185,9 +190,13 @@
     }
 
     function setStatus(label = '', icon = '') {
-      workStatus.textContent = label;
+      const showDots = Boolean(label) && icon === 'working';
+      typingDots.hidden = !showDots;
+      workStatus.textContent = showDots ? '' : label;
       workStatus.dataset.statusIcon = icon;
-      workStatus.hidden = !label;
+      workStatus.hidden = showDots || !label;
+      if (showDots) typing.setAttribute('aria-label', 'Owl is typing');
+      else typing.removeAttribute('aria-label');
     }
 
     function hideTyping() {
