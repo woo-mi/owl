@@ -183,7 +183,8 @@
     const url = new URL(location.href);
     const requestedStep = url.searchParams.get('step');
     const step = ['intro','connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'intro';
-    if (step === 'ready' && window.OwlReady.version() === 'v2') {
+    // Finish onboarding in chat, including older Ready bookmarks.
+    if (step === 'ready') {
       openReadyChat();
       return;
     }
