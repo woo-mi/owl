@@ -78,9 +78,8 @@ body[data-flow-step="intro"] #main.connections-main {
 }
 .owl-intro-metrics {
   display: grid;
-  grid-template-columns: repeat(3, max-content);
-  justify-content: space-between;
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr)) max-content;
+  gap: 16px;
   margin: 12px 0 0;
 }
 .owl-intro-metric {
@@ -90,7 +89,7 @@ body[data-flow-step="intro"] #main.connections-main {
 }
 .owl-intro-metric-value {
   order: -1;
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   font-size: 24px;
   font-weight: 500;
   line-height: 32px;
@@ -103,7 +102,7 @@ body[data-flow-step="intro"] #main.connections-main {
   overflow-wrap: anywhere;
 }
 .owl-intro-metric-helper {
-  margin: 4px 0 0;
+  margin: 8px 0 0;
   color: #686a6d;
   font-size: 14.3px;
   font-weight: 400;
@@ -147,6 +146,6 @@ body[data-flow-step="intro"] #main.connections-main {
 @media (max-width: 600px) {
   .owl-intro-metrics { grid-template-columns: minmax(0, 1fr); }
 }
-@container (max-width: 580px) {
+@container (max-width: 600px) {
   .owl-intro-metrics { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
