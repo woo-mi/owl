@@ -1,4 +1,4 @@
-/* Third-party approval card copied into the V3 conversation. */
+/* Morning brief recommendation using the original card layout. */
 .owl-chat-approval-slot { width:100%;max-width:605px;min-width:0; }
 .owl-chat-approval-card { position:relative;width:100%;max-width:605px;min-width:0;border:1px solid #e4e6ea;border-radius:16px;overflow:hidden;background:#fff;color:#24242a;font-size:14px;line-height:1.5; }
 .owl-chat-approval-card :is(img,svg) { display:block;flex-shrink:0; }
@@ -10,8 +10,10 @@
 .owl-chat-approval-card .request-field dd { flex:0 1 464px;min-width:0;margin:0;font-size:14px;line-height:21px;overflow-wrap:anywhere; }
 .owl-chat-approval-card .request-field h2 { margin:0;font-size:inherit;font-weight:600;line-height:inherit; }
 .owl-chat-approval-card .request-actions { display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:24px; }
-.owl-chat-approval-card .action { appearance:none;border:0;border-radius:24px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:500;line-height:17px;opacity:1;cursor:default; }
-.owl-chat-approval-card .action.secondary { color:#181818;background:#f2f2f2; }
+.owl-chat-approval-card .action { appearance:none;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-family:inherit;font-size:12px;font-weight:500;line-height:17px;opacity:1;cursor:pointer; }
+.owl-chat-approval-card .action.secondary { color:oklch(.200193 0 0);background:oklch(.994048 0 0);border-color:color-mix(in srgb,oklch(.23075 0 0) 16%,transparent);box-shadow:0 2px 6px rgb(0 0 0 / 4%); }
+.owl-chat-approval-card .action.secondary:hover { background:linear-gradient(rgb(0 0 0 / 6%),rgb(0 0 0 / 6%)),oklch(.994048 0 0); }
+.owl-chat-approval-card .action.secondary:active { background:oklch(.900601 0 0);border-color:color-mix(in srgb,oklch(.23075 0 0) 64%,transparent); }
 .owl-chat-approval-card .action.primary { color:#fff;background:#333444; }
 .owl-chat-approval-card .action.primary:not(:disabled) { cursor:pointer;transition:background-color 140ms ease,transform 140ms ease; }
 .owl-chat-approval-card .action.primary:not(:disabled):hover { background:#454658; }
