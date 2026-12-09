@@ -35,6 +35,8 @@
 }
 .permission-info-button:hover, .permission-info-button[aria-expanded="true"] { color: #44453c !important; }
 .permission-info-button svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+/* Keep the icon 2px from its label while retaining the wider click target. */
+.permission-column-heading .permission-info-button { justify-items: start; }
 .permission-info-panel {
   position: fixed;
   z-index: 200;
