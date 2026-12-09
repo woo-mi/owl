@@ -230,7 +230,7 @@
       continuation = false;
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
-      onStatus?.('Active now', 'active');
+      onStatus?.('Online', 'active');
       syncControl();
     }
 
@@ -300,7 +300,7 @@
         if (date) date.hidden = false;
         node.hidden = false;
       });
-      onStatus?.('Active now', 'active');
+      onStatus?.('Online', 'active');
       const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
       if (date) enter(date, { delay });
       enter(node, { delay });

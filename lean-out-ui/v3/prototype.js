@@ -322,7 +322,7 @@
           viewStates.get(sentFromState)?.nodes.push(message);
         }
         working = false;
-        updateWorkingStatus('Active now');
+        updateWorkingStatus('Online');
         bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }, { followUp });
     }
