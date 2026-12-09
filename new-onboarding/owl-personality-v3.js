@@ -12,7 +12,36 @@
   const identity = {name:"Ayush's Owl", studio:null, color:window.OwlStudioArtwork.defaultColor};
   let host;
   let events;
-  const snapshot = () => ({...settings, role:settings.role.trim() || defaultRole});
+  const snapshot = () => ({...settings, role:splitRoles(settings.role).join(', ')});
+
+  function splitRoles(value) {
+    const parts = [];
+    const openings = [];
+    const balancedOpenings = new Set();
+    // Keep commas inside complete titles, but allow unfinished custom text.
+    for (let index = 0; index < value.length; index += 1) {
+      if (value[index] === '(') openings.push(index);
+      else if (value[index] === ')' && openings.length) balancedOpenings.add(openings.pop());
+    }
+    let start = 0;
+    let depth = 0;
+    for (let index = 0; index < value.length; index += 1) {
+      if (balancedOpenings.has(index)) depth += 1;
+      else if (value[index] === ')') depth = Math.max(0, depth - 1);
+      else if (value[index] === ',' && depth === 0) {
+        parts.push(value.slice(start, index));
+        start = index + 1;
+      }
+    }
+    parts.push(value.slice(start));
+    const seen = new Set();
+    return parts.map(role => role.trim()).filter(role => {
+      const key = role.toLowerCase();
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
 
   function build() {
     host = document.getElementById('personality-view');
@@ -23,15 +52,15 @@
       <h1 id="personality-title" tabindex="-1">What do you do?</h1>
       <p>Is this right? We support you to work out what matters to you.</p>
     </header>
-    <section class="owl-role-section" aria-label="Your role">
+    <section class="owl-role-section" aria-label="Your roles">
       <label class="personality-role-editor">
         <span class="personality-role-dot" aria-hidden="true"></span>
         <span class="personality-role-field">
           <span class="personality-role-mirror" aria-hidden="true"></span>
-          <input id="personality-role" class="personality-role-title" type="text" aria-label="Your role" placeholder="Type your role" autocomplete="organization-title" maxlength="120">
+          <input id="personality-role" class="personality-role-title" type="text" aria-label="Your roles" placeholder="Type your roles" autocomplete="organization-title" maxlength="1024">
         </span>
       </label>
-      <div class="personality-role-options" role="group" aria-label="Choose your role">
+      <div class="personality-role-options" role="group" aria-label="Choose your roles">
         ${roles.map(role => `<button class="personality-role-chip" type="button" aria-pressed="false" data-role="${role}">${role}</button>`).join('')}
       </div>
     </section>
@@ -47,7 +76,12 @@
     host.addEventListener('click', event => {
       const chip = event.target.closest('[data-role]');
       if (chip) {
-        settings.role = chip.dataset.role;
+        const selected = splitRoles(settings.role);
+        const key = chip.dataset.role.toLowerCase();
+        const index = selected.findIndex(role => role.toLowerCase() === key);
+        if (index === -1) selected.push(chip.dataset.role);
+        else selected.splice(index, 1);
+        settings.role = selected.join(', ');
         renderRole();
       }
       const action = event.target.closest('#personality-continue, #personality-skip');
@@ -60,7 +94,7 @@
       renderChips();
     }, {signal:events.signal});
     roleInput.addEventListener('blur', () => {
-      settings.role = roleInput.value.trim() || defaultRole;
+      settings.role = splitRoles(roleInput.value).join(', ');
       renderRole();
     }, {signal:events.signal});
     roleInput.addEventListener('keydown', event => {
@@ -72,9 +106,9 @@
     return true;
   }
   function renderChips() {
-    const role = settings.role.trim().toLowerCase();
+    const selected = new Set(splitRoles(settings.role).map(role => role.toLowerCase()));
     host.querySelectorAll('[data-role]').forEach(chip => {
-      chip.setAttribute('aria-pressed', String(chip.dataset.role.toLowerCase() === role));
+      chip.setAttribute('aria-pressed', String(selected.has(chip.dataset.role.toLowerCase())));
     });
   }
   function renderRole() {
@@ -83,7 +117,7 @@
     renderChips();
   }
   function renderRoleWidth() {
-    host.querySelector('.personality-role-mirror').textContent = settings.role || 'Type your role';
+    host.querySelector('.personality-role-mirror').textContent = settings.role || 'Type your roles';
   }
   function open({name, studio, color} = {}) {
     if (!host?.isConnected && !build()) return;
