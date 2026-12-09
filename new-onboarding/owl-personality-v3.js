@@ -45,10 +45,6 @@
       <h1 id="personality-title" tabindex="-1">What do you do?</h1>
       <p>Is this right? We support you to work out what matters to you.</p>
     </header>
-    <div class="owl-personality-identity">
-      <div id="personality-owl-preview" class="owl-personality-preview" role="img" aria-label="Your Owl preview"></div>
-      <span id="personality-name-pill" class="owl-personality-name-pill"></span>
-    </div>
     <div class="owl-personality-settings">
       <section class="personality-delivery" aria-labelledby="personality-delivery-title">
         <h2 id="personality-delivery-title" class="personality-section-title">Delivery</h2>
@@ -68,6 +64,10 @@
       </section>
     </div>
     <div class="footer-spacer"></div>
+    <div class="owl-personality-identity">
+      <div id="personality-owl-preview" class="owl-personality-preview" role="img" aria-label="Your Owl preview"></div>
+      <span id="personality-name-pill" class="owl-personality-name-pill"></span>
+    </div>
     <footer class="flow-footer personality-footer">
       <button id="personality-skip" class="footer-action secondary" type="button">Skip for now</button>
       <ol class="progress" aria-label="Setup progress: step 4 of 4"><li aria-label="Step 1 completed"></li><li aria-label="Step 2 completed"></li><li aria-label="Step 3 completed"></li><li class="is-current" aria-current="step" aria-label="Step 4: Owl preferences"></li></ol>
