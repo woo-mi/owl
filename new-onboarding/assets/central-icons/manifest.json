@@ -77,6 +77,27 @@
         "height": 20
       },
       "adaptation": "Unmodified SVG export from Figma. CSS mask applies the card icon color and requested 20px display size."
+    },
+    "check-circle-2.svg": {
+      "component": "check-circle-2, done, confirm, save, success",
+      "nodeId": "13609:26286",
+      "source": "check-circle-2.svg",
+      "sha256": "d873533cfc3f60ce25708bec65c464dba1782069fb065b8bfcd48daeb4b54ceb",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "on",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedDimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "adaptation": "Unmodified SVG exported from the selected Figma variant. CSS mask applies the existing Connected status color (#5c8616)."
     }
   }
 }

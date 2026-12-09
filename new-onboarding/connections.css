@@ -127,7 +127,16 @@ body[data-flow-step="connections"] #main.connections-main {
   margin: 0 7px;
 }
 #connections-view .card-action.is-connected,
-.connection-dialog .card-action.is-connected { color: #5c8616; }
+.connection-dialog .card-action.is-connected { color: #5c8616; background: transparent; }
+.card-action.is-connected .connected-check {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('assets/central-icons/check-circle-2.svg') center / contain no-repeat;
+  mask: url('assets/central-icons/check-circle-2.svg') center / contain no-repeat;
+}
 #connections-view .permission-trigger {
   height: 32px;
   min-width: 0;

@@ -46,8 +46,13 @@
     const action = document.createElement(app.connected ? 'span' : 'button');
     action.className = `card-action${app.connected ? ' is-connected' : ''}`;
     if (app.connected) {
-      action.textContent = 'Connected';
+      action.setAttribute('role', 'img');
       action.setAttribute('aria-label', `${app.name} connected`);
+      action.title = 'Connected';
+      const check = document.createElement('span');
+      check.className = 'connected-check';
+      check.setAttribute('aria-hidden', 'true');
+      action.append(check);
     } else {
       action.type = 'button'; action.textContent = 'Connect'; action.setAttribute('aria-label', `Connect ${app.name}`);
       action.addEventListener('click', () => openConnection(app, compact));
