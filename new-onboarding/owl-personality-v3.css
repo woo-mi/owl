@@ -85,13 +85,13 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   background:var(--wisdom-chip-dot-blue);
 }
 .personality-role-field { position:relative;min-width:0;overflow:hidden; }
-/* Preserve the role's 15px semibold type while fitting the pill to its text. */
+/* Fit the pill to the editable role's 18px semibold text. */
 .personality-role-title,
 .personality-role-mirror {
   font-family:inherit;
-  font-size:15px;
+  font-size:18px;
   font-weight:600;
-  line-height:20px;
+  line-height:24px;
 }
 .personality-role-mirror { display:block;visibility:hidden;white-space:pre;padding-right:2px; }
 .personality-role-title {
@@ -99,7 +99,7 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   inset:0;
   width:100%;
   min-width:0;
-  height:20px;
+  height:24px;
   margin:0;
   padding:0;
   border:0;
