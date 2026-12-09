@@ -26,6 +26,7 @@ body[data-flow-step="chat"] #main.connections-main { margin-left:var(--sidebar-w
 .owl-chat-date { padding:10px 0 4px;margin:0 0 12px;color:#63666d;font-size:14px;line-height:20px;text-align:center; }
 .owl-chat-opening { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
 .owl-chat-bubble { display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:fit-content;max-width:100%;min-width:0;margin:0;padding:9px 13px;border-radius:16px;background:#f1f1f1;color:#0d0d0d;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
+.owl-chat[data-chat-version="v3"] .owl-chat-bubble { max-width:min(469px,100%); }
 .owl-chat-bubble h2 { font-size:14px;font-weight:600;line-height:1.4; }
 .owl-chat-bubble p { margin:0; }
 .owl-chat-bullet { display:flex;align-items:flex-start;gap:7px;max-width:100%;min-width:0; }
