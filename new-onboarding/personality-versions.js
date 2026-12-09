@@ -2,7 +2,7 @@
   'use strict';
   const screens = {v1:window.OwlPersonalityV1, v2:window.OwlPersonalityV2, v3:window.OwlPersonalityV3};
   const versions = Object.keys(screens);
-  const normalizeVersion = version => versions.includes(version) ? version : 'v1';
+  const normalizeVersion = version => versions.includes(version) ? version : 'v3';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('personalityVersion'));
   let selected = readVersion();
   let identity = {};
