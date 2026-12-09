@@ -8,7 +8,7 @@
   ];
   const art = window.Owl3DArtwork;
   const context = {name:"Ayush's Owl",studio:null,color:art.defaultColor,preferences:{},identity:{},selection:[]};
-  const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{}});
+  const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{},approvalAccepted:false});
   const conversations = {live:freshConversation(),'no-work':freshConversation(),v3:freshConversation()};
   const normalizeVersion = value => ['live','no-work','v3'].includes(value) ? value : 'no-work';
   let version = normalizeVersion(new URL(location.href).searchParams.get('chatVersion'));
@@ -34,6 +34,18 @@
   const contextBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Saved context"><h2>Saved context</h2><p>Product owner at WisdomAI</p>${bullet('Launch readiness and customer follow-ups.')}${bullet('Short review notes. Working with Kapil on the launch review.')}<button class="owl-chat-link" data-chat-action="context" type="button">View what Owl kept</button></section>`;
   const personalIdentityBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Personal identity"><h2>Personal identity</h2><p>Product at WisdomAI</p>${bullet('Working on launch readiness and customer follow-ups')}<p>You can review it on <button class="owl-chat-link" data-chat-action="profile" type="button" aria-haspopup="dialog">profile</button>.</p></section>`;
   const whatMattersNowBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="What matters now"><h2>What matters now</h2><p>Wednesday’s launch review</p>${bullet('Get Wednesday’s launch review ready. Bring positioning, demo readiness and next owners together.')}<p>I can do more when you connect more apps <button class="owl-chat-link" data-chat-action="connections" type="button">here</button>.</p></section>`;
+  function approvalCard() {
+    const accepted = current().approvalAccepted;
+    return `<article class="owl-chat-approval-card" aria-labelledby="chat-approval-title"${accepted ? ' aria-describedby="chat-approval-answer" tabindex="-1" data-selected="true"' : ''}>
+      ${accepted ? `<div class="request-selected"><div class="selected-context"><h2 class="selected-question" id="chat-approval-title"><img src="assets/claude-approval.svg" width="16" height="16" alt=""><span>Allow Claude to use Save issue (Linear)?</span></h2><p>Engineering · Improve documentation workflows in Owl</p></div><p class="selected-answer" id="chat-approval-answer">Allow once</p></div>` : `<header class="request-source"><img src="assets/claude-approval.svg" width="16" height="16" alt=""><span>Claude</span></header>
+      <div class="request-body"><dl class="request-fields">
+        <div class="request-field"><dt>Request</dt><dd><h2 id="chat-approval-title">Allow Claude to use Save issue (Linear)?</h2></dd></div>
+        <div class="request-field"><dt>Team</dt><dd>Engineering</dd></div>
+        <div class="request-field"><dt>Title</dt><dd>Improve documentation workflows in Owl</dd></div>
+        <div class="request-field"><dt>Description</dt><dd>Let an Owl produce shareable documents: write Markdown with its tables, charts and images, and have Wisdom render it to PDF or DOCX and attach the file to the conversation, in place of drawing pages by hand in its sandbox. Covers the renderer, the expeort job, the Owl tool and a documents skill.</dd></div>
+      </dl><div class="request-actions" aria-label="Approval controls"><button class="action secondary" type="button" disabled>Deny</button><button class="action primary" data-chat-action="approve" type="button">Allow once</button></div></div>`}
+    </article>`;
+  }
   const opening = () => version === 'live'
     ? `<p class="owl-chat-bubble">Your context and setup are saved with your Owl.</p>
        <p class="owl-chat-bubble">What would you like to work on first?</p>
@@ -44,6 +56,7 @@
     : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
        ${version === 'v3' ? personalIdentityBubble() + whatMattersNowBubble() : ''}
        ${version === 'v3' ? '<p class="owl-chat-bubble">Would you like to start with setting up the recommended routines?</p>' : ''}
+       ${version === 'v3' ? `<div class="owl-chat-approval-slot">${approvalCard()}</div>` : ''}
        <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
        ${version === 'v3' ? '' : contextBubble()}
        <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
@@ -234,6 +247,12 @@
         current().draft = 'Draft my launch review note.';
         renderComposer();
         input.focus();
+      } else if (action?.dataset.chatAction === 'approve') {
+        current().approvalAccepted = true;
+        const slot = action.closest('.owl-chat-approval-slot');
+        slot.innerHTML = approvalCard();
+        slot.querySelector('article').focus({preventScroll:true});
+        setStatus('Allow once selected in this prototype.');
       } else if (action?.dataset.chatAction === 'connections') {
         window.location.href = '../../new-onboarding/?version=connected&step=connections';
       } else if (action) showInfo(action.dataset.chatAction);
