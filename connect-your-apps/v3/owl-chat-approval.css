@@ -2,6 +2,7 @@
 .owl-chat-approval-slot { width:100%;max-width:605px;min-width:0; }
 .owl-chat-approval-card { position:relative;width:100%;max-width:605px;min-width:0;border:1px solid #e4e6ea;border-radius:16px;overflow:hidden;background:#fff;color:#24242a;font-size:14px;line-height:1.5; }
 .owl-chat-approval-card :is(img,svg) { display:block;flex-shrink:0; }
+.owl-chat-approval-card svg > :is(rect,path) { stroke-width:1.5px;vector-effect:non-scaling-stroke; }
 .owl-chat-approval-card .request-source { display:flex;align-items:center;gap:8px;padding:14px;border-bottom:1px solid #e4e6ea;background:#f3f3f3;font-size:14px;line-height:21px; }
 .owl-chat-approval-card .request-body { padding:14px; }
 .owl-chat-approval-card .request-fields { display:flex;flex-direction:column;gap:12px;margin:0; }
