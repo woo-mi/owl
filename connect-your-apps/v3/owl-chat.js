@@ -32,6 +32,7 @@
   };
   const bullet = text => `<div class="owl-chat-bullet"><span aria-hidden="true">•</span><p>${text}</p></div>`;
   const contextBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Saved context"><h2>Saved context</h2><p>Product owner at WisdomAI</p>${bullet('Launch readiness and customer follow-ups.')}${bullet('Short review notes. Working with Kapil on the launch review.')}<button class="owl-chat-link" data-chat-action="context" type="button">View what Owl kept</button></section>`;
+  const personalIdentityBubble = () => `<section class="owl-chat-bubble owl-chat-context" aria-label="Personal identity"><h2>Personal identity</h2><p>Product at WisdomAI</p>${bullet('Working on launch readiness and customer follow-ups')}<p>You can review it on <button class="owl-chat-link" data-chat-action="profile" type="button" aria-haspopup="dialog">profile</button></p></section>`;
   const opening = () => version === 'live'
     ? `<p class="owl-chat-bubble">Your context and setup are saved with your Owl.</p>
        <p class="owl-chat-bubble">What would you like to work on first?</p>
@@ -40,8 +41,9 @@
        <section class="owl-chat-bubble" aria-label="Your routines"><h2>Your routines</h2>${bullet('Morning brief, Weekdays · 9 AM IST')}${bullet('Weekly action-item recap, Friday · 4 PM IST')}</section>
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
     : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
+       ${version === 'v3' ? personalIdentityBubble() : ''}
        <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
-       ${contextBubble()}
+       ${version === 'v3' ? '' : contextBubble()}
        <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
 
   function setStatus(message) { status.textContent = message; }
