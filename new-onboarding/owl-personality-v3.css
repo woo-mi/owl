@@ -46,6 +46,7 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
 /* Wisdom Design label chips: M, 32px high, 14px text, pill outline. */
 .owl-role-section {
   --wisdom-fg-primary:oklch(.200193 0 0);
+  --wisdom-fg-secondary:oklch(.558969 0 0);
   --wisdom-border-default:color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
   --wisdom-border-selected:color-mix(in srgb, oklch(.23075 0 0) 48%, transparent);
   --wisdom-border-pressed:color-mix(in srgb, oklch(.23075 0 0) 64%, transparent);
@@ -96,7 +97,7 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   border:1px solid var(--wisdom-border-default);
   border-radius:32px;
   background:transparent;
-  color:var(--wisdom-fg-primary);
+  color:var(--wisdom-fg-secondary);
   font-family:inherit;
   font-size:14px;
   font-weight:400;
