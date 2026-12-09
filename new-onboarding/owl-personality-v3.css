@@ -61,7 +61,7 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   justify-content:flex-start;
   gap:40px;
   min-width:0;
-  padding-block:160px 40px;
+  padding-block:80px 40px;
   text-align:center;
   color:var(--wisdom-fg-primary);
 }
