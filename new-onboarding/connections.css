@@ -128,7 +128,7 @@ body[data-flow-step="connections"] #main.connections-main {
 #connections-view .current-apps-table thead th {
   height: 32px;
   padding-bottom: 8px;
-  color: var(--wisdom-fg-accent-gray, #747474);
+  color: var(--wisdom-fg-secondary, oklch(.558969 0 0));
   font-size: 13.2px;
   line-height: 20px;
 }
