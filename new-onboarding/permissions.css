@@ -1,11 +1,14 @@
 /* Menu, chevron, and switch motion share a short, reversible rhythm. */
 .permission-column-heading {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
   align-items: center;
-  gap: 2px;
+  column-gap: 2px;
   white-space: nowrap;
 }
+/* Center the label over its switches; the info icon sits beside it. */
+.permission-column-heading > span:first-child { grid-column: 2; }
+.permission-column-heading > .permission-info { grid-column: 3; justify-self: start; }
 .permission-table-control {
   --permissions-switch-duration: 160ms;
 }
