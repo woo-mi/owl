@@ -39,7 +39,7 @@
        <section class="owl-chat-bubble" aria-label="Saved goal"><h2>Saved goal</h2>${bullet('Launch readiness and customer follow-ups.')}<button class="owl-chat-link" data-chat-action="goal" type="button">View goal</button></section>
        <section class="owl-chat-bubble" aria-label="Your routines"><h2>Your routines</h2>${bullet('Morning brief, Weekdays · 9 AM IST')}${bullet('Weekly action-item recap, Friday · 4 PM IST')}</section>
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
-    : `<p class="owl-chat-bubble">Your reviewed context is saved with your Owl.</p>
+    : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
        <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
        ${contextBubble()}
        <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
