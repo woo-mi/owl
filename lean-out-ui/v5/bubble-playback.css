@@ -32,11 +32,15 @@
 /* The reaction grows from its small thought-bubble tail. */
 .unfurl-reaction { transform-origin: 20% 90%; }
 
+/* Keep the dots and progress labels on one stable center line. */
 .bubble-typing-group {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   align-self: flex-start;
+  flex: none;
+  height: 32px;
   max-width: 100%;
 }
 
