@@ -62,10 +62,14 @@ body[data-flow-step="intro"] #main.connections-main {
   font-weight: 400;
   line-height: 24px;
 }
+.owl-intro-availability > div {
+  container-type: inline-size;
+}
 .owl-intro-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: 32px;
   margin: 12px 0 0;
 }
 .owl-intro-metric {
@@ -95,14 +99,6 @@ body[data-flow-step="intro"] #main.connections-main {
   line-height: 19.2px;
   overflow-wrap: anywhere;
 }
-.owl-intro-terms {
-  margin-top: 48px;
-  color: #686a6d;
-  font-size: 14.3px;
-  line-height: 19.2px;
-  text-align: center;
-}
-.owl-intro-terms span { color: #0064d4; white-space: nowrap; }
 .owl-intro-continue {
   display: flex;
   align-items: center;
@@ -132,9 +128,11 @@ body[data-flow-step="intro"] #main.connections-main {
   .owl-intro-feature p { font-size: 15px; line-height: 22px; }
   .owl-intro-metric-label { font-size: 15px; line-height: 22px; }
   .owl-intro-metric-helper { font-size: 12px; line-height: 17px; }
-  .owl-intro-terms { margin-top: 32px; font-size: 12px; line-height: 17px; }
   .owl-intro-continue { min-height: 44px; margin-top: 20px; }
 }
 @media (max-width: 600px) {
   .owl-intro-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 580px) {
+  .owl-intro-metrics { grid-template-columns: minmax(0, 1fr); gap: 24px; }
 }
