@@ -104,7 +104,7 @@ body[data-flow-step="intro"] #main.connections-main {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: max-content;
+  width: 100%;
   max-width: 100%;
   min-height: 43.2px;
   margin: var(--owl-intro-section-gap) auto 0;
