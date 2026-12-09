@@ -9,8 +9,8 @@
   const art = window.Owl3DArtwork;
   const context = {name:"Ayush's Owl",studio:null,color:art.defaultColor,preferences:{},identity:{},selection:[]};
   const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{},routineCardChoice:null});
-  const conversations = {live:freshConversation(),'no-work':freshConversation(),v3:freshConversation()};
-  const normalizeVersion = value => ['live','no-work','v3'].includes(value) ? value : 'no-work';
+  const conversations = {live:freshConversation(),'no-work':freshConversation(),v3:freshConversation(),v4:freshConversation()};
+  const normalizeVersion = value => ['live','no-work','v3','v4'].includes(value) ? value : 'no-work';
   let version = normalizeVersion(new URL(location.href).searchParams.get('chatVersion'));
   let host,composer,input,sendButton,attachmentInput,infoDialog,draftDialog,status;
   let draftRoutineId = null;
@@ -21,6 +21,7 @@
   let composerObserver;
 
   const current = () => conversations[version];
+  const isContextChat = () => version === 'v3' || version === 'v4';
   const svg = (paths,extra='') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${paths}</svg>`;
   const icons = {
     chevron:svg('<path d="m9 6 6 6-6 6"/>'),
@@ -48,6 +49,11 @@
     </article>`;
   }
 
+  function routineListBubble() {
+    const heading = version === 'v4' ? 'Recommended routines' : 'Start with a useful routine';
+    return `<section class="owl-chat-bubble owl-chat-routines" aria-label="${heading}"><h2>${heading}</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">${version === 'v4' ? 'Use' : 'Add draft'}</button></div></div></div>`).join('')}</div></section>`;
+  }
+
   const opening = () => version === 'live'
     ? `<p class="owl-chat-bubble">Your context and setup are saved with your Owl.</p>
        <p class="owl-chat-bubble">What would you like to work on first?</p>
@@ -55,13 +61,13 @@
        <section class="owl-chat-bubble" aria-label="Saved goal"><h2>Saved goal</h2>${bullet('Launch readiness and customer follow-ups.')}<button class="owl-chat-link" data-chat-action="goal" type="button">View goal</button></section>
        <section class="owl-chat-bubble" aria-label="Your routines"><h2>Your routines</h2>${bullet('Morning brief, Weekdays · 9 AM IST')}${bullet('Weekly action-item recap, Friday · 4 PM IST')}</section>
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
-    : `<p class="owl-chat-bubble">${version === 'v3' ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
-       ${version === 'v3' ? personalIdentityBubble() + whatMattersNowBubble() : ''}
+    : `<p class="owl-chat-bubble">${isContextChat() ? 'Hi Woomi, I have saved your context and setup.' : 'Your reviewed context is saved with your Owl.'}</p>
+       ${isContextChat() ? personalIdentityBubble() + whatMattersNowBubble() : ''}
        ${version === 'v3' ? '<p class="owl-chat-bubble">Would you like to start with setting up the recommended routine?</p>' : ''}
        ${version === 'v3' ? `<div class="owl-chat-approval-slot">${routineCard()}</div>` : ''}
-       ${version === 'v3' ? '' : '<p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>'}
-       ${version === 'v3' ? '' : contextBubble()}
-       <section class="owl-chat-bubble owl-chat-routines" aria-label="${version === 'v3' ? 'Recommended routines' : 'Start with a useful routine'}"><h2>${version === 'v3' ? 'Recommended routines' : 'Start with a useful routine'}</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
+       ${version === 'no-work' ? '<p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>' : ''}
+       ${version === 'no-work' ? contextBubble() : ''}
+       ${version === 'v3' ? '' : routineListBubble()}`;
 
   function setStatus(message) { status.textContent = message; }
 
@@ -112,8 +118,9 @@
   function updateDraftButtons() {
     host.querySelectorAll('[data-chat-draft]').forEach(button => {
       const added = Boolean(current().routineDrafts[button.dataset.chatDraft]);
-      button.textContent = added ? 'Draft added' : 'Add draft';
-      button.setAttribute('aria-label',`${added ? 'Edit draft for' : 'Add draft for'} ${routines.find(item => item.id === button.dataset.chatDraft).name}`);
+      button.textContent = version === 'v4' ? (added ? 'Added' : 'Use') : (added ? 'Draft added' : 'Add draft');
+      const actionLabel = version === 'v4' ? (added ? 'Edit' : 'Use') : (added ? 'Edit draft for' : 'Add draft for');
+      button.setAttribute('aria-label',`${actionLabel} ${routines.find(item => item.id === button.dataset.chatDraft).name}`);
     });
   }
 
@@ -172,7 +179,7 @@
   function renderConversation() {
     host.dataset.chatVersion = version;
     window.OwlChatReady.unmount();
-    if (version === 'v3') context.identity = window.OwlChatReady.normalizeIdentity(context.identity);
+    if (isContextChat()) context.identity = window.OwlChatReady.normalizeIdentity(context.identity);
     const openingHost = host.querySelector('#chat-opening');
     openingHost.innerHTML = opening();
     if (version === 'no-work') {

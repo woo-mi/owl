@@ -13,20 +13,20 @@ body[data-flow-step="chat"] #main.connections-main { margin-left:var(--sidebar-w
 .owl-chat-status { display:flex;align-items:center;justify-content:center;gap:6px; }
 .owl-chat-status-dot { display:block;flex:none;width:8px;height:8px; }
 /* V2 uses the V5 profile proportions while retaining this Owl's artwork. */
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) .owl-chat-avatar { position:relative;z-index:1;border:0;outline:3px solid #fff;outline-offset:-1.5px; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) .owl-chat-profile { position:relative;z-index:0;padding:0;transform:translateY(-2px); }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) #chat-title { font:700 13px/17px Inter,system-ui,sans-serif;letter-spacing:.3px; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) #chat-profile-button { gap:6px;padding:6px 12px;border-radius:12px;color:#000;letter-spacing:inherit; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) #chat-profile-button:focus-visible { outline:2px solid #0085ff;outline-offset:5px; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) .owl-chat-profile-name { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) #chat-profile-button .owl-chat-status-dot { width:8px;height:8px; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) .owl-chat-profile-chevron { display:flex;align-items:center;justify-content:center;flex:none;width:12px;height:15px;color:#8e8e93; }
-.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"]) #chat-profile-button .owl-chat-profile-chevron svg { display:block;flex:none;width:3.906px;height:7.812px;overflow:visible;color:inherit; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-avatar { position:relative;z-index:1;border:0;outline:3px solid #fff;outline-offset:-1.5px; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-profile { position:relative;z-index:0;padding:0;transform:translateY(-2px); }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-title { font:700 13px/17px Inter,system-ui,sans-serif;letter-spacing:.3px; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button { gap:6px;padding:6px 12px;border-radius:12px;color:#000;letter-spacing:inherit; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button:focus-visible { outline:2px solid #0085ff;outline-offset:5px; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-profile-name { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button .owl-chat-status-dot { width:8px;height:8px; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-profile-chevron { display:flex;align-items:center;justify-content:center;flex:none;width:12px;height:15px;color:#8e8e93; }
+.owl-chat:is([data-chat-version="no-work"], [data-chat-version="v3"], [data-chat-version="v4"]) #chat-profile-button .owl-chat-profile-chevron svg { display:block;flex:none;width:3.906px;height:7.812px;overflow:visible;color:inherit; }
 .owl-chat-conversation { position:relative;left:-2px;width:764px;max-width:100%; }
 .owl-chat-date { padding:10px 0 4px;margin:0 0 12px;color:#63666d;font-size:14px;line-height:20px;text-align:center; }
 .owl-chat-opening { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
 .owl-chat-bubble { display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:fit-content;max-width:100%;min-width:0;margin:0;padding:9px 13px;border-radius:16px;background:#f1f1f1;color:#0d0d0d;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
-.owl-chat[data-chat-version="v3"] .owl-chat-bubble { max-width:min(469px,100%); }
+.owl-chat:is([data-chat-version="v3"], [data-chat-version="v4"]) .owl-chat-bubble { max-width:min(469px,100%); }
 .owl-chat-bubble h2 { font-size:14px;font-weight:600;line-height:1.4; }
 .owl-chat-bubble p { margin:0; }
 .owl-chat-bullet { display:flex;align-items:flex-start;gap:7px;max-width:100%;min-width:0; }
