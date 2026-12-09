@@ -72,7 +72,6 @@
     const replyBase = (view = currentView) => Object.keys(replyViews).find(base => base === view || replyViews[base] === view);
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
     const agentProfile = byId('chief-profile');
-    const agentStatus = agentProfile?.querySelector('.agent-profile-status');
     const agentHeader = agentProfile?.closest('.agent-header');
     const HEADER_SCROLL_IDLE = 300;
     let headerScrolling = false;
@@ -207,10 +206,6 @@
     }
 
     function updateWorkingStatus(label, icon = label === 'Online' ? 'active' : '') {
-      if (agentStatus) {
-        agentStatus.textContent = 'Online';
-        agentStatus.dataset.statusIcon = 'active';
-      }
       bubblePlayback.setStatus(working ? label : '', working ? icon : '');
       document.body.dataset.owlWorking = String(working);
       updateSendButtons();

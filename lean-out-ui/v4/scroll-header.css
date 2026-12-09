@@ -8,33 +8,30 @@
   height: 36px !important;
 }
 
-/* Keep the expanded identity centered while its chevron fades in on hover. */
+/* Keep the online dot, name, and chevron in one stable, centered row. */
 .agent-profile:not(.is-compact) .agent-profile-label {
   position: relative;
   z-index: 0;
   transform: translateY(-2px);
   align-items: center !important;
   padding: 6px 12px !important;
-  transition: padding 200ms cubic-bezier(.22, 1, .36, 1);
 }
-.agent-profile:not(.is-compact):hover .agent-profile-label {
-  padding-right: 20px !important;
-  padding-left: 20px !important;
-}
-.agent-profile:not(.is-compact) .agent-profile-label > div:first-child {
-  position: relative;
+.agent-profile .agent-profile-label > div:first-child {
+  align-items: center !important;
   justify-content: center !important;
-  width: 100% !important;
+  gap: 6px !important;
+  width: max-content !important;
 }
 .agent-profile .agent-profile-chevron {
-  position: absolute !important;
-  right: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0;
-  transition: opacity 150ms ease;
+  position: relative !important;
+  width: 12px !important;
+  opacity: 1;
 }
-.agent-profile:hover .agent-profile-chevron { opacity: 1; }
+.agent-profile .agent-profile-chevron svg {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+}
 
 /* Match each progress label with its status or service icon. */
 :is(.agent-profile-status, .bubble-work-status) {
@@ -135,35 +132,6 @@ body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profi
   line-height: 20px !important;
 }
 
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron {
-  position: relative !important;
-  right: auto;
-  top: auto;
-  transform: none;
-  width: 0 !important;
-  margin-left: 0;
-  pointer-events: none;
-  transition: width 200ms cubic-bezier(.22, 1, .36, 1), margin-left 200ms cubic-bezier(.22, 1, .36, 1), opacity 150ms ease;
-}
-
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact:hover .agent-profile-chevron {
-  width: 12px !important;
-  margin-left: 4px;
-}
-
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron svg {
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%, -50%);
-}
-
-body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-status {
-  display: none !important;
-}
-
 @media (prefers-reduced-motion: reduce) {
   :is(.agent-profile-status, .bubble-work-status)[data-status-icon="working"]::before { animation: none; }
-  .agent-profile .agent-profile-chevron,
-  .agent-profile:not(.is-compact) .agent-profile-label,
-  body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron { transition: none; }
 }
