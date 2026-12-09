@@ -1,7 +1,10 @@
 (() => {
   'use strict';
   const screens = {v1:window.OwlReadyV1, v2:window.OwlReadyV2};
-  const normalizeVersion = version => Object.hasOwn(screens, version) ? version : 'v1';
+  const normalizeVersion = version => {
+    const value = typeof version === 'string' ? version.trim().replace(/,+$/, '') : '';
+    return Object.hasOwn(screens, value) ? value : 'v1';
+  };
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('readyVersion'));
   let selected = readVersion();
   let details = {};
@@ -32,12 +35,12 @@
     opened = false;
   }
   function setVersion() {
-    if (activate(readVersion()) && opened && new URL(location.href).searchParams.get('step') === 'ready') {
+    if (activate(readVersion()) && selected === 'v1' && opened && new URL(location.href).searchParams.get('step') === 'ready') {
       screens[selected].open(details);
     }
   }
 
-  window.OwlReady = Object.freeze({open, close, snapshot:() => screens[selected].snapshot()});
+  window.OwlReady = Object.freeze({open, close, version:readVersion, snapshot:() => screens[selected].snapshot()});
   window.addEventListener('owl-ready:version-change', setVersion);
   window.addEventListener('popstate', setVersion);
   syncStyles();

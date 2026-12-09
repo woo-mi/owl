@@ -10,7 +10,7 @@
   const context = {name:"Ayush's Owl",studio:null,color:art.defaultColor,preferences:{},identity:{},selection:[]};
   const freshConversation = () => ({draft:'',attachments:[],messages:[],routineDrafts:{}});
   const conversations = {live:freshConversation(),'no-work':freshConversation()};
-  let version = 'live';
+  let version = new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work';
   let host,composer,input,sendButton,attachmentInput,infoDialog,draftDialog,status;
   let draftRoutineId = null;
   let dialogOpener = null;
@@ -38,10 +38,7 @@
        <section class="owl-chat-bubble" aria-label="Saved goal"><h2>Saved goal</h2>${bullet('Launch readiness and customer follow-ups.')}<button class="owl-chat-link" data-chat-action="goal" type="button">View goal</button></section>
        <section class="owl-chat-bubble" aria-label="Your routines"><h2>Your routines</h2>${bullet('Morning brief, Weekdays · 9 AM IST')}${bullet('Weekly action-item recap, Friday · 4 PM IST')}</section>
        <p class="owl-chat-bubble owl-chat-note">Let's draft your <button class="owl-chat-link" data-chat-action="note" type="button">${icons.link}<span>launch review note</span></button></p>`
-    : `<p class="owl-chat-bubble">Your reviewed context is saved with your Owl.</p>
-       <p class="owl-chat-bubble">Start with a simple routine, or tell me what you need.</p>
-       ${contextBubble()}
-       <section class="owl-chat-bubble owl-chat-routines" aria-label="Start with a useful routine"><h2>Start with a useful routine</h2><div class="owl-chat-routine-list">${routines.map(routine => `<div class="owl-chat-routine"><p>${routine.name}</p><div class="owl-chat-bullet"><span aria-hidden="true">•</span><div class="owl-chat-routine-detail"><span>${routine.description} · ${routine.schedule}</span><button class="owl-chat-link" data-chat-draft="${routine.id}" type="button">Add draft</button></div></div></div>`).join('')}</div></section>`;
+    : '';
 
   function setStatus(message) { status.textContent = message; }
 
@@ -50,6 +47,7 @@
     if (infoDialog?.open) infoDialog.close();
     if (draftDialog?.open) draftDialog.close();
     draftRoutineId = null;
+    window.OwlChatReady?.closeDialog(restoreFocus);
   }
 
   function prepareDialog(dialog) {
@@ -150,7 +148,13 @@
 
   function renderConversation() {
     host.dataset.chatVersion = version;
-    host.querySelector('#chat-opening').innerHTML = opening();
+    window.OwlChatReady.unmount();
+    const openingHost = host.querySelector('#chat-opening');
+    openingHost.innerHTML = opening();
+    if (version === 'no-work') window.OwlChatReady.mount(openingHost,context,{
+      change:changes => Object.assign(context,changes),
+      status:setStatus
+    });
     host.querySelector('#chat-live-messages').replaceChildren(...current().messages.map(messageElement));
     updateDraftButtons();
     renderComposer();
@@ -282,6 +286,14 @@
     host.querySelector('#chat-profile-button span').textContent = continuation?.name || context.name;
   }
 
+  function applyReadyHandoff() {
+    if (version !== 'no-work') return;
+    const handoff = window.OwlChatReady.readHandoff();
+    if (!handoff) return;
+    Object.assign(context,handoff);
+    if (handoff.studio) context.studio = art.normalize(handoff.studio);
+  }
+
   function open({name,studio,color,preferences,identity,selection} = {}) {
     if (!host?.isConnected && !build()) return;
     if (typeof name === 'string' && name.trim()) context.name = name.trim();
@@ -290,15 +302,17 @@
     if (preferences && typeof preferences === 'object') context.preferences = {...preferences};
     if (identity && typeof identity === 'object') context.identity = {...identity};
     if (Array.isArray(selection)) context.selection = [...selection];
+    applyReadyHandoff();
     renderIdentity();
     renderConversation();
   }
 
   function setVersion(next) {
-    const normalized = next === 'no-work' ? 'no-work' : 'live';
+    const normalized = next === 'live' ? 'live' : 'no-work';
     if (version === normalized) return version;
     close();
     version = normalized;
+    applyReadyHandoff();
     if (host?.isConnected) { renderIdentity();renderConversation(); }
     return version;
   }

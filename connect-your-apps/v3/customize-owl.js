@@ -211,7 +211,7 @@
       if (step !== 'appearance' && step !== 'chat') renderSidebarOwl(savedSetup || savedOwl);
     }
     if (step === 'chat') {
-      window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
+      window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work');
       renderSidebarOwl(savedSetup || savedOwl);
     }
     eggStage.hidden = hasCustomizedThisVisit;
@@ -253,12 +253,12 @@
   window.addEventListener('owl-home:start-chat', () => {
     if (currentStep !== '00') return;
     const chatEntry = window.OwlChatTransition?.capture(homeView);
-    navigate('chat', {chatVersion:'live',chatEntry});
+    navigate('chat', {chatVersion:'no-work',chatEntry});
   });
   window.OwlFlow = {
     connections:() => navigate('connections'),
     home:() => navigate('00'),
-    chat:() => navigate('chat', {chatVersion:'live'})
+    chat:() => navigate('chat', {chatVersion:'no-work'})
   };
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, nameInput.value.length)); }

@@ -2,10 +2,7 @@
   'use strict';
   const versions = ['v1', 'v2'];
   const labels = {v1:'V1', v2:'V2'};
-  const readVersion = () => {
-    const version = new URL(location.href).searchParams.get('readyVersion');
-    return versions.includes(version) ? version : 'v1';
-  };
+  const readVersion = () => window.OwlReady.version();
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'ready-version-picker';

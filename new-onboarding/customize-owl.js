@@ -162,10 +162,31 @@
     }).catch(() => {});
   }
 
+  function openReadyChat() {
+    const appearance = normalizeAppearance({...savedOwl, name:currentName()});
+    saveAppearance(appearance);
+    const setup = {...window.OwlReady.snapshot(), ...appearance, preferences:{...savedPreferences}};
+    try {
+      sessionStorage.setItem('owl-ready-chat-handoff', JSON.stringify(setup));
+    } catch {
+      // The chat still opens with its default context when storage is unavailable.
+    }
+    const destination = new URL('../connect-your-apps/v3/', location.href);
+    destination.search = new URLSearchParams({version:'connected', step:'chat', chatVersion:'no-work'}).toString();
+    readyView.hidden = true;
+    window.OwlReady.close();
+    currentStep = null;
+    location.replace(destination.href);
+  }
+
   function renderRoute(focusHeading = false) {
     const url = new URL(location.href);
     const requestedStep = url.searchParams.get('step');
     const step = ['intro','connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'intro';
+    if (step === 'ready' && window.OwlReady.version() === 'v2') {
+      openReadyChat();
+      return;
+    }
     const isCustomize = step === 'customize';
     const changed = currentStep !== step;
     if (changed) { clearTransition();window.OwlReady.close();window.OwlChat.close();window.OwlHome.close(); }
@@ -268,6 +289,7 @@
   });
   window.addEventListener('connections:version-change', () => renderRoute());
   window.addEventListener('owl-chat:version-change', () => renderRoute());
+  window.addEventListener('owl-ready:version-change', () => renderRoute());
   window.addEventListener('owl-home:start-chat', () => {
     if (currentStep !== '00') return;
     const chatEntry = window.OwlChatTransition?.capture(homeView);
@@ -332,6 +354,9 @@
   });
   window.addEventListener('owl-ready:skip',() => navigate('chat'));
   window.addEventListener('pagehide',clearTransition);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) renderRoute();
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
       routeAnimations.forEach(animation => {

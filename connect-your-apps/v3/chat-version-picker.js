@@ -3,7 +3,7 @@
   const versions = ['live', 'no-work'];
   const labels = {'live':'v1', 'no-work':'v2'};
   const names = {'live':'Chat becomes live', 'no-work':'Chat. No work selected'};
-  const readVersion = () => new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live';
+  const readVersion = () => new URL(location.href).searchParams.get('chatVersion') === 'live' ? 'live' : 'no-work';
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'chat-version-picker';

@@ -1,11 +1,11 @@
-/* Keep the New Onboarding Owl in its live-chat continuation only. */
+/* Keep the New Onboarding Owl in its chat continuations. */
 (() => {
   'use strict';
   const art = window.Owl3DArtwork;
   const assetBase = new URL('../../new-onboarding/assets/', document.currentScript.src);
   const isContinuation = () => {
     const query = new URL(location.href).searchParams;
-    return query.get('version') === 'connected' && query.get('step') === 'chat' && query.get('chatVersion') === 'live';
+    return query.get('version') === 'connected' && query.get('step') === 'chat';
   };
   // Entering chat through an unrelated legacy onboarding visit keeps its own Owl.
   const continuationEntry = isContinuation();
@@ -13,7 +13,9 @@
   function read() {
     if (!continuationEntry || !isContinuation()) return null;
     try {
-      const saved = JSON.parse(localStorage.getItem('new-onboarding-appearance'));
+      const handoff = new URL(location.href).searchParams.get('chatVersion') !== 'live'
+        ? window.OwlChatReady?.readHandoff() : null;
+      const saved = handoff?.studio ? handoff : JSON.parse(localStorage.getItem('new-onboarding-appearance'));
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
       const features = saved.studio && typeof saved.studio === 'object' && !Array.isArray(saved.studio) ? saved.studio : {};
       const studio = art.normalize(features);

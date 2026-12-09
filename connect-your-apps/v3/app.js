@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const entryQuery = new URL(location.href).searchParams;
-  const continuationEntry = entryQuery.get('version') === 'connected' && entryQuery.get('step') === 'chat' && entryQuery.get('chatVersion') === 'live';
+  const continuationEntry = entryQuery.get('version') === 'connected' && entryQuery.get('step') === 'chat';
   const apps = [
     {id:'google-calendar',name:'Google Calendar',icon:'google-calendar.png',connected:true},
     {id:'notion',name:'Notion',icon:'notion.svg',connected:true},

@@ -120,7 +120,7 @@
     if (!host) return false;
     host.innerHTML = `<div class="owl-home-image" role="img" aria-label="Soft Owl"></div>
       <h1 id="home-title" tabindex="-1"></h1>
-      <a class="owl-home-chat" href="?step=chat&amp;chatVersion=live">Start chat</a>`;
+      <a class="owl-home-chat" href="?step=chat&amp;chatVersion=no-work">Start chat</a>`;
     host.querySelector('.owl-home-chat').addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -140,7 +140,7 @@
     host.querySelector('#home-title').textContent = owlName;
     const chatUrl = new URL(location.href);
     chatUrl.searchParams.set('step', 'chat');
-    chatUrl.searchParams.set('chatVersion', 'live');
+    chatUrl.searchParams.set('chatVersion', 'no-work');
     host.querySelector('.owl-home-chat').href = chatUrl.pathname + chatUrl.search + chatUrl.hash;
     enter();
   }
