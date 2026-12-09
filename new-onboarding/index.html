@@ -25,16 +25,16 @@
   <link rel="stylesheet" href="owl-chat.css?v=v3-composer-2">
   <link rel="stylesheet" href="egg-animation.css?v=egg-size-105-1">
   <link rel="stylesheet" href="onboarding-layout.css?v=bold-onboarding-headings-4">
-  <link rel="stylesheet" href="connections.css?v=connected-outline-check-9">
-  <link rel="stylesheet" href="permissions.css?v=connection-screen-v2-1">
+  <link rel="stylesheet" href="connections.css?v=permissions-table-10">
+  <link rel="stylesheet" href="permissions.css?v=permissions-table-2">
   <link rel="stylesheet" href="owl-intro.css?v=intro-two-features-10">
   <link rel="stylesheet" href="onboarding-buttons.css?v=customize-matching-footer-13">
   <link rel="stylesheet" href="onboarding-footer.css?v=customize-horizontal-actions-3">
   <script src="sidebar.js?v=reference-sidebar-1" defer></script>
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=intact-egg-name-gap-3" defer></script>
-  <script src="permissions.js?v=connection-screen-v2-1" defer></script>
-  <script src="app.js?v=connected-check-circle-3" defer></script>
+  <script src="permissions.js?v=permissions-table-2" defer></script>
+  <script src="app.js?v=permissions-table-4" defer></script>
   <script src="assets/owl-studio-artwork.js?v=delightful-appearance-1" defer></script>
   <script src="assets/owl-3d-artwork.js?v=consistent-eye-face-1" defer></script>
   <script src="owl-appearance.js?v=sidebar-customization-1" defer></script>
@@ -270,7 +270,18 @@
       </section>
       <section id="current-section" class="integration-section" aria-labelledby="current-heading">
         <h2 id="current-heading">Current</h2>
-        <div id="current-apps" class="integration-grid"></div>
+        <table class="current-apps-table" aria-labelledby="current-heading">
+          <colgroup><col class="app-column"><col class="permission-column"><col class="permission-column"><col class="status-column"></colgroup>
+          <thead>
+            <tr>
+              <th scope="col"><span class="permissions-sr-only">App</span></th>
+              <th scope="col" id="current-read-heading"></th>
+              <th scope="col" id="current-write-heading"></th>
+              <th scope="col"><span class="permissions-sr-only">Status</span></th>
+            </tr>
+          </thead>
+          <tbody id="current-apps"></tbody>
+        </table>
       </section>
       <section id="suggested-section" class="integration-section suggested" aria-labelledby="suggested-heading">
         <h2 id="suggested-heading">Integrations for you</h2>

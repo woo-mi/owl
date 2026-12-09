@@ -107,24 +107,57 @@ body[data-flow-step="connections"] #main.connections-main {
   :is(#connections-view, #catalog-dialog) .integration-card > button.card-action { border-color: ButtonText; }
 }
 
-/* Current integrations keep both permission controls on one full-width row. */
-#connections-view #current-apps { grid-template-columns: minmax(0, 1fr); }
-#connections-view #current-apps > .integration-card {
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
+/* Shared table columns keep permission headers, switches, and status aligned. */
+#connections-view .current-apps-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
 }
-/* The first app name sits 12px below its label, like Delivery's Slack row.
-   Its 20px text is centered inside the 32px connected-status control. */
-#connections-view #current-heading { margin-bottom: 0; }
-#connections-view #current-apps > .integration-card:first-child {
-  min-height: 0;
-  padding-top: 6px;
+.current-apps-table .permission-column { width: 88px; }
+.current-apps-table .status-column { width: 48px; }
+#connections-view .current-apps-table th,
+#connections-view .current-apps-table td {
+  padding: 0;
+  vertical-align: middle;
+  text-align: left;
+  font-weight: 400;
+}
+#connections-view .current-apps-table thead th {
+  height: 32px;
+  padding-bottom: 8px;
+  color: var(--wisdom-fg-accent-gray, #747474);
+  font-size: 13.2px;
+  line-height: 20px;
+}
+#connections-view .current-apps-table tbody th,
+#connections-view .current-apps-table tbody td {
+  height: 64px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.current-app-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-right: 12px;
 }
 #connections-view #current-apps .app-icon {
-  width: 18px;
-  height: 18px;
-  margin: 0 7px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+#connections-view #current-apps .is-connected {
+  width: 24px;
+  height: 24px;
+  margin-inline: auto;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .current-apps-table .permission-column { width: 64px; }
+  .current-apps-table .status-column { width: 32px; }
+  .current-app-identity { gap: 8px; padding-right: 8px; }
 }
 #connections-view .card-action.is-connected,
 .connection-dialog .card-action.is-connected { color: #5c8616; background: transparent; }

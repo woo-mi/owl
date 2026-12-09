@@ -36,35 +36,70 @@
       (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
     }
   });
+  for (const kind of ['read', 'write']) {
+    document.querySelector(`#current-${kind}-heading`).append(permissions.createColumnHeader(kind));
+  }
+  function appIcon(app) {
+    const icon = document.createElement('img');
+    icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`;
+    icon.src = `assets/connections/${app.icon}`;
+    icon.alt = '';
+    icon.width = 34;
+    icon.height = 34;
+    return icon;
+  }
+  function appTitle(app) {
+    const title = document.createElement('span');
+    title.className = 'app-name';
+    title.textContent = app.name;
+    return title;
+  }
+  function connectedStatus(app) {
+    const status = document.createElement('span');
+    status.className = 'card-action is-connected';
+    status.setAttribute('role', 'img');
+    status.setAttribute('aria-label', `${app.name} connected`);
+    status.title = 'Connected';
+    const check = document.createElement('span');
+    check.className = 'connected-check';
+    check.setAttribute('aria-hidden', 'true');
+    status.append(check);
+    return status;
+  }
+  function connectedRow(app) {
+    const row = document.createElement('tr');
+    row.dataset.app = app.id;
+    const appCell = document.createElement('th');
+    appCell.scope = 'row';
+    const identity = document.createElement('div');
+    identity.className = 'current-app-identity';
+    identity.append(appIcon(app), appTitle(app));
+    appCell.append(identity);
+    const statusCell = document.createElement('td');
+    statusCell.className = 'connection-status-cell';
+    statusCell.append(connectedStatus(app));
+    row.append(appCell, ...permissions.createTableCells(app), statusCell);
+    return row;
+  }
   function card(app, compact = false) {
     const article = document.createElement('article');
     article.className = `integration-card${app.connected ? ' is-current' : ''}`;
     article.dataset.app = app.id;
-    const icon = document.createElement('img');
-    icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`; icon.src = `assets/connections/${app.icon}`; icon.alt = ''; icon.width = 34; icon.height = 34;
-    const title = document.createElement('span'); title.className = 'app-name'; title.textContent = app.name;
-    const action = document.createElement(app.connected ? 'span' : 'button');
-    action.className = `card-action${app.connected ? ' is-connected' : ''}`;
-    if (app.connected) {
-      action.setAttribute('role', 'img');
-      action.setAttribute('aria-label', `${app.name} connected`);
-      action.title = 'Connected';
-      const check = document.createElement('span');
-      check.className = 'connected-check';
-      check.setAttribute('aria-hidden', 'true');
-      action.append(check);
-    } else {
-      action.type = 'button'; action.textContent = 'Connect'; action.setAttribute('aria-label', `Connect ${app.name}`);
+    const action = app.connected ? connectedStatus(app) : document.createElement('button');
+    if (!app.connected) {
+      action.className = 'card-action';
+      action.type = 'button';
+      action.textContent = 'Connect';
+      action.setAttribute('aria-label', `Connect ${app.name}`);
       action.addEventListener('click', () => openConnection(app, compact));
     }
-    article.append(icon,title);
-    if (app.connected && !compact) article.append(permissions.createInline(app));
-    article.append(action); return article;
+    article.append(appIcon(app), appTitle(app), action);
+    return article;
   }
   function render() {
     permissions.close({immediate:true});
     const connectedApps = apps.filter(app => app.connected);
-    current.replaceChildren(...connectedApps.map(app => card(app)));
+    current.replaceChildren(...connectedApps.map(connectedRow));
     currentSection.hidden = connectedApps.length === 0;
     const suggestedApps = apps.filter(app => !app.connected && app.recommended !== false);
     suggestions.replaceChildren(...suggestedApps.map(app => card(app)));
