@@ -5,18 +5,20 @@
   const versions = [
     { id: 'v1', path: 'v1/' },
     { id: 'v2', path: 'v2/' },
-    { id: 'v3', path: 'v3/' }
+    { id: 'v3', path: 'v3/' },
+    { id: 'v4', path: 'v4/', label: 'V4 · Grok style' }
   ];
   const current = versions.find(version => version.id === document.body.dataset.leanOutVersion);
   if (!current) return;
+  const currentLabel = current.label || current.id;
 
   const control = document.createElement('nav');
   control.className = 'prototype-versions';
   control.setAttribute('aria-label', 'Lean-out UI versions');
   control.innerHTML = `
     <div class="prototype-control">
-      <button class="prototype-version-trigger" type="button" aria-label="Switch prototype version, ${current.id}" aria-haspopup="menu" aria-expanded="false" aria-controls="lean-out-version-menu">
-        <span>${current.id}</span>
+      <button class="prototype-version-trigger" type="button" aria-label="Switch prototype version, ${currentLabel}" aria-haspopup="menu" aria-expanded="false" aria-controls="lean-out-version-menu">
+        <span>${currentLabel}</span>
         <svg class="prototype-version-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
       </button>
       <ul id="lean-out-version-menu" class="prototype-version-menu prototype-variant-menu" role="menu" aria-label="Lean-out UI versions" hidden></ul>
@@ -30,7 +32,7 @@
     const link = document.createElement('a');
     link.className = 'prototype-version-option';
     link.href = new URL(version.path, base).href;
-    link.textContent = version.id;
+    link.textContent = version.label || version.id;
     link.setAttribute('role', 'menuitem');
     link.tabIndex = -1;
     if (version.id === current.id) link.setAttribute('aria-current', 'page');
