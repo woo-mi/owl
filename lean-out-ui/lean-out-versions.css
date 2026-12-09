@@ -2,7 +2,7 @@
 #lean-out-version-menu { width: max-content; min-width: 92px; }
 
 @media (max-width: 1400px) {
-  body:is([data-lean-out-version="v4"], [data-lean-out-version="v5"]).ftux-prototype.has-mvp-versions[data-prototype-view="latest-oct-28"]:not(.replies-open) .composer-dock {
+  body:is([data-lean-out-version="v3"], [data-lean-out-version="v4"], [data-lean-out-version="v5"]).ftux-prototype.has-mvp-versions[data-prototype-view="latest-oct-28"]:not(.replies-open) .composer-dock {
     bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }

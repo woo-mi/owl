@@ -421,7 +421,7 @@
       updateSendButtons();
       ui['chat-scroll'].scrollTop = previous?.scrollTop || 0;
       syncAgentHeader();
-      document.title = `Lean-out UI · v3 · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
+      document.title = `Lean-out UI · V3 · Muse style · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
       if (!previous && nextView === 'latest-oct-28' && !location.hash) bubblePlayback?.play();
       if (repliesOpen) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && replyViews[view]) {

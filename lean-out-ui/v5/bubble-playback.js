@@ -57,8 +57,6 @@
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-live', 'polite');
     typing.setAttribute('aria-atomic', 'true');
-    typing.setAttribute('aria-label', 'Owl is typing');
-    typing.innerHTML = '<div class="bubble-typing" aria-hidden="true"><span></span><span></span><span></span></div>';
     const workStatus = document.createElement('div');
     workStatus.className = 'bubble-work-status';
     workStatus.hidden = true;
@@ -190,8 +188,6 @@
       workStatus.textContent = label;
       workStatus.dataset.statusIcon = icon;
       workStatus.hidden = !label;
-      if (label) typing.removeAttribute('aria-label');
-      else typing.setAttribute('aria-label', 'Owl is typing');
     }
 
     function hideTyping() {
@@ -200,6 +196,7 @@
     }
     function showTyping(before) {
       hideTyping();
+      setStatus('Working', 'working');
       if (before) before.before(typing);
       else messages.append(typing);
     }

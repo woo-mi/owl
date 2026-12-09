@@ -1,4 +1,4 @@
-# Lean-out UI · v3
+# Lean-out UI · V3 · Muse style
 
 Prototype URL: https://woo-mi.github.io/owl/lean-out-ui/v3/
 
@@ -10,7 +10,7 @@ The v2 follow-up “Thanks. Anything left to do on that pull request?” uses Wo
 
 Pause freezes progress, dots, and the spinner; Resume continues the same stage. New cancels pending progress, Replay resets generated messages and restarts the original timeline, and switching views clears pending work. Reduced motion uses static indicators for sent messages and skips scripted autoplay, as before. These are simulated progress labels; no connected services are called.
 
-Use Pause, Resume, and Replay to control the conversation animation. The bottom-right version selector switches between v1, v2, and v3.
+Use Pause, Resume, and Replay to control the conversation animation. The bottom-right version selector lists V3 as “V3 · Muse style” alongside the other Lean-out UI versions.
 
 This directory owns its prototype files and assets. Only the version selector is shared with v1 and v2 through `../lean-out-versions.js` and `../lean-out-versions.css`. Shared timeline and workspace code loads from `../../animation-optimization/` and `../../reply-ux-pattern/`.
 
