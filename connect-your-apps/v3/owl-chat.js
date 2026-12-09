@@ -172,9 +172,10 @@
   function renderConversation() {
     host.dataset.chatVersion = version;
     window.OwlChatReady.unmount();
+    if (version === 'v3') context.identity = window.OwlChatReady.normalizeIdentity(context.identity);
     const openingHost = host.querySelector('#chat-opening');
     openingHost.innerHTML = opening();
-    if (version !== 'live') {
+    if (version === 'no-work') {
       const readyHost = document.createElement('div');
       readyHost.className = 'owl-chat-ready-mount';
       openingHost.append(readyHost);

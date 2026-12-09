@@ -153,5 +153,5 @@
     renderSelections();
   }
 
-  window.OwlChatReady = Object.freeze({mount,unmount,closeDialog,readHandoff});
+  window.OwlChatReady = Object.freeze({mount,unmount,closeDialog,readHandoff,normalizeIdentity:cleanIdentity});
 })();
