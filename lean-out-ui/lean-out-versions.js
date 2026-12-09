@@ -6,7 +6,8 @@
     { id: 'v1', path: 'v1/' },
     { id: 'v2', path: 'v2/' },
     { id: 'v3', path: 'v3/' },
-    { id: 'v4', path: 'v4/', label: 'V4 · Grok style' }
+    { id: 'v4', path: 'v4/', label: 'V4 · Grok style' },
+    { id: 'v5', path: 'v5/', label: 'V5 · Grok style 2' }
   ];
   const current = versions.find(version => version.id === document.body.dataset.leanOutVersion);
   if (!current) return;
