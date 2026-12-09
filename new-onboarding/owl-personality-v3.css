@@ -7,6 +7,12 @@ body[data-flow-step="personality"] #main.connections-main {
   max-width:100%;
   padding:60px 24px 18px;
 }
+/* Keep the owl at the viewport bottom while preserving the centered header position. */
+body[data-personality-version="v3"] .connections-main > .owl-personality-onboarding {
+  min-height:100dvh;
+  margin-block:0;
+  padding-top:calc(var(--personality-header-inset,60px) + max(0px,(100dvh - 960px) / 2));
+}
 .owl-personality-identity {
   display:flex;
   flex-direction:column;
@@ -172,6 +178,7 @@ body[data-flow-step="personality"] #main.connections-main {
 #personality-example-copy { margin-top:4px;color:var(--wisdom-fg-primary);font-size:15px;line-height:22px;overflow-wrap:anywhere; }
 .owl-personality-onboarding .personality-footer { min-height:62px;margin:32px 0 0;padding:16px 20px; }
 @media(max-width:700px) {
+  .owl-personality-onboarding { --personality-header-inset:80px; }
   .onboarding.owl-personality-onboarding { padding:80px 16px 12px; }
   .personality-delivery-row { gap:12px; }
   .personality-radio-options { column-gap:16px; }
