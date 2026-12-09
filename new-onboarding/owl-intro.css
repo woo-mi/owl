@@ -69,6 +69,13 @@ body[data-flow-step="intro"] #main.connections-main {
 .owl-intro-availability > div {
   container-type: inline-size;
 }
+.owl-intro-availability .owl-intro-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  margin-top: 0;
+}
 .owl-intro-metrics {
   display: grid;
   grid-template-columns: repeat(3, max-content);
@@ -131,6 +138,7 @@ body[data-flow-step="intro"] #main.connections-main {
   .owl-intro-features { gap: 28px; }
   .owl-intro-feature { grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
   .owl-intro-feature h2 { font-size: 16px; line-height: 22px; }
+  .owl-intro-availability .owl-intro-feature-icon { height: 22px; }
   .owl-intro-feature p { font-size: 15px; line-height: 22px; }
   .owl-intro-metric-label { font-size: 15px; line-height: 22px; }
   .owl-intro-metric-helper { font-size: 12px; line-height: 17px; }
