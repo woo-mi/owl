@@ -1,7 +1,9 @@
 (() => {
   'use strict';
-  const screens = {v1:window.OwlPersonalityV1, v2:window.OwlPersonalityV2};
-  const readVersion = () => new URL(location.href).searchParams.get('personalityVersion') === 'v2' ? 'v2' : 'v1';
+  const screens = {v1:window.OwlPersonalityV1, v2:window.OwlPersonalityV2, v3:window.OwlPersonalityV3};
+  const versions = Object.keys(screens);
+  const normalizeVersion = version => versions.includes(version) ? version : 'v1';
+  const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('personalityVersion'));
   let selected = readVersion();
   let identity = {};
   let opened = false;
@@ -13,7 +15,7 @@
     });
   }
   function activate(version) {
-    const next = version === 'v2' ? 'v2' : 'v1';
+    const next = normalizeVersion(version);
     if (next === selected) return false;
     screens[selected].close();
     selected = next;

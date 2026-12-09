@@ -1,8 +1,11 @@
 (() => {
   'use strict';
-  const versions = ['v1', 'v2'];
-  const labels = {v1:'V1', v2:'V2'};
-  const readVersion = () => new URL(location.href).searchParams.get('personalityVersion') === 'v2' ? 'v2' : 'v1';
+  const versions = ['v1', 'v2', 'v3'];
+  const labels = {v1:'V1', v2:'V2', v3:'V3'};
+  const readVersion = () => {
+    const version = new URL(location.href).searchParams.get('personalityVersion');
+    return versions.includes(version) ? version : 'v1';
+  };
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'personality-version-picker';
@@ -56,7 +59,7 @@
     else if (event.key === 'ArrowUp') index = (index + options.length - 1) % options.length;
     else if (event.key === 'Home') index = 0;
     else if (event.key === 'End') index = options.length - 1;
-    else if (['1', '2'].includes(event.key)) index = Number(event.key) - 1;
+    else if (['1', '2', '3'].includes(event.key)) index = Number(event.key) - 1;
     else {
       if (event.key === 'Tab') setOpen(false, true);
       return;
