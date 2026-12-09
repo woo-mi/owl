@@ -6,6 +6,9 @@
   font-display:swap;
 }
 
+/* Keep the original chat opening and its Ready summary in one conversation. */
+.owl-chat-opening > .owl-chat-ready-mount { width:100%;min-width:0;margin-top:24px; }
+
 /* Keep the migrated Ready styles inside the chat opening. */
 .owl-chat-ready {
   --wisdom-fg-primary:oklch(.200193 0 0);
