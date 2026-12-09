@@ -24,7 +24,13 @@
       <p>Is this right? We support you to work out what matters to you.</p>
     </header>
     <section class="owl-role-section" aria-label="Your role">
-      <input id="personality-role" class="personality-role-title" type="text" aria-label="Your role" placeholder="Type your role" autocomplete="organization-title" maxlength="120">
+      <label class="personality-role-editor">
+        <span class="personality-role-dot" aria-hidden="true"></span>
+        <span class="personality-role-field">
+          <span class="personality-role-mirror" aria-hidden="true"></span>
+          <input id="personality-role" class="personality-role-title" type="text" aria-label="Your role" placeholder="Type your role" autocomplete="organization-title" maxlength="120">
+        </span>
+      </label>
       <div class="personality-role-options" role="group" aria-label="Choose your role">
         ${roles.map(role => `<button class="personality-role-chip" type="button" aria-pressed="false" data-role="${role}">${role}</button>`).join('')}
       </div>
@@ -50,6 +56,7 @@
     const roleInput = host.querySelector('#personality-role');
     roleInput.addEventListener('input', () => {
       settings.role = roleInput.value;
+      renderRoleWidth();
       renderChips();
     }, {signal:events.signal});
     roleInput.addEventListener('blur', () => {
@@ -72,7 +79,11 @@
   }
   function renderRole() {
     host.querySelector('#personality-role').value = settings.role;
+    renderRoleWidth();
     renderChips();
+  }
+  function renderRoleWidth() {
+    host.querySelector('.personality-role-mirror').textContent = settings.role || 'Type your role';
   }
   function open({name, studio, color} = {}) {
     if (!host?.isConnected && !build()) return;
