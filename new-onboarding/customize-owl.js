@@ -162,7 +162,7 @@
     }).catch(() => {});
   }
 
-  function openReadyChat() {
+  function startOwlLoading() {
     const appearance = normalizeAppearance({...savedOwl, name:currentName()});
     saveAppearance(appearance);
     const setup = {...window.OwlReady.snapshot(), ...appearance, preferences:{...savedPreferences}};
@@ -171,21 +171,19 @@
     } catch {
       // The chat still opens with its default context when storage is unavailable.
     }
-    const destination = new URL('../connect-your-apps/v3/', location.href);
-    destination.search = new URLSearchParams({version:'connected', step:'chat', chatVersion:'no-work'}).toString();
     readyView.hidden = true;
     window.OwlReady.close();
     currentStep = null;
-    location.replace(destination.href);
+    window.OwlHome.open(setup);
   }
 
   function renderRoute(focusHeading = false) {
     const url = new URL(location.href);
     const requestedStep = url.searchParams.get('step');
     const step = ['intro','connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'intro';
-    // Finish onboarding in chat, including older Ready bookmarks.
+    // Restore loading before chat, including older Ready bookmarks.
     if (step === 'ready') {
-      openReadyChat();
+      startOwlLoading();
       return;
     }
     const isCustomize = step === 'customize';
