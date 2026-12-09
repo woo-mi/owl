@@ -64,7 +64,26 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   color:var(--wisdom-fg-primary);
 }
 /* Match V1's Slack field label. */
-.personality-role-title { margin:0;font-size:15px;font-weight:600;line-height:20px; }
+.personality-role-title {
+  width:min(100%,480px);
+  min-width:0;
+  height:20px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--wisdom-fg-primary);
+  font-family:inherit;
+  font-size:15px;
+  font-weight:600;
+  line-height:20px;
+  text-align:center;
+  appearance:none;
+  cursor:text;
+}
+.personality-role-title:focus { outline:none; }
+.personality-role-title:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:4px; }
 .personality-role-options { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%; }
 .personality-role-chip {
   display:inline-flex;
