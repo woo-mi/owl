@@ -14,7 +14,8 @@
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
   ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
   const initialConnections = new Set(['notion','google-drive','linear']);
-  const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
+  const normalizeVersion = version => ['connected', 'no', 'claude-style'].includes(version) ? version : 'connected';
+  const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
   const current = document.querySelector('#current-apps');
   const currentSection = document.querySelector('#current-section');
   const account = document.querySelector('.account');
@@ -167,12 +168,12 @@
   }
   window.addEventListener('connections:leave', dismissConnectionDialogs);
   function applyVersion(version) {
-    const selected = version === 'no' ? 'no' : 'connected';
+    const selected = normalizeVersion(version);
     dismissConnectionDialogs();
     search.value = '';
     account.hidden = selected === 'no';
     document.body.dataset.connectionsVersion = selected;
-    apps.forEach(app => { app.connected = selected === 'connected' && initialConnections.has(app.id); });
+    apps.forEach(app => { app.connected = selected !== 'no' && initialConnections.has(app.id); });
     render();
   }
   window.addEventListener('connections:version-change', event => {

@@ -1,7 +1,11 @@
 (() => {
   'use strict';
-  const versions = ['connected', 'no'];
-  const readVersion = () => new URL(location.href).searchParams.get('version') === 'no' ? 'no' : 'connected';
+  const versions = ['connected', 'no', 'claude-style'];
+  const labels = {connected:'connected', no:'no', 'claude-style':'Claude style'};
+  const readVersion = () => {
+    const version = new URL(location.href).searchParams.get('version');
+    return versions.includes(version) ? version : 'connected';
+  };
   let selected = readVersion();
   const control = document.createElement('nav');
   control.id = 'connections-version-picker';
@@ -10,7 +14,7 @@
     <span class="connections-version-label"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
   </button>
   <ul id="connections-version-menu" class="connections-version-menu" role="menu" aria-label="Connection versions" hidden>
-    ${versions.map(version => `<li role="none"><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-connections-version="${version}">${version}</button></li>`).join('')}
+    ${versions.map(version => `<li role="none"><button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-connections-version="${version}">${labels[version]}</button></li>`).join('')}
   </ul>`;
   document.body.prepend(control);
   const trigger = control.querySelector('.connections-version-trigger');
@@ -25,8 +29,8 @@
     else if (restoreFocus) trigger.focus({preventScroll:true});
   }
   function sync() {
-    label.textContent = selected;
-    trigger.setAttribute('aria-label', `Connection version, ${selected}`);
+    label.textContent = labels[selected];
+    trigger.setAttribute('aria-label', `Connection version, ${labels[selected]}`);
     document.body.dataset.connectionsVersion = selected;
     options.forEach(option => option.setAttribute('aria-checked', String(option.dataset.connectionsVersion === selected)));
   }
@@ -60,7 +64,10 @@
     else if (event.key === 'ArrowUp') index = (index + options.length - 1) % options.length;
     else if (event.key === 'Home') index = 0;
     else if (event.key === 'End') index = options.length - 1;
-    else if (event.key.length === 1 && /[a-z]/i.test(event.key)) index = versions.findIndex(version => version.startsWith(event.key.toLowerCase()));
+    else if (event.key.length === 1 && /[a-z]/i.test(event.key)) {
+      index = versions.map((version, offset) => (index + offset + 1) % versions.length)
+        .find(next => labels[versions[next]].toLowerCase().startsWith(event.key.toLowerCase())) ?? -1;
+    }
     else {
       if (event.key === 'Tab') setOpen(false, true);
       return;
