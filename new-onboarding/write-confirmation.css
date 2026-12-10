@@ -4,47 +4,78 @@ body[data-connections-version="claude-style"] #connections-view .permission-colu
 }
 
 body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody :is(th, td) {
-  height: 104px;
+  height: 120px;
   padding-block: 14px;
 }
 
-body[data-connections-version="claude-style"] .app-access-control {
+body[data-connections-version="claude-style"] .app-access-options {
+  display: grid;
+  gap: 0;
   min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-body[data-connections-version="claude-style"] .app-access-select {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
+body[data-connections-version="claude-style"] .app-access-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
-  height: 40px;
-  padding: 0 32px 0 10px;
-  border: 1px solid var(--wisdom-border-default, #dcdcdf);
-  border-radius: 12px;
-  appearance: none;
-  background-color: var(--wisdom-bg-surface, #fff);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23626268' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 16px;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 0;
   color: var(--wisdom-fg-primary, #161616);
   font: 400 14px/20px Inter, system-ui, sans-serif;
   cursor: pointer;
 }
 
-body[data-connections-version="claude-style"] .app-access-select:hover {
+body[data-connections-version="claude-style"] .app-access-checkbox {
+  display: grid;
+  place-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--wisdom-border-default, #c7c7cc);
+  border-radius: 4px;
+  appearance: none;
+  background: var(--wisdom-bg-surface, #fff);
+  color: var(--wisdom-fg-on-action-primary, #f8f8f8);
+  cursor: pointer;
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0;
+}
+
+body[data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:not(:checked) {
   border-color: var(--wisdom-border-strong, #aaaab0);
 }
 
-body[data-connections-version="claude-style"] .app-access-select:focus-visible {
+body[data-connections-version="claude-style"] .app-access-checkbox:checked {
+  border-color: var(--wisdom-bg-action-primary, #1d1d1d);
+  background: var(--wisdom-bg-action-primary, #1d1d1d);
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox:checked::after {
+  opacity: 1;
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
   outline: 2px solid var(--wisdom-focus-ring, #484848);
   outline-offset: 3px;
 }
 
-body[data-connections-version="claude-style"] .app-access-description {
-  margin: 6px 0 0;
-  color: var(--wisdom-fg-secondary, #747474);
-  font: 400 12.4px/20px Inter, system-ui, sans-serif;
+body[data-connections-version="claude-style"] .app-access-option-label {
+  min-width: 0;
   overflow-wrap: break-word;
 }
 
@@ -60,9 +91,10 @@ body[data-connections-version="claude-style"] .app-access-field[hidden] {
   display: none !important;
 }
 
-body[data-connections-version="claude-style"] .app-access-field > label {
+body[data-connections-version="claude-style"] .app-access-legend {
   display: block;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  padding: 0;
   color: var(--wisdom-fg-primary, #161616);
   font: 400 14px/20px Inter, system-ui, sans-serif;
 }
@@ -122,15 +154,20 @@ body[data-connections-version="claude-style"] .app-access-field > label {
 }
 
 @media (forced-colors: active) {
-  body[data-connections-version="claude-style"] .app-access-select {
-    appearance: auto;
-    padding-right: 10px;
+  body[data-connections-version="claude-style"] .app-access-checkbox {
+    forced-color-adjust: none;
     border-color: ButtonText;
-    background-image: none;
+    background: Canvas;
     color: ButtonText;
   }
 
-  body[data-connections-version="claude-style"] .app-access-select:focus-visible {
+  body[data-connections-version="claude-style"] .app-access-checkbox:checked {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
     outline-color: Highlight;
   }
 }

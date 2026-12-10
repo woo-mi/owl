@@ -19,8 +19,8 @@
   const isClaudeStyle = () => readVersion() === 'claude-style';
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
   const accessOptions = [
-    {value:'read-only', label:'Read only', description:'Owl can read information, but cannot make changes.'},
     {value:'confirm', label:'Always confirm before writing', description:'Owl can read and will ask for approval before every change.'},
+    {value:'read-only', label:'Read only', description:'Owl can read information, but cannot make changes.'},
     {value:'allow', label:'Always allow', description:'Owl can read and make changes without asking first.'}
   ];
   function readAccessModes() {
@@ -44,7 +44,6 @@
   let accessModes = readAccessModes();
   const connectAccessField = document.querySelector('#connect-access-field');
   const connectAccess = document.querySelector('#connect-access');
-  const connectAccessDescription = document.querySelector('#connect-access-description');
   const connectionsDescription = document.querySelector('#connections-view .heading p');
   const originalConnectionsDescription = connectionsDescription.innerHTML;
   const current = document.querySelector('#current-apps');
@@ -111,36 +110,54 @@
     return row;
   }
   function accessOption(value) {
-    return accessOptions.find(option => option.value === value) || accessOptions[1];
+    return accessOptions.find(option => option.value === value) || accessOptions[0];
   }
   function saveAccessMode(app, value) {
     accessModes[app.id] = accessOption(value).value;
     try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
   }
+  function populateAccessOptions(group, {name, label, value, onChange, visibleLegend = false}) {
+    const legend = document.createElement('legend');
+    legend.className = visibleLegend ? 'app-access-legend' : 'permissions-sr-only';
+    legend.textContent = label;
+    group.replaceChildren(legend);
+    accessOptions.forEach(option => {
+      const choice = document.createElement('label');
+      choice.className = 'app-access-choice';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = name;
+      input.value = option.value;
+      input.className = 'app-access-checkbox';
+      input.checked = option.value === value;
+      input.setAttribute('aria-description', option.description);
+      if (onChange) input.addEventListener('change', () => {
+        if (input.checked) onChange(input.value);
+      });
+      const text = document.createElement('span');
+      text.className = 'app-access-option-label';
+      text.textContent = option.label;
+      choice.append(input, text);
+      group.append(choice);
+    });
+  }
   function createAccessCell(app) {
     const cell = document.createElement('td');
     cell.className = 'app-access-cell';
     cell.colSpan = 2;
-    const control = document.createElement('div');
-    control.className = 'app-access-control';
-    const select = document.createElement('select');
-    select.className = 'app-access-select';
-    select.id = `app-access-${app.id}`;
-    select.setAttribute('aria-label', `${app.name} access`);
-    select.setAttribute('aria-describedby', `${select.id}-description`);
-    accessOptions.forEach(option => select.add(new Option(option.label, option.value)));
-    select.value = accessModes[app.id];
-    const description = document.createElement('p');
-    description.id = `${select.id}-description`;
-    description.className = 'app-access-description';
-    description.textContent = accessOption(select.value).description;
-    select.addEventListener('change', () => {
-      saveAccessMode(app, select.value);
-      description.textContent = accessOption(select.value).description;
-      notice(`${app.name}: ${accessOption(select.value).label}`);
+    const group = document.createElement('fieldset');
+    group.className = 'app-access-options';
+    group.dataset.appAccess = app.id;
+    populateAccessOptions(group, {
+      name: `app-access-${app.id}`,
+      label: `${app.name} access`,
+      value: accessModes[app.id],
+      onChange(value) {
+        saveAccessMode(app, value);
+        notice(`${app.name}: ${accessOption(value).label}`);
+      }
     });
-    control.append(select, description);
-    cell.append(control);
+    cell.append(group);
     return cell;
   }
   function card(app, compact = false) {
@@ -190,8 +207,9 @@
     document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
     alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
-    connectAccess.value = accessModes[app.id];
-    connectAccessDescription.textContent = accessOption(connectAccess.value).description;
+    populateAccessOptions(connectAccess, {
+      name: 'connect-access', label: 'Access', value: accessModes[app.id], visibleLegend: true
+    });
     connectDialog.showModal();
   }
   function notice(message) {
@@ -210,18 +228,15 @@
     }
     else connectionsDescription.innerHTML = originalConnectionsDescription;
   }
-  connectAccess.addEventListener('change', () => {
-    connectAccessDescription.textContent = accessOption(connectAccess.value).description;
-  });
   window.addEventListener('storage', event => {
     if (event.key !== accessStorageKey && event.key !== null) return;
     accessModes = readAccessModes();
     if (!isClaudeStyle()) return;
     // Update existing controls without closing dialogs or stealing focus.
-    current.querySelectorAll('.app-access-select').forEach(select => {
-      const appId = select.closest('[data-app]').dataset.app;
-      select.value = accessModes[appId];
-      document.getElementById(select.getAttribute('aria-describedby')).textContent = accessOption(select.value).description;
+    current.querySelectorAll('[data-app-access]').forEach(group => {
+      group.querySelectorAll('input').forEach(input => {
+        input.checked = input.value === accessModes[group.dataset.appAccess];
+      });
     });
   });
   alwaysAllowSwitch.addEventListener('click', () => {
@@ -229,7 +244,7 @@
   });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
-    if (isClaudeStyle()) saveAccessMode(pendingApp, connectAccess.value);
+    if (isClaudeStyle()) saveAccessMode(pendingApp, connectAccess.querySelector('input:checked')?.value);
     else pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;

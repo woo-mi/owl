@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="egg-animation.css?v=egg-size-105-1">
   <link rel="stylesheet" href="onboarding-layout.css?v=bold-onboarding-headings-4">
   <link rel="stylesheet" href="connections.css?v=secondary-table-headers-14">
-  <link rel="stylesheet" href="write-confirmation.css?v=per-app-access-2">
+  <link rel="stylesheet" href="write-confirmation.css?v=visible-access-choices-3">
   <link rel="stylesheet" href="permissions.css?v=permission-info-gap-4">
   <link rel="stylesheet" href="owl-intro.css?v=pen-introductions-11">
   <link rel="stylesheet" href="onboarding-buttons.css?v=claude-style-xl-14">
@@ -36,7 +36,7 @@
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=intact-egg-name-gap-3" defer></script>
   <script src="permissions.js?v=per-app-access-2" defer></script>
-  <script src="app.js?v=per-app-access-2" defer></script>
+  <script src="app.js?v=visible-access-choices-3" defer></script>
   <script src="assets/owl-studio-artwork.js?v=delightful-appearance-1" defer></script>
   <script src="assets/owl-3d-artwork.js?v=consistent-eye-face-1" defer></script>
   <script src="owl-appearance.js?v=sidebar-customization-1" defer></script>
@@ -370,13 +370,7 @@
     <p id="connect-description">Give your Owl access to Linear so it can help with your work.</p>
     <p class="permission-note">Your Owl uses your existing permissions. You stay in control of what it can access.</p>
     <div id="connect-access-field" class="app-access-field" hidden>
-      <label for="connect-access">Access</label>
-      <select id="connect-access" class="app-access-select" aria-describedby="connect-access-description">
-        <option value="read-only">Read only</option>
-        <option value="confirm">Always confirm before writing</option>
-        <option value="allow">Always allow</option>
-      </select>
-      <p id="connect-access-description" class="app-access-description"></p>
+      <fieldset id="connect-access" class="app-access-options"></fieldset>
     </div>
     <div class="permissions-row connection-always-allow">
       <button id="connect-always-allow" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="connect-always-allow-label"><span class="permissions-switch-thumb"></span></button>
