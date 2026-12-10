@@ -97,6 +97,7 @@
   function connectedRow(app) {
     const row = document.createElement('tr');
     row.dataset.app = app.id;
+    if (isClaudeStyle()) row.dataset.appAccess = app.id;
     const appCell = document.createElement('th');
     appCell.scope = 'row';
     const identity = document.createElement('div');
@@ -106,7 +107,7 @@
     const statusCell = document.createElement('td');
     statusCell.className = 'connection-status-cell';
     statusCell.append(connectedStatus(app));
-    row.append(appCell, ...(isClaudeStyle() ? [createAccessCell(app)] : permissions.createTableCells(app)), statusCell);
+    row.append(appCell, ...(isClaudeStyle() ? createAccessCells(app) : permissions.createTableCells(app)), statusCell);
     return row;
   }
   function accessOption(value) {
@@ -141,24 +142,65 @@
       group.append(choice);
     });
   }
-  function createAccessCell(app) {
-    const cell = document.createElement('td');
-    cell.className = 'app-access-cell';
-    cell.colSpan = 2;
-    const group = document.createElement('fieldset');
-    group.className = 'app-access-options';
-    group.dataset.appAccess = app.id;
-    populateAccessOptions(group, {
-      name: `app-access-${app.id}`,
-      label: `${app.name} access`,
-      value: accessModes[app.id],
-      onChange(value) {
-        saveAccessMode(app, value);
-        notice(`${app.name}: ${accessOption(value).label}`);
-      }
+  function createAccessCells(app) {
+    return accessOptions.map(option => {
+      const cell = document.createElement('td');
+      cell.className = 'app-access-cell';
+      const choice = document.createElement('label');
+      choice.className = 'app-access-choice';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `app-access-${app.id}`;
+      input.value = option.value;
+      input.className = 'app-access-checkbox';
+      input.checked = option.value === accessModes[app.id];
+      input.setAttribute('aria-description', option.description);
+      const label = document.createElement('span');
+      label.className = 'permissions-sr-only';
+      label.textContent = `${app.name}: ${option.label}`;
+      input.addEventListener('change', () => {
+        if (!input.checked) return;
+        saveAccessMode(app, input.value);
+        notice(`${app.name}: ${option.label}`);
+      });
+      choice.append(input, label);
+      cell.append(choice);
+      return cell;
     });
-    cell.append(group);
-    return cell;
+  }
+  function renderPermissionHeadings() {
+    const table = current.closest('table');
+    const columns = ['app', ...(isClaudeStyle() ? ['access-confirm', 'access-read-only', 'access-allow'] : ['permission', 'permission']), 'status'];
+    table.querySelector('colgroup').replaceChildren(...columns.map(name => {
+      const col = document.createElement('col');
+      col.className = `${name}-column`;
+      return col;
+    }));
+    const appHeading = document.createElement('th');
+    appHeading.scope = 'col';
+    appHeading.textContent = 'Apps';
+    const permissionHeadings = isClaudeStyle()
+      ? accessOptions.map(option => {
+        const heading = document.createElement('th');
+        heading.scope = 'col';
+        heading.className = 'app-access-heading';
+        heading.textContent = option.label;
+        return heading;
+      })
+      : ['read', 'write'].map(kind => {
+        const heading = document.createElement('th');
+        heading.scope = 'col';
+        heading.id = `current-${kind}-heading`;
+        heading.append(permissions.createColumnHeader(kind));
+        return heading;
+      });
+    const statusHeading = document.createElement('th');
+    statusHeading.scope = 'col';
+    const statusLabel = document.createElement('span');
+    statusLabel.className = 'permissions-sr-only';
+    statusLabel.textContent = 'Status';
+    statusHeading.append(statusLabel);
+    table.querySelector('thead tr').replaceChildren(appHeading, ...permissionHeadings, statusHeading);
   }
   function card(app, compact = false) {
     const article = document.createElement('article');
@@ -177,12 +219,7 @@
   }
   function render() {
     permissions.close({immediate:true});
-    const readHeading = document.querySelector('#current-read-heading');
-    const writeHeading = document.querySelector('#current-write-heading');
-    readHeading.colSpan = isClaudeStyle() ? 2 : 1;
-    writeHeading.hidden = isClaudeStyle();
-    readHeading.replaceChildren(isClaudeStyle() ? document.createTextNode('Access') : permissions.createColumnHeader('read'));
-    writeHeading.replaceChildren(permissions.createColumnHeader('write'));
+    renderPermissionHeadings();
     const connectedApps = apps.filter(app => app.connected);
     current.replaceChildren(...connectedApps.map(connectedRow));
     currentSection.hidden = connectedApps.length === 0;

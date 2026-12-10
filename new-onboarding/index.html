@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="egg-animation.css?v=egg-size-105-1">
   <link rel="stylesheet" href="onboarding-layout.css?v=bold-onboarding-headings-4">
   <link rel="stylesheet" href="connections.css?v=secondary-table-headers-14">
-  <link rel="stylesheet" href="write-confirmation.css?v=visible-access-choices-3">
+  <link rel="stylesheet" href="write-confirmation.css?v=access-columns-4">
   <link rel="stylesheet" href="permissions.css?v=permission-info-gap-4">
   <link rel="stylesheet" href="owl-intro.css?v=pen-introductions-11">
   <link rel="stylesheet" href="onboarding-buttons.css?v=claude-style-xl-14">
@@ -36,7 +36,7 @@
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=intact-egg-name-gap-3" defer></script>
   <script src="permissions.js?v=per-app-access-2" defer></script>
-  <script src="app.js?v=visible-access-choices-3" defer></script>
+  <script src="app.js?v=access-columns-4" defer></script>
   <script src="assets/owl-studio-artwork.js?v=delightful-appearance-1" defer></script>
   <script src="assets/owl-3d-artwork.js?v=consistent-eye-face-1" defer></script>
   <script src="owl-appearance.js?v=sidebar-customization-1" defer></script>
@@ -267,6 +267,7 @@
       </section>
       <section id="current-section" class="integration-section" aria-labelledby="current-heading">
         <h2 id="current-heading">Current</h2>
+        <div class="current-apps-scroll">
         <table class="current-apps-table" aria-labelledby="current-heading">
           <colgroup><col class="app-column"><col class="permission-column"><col class="permission-column"><col class="status-column"></colgroup>
           <thead>
@@ -279,6 +280,7 @@
           </thead>
           <tbody id="current-apps"></tbody>
         </table>
+        </div>
       </section>
       <section id="suggested-section" class="integration-section suggested" aria-labelledby="suggested-heading">
         <h2 id="suggested-heading">Integrations for you</h2>

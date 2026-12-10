@@ -1,11 +1,62 @@
 /* Per-app access choices for the Claude style prototype. */
-body[data-connections-version="claude-style"] #connections-view .permission-column {
-  width: 140px;
+body[data-connections-version="claude-style"] #connections-view .current-apps-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table {
+  min-width: 600px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-confirm-column {
+  width: 176px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-read-only-column {
+  width: 100px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-allow-column {
+  width: 108px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .status-column {
+  width: 48px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th {
+  height: 56px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table .app-access-heading {
+  padding-inline: 8px;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
 }
 
 body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody :is(th, td) {
-  height: 120px;
-  padding-block: 14px;
+  height: 64px;
+  padding-block: 10px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-app-identity {
+  white-space: nowrap;
+}
+
+body[data-connections-version="claude-style"] #connections-view .app-access-cell {
+  text-align: center;
+}
+
+body[data-connections-version="claude-style"] #connections-view .app-access-cell .app-access-choice {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
 }
 
 body[data-connections-version="claude-style"] .app-access-options {
@@ -100,56 +151,14 @@ body[data-connections-version="claude-style"] .app-access-legend {
 }
 
 @media (max-width: 700px) {
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table,
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody {
-    display: block;
-    width: 100%;
-  }
-
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table colgroup {
-    display: none;
-  }
-
-  /* Preserve the table labels for assistive technology while stacking each app. */
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody tr {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 32px;
-    align-items: center;
-    gap: 12px 8px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line, #e8e8e8);
-  }
-
-  body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody :is(th, td) {
-    display: block;
-    height: auto;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-  }
-
+  /* Keep app names visible while the three access columns scroll together. */
+  body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th:first-child,
   body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody th {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  body[data-connections-version="claude-style"] #connections-view .connection-status-cell {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  body[data-connections-version="claude-style"] #connections-view .app-access-cell {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--wisdom-bg-surface, #fff);
+    box-shadow: 1px 0 0 var(--line, #e8e8e8);
   }
 }
 
