@@ -38,18 +38,18 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
 .personality-role-editor {
   display:inline-flex;
   align-items:center;
-  gap:10px;
+  gap:8px;
   max-width:100%;
   min-height:32px;
-  padding:8px 16px;
+  padding:5px 12px;
   border:1px solid var(--wisdom-border-default);
   border-radius:32px;
   box-sizing:border-box;
   cursor:text;
 }
 .personality-role-dot {
-  width:10px;
-  height:10px;
+  width:7px;
+  height:7px;
   flex:none;
   border-radius:50%;
   background:var(--wisdom-chip-dot-blue);
