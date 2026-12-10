@@ -6,7 +6,7 @@ The connection screen is copied from [Onbarding connection v2](https://woo-mi.gi
 
 The connections version selector also includes **Claude style**, a duplicate of the connected version at `?version=claude-style&step=connections`. It starts with the same layout, integrations, and permissions, with its own version ID for future changes.
 
-Claude style includes **Always confirm before writing**, on by default and saved locally for that version. It applies to all apps with Write enabled, including new connections, while Write-off apps remain read-only. The connection dialog and permission descriptions reflect the selected policy. This is a prototype preference; the page does not execute writes against connected services.
+Claude style has an **Access** choice for each app: **Read only**, **Always confirm before writing**, or **Always allow**. Choices are saved independently for this version and can also be set when connecting an app. Notion and Google Drive default to confirmation; Linear stays read-only. Existing global confirmation preferences are migrated once to the corresponding per-app defaults. This is a prototype preference; the page does not execute writes against connected services.
 
 Continue and Skip for now stay in New Onboarding and advance to the existing Owl customization flow. The existing sidebar, appearance, personality, ready, home, and chat screens remain available. Navigation away from the connection screen closes its dialogs and permission popovers.
 

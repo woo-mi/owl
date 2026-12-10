@@ -17,16 +17,34 @@
   const normalizeVersion = version => ['connected', 'no', 'claude-style'].includes(version) ? version : 'connected';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
   const isClaudeStyle = () => readVersion() === 'claude-style';
-  const confirmationStorageKey = 'owl-new-onboarding-claude-confirm-writes';
-  function readConfirmationPreference() {
-    try { return localStorage.getItem(confirmationStorageKey) !== 'false'; }
-    catch { return true; }
+  const accessStorageKey = 'owl-new-onboarding-claude-app-access';
+  const accessOptions = [
+    {value:'read-only', label:'Read only', description:'Owl can read information, but cannot make changes.'},
+    {value:'confirm', label:'Always confirm before writing', description:'Owl can read and will ask for approval before every change.'},
+    {value:'allow', label:'Always allow', description:'Owl can read and make changes without asking first.'}
+  ];
+  function readAccessModes() {
+    let stored = {};
+    let defaultWriteMode = 'confirm';
+    try {
+      const raw = localStorage.getItem(accessStorageKey);
+      if (raw === null) {
+        // Preserve the previous global choice when first moving to per-app access.
+        if (localStorage.getItem('owl-new-onboarding-claude-confirm-writes') === 'false') defaultWriteMode = 'allow';
+      } else {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
+      }
+    } catch {}
+    return Object.fromEntries(apps.map(app => [app.id,
+      accessOptions.some(option => option.value === stored[app.id]) ? stored[app.id] :
+        app.id === 'linear' ? 'read-only' : defaultWriteMode
+    ]));
   }
-  let confirmBeforeWrite = readConfirmationPreference();
-  const confirmationPanel = document.querySelector('#write-confirmation');
-  const confirmationSwitch = document.querySelector('#confirm-before-write');
-  const confirmationDescription = document.querySelector('#write-confirmation-description');
-  const confirmationNote = document.querySelector('#connect-confirmation-note');
+  let accessModes = readAccessModes();
+  const connectAccessField = document.querySelector('#connect-access-field');
+  const connectAccess = document.querySelector('#connect-access');
+  const connectAccessDescription = document.querySelector('#connect-access-description');
   const connectionsDescription = document.querySelector('#connections-view .heading p');
   const originalConnectionsDescription = connectionsDescription.innerHTML;
   const current = document.querySelector('#current-apps');
@@ -42,7 +60,6 @@
   let noticeTimer;
   let returnToCatalog = false;
   const permissions = window.createPermissionsController({
-    getWriteConfirmation: () => isClaudeStyle() ? confirmBeforeWrite : null,
     onDisconnect(app) {
       app.connected = false;
       render();
@@ -51,9 +68,6 @@
       (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
     }
   });
-  for (const kind of ['read', 'write']) {
-    document.querySelector(`#current-${kind}-heading`).append(permissions.createColumnHeader(kind));
-  }
   function appIcon(app) {
     const icon = document.createElement('img');
     icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`;
@@ -93,8 +107,41 @@
     const statusCell = document.createElement('td');
     statusCell.className = 'connection-status-cell';
     statusCell.append(connectedStatus(app));
-    row.append(appCell, ...permissions.createTableCells(app), statusCell);
+    row.append(appCell, ...(isClaudeStyle() ? [createAccessCell(app)] : permissions.createTableCells(app)), statusCell);
     return row;
+  }
+  function accessOption(value) {
+    return accessOptions.find(option => option.value === value) || accessOptions[1];
+  }
+  function saveAccessMode(app, value) {
+    accessModes[app.id] = accessOption(value).value;
+    try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
+  }
+  function createAccessCell(app) {
+    const cell = document.createElement('td');
+    cell.className = 'app-access-cell';
+    cell.colSpan = 2;
+    const control = document.createElement('div');
+    control.className = 'app-access-control';
+    const select = document.createElement('select');
+    select.className = 'app-access-select';
+    select.id = `app-access-${app.id}`;
+    select.setAttribute('aria-label', `${app.name} access`);
+    select.setAttribute('aria-describedby', `${select.id}-description`);
+    accessOptions.forEach(option => select.add(new Option(option.label, option.value)));
+    select.value = accessModes[app.id];
+    const description = document.createElement('p');
+    description.id = `${select.id}-description`;
+    description.className = 'app-access-description';
+    description.textContent = accessOption(select.value).description;
+    select.addEventListener('change', () => {
+      saveAccessMode(app, select.value);
+      description.textContent = accessOption(select.value).description;
+      notice(`${app.name}: ${accessOption(select.value).label}`);
+    });
+    control.append(select, description);
+    cell.append(control);
+    return cell;
   }
   function card(app, compact = false) {
     const article = document.createElement('article');
@@ -113,7 +160,12 @@
   }
   function render() {
     permissions.close({immediate:true});
-    document.querySelector('#current-write-heading').replaceChildren(permissions.createColumnHeader('write'));
+    const readHeading = document.querySelector('#current-read-heading');
+    const writeHeading = document.querySelector('#current-write-heading');
+    readHeading.colSpan = isClaudeStyle() ? 2 : 1;
+    writeHeading.hidden = isClaudeStyle();
+    readHeading.replaceChildren(isClaudeStyle() ? document.createTextNode('Access') : permissions.createColumnHeader('read'));
+    writeHeading.replaceChildren(permissions.createColumnHeader('write'));
     const connectedApps = apps.filter(app => app.connected);
     current.replaceChildren(...connectedApps.map(connectedRow));
     currentSection.hidden = connectedApps.length === 0;
@@ -138,6 +190,8 @@
     document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
     alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
+    connectAccess.value = accessModes[app.id];
+    connectAccessDescription.textContent = accessOption(connectAccess.value).description;
     connectDialog.showModal();
   }
   function notice(message) {
@@ -145,40 +199,38 @@
     clearTimeout(noticeTimer); element.textContent = message; element.hidden = false;
     noticeTimer = setTimeout(() => { element.hidden = true; }, 3200);
   }
-  function syncWriteConfirmation() {
+  function syncAccessUi() {
     const claude = isClaudeStyle();
-    confirmationPanel.hidden = !claude;
-    confirmationSwitch.setAttribute('aria-checked', String(confirmBeforeWrite));
-    confirmationDescription.textContent = confirmBeforeWrite
-      ? 'Owl will ask for your approval before creating, editing, moving, or deleting anything.'
-      : 'Owl can make changes in apps with Write enabled without asking first.';
-    confirmationNote.hidden = !claude;
-    confirmationNote.textContent = confirmBeforeWrite
-      ? 'Always confirm before writing is on. Owl will ask for approval before every change in this app.'
-      : 'Always confirm before writing is off. With Write enabled, Owl can make changes in this app without asking first.';
+    connectAccessField.hidden = !claude;
     alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
-    if (claude) connectionsDescription.textContent = 'Connect your apps and choose what your Owl can read or change.';
+    if (claude) {
+      connectionsDescription.textContent = 'Choose what your Owl can do in each app. You can change access at any time.';
+      // Migrate on entry so a stale tab's global switch cannot change these choices.
+      try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
+    }
     else connectionsDescription.innerHTML = originalConnectionsDescription;
   }
-  confirmationSwitch.addEventListener('click', () => {
-    confirmBeforeWrite = !confirmBeforeWrite;
-    try { localStorage.setItem(confirmationStorageKey, String(confirmBeforeWrite)); } catch {}
-    syncWriteConfirmation();
-    render();
+  connectAccess.addEventListener('change', () => {
+    connectAccessDescription.textContent = accessOption(connectAccess.value).description;
   });
   window.addEventListener('storage', event => {
-    if (event.key !== confirmationStorageKey && event.key !== null) return;
-    confirmBeforeWrite = readConfirmationPreference();
+    if (event.key !== accessStorageKey && event.key !== null) return;
+    accessModes = readAccessModes();
     if (!isClaudeStyle()) return;
-    syncWriteConfirmation();
-    render();
+    // Update existing controls without closing dialogs or stealing focus.
+    current.querySelectorAll('.app-access-select').forEach(select => {
+      const appId = select.closest('[data-app]').dataset.app;
+      select.value = accessModes[appId];
+      document.getElementById(select.getAttribute('aria-describedby')).textContent = accessOption(select.value).description;
+    });
   });
   alwaysAllowSwitch.addEventListener('click', () => {
     alwaysAllowSwitch.setAttribute('aria-checked', String(alwaysAllowSwitch.getAttribute('aria-checked') !== 'true'));
   });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
-    if (!isClaudeStyle()) pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
+    if (isClaudeStyle()) saveAccessMode(pendingApp, connectAccess.value);
+    else pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
     returnToCatalog = false;
@@ -216,7 +268,7 @@
     search.value = '';
     account.hidden = selected === 'no';
     document.body.dataset.connectionsVersion = selected;
-    syncWriteConfirmation();
+    syncAccessUi();
     apps.forEach(app => { app.connected = selected !== 'no' && initialConnections.has(app.id); });
     render();
   }

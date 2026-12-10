@@ -24,7 +24,7 @@
   const STAGE = { closed: 0, opening: 1, open: 2, closing: 3 };
   let controllerCount = 0;
 
-  window.createPermissionsController = ({ onDisconnect, getWriteConfirmation } = {}) => {
+  window.createPermissionsController = ({ onDisconnect } = {}) => {
     const prefix = `app-permissions-${++controllerCount}`;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const popup = document.createElement('section');
@@ -110,12 +110,9 @@
             ${read ? '<a class="permissions-manage" href="https://canary.gowisdom.ai/settings/my-connections">Manage</a>' : ''}
           </span>
         </span>`;
-      const confirmation = getWriteConfirmation?.();
       heading.querySelector('.permission-info-description').textContent = read
         ? 'Your Owl can always look things up in connected apps.'
-        : 'Allow creating new items, editing existing items, and moving or deleting them.' +
-          (confirmation === true ? ' Owl will ask for approval before every change.' :
-            confirmation === false ? ' Owl can make changes without asking first. Turn on Always confirm before writing to require approval.' : '');
+        : 'Allow creating new items, editing existing items, and moving or deleting them.';
       attachInfoInteraction(heading.querySelector('.permission-info'));
       return heading;
     }
@@ -183,11 +180,7 @@
 
     function writeDescription(app) {
       const noun = app.id === 'notion' ? 'pages' : app.id === 'google-drive' ? 'files' : app.id === 'linear' ? 'issues' : 'items';
-      const confirmation = getWriteConfirmation?.();
-      if (typeof confirmation === 'boolean' && !app.writeEnabled) return `Write access is off. Your Owl can only read from ${app.name}.`;
-      return `Allow creating new ${noun}, editing existing ${noun}, and moving or deleting them` +
-        (confirmation === true ? '. Owl will ask for approval before every change.' :
-          confirmation === false ? ' without asking first.' : '');
+      return `Allow creating new ${noun}, editing existing ${noun}, and moving or deleting them`;
     }
 
     function createRows(container, id, getApp, manage) {
