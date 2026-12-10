@@ -102,8 +102,7 @@
     if (value < 100) {
       animationFrame = requestAnimationFrame(animateProgress);
     } else {
-      document.removeEventListener('visibilitychange', updateAnimationVisibility);
-      window.location.replace(chatUrl.href);
+      openProductChat();
     }
   }
 
@@ -132,25 +131,23 @@
     updateAnimationVisibility();
   }
 
-  function showHome() {
+  function openProductChat() {
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     document.removeEventListener('visibilitychange', updateAnimationVisibility);
-    loading.hidden = true;
-    suspendedDetailAnimations.clear();
-    home.hidden = false;
-    canvas.classList.add('is-skipped');
-    const greeting = home.querySelector('[data-pencil-name="Personalized greeting"]');
-    if (greeting) {
-      greeting.tabIndex = -1;
-      greeting.focus({ preventScroll: true });
-    }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    window.location.replace(chatUrl.href);
   }
 
-  skip.addEventListener('click', showHome);
+  skip.addEventListener('click', openProductChat);
   pause?.addEventListener('click', togglePause);
-  document.querySelector('#sidebar [data-nav="New"]')?.addEventListener('click', showHome);
+  document.querySelectorAll('#sidebar [data-nav="New"], #sidebar [data-nav="Chat"], #sidebar [data-nav="Owls"]').forEach(control => {
+    if (control.matches('a')) control.href = chatUrl.href;
+    control.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openProductChat();
+    });
+  });
   document.addEventListener('visibilitychange', updateAnimationVisibility);
   renderProgress(0);
   updateAnimationVisibility();

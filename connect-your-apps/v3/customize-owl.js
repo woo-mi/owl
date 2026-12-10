@@ -231,7 +231,20 @@
     const url = new URL(location.href);
     if (step !== 'connections') url.searchParams.set('step', step);
     else url.searchParams.delete('step');
-    if (chatVersion) url.searchParams.set('chatVersion', chatVersion);
+    if (step === 'chat') {
+      url.searchParams.set('chatVersion', chatVersion || 'v3');
+      savedSetup = {
+        ...(currentStep === 'ready' ? window.OwlReady.snapshot() : savedSetup),
+        ...normalizeAppearance({...savedOwl,name:nameInput.value}),
+        preferences:{...savedPreferences}
+      };
+      try {
+        // This visit's Owl takes precedence over an older onboarding handoff.
+        sessionStorage.setItem('owl-ready-chat-handoff',JSON.stringify(savedSetup));
+      } catch {
+        // The in-page continuation still receives the current setup.
+      }
+    } else if (chatVersion) url.searchParams.set('chatVersion', chatVersion);
     if (url.href !== location.href) history.pushState(history.state, '', url.pathname + url.search + url.hash);
     renderRoute(true);
     if (shrinkOwl) animatePersonality(sourceBounds);
@@ -244,6 +257,11 @@
     event.preventDefault();
     navigate('customize');
   }));
+  customizeView.querySelector('.start-chatting').addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate('chat');
+  });
   window.addEventListener('popstate', () => renderRoute(true));
   window.addEventListener('pageshow', event => {
     if (event.persisted && currentStep === 'customize' && !hasCustomizedThisVisit) window.OwlEgg?.start();
@@ -316,7 +334,7 @@
     saveAppearance(savedSetup);
     navigate('00');
   });
-  window.addEventListener('owl-ready:skip',() => { window.location.href = '../../reply-ux-pattern/'; });
+  window.addEventListener('owl-ready:skip',() => navigate('chat'));
   window.addEventListener('pagehide',clearTransition);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {

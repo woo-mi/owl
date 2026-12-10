@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const main = document.querySelector('#main');
+  const productChat = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=v3', document.currentScript.src);
   const introView = document.querySelector('#intro-onboarding');
   const connectionsView = document.querySelector('#connections-view');
   const customizeView = document.querySelector('#customize-view');
@@ -162,7 +163,8 @@
     }).catch(() => {});
   }
 
-  function startOwlLoading() {
+  function saveChatSetup() {
+    if (currentStep === 'personality') savedPreferences = {...window.OwlPersonality.snapshot()};
     const appearance = normalizeAppearance({...savedOwl, name:currentName()});
     saveAppearance(appearance);
     const setup = {...window.OwlReady.snapshot(), ...appearance, preferences:{...savedPreferences}};
@@ -171,6 +173,21 @@
     } catch {
       // The chat still opens with its default context when storage is unavailable.
     }
+    return setup;
+  }
+
+  function openProductChat(chatVersion = 'v3') {
+    // A direct chat bookmark should retain profile edits from the preceding flow.
+    let hasHandoff = false;
+    try { hasHandoff = Boolean(JSON.parse(sessionStorage.getItem('owl-ready-chat-handoff'))); } catch {}
+    if (currentStep !== undefined || !hasHandoff) saveChatSetup();
+    const destination = new URL(productChat);
+    if (['live','no-work','v3','v4'].includes(chatVersion)) destination.searchParams.set('chatVersion', chatVersion);
+    window.location.replace(destination.href);
+  }
+
+  function startOwlLoading() {
+    const setup = saveChatSetup();
     readyView.hidden = true;
     window.OwlReady.close();
     currentStep = null;
@@ -181,6 +198,11 @@
     const url = new URL(location.href);
     const requestedStep = url.searchParams.get('step');
     const step = ['intro','connections','customize','appearance','personality','ready','00','chat'].includes(requestedStep) ? requestedStep : 'intro';
+    // All chat entry points use the shared product chat; explicit versions stay selectable.
+    if (step === 'chat') {
+      openProductChat(url.searchParams.get('chatVersion') || 'v3');
+      return;
+    }
     // Restore loading before chat, including older Ready bookmarks.
     if (step === 'ready') {
       startOwlLoading();
@@ -260,6 +282,7 @@
   }
 
   function navigate(step, {shrinkOwl = false, hatchBounds = null, chatVersion = null, chatEntry = null} = {}) {
+    if (step === 'chat') { openProductChat(chatVersion || 'v3');return; }
     const sourceBounds = shrinkOwl ? (appearanceView.querySelector('[data-owl-body]') || appearanceView.querySelector('.owl-appearance-preview')).getBoundingClientRect() : null;
     const url = new URL(location.href);
     if (step !== 'intro') url.searchParams.set('step', step);
@@ -282,6 +305,11 @@
     event.preventDefault();
     navigate('customize');
   }));
+  document.querySelector('.start-chatting')?.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate('chat');
+  });
   window.addEventListener('popstate', () => renderRoute(true));
   window.addEventListener('pageshow', event => {
     if (event.persisted && currentStep === 'customize' && !hasCustomizedThisVisit) window.OwlEgg?.start();
@@ -291,8 +319,7 @@
   window.addEventListener('owl-ready:version-change', () => renderRoute());
   window.addEventListener('owl-home:start-chat', () => {
     if (currentStep !== '00') return;
-    const chatEntry = window.OwlChatTransition?.capture(homeView);
-    navigate('chat', {chatVersion:'live',chatEntry});
+    navigate('chat');
   });
   window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate(currentStep === 'intro' ? 'intro' : '00'), chat:() => navigate('chat')};
 

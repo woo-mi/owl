@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const loadingPage = new URL('../onboarding-loading/', document.currentScript.src);
+  const loadingPage = new URL('../onboarding-loading/?chatVersion=v3', document.currentScript.src);
 
   function open({name, color, studio} = {}) {
     const destination = new URL(loadingPage);
