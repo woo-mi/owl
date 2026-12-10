@@ -7,116 +7,181 @@ body[data-flow-step="personality"] #main.connections-main {
   max-width:100%;
   padding:60px 24px 18px;
 }
-/* Preserve the header position and viewport height across the setup flow. */
-body[data-personality-version="v2"] .connections-main > .owl-personality-onboarding {
-  min-height:100dvh;
-  margin-block:0;
-  padding-top:calc(var(--personality-header-inset,60px) + max(0px,(100dvh - 960px) / 2));
-}
-/* Wisdom Design label chips: M, 32px high, 14px text, pill outline. */
-.owl-role-section {
-  --wisdom-fg-primary:oklch(.200193 0 0);
-  --wisdom-fg-secondary:oklch(.558969 0 0);
-  --wisdom-chip-dot-blue:oklch(.68 .173499 252.538729);
-  --wisdom-border-default:color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
-  --wisdom-border-selected:color-mix(in srgb, oklch(.23075 0 0) 48%, transparent);
-  --wisdom-border-pressed:color-mix(in srgb, oklch(.23075 0 0) 64%, transparent);
-  --wisdom-bg-interactive-hover:color-mix(in srgb, black 6%, transparent);
-  --wisdom-bg-interactive-pressed:oklch(.900601 0 0);
-  --wisdom-focus-ring:oklch(.401667 0 0);
-  flex:1 0 auto;
+.owl-personality-identity {
   display:flex;
   flex-direction:column;
   align-items:center;
-  justify-content:flex-start;
-  gap:40px;
-  min-width:0;
-  padding-block:56px 40px;
-  text-align:center;
-  color:var(--wisdom-fg-primary);
+  gap:4px;
+  margin-top:40px;
 }
-.personality-role-editor {
+.owl-personality-name-pill {
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  max-width:100%;
+  justify-content:center;
   min-height:32px;
-  padding:8px 16px;
-  border:1px solid var(--wisdom-border-default);
-  border-radius:32px;
-  box-sizing:border-box;
-  cursor:text;
+  max-width:100%;
+  padding:6px 13px;
+  border:0;
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 2px 8px #14181f1f;
+  color:#1a1a16;
+  font-size:14px;
+  line-height:20px;
+  text-align:center;
+  overflow-wrap:anywhere;
 }
-.personality-role-dot {
-  width:10px;
-  height:10px;
+.owl-personality-preview {
+  width:90px;
+  height:90px;
   flex:none;
-  border-radius:50%;
-  background:var(--wisdom-chip-dot-blue);
 }
-.personality-role-field { position:relative;min-width:0;overflow:hidden; }
-/* Fit the pill to the editable role's 18px semibold text. */
-.personality-role-title,
-.personality-role-mirror {
-  font-family:inherit;
-  font-size:18px;
-  font-weight:600;
-  line-height:24px;
+.owl-personality-preview svg { display:block;width:100%;height:100%; }
+.owl-personality-settings {
+  /* Wisdom Design: https://wisdom-design-preview.vercel.app/#/colors */
+  --wisdom-fg-primary:oklch(.200193 0 0);
+  --wisdom-fg-secondary:oklch(.558969 0 0);
+  --wisdom-fg-tertiary:oklch(.750824 0 0);
+  --wisdom-border-strong:color-mix(in srgb, oklch(.23075 0 0) 24%, transparent);
+  --wisdom-bg-input:oklch(1 0 0);
+  --wisdom-bg-subtle:oklch(.964154 0 0);
+  --wisdom-bg-action-primary:oklch(.23075 0 0);
+  --wisdom-fg-on-action-primary:oklch(.979129 0 0);
+  --wisdom-bg-interactive-hover:color-mix(in srgb, oklch(0 0 0) 6%, transparent);
+  --wisdom-focus-ring:oklch(.401667 0 0);
+  --wisdom-motion-fast:.16s;
+  --wisdom-motion-ease:cubic-bezier(.2,.8,.2,1);
+  margin-top:40px;
+  color:var(--wisdom-fg-primary);
 }
-.personality-role-mirror { display:block;visibility:hidden;white-space:pre;padding-right:2px; }
-.personality-role-title {
-  position:absolute;
-  inset:0;
-  width:100%;
+.personality-section-title {
+  color:var(--wisdom-fg-secondary);
+  /* Wisdom typography: text-label-s. */
+  font-size:13.2px;
+  font-weight:400;
+  line-height:20px;
+  letter-spacing:normal;
+}
+.personality-field-label { color:var(--wisdom-fg-primary);font-size:15px;font-weight:600;line-height:20px; }
+.personality-secondary { color:var(--wisdom-fg-secondary);font-size:15px;line-height:19px; }
+.personality-delivery-row {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:24px;
+  padding:12px 0 4px;
+}
+.personality-delivery-row + .personality-delivery-row { margin-top:0;padding-top:12px; }
+.personality-delivery-row:has(.personality-destination:focus) { box-shadow:inset 0 -1px 0 #c4c4c4; }
+.personality-delivery-copy { flex:1;min-width:0;cursor:text; }
+.personality-delivery-copy p { overflow-wrap:anywhere; }
+.personality-delivery-heading { display:flex;align-items:center;gap:10px;height:20px; }
+.personality-delivery-heading .personality-field-label { flex:none; }
+.personality-destination-trigger { display:block;min-width:0;width:24ch;max-width:100%;margin:4px 0 0;padding:0;border:0;background:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:text; }
+.personality-destination-trigger:focus-visible { outline:none;text-decoration:underline;text-underline-offset:3px; }
+.personality-destination {
+  display:block;
+  width:24ch;
+  max-width:100%;
   min-width:0;
-  height:24px;
-  margin:0;
+  height:19px;
+  margin:4px 0 0;
   padding:0;
   border:0;
   border-radius:0;
   background:transparent;
-  color:var(--wisdom-fg-primary);
-  text-align:left;
   appearance:none;
-  cursor:text;
+  color:var(--wisdom-fg-primary);
+  font-size:15px;
+  line-height:19px;
 }
-.personality-role-title:focus { outline:none; }
-.personality-role-editor:has(.personality-role-title:focus-visible) { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
-.personality-role-options { display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%; }
-.personality-role-chip {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:0;
-  max-width:100%;
-  min-height:32px;
-  padding:5px 12px;
-  border:1px solid var(--wisdom-border-default);
-  border-radius:32px;
-  background:transparent;
-  color:var(--wisdom-fg-secondary);
-  font-family:inherit;
-  font-size:14px;
-  font-weight:400;
-  line-height:20px;
-  text-align:center;
-  cursor:pointer;
-  transition:background-color .12s,border-color .12s,transform .16s cubic-bezier(.2,.8,.2,1);
+.personality-destination:focus { outline:none;box-shadow:none; }
+.personality-destination-trigger,.personality-destination::placeholder { color:var(--wisdom-fg-tertiary);opacity:1; }
+.personality-switch {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:24px;
+  margin:0 0 0 auto;
+  padding:0;
+  border-radius:8px;
 }
-.personality-role-chip:hover { background:var(--wisdom-bg-interactive-hover); }
-.personality-role-chip[aria-pressed="true"] { background:var(--wisdom-bg-interactive-hover);border-color:var(--wisdom-border-selected); }
-.personality-role-chip:active { background:var(--wisdom-bg-interactive-pressed);border-color:var(--wisdom-border-pressed);transform:scale(.99); }
-.personality-role-chip:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
+.personality-switch-track {
+  display:block;
+  width:36px;
+  height:20px;
+  padding:2px;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  background:#f2f2f2;
+  transition:background .15s ease,border-color .15s ease;
+}
+.personality-switch-track > span {
+  display:block;
+  width:14px;
+  height:14px;
+  border:1px solid #e6e6e6;
+  border-radius:50%;
+  background:#fff;
+  transition:transform .15s ease;
+}
+.personality-switch[aria-checked="true"] .personality-switch-track { background:#262626;border-color:#262626; }
+.personality-switch[aria-checked="true"] .personality-switch-track > span { transform:translateX(16px);border-color:#fff; }
+.personality-replies { margin-top:37.5px; }
+.personality-choice-group { min-width:0;margin:0;padding:12px 0;border:0; }
+.personality-choice-group + .personality-choice-group { margin-top:0;padding-top:4px;padding-bottom:0; }
+.personality-radio-options { display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:4px; }
+/* Plain Wisdom radio choices; keep native inputs for keyboard and form behavior. */
+.personality-radio { display:inline-flex;align-items:center;gap:6px;min-height:28px;color:var(--wisdom-fg-primary);font-size:15px;font-weight:400;line-height:21px;cursor:pointer; }
+.personality-radio input {
+  appearance:none;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:16px;
+  height:16px;
+  margin:0;
+  padding:0;
+  border:1px solid var(--wisdom-border-strong);
+  border-radius:50%;
+  background:var(--wisdom-bg-input);
+  color:var(--wisdom-fg-on-action-primary);
+  cursor:inherit;
+  transition:background-color var(--wisdom-motion-fast) var(--wisdom-motion-ease),border-color var(--wisdom-motion-fast) var(--wisdom-motion-ease),box-shadow var(--wisdom-motion-fast) var(--wisdom-motion-ease);
+}
+.personality-radio input::before {
+  content:"";
+  display:block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--wisdom-fg-on-action-primary);
+  opacity:0;
+  transform:scale(.5);
+  transition:transform var(--wisdom-motion-fast) var(--wisdom-motion-ease),opacity var(--wisdom-motion-fast) var(--wisdom-motion-ease);
+}
+.personality-radio input:checked { background:var(--wisdom-bg-action-primary);border-color:var(--wisdom-bg-action-primary); }
+.personality-radio input:checked::before { opacity:1;transform:scale(1); }
+.personality-radio:hover input:not(:disabled):not(:checked) { background:var(--wisdom-bg-interactive-hover);border-color:var(--wisdom-fg-secondary); }
+.personality-radio input:focus-visible { outline:2px solid var(--wisdom-focus-ring);outline-offset:3px; }
+.personality-example { margin-top:14px;padding:14px;border:0;border-radius:16px;background:var(--wisdom-bg-subtle); }
+.personality-example-label { color:var(--wisdom-fg-secondary);font-size:15px;line-height:18px; }
+#personality-example-copy { margin-top:4px;color:var(--wisdom-fg-primary);font-size:15px;line-height:22px;overflow-wrap:anywhere; }
+.owl-personality-onboarding .personality-footer { min-height:62px;margin:32px 0 0;padding:16px 20px; }
 @media(max-width:700px) {
-  .owl-personality-onboarding { --personality-header-inset:80px; }
   .onboarding.owl-personality-onboarding { padding:80px 16px 12px; }
+  .personality-delivery-row { gap:12px; }
+  .personality-radio-options { column-gap:16px; }
+  .owl-personality-onboarding .personality-footer { min-height:62px;margin-top:32px;padding:16px 0; }
 }
 @media(prefers-reduced-motion:reduce) {
-  .personality-role-chip { transition:none; }
+  .personality-switch-track,.personality-switch-track > span,.personality-radio input,.personality-radio input::before { transition:none; }
 }
 @media(forced-colors:active) {
-  .personality-role-editor { border-color:ButtonText; }
-  .personality-role-dot { background:Highlight;forced-color-adjust:none; }
-  .personality-role-chip { border-color:ButtonText; }
-  .personality-role-chip[aria-pressed="true"] { border-color:Highlight;outline:1px solid Highlight; }
+  .personality-radio input,
+  .personality-radio input:checked,
+  .personality-radio:hover input:not(:disabled):not(:checked) { appearance:auto;border:revert;background:revert;color:CanvasText;accent-color:auto; }
+  .personality-radio input::before { display:none; }
+  .personality-radio input:focus-visible { outline-color:Highlight; }
 }
