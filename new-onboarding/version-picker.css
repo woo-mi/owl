@@ -1,3 +1,4 @@
+#intro-version-picker,
 #connections-version-picker,
 #ready-version-picker,
 #chat-version-picker,
@@ -73,6 +74,8 @@
   border-width:0 1.5px 1.5px 0;
   transform:translateY(-2px) rotate(45deg);
 }
+body.sidebar-open #intro-version-picker,
+body:not([data-flow-step="intro"]) #intro-version-picker { display:none; }
 body.sidebar-open #connections-version-picker,
 body:not([data-flow-step="connections"]) #connections-version-picker { display:none; }
 body.sidebar-open #ready-version-picker,

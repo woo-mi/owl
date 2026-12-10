@@ -10,7 +10,6 @@
   const readyView = document.querySelector('#ready-view');
   const homeView = document.querySelector('#home-view');
   const chatView = document.querySelector('#chat-view');
-  const introContinue = [...document.querySelectorAll('[data-intro-continue]')];
   const advanceLinks = [...document.querySelectorAll('[data-customize-link]')];
   const nameInput = document.querySelector('#owl-name');
   const status = document.querySelector('#hatch-status');
@@ -236,7 +235,7 @@
     else owlNavUrl.searchParams.set('step','00');
     sidebarOwl.href = owlNavUrl.pathname + owlNavUrl.search;
     url.searchParams.set('step', 'connections');
-    introContinue.forEach(control => { if (control.matches('a')) control.href = url.pathname + url.search; });
+    introView.querySelectorAll('[data-intro-continue]').forEach(control => { if (control.matches('a')) control.href = url.pathname + url.search; });
     url.searchParams.set('step', 'customize');
     advanceLinks.forEach(link => { link.href = url.pathname + url.search; });
     if (changed) {
@@ -295,11 +294,13 @@
     if (chatEntry) window.OwlChatTransition?.start(chatEntry, chatView);
   }
 
-  introContinue.forEach(control => control.addEventListener('click', event => {
+  introView.addEventListener('click', event => {
+    const control = event.target.closest('[data-intro-continue]');
+    if (!control || !introView.contains(control)) return;
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigate('connections');
-  }));
+  });
   advanceLinks.forEach(link => link.addEventListener('click', event => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
