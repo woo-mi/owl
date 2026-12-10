@@ -131,8 +131,8 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 .onboarding-percentage {
   margin-top: 5.5px;
   color: var(--onboarding-copy);
-  font-size: 8px;
-  line-height: 11.5px;
+  font-size: 10px;
+  line-height: 14px;
 }
 
 .onboarding-actions {
