@@ -30,7 +30,7 @@ body[data-connections-version="claude-style"] #connections-view .status-column {
 }
 
 body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th {
-  height: 56px;
+  height: 40px;
 }
 
 body[data-connections-version="claude-style"] #connections-view .current-apps-table .app-access-heading {
@@ -125,6 +125,42 @@ body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible
   outline-offset: 3px;
 }
 
+/* Read only and Always allow use the existing 24 × 16 permission-switch size. */
+body[data-connections-version="claude-style"] .app-access-switch {
+  position: relative;
+  display: block;
+  flex-basis: 24px;
+  width: 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #1d1d1d0f;
+  transition: background-color 160ms ease;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #1d1d1d14;
+  transform: none;
+  opacity: 1;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:checked {
+  background: var(--wisdom-bg-action-primary, #1d1d1d);
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:checked::after {
+  background: var(--wisdom-fg-on-action-primary, #f8f8f8);
+  transform: translateX(10px);
+}
+
 body[data-connections-version="claude-style"] .app-access-option-label {
   min-width: 0;
   overflow-wrap: break-word;
@@ -178,5 +214,27 @@ body[data-connections-version="claude-style"] .app-access-legend {
 
   body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
     outline-color: Highlight;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch {
+    border: 1px solid ButtonText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch::after {
+    top: 2px;
+    left: 1px;
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:checked::after {
+    background: HighlightText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-connections-version="claude-style"] .app-access-switch,
+  body[data-connections-version="claude-style"] .app-access-switch::after {
+    transition: none;
   }
 }

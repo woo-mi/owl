@@ -19,7 +19,7 @@
   const isClaudeStyle = () => readVersion() === 'claude-style';
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
   const accessOptions = [
-    {value:'confirm', label:'Always confirm before writing', description:'Owl can read and will ask for approval before every change.'},
+    {value:'confirm', label:'Always confirm', description:'Owl can read and will ask for approval before every change.'},
     {value:'read-only', label:'Read only', description:'Owl can read information, but cannot make changes.'},
     {value:'allow', label:'Always allow', description:'Owl can read and make changes without asking first.'}
   ];
@@ -117,6 +117,27 @@
     accessModes[app.id] = accessOption(value).value;
     try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
   }
+  function createAccessInput(option, {name, value, onChange}) {
+    const input = document.createElement('input');
+    const isSwitch = option.value !== 'confirm';
+    input.type = isSwitch ? 'checkbox' : 'radio';
+    if (isSwitch) input.setAttribute('role', 'switch');
+    input.name = name;
+    input.value = option.value;
+    input.className = `app-access-checkbox${isSwitch ? ' app-access-switch' : ''}`;
+    input.checked = option.value === value;
+    input.setAttribute('aria-description', option.description);
+    input.addEventListener('change', () => {
+      const selected = input.checked ? input.value : 'confirm';
+      const group = input.closest('[data-app-access], .app-access-options');
+      // Turning off a mode returns to confirmation; never leave two modes active.
+      group.querySelectorAll('input').forEach(control => {
+        control.checked = control.value === selected;
+      });
+      onChange?.(selected);
+    });
+    return input;
+  }
   function populateAccessOptions(group, {name, label, value, onChange, visibleLegend = false}) {
     const legend = document.createElement('legend');
     legend.className = visibleLegend ? 'app-access-legend' : 'permissions-sr-only';
@@ -125,16 +146,7 @@
     accessOptions.forEach(option => {
       const choice = document.createElement('label');
       choice.className = 'app-access-choice';
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = name;
-      input.value = option.value;
-      input.className = 'app-access-checkbox';
-      input.checked = option.value === value;
-      input.setAttribute('aria-description', option.description);
-      if (onChange) input.addEventListener('change', () => {
-        if (input.checked) onChange(input.value);
-      });
+      const input = createAccessInput(option, {name, value, onChange});
       const text = document.createElement('span');
       text.className = 'app-access-option-label';
       text.textContent = option.label;
@@ -148,21 +160,17 @@
       cell.className = 'app-access-cell';
       const choice = document.createElement('label');
       choice.className = 'app-access-choice';
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = `app-access-${app.id}`;
-      input.value = option.value;
-      input.className = 'app-access-checkbox';
-      input.checked = option.value === accessModes[app.id];
-      input.setAttribute('aria-description', option.description);
+      const input = createAccessInput(option, {
+        name: `app-access-${app.id}`,
+        value: accessModes[app.id],
+        onChange(value) {
+          saveAccessMode(app, value);
+          notice(`${app.name}: ${accessOption(value).label}`);
+        }
+      });
       const label = document.createElement('span');
       label.className = 'permissions-sr-only';
       label.textContent = `${app.name}: ${option.label}`;
-      input.addEventListener('change', () => {
-        if (!input.checked) return;
-        saveAccessMode(app, input.value);
-        notice(`${app.name}: ${option.label}`);
-      });
       choice.append(input, label);
       cell.append(choice);
       return cell;
