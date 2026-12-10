@@ -97,3 +97,56 @@ body[data-flow-step="intro"] #main.connections-main {
   .owl-intro-feature p { font-size: 15px; line-height: 22px; }
   .owl-intro-continue { min-height: 44px; }
 }
+
+/* Pen introductions V1–V4: artwork and copy stay independent of V5/V6. */
+.owl-intro-pen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 930px;
+  text-align: center;
+  --owl-intro-art-width: 741px;
+  --owl-intro-art-height: 405px;
+  --owl-intro-art-gap: 51px;
+}
+.owl-intro-pen-v1 { --owl-intro-art-width: 330px; --owl-intro-art-height: 318px; --owl-intro-art-gap: 56px; }
+.owl-intro-pen-v2 { --owl-intro-art-width: 740px; --owl-intro-art-height: 424px; --owl-intro-art-gap: 28px; }
+.owl-intro-pen-v3 { --owl-intro-art-width: 595px; --owl-intro-art-height: 515px; --owl-intro-art-gap: 56px; }
+.owl-intro-hero {
+  display: block;
+  flex: none;
+  width: var(--owl-intro-art-width);
+  max-width: 100%;
+  height: auto;
+  max-height: min(var(--owl-intro-art-height), max(180px, calc(100dvh - 360px)));
+  object-fit: contain;
+}
+.owl-intro .owl-intro-pen-content h1 {
+  width: 741px;
+  max-width: 100%;
+  min-height: 0;
+  margin: var(--owl-intro-art-gap) 0 0;
+  color: var(--wisdom-fg-primary, #111112);
+}
+.owl-intro-description {
+  width: 626px;
+  max-width: 100%;
+  margin: 18px 0 0;
+  color: var(--wisdom-fg-secondary, #686a6d);
+  font-size: 17.3px;
+  font-weight: 400;
+  line-height: 24px;
+  text-wrap: balance;
+}
+#main #intro-onboarding .owl-intro-pen-content .owl-intro-continue {
+  width: max-content;
+  max-width: 100%;
+  margin: 38px 0 0;
+  padding-inline: 20px;
+  border-radius: 999px;
+}
+@media (max-width: 700px) {
+  .owl-intro-pen-content { --owl-intro-art-gap: 32px; }
+  .owl-intro-description { font-size: 15px; line-height: 22px; }
+  #main #intro-onboarding .owl-intro-pen-content .owl-intro-continue { margin-top: 28px; }
+}
