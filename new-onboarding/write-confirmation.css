@@ -1,0 +1,142 @@
+/* Global write approval preference for the Claude style prototype. */
+.write-confirmation[hidden],
+.confirmation-dialog-note[hidden] { display: none !important; }
+
+body[data-connections-version="claude-style"] #connections-view .write-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 20px;
+  padding: 16px;
+  border: 1px solid var(--wisdom-border-subtle, #e8e8e8);
+  border-radius: 12px;
+  background: var(--wisdom-bg-subtle, #fafafa);
+  color: var(--wisdom-fg-primary, #161616);
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+body[data-connections-version="claude-style"] #write-confirmation-label {
+  display: block;
+  color: var(--wisdom-fg-primary, #161616);
+  font: 500 14px/20px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body[data-connections-version="claude-style"] #write-confirmation-description,
+body[data-connections-version="claude-style"] #write-confirmation-scope {
+  margin: 4px 0 0;
+  color: var(--wisdom-fg-secondary, #747474);
+  font: 400 13.2px/20px Inter, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+body[data-connections-version="claude-style"] #write-confirmation-scope {
+  margin-top: 8px;
+  font-size: 12.4px;
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-toggle {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin: -12px -6px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-track {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 20px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--wisdom-bg-interactive-pressed, #dedee0);
+  transition: background-color 160ms ease;
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--wisdom-fg-on-action-primary, #f8f8f8);
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-toggle[aria-checked="true"] .write-confirmation-track {
+  background: var(--wisdom-bg-action-primary, #1d1d1d);
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-toggle[aria-checked="true"] .write-confirmation-thumb {
+  transform: translateX(12px);
+}
+
+body[data-connections-version="claude-style"] .write-confirmation-toggle:focus-visible {
+  outline: 2px solid var(--wisdom-focus-ring, #484848);
+  outline-offset: 2px;
+}
+
+body[data-connections-version="claude-style"] .connection-dialog .confirmation-dialog-note {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--wisdom-border-subtle, #e8e8e8);
+  border-radius: 10px;
+  background: var(--wisdom-bg-subtle, #fafafa);
+  color: var(--wisdom-fg-secondary, #747474);
+  font: 400 13.2px/20px Inter, system-ui, sans-serif;
+}
+
+body[data-connections-version="claude-style"] #connections-view :is(#current-section, #suggested-section) {
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  body[data-connections-version="claude-style"] #connections-view .write-confirmation {
+    gap: 10px;
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-connections-version="claude-style"] :is(.write-confirmation-track, .write-confirmation-thumb) {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body[data-connections-version="claude-style"] #connections-view .write-confirmation,
+  body[data-connections-version="claude-style"] .connection-dialog .confirmation-dialog-note {
+    border-color: CanvasText;
+  }
+  body[data-connections-version="claude-style"] .write-confirmation-track {
+    border-color: ButtonText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+  body[data-connections-version="claude-style"] .write-confirmation-thumb {
+    background: ButtonText;
+  }
+  body[data-connections-version="claude-style"] .write-confirmation-toggle[aria-checked="true"] .write-confirmation-track {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  body[data-connections-version="claude-style"] .write-confirmation-toggle[aria-checked="true"] .write-confirmation-thumb {
+    background: HighlightText;
+  }
+  body[data-connections-version="claude-style"] .write-confirmation-toggle:focus-visible {
+    outline-color: Highlight;
+  }
+}

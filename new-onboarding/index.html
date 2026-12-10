@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="egg-animation.css?v=egg-size-105-1">
   <link rel="stylesheet" href="onboarding-layout.css?v=bold-onboarding-headings-4">
   <link rel="stylesheet" href="connections.css?v=secondary-table-headers-14">
+  <link rel="stylesheet" href="write-confirmation.css?v=claude-confirmation-1">
   <link rel="stylesheet" href="permissions.css?v=permission-info-gap-4">
   <link rel="stylesheet" href="owl-intro.css?v=pen-introductions-11">
   <link rel="stylesheet" href="onboarding-buttons.css?v=claude-style-xl-14">
@@ -34,8 +35,8 @@
   <script src="sidebar.js?v=reference-sidebar-1" defer></script>
   <script src="profile-menu.js?v=reference-sidebar-1" defer></script>
   <script src="egg-animation.js?v=intact-egg-name-gap-3" defer></script>
-  <script src="permissions.js?v=permissions-table-2" defer></script>
-  <script src="app.js?v=claude-style-1" defer></script>
+  <script src="permissions.js?v=claude-confirmation-1" defer></script>
+  <script src="app.js?v=claude-confirmation-1" defer></script>
   <script src="assets/owl-studio-artwork.js?v=delightful-appearance-1" defer></script>
   <script src="assets/owl-3d-artwork.js?v=consistent-eye-face-1" defer></script>
   <script src="owl-appearance.js?v=sidebar-customization-1" defer></script>
@@ -279,6 +280,16 @@
           <tbody id="current-apps"></tbody>
         </table>
       </section>
+      <section id="write-confirmation" class="write-confirmation" aria-labelledby="write-confirmation-label" hidden>
+        <div class="write-confirmation-copy">
+          <label id="write-confirmation-label" for="confirm-before-write">Always confirm before writing</label>
+          <p id="write-confirmation-description" role="status" aria-live="polite" aria-atomic="true">Owl will ask for your approval before creating, editing, moving, or deleting anything.</p>
+          <p id="write-confirmation-scope">Applies to all apps with Write enabled, including new connections.</p>
+        </div>
+        <button id="confirm-before-write" class="write-confirmation-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="write-confirmation-label" aria-describedby="write-confirmation-description write-confirmation-scope">
+          <span class="write-confirmation-track" aria-hidden="true"><span class="write-confirmation-thumb"></span></span>
+        </button>
+      </section>
       <section id="suggested-section" class="integration-section suggested" aria-labelledby="suggested-heading">
         <h2 id="suggested-heading">Integrations for you</h2>
         <div id="suggested-apps" class="integration-grid"></div>
@@ -368,6 +379,7 @@
     <h2 id="connect-title">Connect Linear</h2>
     <p id="connect-description">Give your Owl access to Linear so it can help with your work.</p>
     <p class="permission-note">Your Owl uses your existing permissions. You stay in control of what it can access.</p>
+    <p id="connect-confirmation-note" class="confirmation-dialog-note" hidden></p>
     <div class="permissions-row connection-always-allow">
       <button id="connect-always-allow" class="permissions-switch" type="button" role="switch" aria-checked="false" aria-labelledby="connect-always-allow-label"><span class="permissions-switch-thumb"></span></button>
       <label id="connect-always-allow-label" class="permissions-label" for="connect-always-allow">Always allow</label>

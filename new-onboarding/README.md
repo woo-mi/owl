@@ -6,6 +6,8 @@ The connection screen is copied from [Onbarding connection v2](https://woo-mi.gi
 
 The connections version selector also includes **Claude style**, a duplicate of the connected version at `?version=claude-style&step=connections`. It starts with the same layout, integrations, and permissions, with its own version ID for future changes.
 
+Claude style includes **Always confirm before writing**, on by default and saved locally for that version. It applies to all apps with Write enabled, including new connections, while Write-off apps remain read-only. The connection dialog and permission descriptions reflect the selected policy. This is a prototype preference; the page does not execute writes against connected services.
+
 Continue and Skip for now stay in New Onboarding and advance to the existing Owl customization flow. The existing sidebar, appearance, personality, ready, home, and chat screens remain available. Navigation away from the connection screen closes its dialogs and permission popovers.
 
 Connections and permissions are a local interaction simulation. The copied Manage links retain the source prototype's settings destination. No live service authorization or data access is performed by these controls.

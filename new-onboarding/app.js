@@ -16,6 +16,19 @@
   const initialConnections = new Set(['notion','google-drive','linear']);
   const normalizeVersion = version => ['connected', 'no', 'claude-style'].includes(version) ? version : 'connected';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
+  const isClaudeStyle = () => readVersion() === 'claude-style';
+  const confirmationStorageKey = 'owl-new-onboarding-claude-confirm-writes';
+  function readConfirmationPreference() {
+    try { return localStorage.getItem(confirmationStorageKey) !== 'false'; }
+    catch { return true; }
+  }
+  let confirmBeforeWrite = readConfirmationPreference();
+  const confirmationPanel = document.querySelector('#write-confirmation');
+  const confirmationSwitch = document.querySelector('#confirm-before-write');
+  const confirmationDescription = document.querySelector('#write-confirmation-description');
+  const confirmationNote = document.querySelector('#connect-confirmation-note');
+  const connectionsDescription = document.querySelector('#connections-view .heading p');
+  const originalConnectionsDescription = connectionsDescription.innerHTML;
   const current = document.querySelector('#current-apps');
   const currentSection = document.querySelector('#current-section');
   const account = document.querySelector('.account');
@@ -29,6 +42,7 @@
   let noticeTimer;
   let returnToCatalog = false;
   const permissions = window.createPermissionsController({
+    getWriteConfirmation: () => isClaudeStyle() ? confirmBeforeWrite : null,
     onDisconnect(app) {
       app.connected = false;
       render();
@@ -99,6 +113,7 @@
   }
   function render() {
     permissions.close({immediate:true});
+    document.querySelector('#current-write-heading').replaceChildren(permissions.createColumnHeader('write'));
     const connectedApps = apps.filter(app => app.connected);
     current.replaceChildren(...connectedApps.map(connectedRow));
     currentSection.hidden = connectedApps.length === 0;
@@ -130,12 +145,40 @@
     clearTimeout(noticeTimer); element.textContent = message; element.hidden = false;
     noticeTimer = setTimeout(() => { element.hidden = true; }, 3200);
   }
+  function syncWriteConfirmation() {
+    const claude = isClaudeStyle();
+    confirmationPanel.hidden = !claude;
+    confirmationSwitch.setAttribute('aria-checked', String(confirmBeforeWrite));
+    confirmationDescription.textContent = confirmBeforeWrite
+      ? 'Owl will ask for your approval before creating, editing, moving, or deleting anything.'
+      : 'Owl can make changes in apps with Write enabled without asking first.';
+    confirmationNote.hidden = !claude;
+    confirmationNote.textContent = confirmBeforeWrite
+      ? 'Always confirm before writing is on. Owl will ask for approval before every change in this app.'
+      : 'Always confirm before writing is off. With Write enabled, Owl can make changes in this app without asking first.';
+    alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
+    if (claude) connectionsDescription.textContent = 'Connect your apps and choose what your Owl can read or change.';
+    else connectionsDescription.innerHTML = originalConnectionsDescription;
+  }
+  confirmationSwitch.addEventListener('click', () => {
+    confirmBeforeWrite = !confirmBeforeWrite;
+    try { localStorage.setItem(confirmationStorageKey, String(confirmBeforeWrite)); } catch {}
+    syncWriteConfirmation();
+    render();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== confirmationStorageKey && event.key !== null) return;
+    confirmBeforeWrite = readConfirmationPreference();
+    if (!isClaudeStyle()) return;
+    syncWriteConfirmation();
+    render();
+  });
   alwaysAllowSwitch.addEventListener('click', () => {
     alwaysAllowSwitch.setAttribute('aria-checked', String(alwaysAllowSwitch.getAttribute('aria-checked') !== 'true'));
   });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
-    pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
+    if (!isClaudeStyle()) pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
     returnToCatalog = false;
@@ -173,6 +216,7 @@
     search.value = '';
     account.hidden = selected === 'no';
     document.body.dataset.connectionsVersion = selected;
+    syncWriteConfirmation();
     apps.forEach(app => { app.connected = selected !== 'no' && initialConnections.has(app.id); });
     render();
   }
