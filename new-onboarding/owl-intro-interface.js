@@ -14,7 +14,7 @@
       <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively stay on top of everything that matters to you.</p>
       <figure class="owl-intro-interface-scene" aria-label="An animated Owl chat with a blue profile avatar: composing a question, checking sources, and replying.">
         <div class="owl-intro-interface-window">
-          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
+          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=blue-profile-1" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
         </div>
       </figure>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=interface&amp;step=connections">Get started</a>
