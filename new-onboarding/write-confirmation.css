@@ -1,4 +1,13 @@
 /* Per-app access choices for the Claude style prototype. */
+body[data-connections-version="claude-style"] #connections-view .text-label-l {
+  /* Wisdom Label L; use pixels because this prototype has a 14px root. */
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+}
+
 body[data-connections-version="claude-style"] #connections-view .current-apps-scroll {
   position: relative;
   width: 100%;

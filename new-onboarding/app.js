@@ -271,6 +271,8 @@
   }
   function syncAccessUi() {
     const claude = isClaudeStyle();
+    document.querySelector('#current-heading').textContent = claude ? 'Active' : 'Current';
+    document.querySelector('#suggested-heading').textContent = claude ? 'Not Active' : 'Integrations for you';
     connectAccessField.hidden = !claude;
     alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
     if (claude) {
