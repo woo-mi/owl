@@ -100,9 +100,9 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-dialog-body { min-height: 0; padding: 28px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 16px 28px 24px; background: #fff; }
 .grok-dialog-actions .onboarding-button { text-decoration: none; }
-.grok-app-summary { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.grok-app-summary { display: flex; align-items: center; gap: 16px; padding-right: 28px; }
 .grok-app-icon { width: 44px; height: 44px; flex: none; object-fit: contain; }
-.grok-app-copy { min-width: 0; }
+.grok-app-copy { flex: 1; min-width: 0; }
 .grok-app-summary .grok-app-name { min-width: 0; color: #262720; font-size: 20px; font-weight: 500; line-height: 28px; overflow-wrap: anywhere; }
 .grok-app-dialog .grok-app-description { margin-top: 10px; color: #63666d; font-size: 14px; line-height: 21px; }
 .grok-detail-section { margin-top: 28px; }
