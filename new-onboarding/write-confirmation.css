@@ -191,7 +191,7 @@ body[data-connections-version="claude-style"] .app-access-option-label {
 }
 
 body[data-connections-version="claude-style"] #connections-view :is(#current-section, #suggested-section) {
-  margin-top: 24px;
+  margin-top: 48px;
 }
 
 body[data-connections-version="claude-style"] .connection-dialog .app-access-field {
