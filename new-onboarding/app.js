@@ -14,7 +14,7 @@
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
   ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
   const initialConnections = new Set(['notion','google-drive','linear']);
-  const normalizeVersion = version => ['connected', 'no', 'claude-style', 'grok-style'].includes(version) ? version : 'connected';
+  const normalizeVersion = version => ['connected', 'no', 'claude-style', 'grok-style'].includes(version) ? version : 'grok-style';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
   const isClaudeStyle = () => readVersion() === 'claude-style';
   const isGrokStyle = () => readVersion() === 'grok-style';

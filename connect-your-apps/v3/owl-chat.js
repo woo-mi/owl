@@ -276,7 +276,7 @@
         slot.querySelector('article').focus({preventScroll:true});
         setStatus(useRoutine ? 'Morning brief added in this prototype.' : 'Morning brief skipped.');
       } else if (action?.dataset.chatAction === 'connections') {
-        window.location.href = '../../new-onboarding/?version=connected&step=connections';
+        window.location.href = '../../new-onboarding/?step=connections';
       } else if (action) showInfo(action.dataset.chatAction);
       const draft = event.target.closest('[data-chat-draft]');
       if (draft) showDraft(draft.dataset.chatDraft);

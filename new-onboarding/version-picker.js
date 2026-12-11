@@ -4,7 +4,7 @@
   const labels = {connected:'connected', no:'no', 'claude-style':'Table style', 'grok-style':'Grok style'};
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('version');
-    return versions.includes(version) ? version : 'connected';
+    return versions.includes(version) ? version : 'grok-style';
   };
   let selected = readVersion();
   const control = document.createElement('nav');

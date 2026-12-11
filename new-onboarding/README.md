@@ -1,6 +1,8 @@
 # New Onboarding
 
-Public prototype: https://woo-mi.github.io/owl/new-onboarding/?version=connected
+Public prototype: https://woo-mi.github.io/owl/new-onboarding/
+
+**Grok style** is the default when `version` is omitted or unrecognized. The version selector and explicit version URLs select the other variants.
 
 The connection screen is copied from [Onbarding connection v2](https://woo-mi.github.io/owl/onbarding-connection/v2/). It includes the single-column current integrations, inline Read/Write controls, permission information, connection settings and disconnection, the Always allow connection option, and the searchable integration catalog. Notion, Google Drive, and Linear start connected; Linear write access starts off. `?version=no` starts with no connections.
 

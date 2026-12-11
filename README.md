@@ -7,9 +7,9 @@ step is required.
 
 - `index.html` and `owl-mark.svg` provide the overview page.
 - `new-onboarding/` is **New Onboarding**, a standalone copy of the
-  `connect-your-apps/v3/` onboarding prototype. It opens in the connected state
+  `connect-your-apps/v3/` onboarding prototype. It defaults to Grok style
   and retains its screens, animations, and simulated integrations. Published at
-  https://woo-mi.github.io/owl/new-onboarding/?version=connected.
+  https://woo-mi.github.io/owl/new-onboarding/.
   Its sidebar matches FAB (pet) v3, including expanded/compact navigation,
   recent-chat search, the profile menu, and the fixed Owl icon.
 - `being-delightful/` is **Being delightful**, an independent copy of the
