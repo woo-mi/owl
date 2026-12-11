@@ -502,7 +502,7 @@
       if (!introPreview) ui['message-input']?.focus();
       if (replay) {
         automaticConversation = true;
-        prefillPending = true;
+        prefillPending = Boolean(ui['message-input']?.dataset.prefill);
         bubblePlayback.play();
         schedulePrefill();
       } else announce('New conversation started.');

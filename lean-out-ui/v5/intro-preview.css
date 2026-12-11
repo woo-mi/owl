@@ -34,9 +34,9 @@ html[data-intro-preview="1"] body .main {
 
 html[data-intro-preview="1"] #chat-scroll {
   position: absolute;
-  inset: 104px 0 0;
+  inset: 0;
   height: auto;
-  scroll-padding-top: 12px;
+  scroll-padding-top: 114px;
   scroll-padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
   scrollbar-width: none;
 }
@@ -46,8 +46,14 @@ html[data-intro-preview="1"] #chat-scroll::-webkit-scrollbar {
 }
 
 html[data-intro-preview="1"] body #chat-scroll > .conversation {
-  padding-top: 12px;
+  padding-top: 114px;
   padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
+}
+
+/* Let the conversation scroll behind the floating profile without painting
+   an opaque header panel over the messages. */
+html[data-intro-preview="1"] body #main > .agent-header {
+  background: transparent;
 }
 
 html[data-intro-preview="1"] .agent-profile-mark > svg {
@@ -68,7 +74,7 @@ html[data-intro-preview="1"] #messages .timeline-bubble {
 }
 
 html[data-intro-preview="1"] #messages .timeline-bubble.ftux-user-bubble {
-  background: linear-gradient(180deg, #BBD0F4 0%, #2B63DC 100%);
+  background: linear-gradient(180deg, #BBD0F4 0, #2B63DC 16px);
 }
 
 /* No selector footer is needed inside the capture. Override its narrow-screen

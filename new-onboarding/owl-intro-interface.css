@@ -5,7 +5,7 @@
   align-items: center;
   width: 640px;
   max-width: 100%;
-  height: clamp(270px, calc(100dvh - 420px), 380px);
+  height: clamp(460px, calc(100dvh - 260px), 520px);
   margin: 36px 0 0;
 }
 .owl-intro-interface-window {
@@ -24,6 +24,6 @@
 #main #intro-onboarding .owl-intro-interface-content .owl-intro-continue { margin-top: 28px; }
 @media (max-width: 700px) {
   .owl-intro-interface-content { --owl-intro-art-gap: 0px; }
-  .owl-intro-interface-scene { height: 310px; }
+  .owl-intro-interface-scene { height: 500px; }
   .owl-intro-interface-window { border-radius: 14px; }
 }
