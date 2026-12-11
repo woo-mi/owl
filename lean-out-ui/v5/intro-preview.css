@@ -33,12 +33,20 @@ html[data-intro-preview="1"] body .main {
 }
 
 html[data-intro-preview="1"] #chat-scroll {
+  --profile-clearance: 100px;
   position: absolute;
   inset: 0;
   height: auto;
   scroll-padding-top: 114px;
   scroll-padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
   scrollbar-width: none;
+  /* Fade the messages themselves, keeping the floating profile transparent. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--profile-clearance), #000 calc(var(--profile-clearance) + 16px));
+  mask-image: linear-gradient(to bottom, transparent var(--profile-clearance), #000 calc(var(--profile-clearance) + 16px));
+}
+
+html[data-intro-preview="1"] #main:has(> .agent-header.is-compact) #chat-scroll {
+  --profile-clearance: 48px;
 }
 
 html[data-intro-preview="1"] #chat-scroll::-webkit-scrollbar {
@@ -50,8 +58,7 @@ html[data-intro-preview="1"] body #chat-scroll > .conversation {
   padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
 }
 
-/* Let the conversation scroll behind the floating profile without painting
-   an opaque header panel over the messages. */
+/* The scroller's alpha mask clears the profile without an opaque header panel. */
 html[data-intro-preview="1"] body #main > .agent-header {
   background: transparent;
 }

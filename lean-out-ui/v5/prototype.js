@@ -36,6 +36,8 @@
     let prefillPending = Boolean(ui['message-input'].dataset.prefill);
     let prefillReady = false;
     let automaticConversation = true;
+    const previewTurns = introPreview && Array.isArray(window.OwlIntroPreviewTurns) ? window.OwlIntroPreviewTurns : [];
+    let previewTurnIndex = 0;
     const followUp = 'Thanks. Anything left to do on that pull request?';
     const followUpResponse = "it's checks are green; it is waiting on review.";
     function cancelPrefill() {
@@ -318,15 +320,35 @@
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
       if (working || (!value && !attachmentNames.length) || !ui.messages) return;
+      const previewAutomatic = introPreview && automatic;
+      const previewTurn = previewAutomatic ? previewTurns[previewTurnIndex] : null;
+      // A completed or absent preview script must never fall through to the
+      // standalone prototype's unrelated research and pull-request dialogue.
+      if (previewAutomatic && !previewTurn) { cancelPrefill(); return; }
       if (!automatic) cancelPrefill();
       bubblePlayback?.finish();
       bubblePlayback.hold();
       working = true;
       const generation = ++workGeneration;
       const userMessage = makeMessage('user', value, attachmentNames);
+      const reactionAsset = {
+        'thumbs-up': { src: 'assets/y1jENV.png', alt: 'Thumbs-up reaction' },
+        eyes: { src: 'assets/a7kDVP.png', alt: 'Eyes reaction' }
+      }[previewTurn?.reaction];
+      if (reactionAsset) {
+        const reaction = document.createElement('img');
+        reaction.className = 'unfurl-reaction';
+        reaction.src = reactionAsset.src;
+        reaction.alt = reactionAsset.alt;
+        reaction.hidden = true;
+        userMessage.querySelector('.timeline-bubble').append(reaction);
+      }
       ui.messages.append(userMessage);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback?.enter(userMessage);
+      if (animateMessages) {
+        bubblePlayback?.enter(userMessage);
+        if (reactionAsset) bubblePlayback.react(userMessage, { delay: 850 });
+      }
       bubblePlayback.showTyping();
       attachmentNames = [];
       renderAttachments();
@@ -336,7 +358,7 @@
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;
-      const steps = isFollowUp
+      const steps = previewTurn ? previewTurn.steps : isFollowUp
         ? [
           { label: 'Working', icon: 'working' },
           { label: 'Checking pull request', icon: 'github' },
@@ -350,7 +372,7 @@
           { label: 'Searching official ...', icon: 'globe' },
           { label: 'Gathering Github ...', icon: 'github' }
         ];
-      const response = isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
+      const response = previewTurn ? previewTurn.answer : isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
       function advance() {
         if (generation !== workGeneration) return;
@@ -373,7 +395,12 @@
         }
         working = false;
         updateWorkingStatus('Online');
-        if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
+        if (previewTurn) {
+          previewTurnIndex += 1;
+          const nextTurn = previewTurns[previewTurnIndex];
+          if (automaticConversation && nextTurn) queueDraft(nextTurn.question, 1600);
+          else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+        } else if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
         else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }
       advance();
@@ -495,6 +522,7 @@
       });
       if (ui['message-input']) ui['message-input'].value = '';
       attachmentNames = [];
+      previewTurnIndex = 0;
       renderAttachments();
       autosize(ui['message-input']);
       updateSendButtons();

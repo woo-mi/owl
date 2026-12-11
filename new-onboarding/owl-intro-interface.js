@@ -13,9 +13,9 @@
     <div class="owl-intro-content owl-intro-pen-content owl-intro-interface-content">
       <h1 id="intro-title" tabindex="-1">AI Teammate Owl</h1>
       <p class="owl-intro-description">Works across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively keep you informed about what matters most.</p>
-      <figure class="owl-intro-interface-scene" aria-label="An animated Owl chat with a blue profile avatar: saved context, current priorities, and a recommended Morning brief routine.">
+      <figure class="owl-intro-interface-scene" aria-label="An animated Owl chat with a blue profile avatar: saved context, Sales domain questions, working progress, and a Morning brief routine.">
         <div class="owl-intro-interface-window">
-          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=transparent-context-owl-8" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
+          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=domain-conversation-owl-10" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
         </div>
       </figure>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=interface&amp;step=connections">Get started</a>

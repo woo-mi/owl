@@ -1,4 +1,23 @@
 /* V3 content keeps the native 14px/20px bubbles; only the routine is compact. */
+/* Tapbacks sit on user bubbles only, with room for the native bounce. */
+html[data-intro-preview="1"] #messages .user-message {
+  position: relative;
+  overflow: visible;
+}
+
+html[data-intro-preview="1"] #messages .timeline-outgoing[data-demo-message] {
+  padding-top: 18px;
+}
+
+html[data-intro-preview="1"] #messages .user-message > .unfurl-reaction {
+  left: -13px;
+  top: -18px;
+  width: 32px;
+  height: 36.5px;
+  z-index: 1;
+  transform-origin: center bottom;
+}
+
 html[data-intro-preview="1"] .intro-preview-opening .intro-preview-context {
   display: flex;
   flex-direction: column;

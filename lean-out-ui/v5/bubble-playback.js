@@ -207,6 +207,26 @@
       if (isPaused() || document.hidden) animation.pause();
     }
 
+    function animateReaction(node, delay = 0) {
+      node.hidden = false;
+      if (reducedMotion.matches) return;
+      const animation = node.animate([
+        { opacity: 0, transform: `translateY(${REACTION.offsetY}px) scale(${REACTION.initialScale}) rotate(${REACTION.initialTilt}deg)` },
+        { opacity: 1, transform: `translateY(-2px) scale(${REACTION.overshoot}) rotate(${REACTION.overshootTilt}deg)`, offset: .46 },
+        { opacity: 1, transform: `translateY(0) scale(${REACTION.settleScale}) rotate(${REACTION.settleTilt}deg)`, offset: .72 },
+        { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' }
+      ], { duration: TIMING.reactionEntrance, delay, fill: 'backwards', easing: 'cubic-bezier(.22, .7, .35, 1)' });
+      accentAnimations.add(animation);
+      animation.onfinish = () => accentAnimations.delete(animation);
+      if (isPaused() || document.hidden) animation.pause();
+    }
+
+    // Dynamic user turns use the same tapback motion without taking over the
+    // single scheduled step that drives their research and reply sequence.
+    function react(node, { delay = TIMING.reactionDelay } = {}) {
+      node.querySelectorAll('.unfurl-reaction').forEach(reaction => animateReaction(reaction, delay));
+    }
+
     function setStatus(label = '', icon = '') {
       const showDots = Boolean(label) && icon === 'working';
       typingDots.hidden = !showDots;
@@ -284,17 +304,7 @@
     function revealReactions(reactions, connectors) {
       if (!sequence) return;
       updateLayout(() => reactions.forEach(node => { node.hidden = false; }));
-      reactions.forEach(node => {
-        if (reducedMotion.matches) return;
-        const animation = node.animate([
-          { opacity: 0, transform: `translateY(${REACTION.offsetY}px) scale(${REACTION.initialScale}) rotate(${REACTION.initialTilt}deg)` },
-          { opacity: 1, transform: `translateY(-2px) scale(${REACTION.overshoot}) rotate(${REACTION.overshootTilt}deg)`, offset: .46 },
-          { opacity: 1, transform: `translateY(0) scale(${REACTION.settleScale}) rotate(${REACTION.settleTilt}deg)`, offset: .72 },
-          { opacity: 1, transform: 'translateY(0) scale(1) rotate(0deg)' }
-        ], { duration: TIMING.reactionEntrance, easing: 'cubic-bezier(.22, .7, .35, 1)' });
-        accentAnimations.add(animation);
-        animation.onfinish = () => accentAnimations.delete(animation);
-      });
+      reactions.forEach(node => animateReaction(node));
       const delay = TIMING.reactionEntrance + TIMING.reactionHold;
       if (connectors.length) schedule(() => revealConnectors(connectors), delay);
       else continueSequence(delay);
@@ -392,7 +402,7 @@
     });
     window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
-    return Object.freeze({ play, finish, hold, wait: schedule, enter, showTyping, hideTyping, setStatus, followLatest, setPaused, getState, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, hold, wait: schedule, enter, react, showTyping, hideTyping, setStatus, followLatest, setPaused, getState, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

@@ -1,13 +1,48 @@
-/* Connected-apps Chat V3 copy, presented by the native V5 playback engine. */
+/* Connected-apps welcome and Domain follow-ups on the native V5 playback clock. */
 (() => {
   'use strict';
   if (new URL(location.href).searchParams.get('introPreview') !== '1') return;
 
   const messages = document.getElementById('messages');
   if (!messages) return;
+  // Preview copy only: the standalone prototype keeps its original conversation.
+  window.OwlIntroPreviewTurns = [
+    {
+      question: 'Which deals in the Sales domain need attention this week?',
+      steps: [
+        { label: 'Working', icon: 'working' },
+        { label: 'Reading Sales domain', icon: '' },
+        { label: 'Checking stalled deals', icon: '' },
+        { label: 'Summarizing risks', icon: '' }
+      ],
+      answer: 'Wells Fargo ($1.5M) has a stale next step. BMO and Davis Polk ($500K each) are stalled. I’d prioritize owner follow-ups on those three deals.',
+      reaction: 'thumbs-up'
+    },
+    {
+      question: 'What’s driving the pipeline changes in that domain?',
+      steps: [
+        { label: 'Working', icon: 'working' },
+        { label: 'Comparing pipeline stages', icon: '' },
+        { label: 'Reviewing deal activity', icon: '' },
+        { label: 'Preparing your summary', icon: '' }
+      ],
+      answer: 'The pipeline is still weighted toward early stages: $10.91M is in Discovery, compared with $5.84M in Decision Making. Stage movement and overdue next steps are the key signals to watch.',
+      reaction: 'eyes'
+    },
+    {
+      question: 'Add those risks to my morning brief and keep an eye on changes.',
+      steps: [
+        { label: 'Working', icon: 'working' },
+        { label: 'Updating Morning brief', icon: '' },
+        { label: 'Adding Sales domain signals', icon: '' }
+      ],
+      answer: 'Done. Your morning brief will include stalled deals, stage changes, and overdue follow-ups from the Sales domain. I’ll flag important changes as they happen.',
+      reaction: 'thumbs-up'
+    }
+  ];
   const input = document.getElementById('message-input');
   if (input) {
-    input.removeAttribute('data-prefill');
+    input.dataset.prefill = window.OwlIntroPreviewTurns[0].question;
     input.value = '';
   }
 
