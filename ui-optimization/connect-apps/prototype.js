@@ -29,8 +29,6 @@
     let currentView = 'text-only';
     let currentStateKey = 'text-only';
     const viewStates = new Map();
-    const followUp = 'Thanks. Anything left to do on that pull request?';
-    const followUpResponse = "it's checks are green; it is waiting on review.";
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
       'multiple-bubbles': 'multiple-bubbles-replies',
@@ -300,22 +298,8 @@
       ui['message-input'].focus();
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
-      const isFollowUp = value === followUp;
-      const steps = isFollowUp
-        ? [
-          { label: 'Working', icon: 'working' },
-          { label: 'Checking pull request', icon: 'github' },
-          { label: 'Checking CI results', icon: 'github' },
-          { label: 'Reviewing approvals', icon: 'github' }
-        ]
-        : [
-          { label: 'Working', icon: 'working' },
-          { label: 'Searching examples', icon: 'globe' },
-          { label: 'Reviewing Notion', icon: 'notion' },
-          { label: 'Searching official ...', icon: 'globe' },
-          { label: 'Gathering Github ...', icon: 'github' }
-        ];
-      const response = isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
+      const steps = [{ label: 'Working', icon: 'working' }];
+      const response = 'Let’s turn that into a clear next step. What would you like to accomplish?';
       let step = 0;
       function advance() {
         if (generation !== workGeneration) return;
@@ -435,7 +419,7 @@
       renderAttachments();
       autosize(ui['message-input']);
       updateSendButtons();
-      ui['chat-scroll'].scrollTop = previous?.scrollTop || 0;
+      ui['chat-scroll'].scrollTop = previous?.scrollTop ?? ui['chat-scroll'].scrollHeight;
       syncAgentHeader();
       document.title = 'UI optimization · Connect apps';
       if (repliesOpen) closeRepliesButton.focus({ preventScroll: true });
@@ -447,10 +431,8 @@
 
     function resetConversation() {
       cancelWork();
-      ui.messages?.querySelectorAll('[data-demo-message]').forEach((message) => {
-        sources.delete(message.dataset.sourceId);
-        message.remove();
-      });
+      sources.clear();
+      ui.messages.innerHTML = window.ConnectAppsChat.initialHtml;
       bubblePlayback?.finish();
       if (ui['message-input']) ui['message-input'].value = '';
       attachmentNames = [];
@@ -459,6 +441,7 @@
       updateSendButtons();
       setSidebarOpen(false);
       ui['message-input']?.focus();
+      ui['chat-scroll'].scrollTop = ui['chat-scroll'].scrollHeight;
       announce('New conversation started.');
     }
 

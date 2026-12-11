@@ -2,10 +2,10 @@
 
 Prototype URL: https://woo-mi.github.io/owl/ui-optimization/connect-apps/
 
-Independent copy of https://woo-mi.github.io/owl/lean-out-ui/v5/, created December 10, 2026. It preserves V5’s interactions, assets, layout, and workspace, and starts with an empty chat. The bottom-right selector links back to the UI optimization prototypes: **third-party**, **clarification**, **multi-select Q**, **Data connect modal**, and **Connect apps**.
+Connect apps uses the Lean-out UI V5 shell with the connected V3 chat content from https://woo-mi.github.io/owl/connect-your-apps/v3/?version=connected&step=chat&chatVersion=v3. The bottom-right UI optimization selector remains available. The reference’s chat-version selector is omitted.
 
-The header shows an 8px green online dot before bold Minimi and an always-visible 2px chevron in #8e8e93. Manual messages retain V5’s simulated response behavior. New clears the conversation.
+The opening includes the saved-context greeting, Personal identity, What matters now, and the Morning brief routine card. Use and Skip show the reference’s compact Added or Skipped summary. The profile link opens local details, and the apps link opens the existing connections flow.
 
-The sample welcome, date/time, prefilled research request, and automatic conversation playback are removed. Loading, reloading, and starting a new conversation leave the chat empty until the user writes a message. All activity is a local simulation without external AI or integration requests.
+The original V5 research conversation and automatic sending remain removed. New restores the connected chat opening. Manual messages receive the connected chat’s simulated reply. All activity is local; no AI or app requests are sent.
 
 This snapshot owns its prototype files, assets, and UI-version navigation. Shared workspace resources load from `../../animation-optimization/` and `../../reply-ux-pattern/`. The original V5 body attributes remain to preserve its layout rules; `data-ui-prototype-version="connect-apps"` identifies the current navigation choice. Static HTML/CSS/JavaScript; no build step. Serve the repository over HTTP.

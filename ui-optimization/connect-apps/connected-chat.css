@@ -1,0 +1,77 @@
+/* Content and card styles from the V3 connected-apps chat; the V5 shell stays in charge of layout. */
+.connected-chat { width:100%;max-width:100%;min-width:0;color:#0d0d0d;font-family:Inter,system-ui,sans-serif; }
+.connected-chat *, .connected-chat-dialog, .connected-chat-dialog * { box-sizing:border-box; }
+.connected-chat button, .connected-chat-dialog button { font:inherit;cursor:pointer;color:inherit;border:0;background:none;-webkit-tap-highlight-color:transparent; }
+.connected-chat svg, .connected-chat-dialog svg { display:block;flex:none; }
+.connected-chat h2, .connected-chat p, .connected-chat-dialog h2, .connected-chat-dialog p { margin:0; }
+.connected-chat button:focus-visible, .connected-chat-dialog button:focus-visible { outline:2px solid #0069e0;outline-offset:3px; }
+.connected-chat .connected-chat-date { padding:10px 0 4px;margin:0 0 12px;color:#63666d;font-size:14px;line-height:20px;text-align:center; }
+.connected-chat-opening { display:flex;flex-direction:column;align-items:flex-start;gap:16px; }
+.connected-chat .connected-chat-bubble { display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:fit-content;max-width:min(469px,100%);min-width:0;margin:0;padding:9px 13px;border-radius:16px;background:#f1f1f1;color:#0d0d0d;font-size:14px;line-height:1.4;overflow-wrap:anywhere; }
+.connected-chat-bubble h2 { font-size:14px;font-weight:600;line-height:1.4; }
+.connected-chat-bubble p { margin:0; }
+.connected-chat-bullet { display:flex;align-items:flex-start;gap:7px;max-width:100%;min-width:0; }
+.connected-chat-bullet > span:first-child { flex:none;width:14px;text-align:center; }
+.connected-chat-bullet p { min-width:0; }
+.connected-chat .connected-chat-link { display:inline-flex;align-items:center;gap:2px;max-width:100%;padding:0;color:#0069e0;font-size:14px;line-height:1.4;text-align:left; }
+.connected-chat-link:hover { text-decoration:underline;text-underline-offset:3px; }
+.connected-chat .connected-chat-timestamp { margin:4px 0 0;padding-left:13px;color:#8e8e8e;font-size:13px;line-height:18px; }
+
+/* Morning brief recommendation using the original card layout. */
+.connected-chat-approval-slot { width:100%;max-width:605px;min-width:0; }
+.connected-chat-approval-card { position:relative;width:100%;max-width:605px;min-width:0;border:1px solid #e4e6ea;border-radius:16px;overflow:hidden;background:#fff;color:#24242a;font-size:14px;line-height:1.5; }
+.connected-chat-approval-card :is(img,svg) { display:block;flex-shrink:0; }
+.connected-chat-approval-card svg { width:18px;height:18px; }
+.connected-chat-approval-card svg > :is(rect,path) { stroke-width:1.5px;vector-effect:non-scaling-stroke; }
+.connected-chat-approval-card .connected-request-source { display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #e4e6ea;background:#f3f3f3;font-size:14px;line-height:21px; }
+.connected-chat-approval-card .connected-request-body { padding:14px; }
+.connected-chat-approval-card .connected-request-fields { display:flex;flex-direction:column;gap:12px;margin:0; }
+.connected-chat-approval-card .connected-request-field { display:flex;align-items:flex-start;gap:12px;min-width:0; }
+.connected-chat-approval-card .connected-request-field dt { flex-shrink:0;color:#24242a80;font-size:14px;line-height:21px; }
+.connected-chat-approval-card .connected-request-field dd { flex:0 1 464px;min-width:0;margin:0;font-size:14px;line-height:21px;overflow-wrap:anywhere; }
+.connected-chat-approval-card .connected-request-field h2 { margin:0;font-size:inherit;font-weight:600;line-height:inherit; }
+.connected-chat-approval-card .connected-request-actions { display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:12px; }
+.connected-chat-approval-card .connected-action { appearance:none;border:1px solid transparent;border-radius:999px;padding:5px 9px;font-family:inherit;font-size:12px;font-weight:500;line-height:17px;opacity:1;cursor:pointer; }
+.connected-chat-approval-card .connected-action.secondary { color:oklch(.200193 0 0);background:oklch(.994048 0 0);border-color:color-mix(in srgb,oklch(.23075 0 0) 16%,transparent);box-shadow:0 2px 6px rgb(0 0 0 / 4%); }
+.connected-chat-approval-card .connected-action.secondary:hover { background:linear-gradient(rgb(0 0 0 / 6%),rgb(0 0 0 / 6%)),oklch(.994048 0 0); }
+.connected-chat-approval-card .connected-action.secondary:active { background:oklch(.900601 0 0);border-color:color-mix(in srgb,oklch(.23075 0 0) 64%,transparent); }
+.connected-chat-approval-card .connected-action.primary { display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 8px;color:oklch(.979129 0 0);background:oklch(.23075 0 0);font-size:13.2px;font-weight:400;line-height:20px;box-shadow:0 2px 3px -1px color-mix(in srgb,oklch(.23075 0 0) 3%,transparent); }
+.connected-chat-approval-card .connected-action.primary:not(:disabled) { cursor:pointer;transition:background-color 120ms ease,transform 160ms cubic-bezier(.2,.8,.2,1); }
+.connected-chat-approval-card .connected-action.primary:not(:disabled):hover { background:oklch(.321093 0 0); }
+.connected-chat-approval-card .connected-action.primary:not(:disabled):active { background:oklch(.40912 0 0);transform:scale(.99); }
+.connected-chat-approval-card .connected-action.primary:focus-visible { outline:2px solid oklch(.401667 0 0);outline-offset:3px; }
+.connected-chat-approval-card .connected-action.secondary:focus-visible,.connected-chat-approval-card:focus-visible { outline:2px solid #0069e0;outline-offset:4px; }
+.connected-chat-approval-card[data-selected="true"] { border-color:#e8e8ea; }
+.connected-chat-approval-card .connected-request-selected { display:flex;flex-direction:column;gap:12px;padding:16px; }
+.connected-chat-approval-card .connected-selected-context { display:flex;flex-direction:column;gap:4px; }
+.connected-chat-approval-card .connected-selected-question { display:flex;align-items:center;gap:7px;margin:0;color:#73767e;font-size:14px;font-weight:500;line-height:1.4; }
+.connected-chat-approval-card .connected-selected-question span { min-width:0;overflow-wrap:anywhere; }
+.connected-chat-approval-card .connected-selected-context p { margin:0;color:#8e8e8e;font-size:12px;line-height:1.4; }
+.connected-chat-approval-card .connected-selected-answer { margin:0;color:#24242a;font-size:14px;font-weight:500;line-height:1.4;overflow-wrap:anywhere; }
+
+.connected-chat-dialog { border:1px solid #e6e7e1;border-radius:20px;padding:28px;width:min(480px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;box-shadow:0 24px 80px #15171b24;color:#262720;background:#fff;font-family:Inter,system-ui,sans-serif; }
+.connected-chat-dialog::backdrop { background:#15171b38;backdrop-filter:blur(3px); }
+.connected-chat-dialog .connected-dialog-close { position:absolute;right:12px;top:12px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:#63666d; }
+.connected-chat-dialog .connected-dialog-close:hover { background:#f3f3f3; }
+.connected-dialog-close svg { width:18px;height:18px; }
+.connected-chat-dialog h2 { font-size:20px;line-height:28px;font-weight:500;padding-right:20px; }
+.connected-chat-dialog p { font-size:14px;line-height:21px;color:#63666d; }
+.connected-chat-info-body { display:flex;flex-direction:column;gap:12px;margin-top:20px; }
+.connected-chat-info-body p { margin:0;white-space:pre-line;overflow-wrap:anywhere; }
+.connected-dialog-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:24px; }
+.connected-chat-dialog .connected-dialog-button { border:1px solid #e6e7e1;background:#fff;border-radius:8px;height:36px;padding:0 14px;font-size:13px; }
+.connected-chat-dialog .connected-dialog-button.primary { background:#262626;border-color:#262626;color:#fff; }
+.connected-chat-status { position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+@media(max-width:700px) {
+  .connected-chat .connected-chat-bubble { padding:9px 11px; }
+  .connected-chat-dialog { padding:24px 16px; }
+}
+@media(max-width:540px) {
+  .connected-chat-approval-card .connected-request-field { flex-direction:column;gap:4px; }
+  .connected-chat-approval-card .connected-request-field dd { flex:initial;width:100%; }
+  .connected-chat-approval-card .connected-request-fields { gap:16px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .connected-chat-approval-card .connected-action.primary:not(:disabled) { transition:none; }
+  .connected-chat-approval-card .connected-action.primary:not(:disabled):active { transform:none; }
+}

@@ -37,8 +37,8 @@ safely completes an active transition. On narrow screens the selector occupies
 a row above the composer to avoid overlapping it.
 
 **Connect apps** opens `connect-apps/`, an independent copy of the Lean-out UI V5
-prototype. It opens with an empty chat and retains the V5 app connection flow,
-sidebar, and workspace interactions. Its selector links back to all four UI optimization
+prototype, with the connected V3 chat’s saved context and Morning brief card.
+It retains the V5 sidebar and workspace. Its selector links back to all four UI optimization
 screens. The original Lean-out UI V5 remains unchanged.
 
 Main-screen SVG artwork comes from the Pen frame; navigation artwork and Inter
