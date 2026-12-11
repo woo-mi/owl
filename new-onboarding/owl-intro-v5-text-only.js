@@ -45,7 +45,7 @@
   window.OwlIntroScreens['v5-text-only'] = `
     <div class="owl-intro-content owl-intro-pen-content owl-intro-v5-text-only-content" style="--owl-intro-rolling-size:${OWL.size}px">
       <h1 id="intro-title" class="text-heading-l" tabindex="-1" aria-label="AI Teammate Owl"><span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-start-letter>A</span>I</span> <span class="owl-intro-v5-word" aria-hidden="true">Teammate</span> <span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-replaced-letter>O</span>wl</span><span class="owl-intro-v5-rolling-owl" data-v5-rolling-owl aria-hidden="true"><span data-v5-rolling-body>${artwork}</span></span></h1>
-      <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
+      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including Reports, Apps, and Domains, to proactively stay on top of everything that matters to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v5-text-only&amp;step=connections">Get started</a>
     </div>`;
 

@@ -84,7 +84,7 @@
       </button>
       </div>
       <h1 id="intro-title" tabindex="-1">AI teammate Owl</h1>
-      <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
+      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including Reports, Apps, and Domains, to proactively stay on top of everything that matters to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v2-one-owl&amp;step=connections">Get started</a>
     </div>`;
 
