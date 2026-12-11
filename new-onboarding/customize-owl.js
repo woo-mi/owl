@@ -45,7 +45,11 @@
   }
 
   function introSidebarAppearance() {
-    if (['v5-text-only-yellow-small', 'v5-text-only-yellow-jump', 'interface'].includes(document.body.dataset.introVersion)) return {
+    if (document.body.dataset.introVersion === 'interface') return {
+      name:'Owls', color:'#2B63DC',
+      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
+    };
+    if (['v5-text-only-yellow-small', 'v5-text-only-yellow-jump'].includes(document.body.dataset.introVersion)) return {
       name:'Owls', color:'#D6C54D',
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
     };

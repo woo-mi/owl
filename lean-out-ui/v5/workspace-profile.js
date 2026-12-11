@@ -36,7 +36,18 @@
   const sidebarNav = document.querySelector('#sidebar [data-nav="Owls"]');
   const sidebarMark = sidebarNav?.querySelector('.nav-icon');
   const originalName = headerName?.textContent;
-  const originalMark = headerMark?.innerHTML;
+  // The onboarding capture uses its selected plush avatar in the native profile.
+  // Cache it here so identity refreshes and replay preserve the preview artwork.
+  function introductionMark() {
+    if (document.documentElement.dataset.introPreview !== '1' || window.parent === window) return null;
+    try {
+      return window.parent.Owl3DArtwork?.render(
+        {head:'round', eyes:'solid', goggles:'classic', horns:'none'},
+        '#2B63DC', {preserveBodySize:true}
+      ).replace(/href="assets\//g, 'href="../../new-onboarding/assets/');
+    } catch { return null; }
+  }
+  const originalMark = introductionMark() || headerMark?.innerHTML;
   const originalSidebarMark = sidebarMark?.innerHTML;
   // Preserve the prototype's name when the shared index refreshes unread counts.
   function syncSidebarName() {
