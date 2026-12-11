@@ -52,34 +52,30 @@
     dialog.setAttribute('aria-labelledby', 'grok-app-title');
     dialog.innerHTML = `
       <header class="grok-dialog-toolbar">
-        <button class="grok-dialog-back grok-icon-button" type="button" aria-label="Back to connections"></button>
         <h2 id="grok-app-title"></h2>
         <button class="grok-dialog-close grok-icon-button" type="button" aria-label="Close app details"></button>
       </header>
       <div class="grok-dialog-body">
         <header class="grok-app-summary">
           <img class="grok-app-icon" alt="" width="52" height="52">
-          <h3 class="grok-app-name"></h3>
+          <div class="grok-app-copy">
+            <h3 class="grok-app-name"></h3>
+            <p class="grok-app-description"></p>
+          </div>
           <button class="grok-uninstall" type="button">Uninstall</button>
         </header>
-        <p class="grok-app-description"></p>
         <section class="grok-detail-section" aria-labelledby="grok-accounts-heading">
           <h3 class="grok-section-label" id="grok-accounts-heading">Accounts</h3>
           <div class="grok-detail-card grok-account-row">
             <span class="grok-account-email"></span><span class="grok-connected-badge">Connected</span>
           </div>
         </section>
-        <section class="grok-detail-section" aria-labelledby="grok-connectors-heading">
-          <h3 class="grok-section-label" id="grok-connectors-heading">Apps <span class="grok-tool-count">1</span></h3>
-          <div class="grok-detail-card grok-connector-row"><div class="grok-connector-copy"><strong></strong><small>Connector</small></div></div>
-        </section>
         <section class="grok-detail-section grok-permissions" aria-labelledby="grok-permissions-heading">
           <h3 class="grok-section-label" id="grok-permissions-heading">Tool permissions</h3>
           <label class="grok-always-allow-row">
             <input id="grok-always-allow" class="grok-checkbox" type="checkbox" aria-label="Always allow" aria-describedby="grok-allow-description">
-            <span class="grok-always-allow-copy"><strong>Always allow</strong><small>Allow this app to run tools without asking first.</small></span>
+            <span class="grok-always-allow-copy"><strong>Always allow</strong><small id="grok-allow-description">Allow this app to run tools without asking first.</small></span>
           </label>
-          <p id="grok-allow-description" class="grok-permission-note">Always allow skips your own approval rules for this app. Your team’s rules still apply.</p>
           <div class="grok-policy-groups"></div>
         </section>
         <section class="grok-detail-section" aria-labelledby="grok-information-heading">
@@ -95,7 +91,6 @@
     const title = dialog.querySelector('#grok-app-title');
     const allow = dialog.querySelector('#grok-always-allow');
     const closeButton = dialog.querySelector('.grok-dialog-close');
-    const backButton = dialog.querySelector('.grok-dialog-back');
     const groups = dialog.querySelector('.grok-policy-groups');
     const menu = node('div', 'grok-policy-menu');
     menu.id = 'grok-policy-menu';
@@ -119,9 +114,7 @@
       return option;
     });
     dialog.append(menu);
-    backButton.append(icon('m14 5-7 7 7 7'));
     closeButton.append(icon('m6 6 12 12M18 6 6 18'));
-    dialog.querySelector('.grok-connector-row').prepend(icon('M8 3v5m8-5v5M6 8h12v4a6 6 0 0 1-12 0V8Zm6 10v4'));
 
     let activeApp = null;
     let returnFocus = null;
@@ -347,7 +340,6 @@
       dialog.querySelector('.grok-app-icon').src = `assets/connections/${app.icon}`;
       dialog.querySelector('.grok-app-description').textContent = data.description;
       dialog.querySelector('.grok-account-email').textContent = document.querySelector('.account-copy strong')?.textContent.trim() || 'Connected account';
-      dialog.querySelector('.grok-connector-copy strong').textContent = app.name;
       dialog.querySelector('.grok-uninstall').setAttribute('aria-label', `Uninstall ${app.name}`);
       groups.replaceChildren(createPolicyGroup('reads', data.reads), createPolicyGroup('writes', data.writes));
       syncControls();
@@ -414,7 +406,6 @@
     window.addEventListener('scroll', event => {
       if (menuTrigger && !menu.contains(event.target) && menuLayoutChanged()) closeMenu({restoreFocus:false});
     }, true);
-    backButton.addEventListener('click', () => close());
     closeButton.addEventListener('click', () => close());
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
