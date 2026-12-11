@@ -10,7 +10,6 @@
       * { box-sizing: border-box; }
       html { background: #fff; }
       body {
-        isolation: isolate;
         margin: 0;
         min-height: 100vh;
         min-height: 100dvh;
@@ -25,7 +24,6 @@
       }
       main {
         position: relative;
-        z-index: 1;
         width: 100%;
         max-width: 600px;
         min-width: 0;
@@ -50,37 +48,11 @@
         vertical-align: -0.096em;
         transform: translateY(1px);
       }
-      .owl-mark img {
-        position: absolute;
-        left: -0.12em;
-        bottom: -0.02em;
-        width: 1.28em;
-        height: 1.28em;
-      }
-      .owl-letters { font-size: 0.92em; }
-      .snowfall {
-        position: fixed;
-        inset: 0;
+      .owl-mark svg {
         width: 100%;
         height: 100%;
-        z-index: 0;
-        pointer-events: none;
       }
-      .snow-toggle {
-        position: fixed;
-        right: 18px;
-        bottom: 16px;
-        z-index: 2;
-        padding: 7px 11px;
-        border: 1px solid #dfe5ec;
-        border-radius: 999px;
-        background: rgb(255 255 255 / 0.85);
-        color: #626b78;
-        font: 12px/1.3 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        cursor: pointer;
-      }
-      .snow-toggle:hover { background: #fff; color: #344154; }
-      .snow-toggle:focus-visible { outline: 2px solid #cf337a; outline-offset: 3px; }
+      .owl-letters { font-size: 0.92em; }
       h2 {
         position: relative;
         max-width: 100%;
@@ -205,13 +177,16 @@
         .onboarding-toggle svg { transition: none; }
       }
     </style>
-    <script src="snow.js" defer></script>
   </head>
   <body>
-    <canvas class="snowfall" aria-hidden="true"></canvas>
-    <button class="snow-toggle" type="button" hidden>Pause snow</button>
     <main>
-      <h1 aria-label="Owl"><span class="owl-mark"><img src="assets/owl-santa.png" alt="" width="1254" height="1254"></span><span class="owl-letters">wl</span></h1>
+      <h1 aria-label="Owl"><span class="owl-mark"><!-- Same round Yellow Owl as the onboarding introduction. --><svg xmlns="http://www.w3.org/2000/svg" viewBox="2 3 64 62" fill="none" aria-hidden="true" focusable="false" data-owl-renderer="3d" data-owl-material="plush" data-owl-head="round" data-owl-eyes="solid" data-owl-goggles="classic" data-owl-horns="none" data-owl-color="#D6C54D" style="display:block;overflow:visible"><defs><filter id="overview-yellow-owl-body-tint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="0.14893617021276595 0 0.851063829787234 0 0 0.22127659574468084 0 0.7787234042553192 0 0 0.7319148936170212 0 0.2680851063829787 0 0 0 0 0 1 0"/></filter></defs><defs><filter id="overview-yellow-owl-goggle-lift" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5 5 -5 0 0" result="pale-fur"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 5 0 -2.5" result="light-fur"/>
+        <feComposite in="pale-fur" in2="light-fur" operator="in"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+      </filter></defs><g data-owl-body style="filter:url(#overview-yellow-owl-body-tint)"><g id="overview-yellow-owl-goggle-source"><image href="new-onboarding/assets/owl-soft-blue.png" width="68" height="68" data-owl-part="complete"/></g></g><use href="#overview-yellow-owl-goggle-source" data-owl-part="goggle-light" filter="url(#overview-yellow-owl-goggle-lift)"/></svg></span><span class="owl-letters">wl</span></h1>
       <h2><a href="lean-out-ui/v5/">Lean-out UI</a><span class="new-chip">New</span></h2>
       <div class="onboarding-group">
         <h2>
