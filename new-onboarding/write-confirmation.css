@@ -1,8 +1,6 @@
 /* Per-app access choices for the Table style prototype. */
 body[data-connections-version="claude-style"] #connections-view :is(#primary-account-heading, #current-heading, #suggested-heading) {
-  /* Wisdom Label L; use pixels because this prototype has a 14px root. */
-  font-family: "Inter Variable", Inter, system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 20px;
   letter-spacing: normal;
@@ -188,10 +186,6 @@ body[data-connections-version="claude-style"] .app-access-switch:disabled::after
 body[data-connections-version="claude-style"] .app-access-option-label {
   min-width: 0;
   overflow-wrap: break-word;
-}
-
-body[data-connections-version="claude-style"] #connections-view :is(#current-section, #suggested-section) {
-  margin-top: 48px;
 }
 
 body[data-connections-version="claude-style"] .connection-dialog .app-access-field {
