@@ -97,14 +97,14 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-icon-button svg { width: 18px; height: 18px; color: #63666d; }
 .grok-icon-button:hover { background: #f3f3f3; }
 
-.grok-dialog-body { min-height: 0; padding: 28px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 16px 28px 24px; background: #fff; }
+.grok-dialog-body { min-height: 0; padding: 28px 28px 16px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 8px 28px 24px; background: #fff; }
 .grok-dialog-actions .onboarding-button { text-decoration: none; }
 .grok-app-summary { display: flex; align-items: center; gap: 16px; padding-right: 28px; }
 .grok-app-icon { width: 44px; height: 44px; flex: none; object-fit: contain; }
 .grok-app-copy { flex: 1; min-width: 0; }
 .grok-app-summary .grok-app-name { min-width: 0; color: #262720; font-size: 20px; font-weight: 500; line-height: 28px; overflow-wrap: anywhere; }
-.grok-app-dialog .grok-app-description { margin-top: 10px; color: #63666d; font-size: 14px; line-height: 21px; }
+.grok-app-dialog .grok-app-description { margin-top: 4px; color: #63666d; font-size: 14px; line-height: 21px; }
 .grok-detail-section { margin-top: 28px; }
 .grok-app-dialog .grok-section-label { margin: 0 12px 8px; color: #858585; font-size: 13px; font-weight: 400; line-height: 20px; }
 .grok-detail-card { border: 1px solid #e9e9e9; border-radius: 14px; background: #fff; }
@@ -152,8 +152,8 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 
 @media (max-width: 600px) {
   .grok-app-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 18px; }
-  .grok-dialog-body { padding: 20px 16px 24px; }
-  .grok-dialog-actions { padding: 16px; }
+  .grok-dialog-body { padding: 20px 16px 16px; }
+  .grok-dialog-actions { padding: 8px 16px 16px; }
   .grok-detail-section { margin-top: 24px; }
   .grok-account-row { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
   .grok-always-allow-row { padding: 14px; }
