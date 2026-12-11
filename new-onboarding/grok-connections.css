@@ -18,6 +18,8 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 }
 
 .grok-connection-row {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -31,10 +33,20 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
   font: 400 14px/20px Inter, system-ui, sans-serif;
   text-align: left;
   cursor: pointer;
-  transition: background-color 140ms ease;
 }
 
-.grok-connection-row:hover { padding-inline: 16px; background: #f7f7f7; }
+/* Extend the hover background without moving the row contents. */
+.grok-connection-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 140ms ease;
+}
+.grok-connection-row:hover::before { background: #f7f7f7; }
 .grok-row-icon { width: 24px; height: 24px; object-fit: contain; flex: none; }
 .grok-row-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .grok-connected-status { display: flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 12px; white-space: nowrap; }
@@ -156,7 +168,7 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grok-connection-row, .grok-policy-expander > svg { transition: none; }
+  .grok-connection-row::before, .grok-policy-expander > svg { transition: none; }
 }
 
 @media (forced-colors: active) {

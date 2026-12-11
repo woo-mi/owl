@@ -271,7 +271,7 @@
     document.querySelector('#connect-description').textContent = `Give your Owl access to ${app.name} so it can help with your work.`;
     document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
-    alwaysAllowSwitch.setAttribute('aria-checked', String(isGrokStyle() ? grokConnections.getAlwaysAllow(app) : app.alwaysAllow));
+    if (!isGrokStyle()) alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
     populateAccessOptions(connectAccess, {
       name: 'connect-access', label: 'Access', selections: appAccess[app.id], visibleLegend: true
     });
@@ -287,7 +287,7 @@
     document.querySelector('#current-heading').textContent = (claude || isGrokStyle()) ? 'Active' : 'Current';
     document.querySelector('#suggested-heading').textContent = claude ? 'Not Active' : 'Integrations for you';
     connectAccessField.hidden = !claude;
-    alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
+    alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude || isGrokStyle();
     if (claude) {
       connectionsDescription.textContent = 'Choose what your Owl can do in each app.';
       // Migrate on entry so a stale tab's global switch cannot change these choices.
@@ -319,8 +319,7 @@
         .map(input => [input.value, input.checked]));
       saveAppAccess(pendingApp, selections);
     }
-    else if (isGrokStyle()) grokConnections.setAlwaysAllow(pendingApp, alwaysAllowSwitch.getAttribute('aria-checked') === 'true');
-    else pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
+    else if (!isGrokStyle()) pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
     returnToCatalog = false;
