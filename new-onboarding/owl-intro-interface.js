@@ -14,7 +14,7 @@
       <p class="owl-intro-description">Works across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively keep you informed about what matters most.</p>
       <figure class="owl-intro-interface-scene" aria-label="An animated Owl chat with a blue profile avatar: composing a question, checking sources, and replying.">
         <div class="owl-intro-interface-window">
-          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=blue-bubbles-clear-avatar-5" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
+          <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=gradient-bubbles-6" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
         </div>
       </figure>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=interface&amp;step=connections">Get started</a>

@@ -68,7 +68,7 @@ html[data-intro-preview="1"] #messages .timeline-bubble {
 }
 
 html[data-intro-preview="1"] #messages .timeline-bubble.ftux-user-bubble {
-  background: #2B63DC;
+  background: linear-gradient(180deg, #BBD0F4 0%, #2B63DC 100%);
 }
 
 /* No selector footer is needed inside the capture. Override its narrow-screen
