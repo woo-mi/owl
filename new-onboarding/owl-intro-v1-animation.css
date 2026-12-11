@@ -1,18 +1,19 @@
 /* Scale the blue owl and W together while preserving their landing coordinates. */
 .owl-intro-v1-animation {
   --owl-intro-art-gap: 0px;
-  --owl-intro-art-scale: .7;
 }
 .owl-intro-animation-scene {
   position: relative;
   flex: none;
   width: min(390px, 100%);
+  transform: translateY(-12px);
 }
 .owl-intro-v1-animation .owl-intro-animation-art {
   display: block;
-  width: calc(100% * var(--owl-intro-art-scale));
+  /* 124px W bounds × 390 viewBox units ÷ 265.279343 W bounds units. */
+  width: 182.3px;
+  max-width: 100%;
   height: auto;
-  max-height: calc(min(390px, max(260px, calc(100dvh - 350px))) * var(--owl-intro-art-scale));
   margin-inline: auto;
   overflow: visible;
 }

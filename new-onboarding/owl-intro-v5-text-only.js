@@ -189,7 +189,7 @@
           image.src = 'assets/owl-soft-blue.png';
           return image.decode().then(() => true, () => false);
         })();
-        const headingFont = document.fonts.load('600 48px "Inter Display"', 'AI Teammate Owl')
+        const headingFont = document.fonts.load('700 48px "Inter Display"', 'AI Teammate Owl')
           .catch(() => [])
           .then(() => document.fonts.ready);
         Promise.all([headingFont, artworkReady]).then(([, loaded]) => {
