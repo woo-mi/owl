@@ -1,0 +1,137 @@
+/* Give the expanded owl a little breathing room inside its round avatar. */
+.agent-profile:not(.is-compact) .agent-profile-avatar {
+  position: relative;
+  z-index: 1;
+}
+.agent-profile:not(.is-compact) .agent-profile-mark {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Keep the online dot, name, and chevron in one stable, centered row. */
+.agent-profile:not(.is-compact) .agent-profile-label {
+  position: relative;
+  z-index: 0;
+  transform: translateY(-2px);
+  align-items: center !important;
+  padding: 6px 12px !important;
+}
+.agent-profile .agent-profile-label > div:first-child {
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: max-content !important;
+}
+.agent-profile .agent-profile-chevron {
+  position: relative !important;
+  width: 12px !important;
+  opacity: 1;
+}
+.agent-profile .agent-profile-chevron svg {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+}
+
+/* Match each progress label with its status or service icon. */
+:is(.agent-profile-status, .bubble-work-status) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+:is(.agent-profile-status, .bubble-work-status)::before {
+  content: none;
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon]:not([data-status-icon=""])::before {
+  content: '';
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon="active"]::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #22a06b;
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon="globe"]::before {
+  background-image: url('assets/status-globe.svg');
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon="github"]::before {
+  background-image: url('assets/status-github.svg');
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon="notion"]::before {
+  background-image: url('assets/status-notion.svg');
+}
+:is(.agent-profile-status, .bubble-work-status)[data-status-icon="working"]::before {
+  box-sizing: border-box;
+  border: 2px solid #dddde1;
+  border-top-color: #707079;
+  border-radius: 50%;
+  animation: status-working-spin 800ms linear infinite;
+}
+body:has(#messages.is-animation-paused) :is(.agent-profile-status, .bubble-work-status)[data-status-icon="working"]::before {
+  animation-play-state: paused;
+}
+@keyframes status-working-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Compact header: 32px high, 20px owl, 8px gap. */
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
+  height: 64px;
+  background: linear-gradient(to bottom, #fffffff5 0, #ffffffad 32px, #ffffff00 64px);
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 8px #14181f1f;
+}
+
+/* Override the exported inline styles only in the compact presentation. */
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-avatar {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-mark {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label {
+  position: relative;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label > div:first-child {
+  align-items: center !important;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-name {
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.agent-profile-status, .bubble-work-status)[data-status-icon="working"]::before { animation: none; }
+}

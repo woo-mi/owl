@@ -96,6 +96,8 @@
   });
   options.forEach(option => {
     option.addEventListener('click', () => {
+      // Snapshot versions use normal links, including opening in a new tab.
+      if (option.hasAttribute('href')) return;
       showVersion(option.dataset.version, { updateHistory: true, restoreFocus: true });
     });
   });
@@ -109,6 +111,9 @@
       else if (event.key === 'ArrowDown') next = (index + 1) % options.length;
       else next = index < 0 ? options.length - 1 : (index - 1 + options.length) % options.length;
       focusOption(options[next]);
+    } else if (event.key === ' ' && document.activeElement?.matches('a[data-version]')) {
+      event.preventDefault();
+      document.activeElement.click();
     } else if (event.key === 'Tab') {
       setOpen(false);
     }
