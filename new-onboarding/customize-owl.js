@@ -249,7 +249,7 @@
           studio:{...window.Owl3DArtwork.defaults}
         };
         window.OwlAppearance.open({...appearance,name:currentName()});
-        renderSidebarOwl({...appearance,name:currentName()});
+        renderSidebarOwl(window.OwlAppearance.snapshot());
       }
       if (step === 'personality') {
         savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};

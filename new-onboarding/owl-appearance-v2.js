@@ -42,13 +42,15 @@
     {id:'goggles',key:'goggles',label:'Goggle',guidance:'Choose a goggle style.'},
     {id:'horns',key:'horns',label:'Horn',guidance:'Choose a horn style.'}
   ];
+  // Representative casing midtones sampled from the supplied eight-color
+  // reference after converting its embedded display profile to sRGB.
   const colors = [
-    ['Brown','#A16C39'],['Red','#FB2C3F'],
-    ['Orange','#FE6A10'],['Amber','#F69312'],['Green','#13C16F'],
-    ['Teal','#15B8A3'],['Blue','#1E86FC'],['Purple','#905AFA'],
-    ['Pink','#FA70AB']
+    ['Cyan','#31B5D1'],['Silver','#B7B9B7'],
+    ['Pink','#E76DD8'],['Green','#30B178'],
+    ['Blue','#2B63DC'],['Orange','#D95C30'],
+    ['Lavender','#7D82DB'],['Yellow','#D6C54D']
   ];
-  const defaultColor = '#1E86FC';
+  const defaultColor = '#2B63DC';
   let nameButton, nameInput, nameError;
   let draft, original, currentTab = 'heads', editingName = false;
   const copy = value => ({name:value.name,color:value.color,studio:{...value.studio}});
@@ -60,7 +62,7 @@
     nameError = screen.querySelector('#appearance-name-error');
     screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="appearance-options" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
     const colorButton = ([label,color]) => `<button type="button" class="owl-appearance-color" data-appearance-color="${color}" aria-label="${label}" aria-pressed="false" title="${label}"><span style="background:${color}"></span></button>`;
-    screen.querySelector('.owl-appearance-palette').innerHTML = [colors.slice(0,6),colors.slice(6)].map(row => `<div class="owl-appearance-color-row">${row.map(colorButton).join('')}</div>`).join('');
+    screen.querySelector('.owl-appearance-palette').innerHTML = [colors.slice(0,4),colors.slice(4)].map(row => `<div class="owl-appearance-color-row">${row.map(colorButton).join('')}</div>`).join('');
     screen.addEventListener('click', onClick, {signal:events.signal});
     screen.addEventListener('keydown', onKeydown, {signal:events.signal});
     nameInput.addEventListener('input', clearNameError, {signal:events.signal});

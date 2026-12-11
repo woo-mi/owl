@@ -32,7 +32,10 @@
     const draft = screens[selected].snapshot();
     if (draft) identity = draft;
     activate(readVersion());
-    if (opened && document.body.dataset.flowStep === 'appearance') screens[selected].open(identity, {initialAppearance});
+    if (opened && document.body.dataset.flowStep === 'appearance') {
+      screens[selected].open(identity, {initialAppearance});
+      window.dispatchEvent(new CustomEvent('owl-appearance:change', {detail:screens[selected].snapshot()}));
+    }
   }
 
   window.OwlAppearance = Object.freeze({open, snapshot:() => screens[selected].snapshot()});

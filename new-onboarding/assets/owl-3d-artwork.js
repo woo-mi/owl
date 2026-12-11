@@ -24,7 +24,16 @@
     '#1E86FC':'none',
     '#905AFA':'hue-rotate(41.1deg) saturate(1.378) brightness(.982)',
     '#FA70AB':'hue-rotate(114deg) saturate(.594) brightness(1.26)',
-    '#959595':'grayscale(1) brightness(1.2)'
+    '#959595':'grayscale(1) brightness(1.2)',
+    // V2 shell colors calibrated from the nominal blue artwork (#1E86FC).
+    '#31B5D1':'hue-rotate(-29.9172deg) saturate(0.683667) brightness(1.235667)',
+    '#B7B9B7':'hue-rotate(-100.5416deg) saturate(0.008265) brightness(1.532991)',
+    '#E76DD8':'hue-rotate(84.7591deg) saturate(0.606624) brightness(1.185318)',
+    '#30B178':'hue-rotate(-64.7525deg) saturate(0.669919) brightness(1.133883)',
+    '#2B63DC':'hue-rotate(20.0682deg) saturate(1.805666) brightness(0.862745)',
+    '#D95C30':'hue-rotate(158.0483deg) saturate(0.795912) brightness(0.959280)',
+    '#7D82DB':'hue-rotate(27.7816deg) saturate(0.537772) brightness(1.140805)',
+    '#D6C54D':'hue-rotate(-154.9913deg) saturate(0.598919) brightness(1.560772)'
   };
   let sequence = 0;
   const image = (src,extra = '') => `<image href="${src}" width="68" height="68" ${extra}/>`;
