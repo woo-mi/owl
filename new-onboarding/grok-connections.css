@@ -23,7 +23,7 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
   gap: 12px;
   width: 100%;
   min-height: 64px;
-  padding: 12px 8px;
+  padding: 12px 16px;
   border: 0;
   border-radius: 10px;
   background: transparent;
@@ -151,7 +151,7 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
   .grok-app-dialog .grok-policy-trigger { max-width: 144px; padding-left: 4px; font-size: 13px; }
   .grok-app-dialog .grok-tool-list { padding-inline: 24px 12px; }
   .grok-tool-row { gap: 8px; }
-  .grok-connection-row { gap: 10px; padding-inline: 4px; }
+  .grok-connection-row { gap: 10px; }
   .grok-connected-status { gap: 6px; padding-left: 4px; font-size: 13px; }
 }
 
