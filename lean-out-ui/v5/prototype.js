@@ -3,6 +3,8 @@
   'use strict';
 
   function start() {
+    const introPreview = new URL(location.href).searchParams.get('introPreview') === '1';
+    if (introPreview) document.body.inert = true;
     const byId = (id) => document.getElementById(id);
     const ui = Object.fromEntries([
       'chat-scroll', 'messages', 'message-form', 'message-input', 'message-send',
@@ -16,6 +18,7 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bubblePlayback = window.MVPBubblePlayback.create({
       messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
+      initiallyPaused: introPreview,
       onComplete: schedulePrefill,
       onReplay: () => resetConversation({ replay: true })
     });
@@ -329,7 +332,7 @@
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
-      ui['message-input'].focus();
+      if (!introPreview) ui['message-input'].focus();
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;
@@ -496,7 +499,7 @@
       autosize(ui['message-input']);
       updateSendButtons();
       setSidebarOpen(false);
-      ui['message-input']?.focus();
+      if (!introPreview) ui['message-input']?.focus();
       if (replay) {
         automaticConversation = true;
         prefillPending = true;
@@ -665,6 +668,7 @@
       if (!ui['thinking-menu']?.contains(event.target) && !ui['thinking-button']?.contains(event.target)) closeMenu();
     });
     document.addEventListener('keydown', (event) => {
+      if (introPreview) return;
       if (window.MVPWorkspace?.isOpen()) return;
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
           !event.target.closest('input, textarea, [contenteditable="true"]')) {
@@ -726,6 +730,39 @@
     // play() emits an initial finish event; arm only after rendering starts it.
     prefillReady = true;
     schedulePrefill();
+
+    if (introPreview && window.parent !== window) {
+      const reportPreviewState = (type = 'owl-intro-preview:state') => {
+        window.parent.postMessage({ type, ...bubblePlayback.getState() }, location.origin);
+      };
+      let reportPending = false;
+      const schedulePreviewReport = () => {
+        if (reportPending) return;
+        reportPending = true;
+        queueMicrotask(() => {
+          reportPending = false;
+          reportPreviewState();
+        });
+      };
+      ui.messages.addEventListener('animation-playback-state', schedulePreviewReport);
+      window.addEventListener('message', (event) => {
+        if (event.source !== window.parent || event.origin !== location.origin ||
+            event.data?.type !== 'owl-intro-preview:command') return;
+        switch (event.data.action) {
+          case 'pause': bubblePlayback.setPaused(true); break;
+          case 'resume': bubblePlayback.setPaused(false); break;
+          case 'replay':
+            // Reset the complete prototype, including generated turns and draft.
+            resetConversation({ replay: true });
+            bubblePlayback.setPaused(false);
+            break;
+          case 'state': break;
+          default: return;
+        }
+        schedulePreviewReport();
+      });
+      reportPreviewState('owl-intro-preview:ready');
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

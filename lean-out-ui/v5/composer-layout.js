@@ -30,8 +30,11 @@
     const expanded = Boolean(input.value) && naturalHeight > lineHeight + 1;
     const maximum = Math.min(140, parseFloat(style.maxHeight) || 140);
     const textHeight = Math.min(naturalHeight, maximum);
+    const introPreview = document.documentElement.dataset.introPreview === '1';
+    const minimumHeight = introPreview ? 48 : 56;
+    const verticalPadding = introPreview ? 20 : expanded ? 32 : 28;
     form.classList.toggle('is-expanded', expanded);
-    form.style.height = `${Math.max(56, textHeight + (expanded ? 32 : 28))}px`;
+    form.style.height = `${Math.max(minimumHeight, textHeight + verticalPadding)}px`;
     input.style.height = `${textHeight}px`;
     input.style.overflowY = naturalHeight > maximum ? 'auto' : 'hidden';
   }

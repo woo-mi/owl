@@ -1,0 +1,73 @@
+/* The onboarding iframe reuses the complete conversation and its own clock. */
+html[data-intro-preview="1"],
+html[data-intro-preview="1"] body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+html[data-intro-preview="1"] body {
+  --sidebar-width: 0px;
+  --ftux-content-top: 12px;
+  --ftux-composer-bottom: 12px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html[data-intro-preview="1"] :is(
+  #sidebar, #sidebar-backdrop, #sidebar-toggle, .agent-header,
+  .prototype-versions, #animation-version-picker, #animation-playback-toggle,
+  .skip-link, #toast, .replies-close
+) {
+  display: none !important;
+}
+
+html[data-intro-preview="1"] body .main {
+  height: 100dvh;
+  width: 100%;
+  margin-left: 0 !important;
+  transition: none;
+}
+
+html[data-intro-preview="1"] #chat-scroll {
+  scroll-padding-top: 12px;
+  scroll-padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
+  scrollbar-width: none;
+}
+
+html[data-intro-preview="1"] #chat-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+html[data-intro-preview="1"] body #chat-scroll > .conversation {
+  padding-top: 12px;
+  padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
+}
+
+/* No selector footer is needed inside the capture. Override its narrow-screen
+   68px reservation without changing the standalone chat's responsive layout. */
+html[data-intro-preview="1"] body #main > .composer-dock {
+  bottom: 12px;
+}
+
+html[data-intro-preview="1"] #message-form.composer {
+  min-height: 48px;
+  max-height: 80px;
+  padding: 10px 12px;
+}
+
+html[data-intro-preview="1"] #message-form > textarea {
+  max-height: 60px;
+}
+
+html[data-intro-preview="1"] #message-form > .composer-attach {
+  left: 12px;
+  bottom: 10px;
+}
+
+html[data-intro-preview="1"] #message-form > .composer-actions {
+  right: 12px;
+  bottom: 10px;
+}

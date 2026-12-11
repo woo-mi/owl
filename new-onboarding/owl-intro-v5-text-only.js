@@ -10,6 +10,8 @@
    * 4680ms   gradually fade the O during the slower descent
    * 5040ms   ease into the O's original footprint
    * 5520ms   settle softly and stay in the heading
+   * Jump variation: replace the 400–3400ms roll with three upright hops.
+   * Each hop anticipates, lifts, and lands before the shared final hop into O.
    */
   const TIMING = {
     appear: 180,       // reveal the owl above A
@@ -38,8 +40,24 @@
     samples: 96,                      // smooth, deterministic movement tracks
     shapeEase: 'cubic-bezier(.35, 0, .2, 1)',
   };
+  const JUMP = {
+    heights: [30, 38, 30],             // a slightly higher middle hop
+    anticipation: 0.12,               // reserve the first part of each hop for a crouch
+    landing: 0.86,                    // leave time to soften contact before the next hop
+    tilt: 4,                          // stay upright with a little airborne weight shift
+    samples: 192,
+    poses: [
+      {at:0, x:1, y:1},
+      {at:0.12, x:1.06, y:0.94},
+      {at:0.28, x:0.96, y:1.05},
+      {at:0.5, x:1, y:1},
+      {at:0.86, x:1, y:1},
+      {at:0.93, x:1.045, y:0.965},
+      {at:1, x:1, y:1},
+    ],
+  };
   window.OwlIntroScreens ||= {};
-  function registerIntroduction(version, color, {nativeAppearance = false, keepRollingSize = false} = {}) {
+  function registerIntroduction(version, color, {nativeAppearance = false, keepRollingSize = false, motion = 'roll'} = {}) {
     // Tint the fur in sRGB, then restore the original bright face texture through
     // the renderer's pale-fur mask so darker bodies retain a white face.
     const filterId = `intro-${version}-fur-tint`;
@@ -67,6 +85,7 @@
     let animations = [];
     let pendingMount = false;
     let ready = false;
+    let userPaused = false;
     let artworkReady;
     let measured = '';
     // Zero velocity and acceleration at takeoff, the apex, and landing.
@@ -110,7 +129,7 @@
       const {startX, targetX, railY, targetY, scale, tailShift} = geometry;
       const distance = targetX - startX;
       const turns = Math.sign(distance || 1) * Math.max(1, Math.round(Math.abs(distance) / (Math.PI * OWL.size)));
-      const rotation = turns * 360;
+      const rotation = motion === 'jump' ? 0 : turns * 360;
       const travel = [], body = [];
       const position = (at, x, y) => travel.push({offset:at / TIMING.settle, transform:`translate(${x - OWL.size / 2}px, ${y - OWL.size / 2}px)`});
       const shape = (at, angle = rotation, sx = 1, sy = sx) => body.push({offset:at / TIMING.settle, transform:`rotate(${angle}deg) scale(${sx}, ${sy})`, easing:OWL.shapeEase});
@@ -118,12 +137,30 @@
       position(TIMING.roll, startX, railY);
       shape(0, 0);shape(TIMING.roll, 0);
       body.at(-1).easing = 'linear'; // match the position track from the first rolling frame
-      for (let index = 1; index <= OWL.samples; index++) {
-        const progress = index / OWL.samples;
-        const eased = steadyRoll(progress);
+      const samples = motion === 'jump' ? JUMP.samples : OWL.samples;
+      for (let index = 1; index <= samples; index++) {
+        const progress = index / samples;
         const at = TIMING.roll + (TIMING.stop - TIMING.roll) * progress;
-        position(at, startX + distance * eased, railY - Math.sin(eased * Math.PI * Math.abs(turns)) ** 2 * OWL.bob);
-        body.push({offset:at / TIMING.settle, transform:`rotate(${rotation * eased}deg) scale(1)`, easing:'linear'});
+        if (motion === 'jump') {
+          const hop = Math.min(JUMP.heights.length - 1, Math.floor(progress * JUMP.heights.length));
+          const phase = progress * JUMP.heights.length - hop;
+          const flight = Math.max(0, Math.min(1, (phase - JUMP.anticipation) / (JUMP.landing - JUMP.anticipation)));
+          const advance = (hop + smooth(flight)) / JUMP.heights.length;
+          const lift = Math.sin(Math.PI * flight) ** 2 * JUMP.heights[hop];
+          const nextPose = JUMP.poses.findIndex(pose => pose.at >= phase);
+          const from = JUMP.poses[Math.max(0, nextPose - 1)];
+          const to = JUMP.poses[nextPose];
+          const blend = from === to ? 0 : smooth((phase - from.at) / (to.at - from.at));
+          const sx = from.x + (to.x - from.x) * blend;
+          const sy = from.y + (to.y - from.y) * blend;
+          const angle = Math.sin(Math.PI * 2 * flight) * JUMP.tilt;
+          position(at, startX + distance * advance, railY - lift);
+          body.push({offset:at / TIMING.settle, transform:`rotate(${angle}deg) scale(${sx}, ${sy})`, easing:'linear'});
+        } else {
+          const eased = steadyRoll(progress);
+          position(at, startX + distance * eased, railY - Math.sin(eased * Math.PI * Math.abs(turns)) ** 2 * OWL.bob);
+          body.push({offset:at / TIMING.settle, transform:`rotate(${rotation * eased}deg) scale(1)`, easing:'linear'});
+        }
       }
       position(TIMING.takeoff, targetX, railY);
       const apexY = railY - OWL.hop;
@@ -167,7 +204,7 @@
         animations.forEach(animation => { animation.finish(); });
         return;
       }
-      const paused = document.hidden || document.body.dataset.flowStep !== 'intro';
+      const paused = userPaused || document.hidden || document.body.dataset.flowStep !== 'intro';
       animations.forEach(animation => {
         if (animation.playState === 'finished') return;
         paused ? animation.pause() : animation.play();
@@ -242,6 +279,15 @@
     document.addEventListener('visibilitychange', syncPlayback);
     reducedMotion.addEventListener('change', syncPlayback);
     document.addEventListener('DOMContentLoaded', afterRender, {once:true});
+    return Object.freeze({
+      pause() { userPaused = true; syncPlayback(); },
+      resume() { userPaused = false; syncPlayback(); },
+      replay() {
+        userPaused = false;
+        animations.forEach(animation => { animation.currentTime = 0; });
+        syncPlayback();
+      },
+    });
   }
 
   registerIntroduction('v5-text-only', '#626268');
@@ -249,4 +295,5 @@
   registerIntroduction('v5-text-only-silver', '#B7B9B7', {nativeAppearance:true});
   registerIntroduction('v5-text-only-yellow', '#D6C54D', {nativeAppearance:true, keepRollingSize:true});
   registerIntroduction('v5-text-only-yellow-small', '#D6C54D', {nativeAppearance:true});
+  window.OwlIntroV5TextOnlyYellowJump = registerIntroduction('v5-text-only-yellow-jump', '#D6C54D', {nativeAppearance:true, motion:'jump'});
 })();
