@@ -248,4 +248,5 @@
   registerIntroduction('v5-text-only-black', '#191C1F');
   registerIntroduction('v5-text-only-silver', '#B7B9B7', {nativeAppearance:true});
   registerIntroduction('v5-text-only-yellow', '#D6C54D', {nativeAppearance:true, keepRollingSize:true});
+  registerIntroduction('v5-text-only-yellow-small', '#D6C54D', {nativeAppearance:true});
 })();
