@@ -33,16 +33,12 @@ html[data-intro-preview="1"] body .main {
 }
 
 html[data-intro-preview="1"] #chat-scroll {
-  --profile-clearance: 100px;
   position: absolute;
   inset: 0;
   height: auto;
   scroll-padding-top: 114px;
   scroll-padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
   scrollbar-width: none;
-  /* Fade the messages themselves, keeping the floating profile transparent. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent var(--profile-clearance), #000 calc(var(--profile-clearance) + 16px));
-  mask-image: linear-gradient(to bottom, transparent var(--profile-clearance), #000 calc(var(--profile-clearance) + 16px));
 }
 
 html[data-intro-preview="1"] #chat-scroll::-webkit-scrollbar {
@@ -54,7 +50,8 @@ html[data-intro-preview="1"] body #chat-scroll > .conversation {
   padding-bottom: calc(var(--lean-out-composer-clearance, 60px) + 12px);
 }
 
-/* The scroller's alpha mask clears the profile without an opaque header panel. */
+/* Only the native avatar circle and name pill have a white background.
+   Conversation content stays visible through the surrounding header. */
 html[data-intro-preview="1"] body #main > .agent-header {
   background: transparent;
 }
@@ -65,19 +62,14 @@ html[data-intro-preview="1"] .agent-profile-mark > svg {
   height: 100%;
 }
 
-html[data-intro-preview="1"] #chief-profile .agent-profile-avatar {
-  background: transparent !important;
-  box-shadow: none !important;
-  outline: none !important;
-}
-
 /* Leave space beside each message while retaining the native turn alignment. */
 html[data-intro-preview="1"] #messages .timeline-bubble {
   max-width: 75%;
 }
 
 html[data-intro-preview="1"] #messages .timeline-bubble.ftux-user-bubble {
-  background: #2B63DC;
+  /* Match the rendered Owl shell, including its artwork tint. */
+  background: #4D55E4;
 }
 
 /* No selector footer is needed inside the capture. Override its narrow-screen
