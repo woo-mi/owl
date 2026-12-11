@@ -81,8 +81,8 @@
   text-decoration: none;
 }
 
-/* Claude style uses Wisdom Design XL instead of the Pen introduction pill. */
-body[data-connections-version="claude-style"] #main #intro-onboarding .owl-intro-pen-content .owl-intro-continue {
+/* Introductions V1–V4 use the Wisdom Design Primary XL shape in every version. */
+#main #intro-onboarding .owl-intro-pen-content .owl-intro-continue {
   padding-inline: 10px;
   border-radius: 12px;
 }
