@@ -50,17 +50,15 @@
     const dialog = node('dialog', 'grok-app-dialog');
     dialog.id = 'grok-app-dialog';
     dialog.setAttribute('aria-labelledby', 'grok-app-title');
+    dialog.setAttribute('aria-describedby', 'grok-app-description');
     dialog.innerHTML = `
-      <header class="grok-dialog-toolbar">
-        <h2 id="grok-app-title"></h2>
-        <button class="grok-dialog-close grok-icon-button" type="button" aria-label="Close app details"></button>
-      </header>
+      <button class="grok-dialog-close grok-icon-button" type="button" aria-label="Close app details"></button>
       <div class="grok-dialog-body">
         <header class="grok-app-summary">
-          <img class="grok-app-icon" alt="" width="52" height="52">
+          <img class="grok-app-icon" alt="" width="44" height="44">
           <div class="grok-app-copy">
-            <h3 class="grok-app-name"></h3>
-            <p class="grok-app-description"></p>
+            <h2 class="grok-app-name" id="grok-app-title"></h2>
+            <p class="grok-app-description" id="grok-app-description"></p>
           </div>
         </header>
         <section class="grok-detail-section" aria-labelledby="grok-accounts-heading">
@@ -359,7 +357,6 @@
       returnFocus = trigger || document.activeElement;
       const data = appCapabilities(app);
       title.textContent = app.name;
-      dialog.querySelector('.grok-app-name').textContent = app.name;
       dialog.querySelector('.grok-app-icon').src = `assets/connections/${app.icon}`;
       dialog.querySelector('.grok-app-description').textContent = data.description;
       dialog.querySelector('.grok-account-email').textContent = document.querySelector('.account-copy strong')?.textContent.trim() || 'Connected account';
