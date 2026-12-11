@@ -50,26 +50,26 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-row-icon { width: 24px; height: 24px; object-fit: contain; flex: none; }
 .grok-row-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .grok-connected-status { display: flex; align-items: center; flex: none; margin-left: auto; padding-left: 12px; }
-/* Wisdom Design Status chip, medium: 32px height with a 7px green dot. */
+/* Wisdom Design Status chip, small: 28px height with a 6px green dot. */
 .grok-connected-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
   box-sizing: border-box;
-  height: 32px;
-  min-height: 32px;
+  height: 28px;
+  min-height: 28px;
   padding: 0 12px;
-  gap: 6px;
+  gap: 4px;
   border: 1px solid color(srgb 0.113738 0.113768 0.11377 / .16);
   border-radius: 32px;
   background: transparent;
   color: oklch(.200193 0 0);
-  font: 400 14px/20px Inter, system-ui, sans-serif;
+  font: 400 13.2px/20px Inter, system-ui, sans-serif;
   letter-spacing: normal;
   white-space: nowrap;
 }
-.grok-connected-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: oklch(.68 .183176 146.737); }
+.grok-connected-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: oklch(.68 .183176 146.737); }
 
 .grok-app-dialog {
   width: min(780px, calc(100vw - 48px));
