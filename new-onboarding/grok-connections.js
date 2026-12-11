@@ -62,7 +62,7 @@
             <h3 class="grok-app-name"></h3>
             <p class="grok-app-description"></p>
           </div>
-          <button class="grok-uninstall" type="button">Uninstall</button>
+          <button class="grok-disconnect onboarding-button secondary" type="button">Disconnect</button>
         </header>
         <section class="grok-detail-section" aria-labelledby="grok-accounts-heading">
           <h3 class="grok-section-label" id="grok-accounts-heading">Accounts</h3>
@@ -340,7 +340,7 @@
       dialog.querySelector('.grok-app-icon').src = `assets/connections/${app.icon}`;
       dialog.querySelector('.grok-app-description').textContent = data.description;
       dialog.querySelector('.grok-account-email').textContent = document.querySelector('.account-copy strong')?.textContent.trim() || 'Connected account';
-      dialog.querySelector('.grok-uninstall').setAttribute('aria-label', `Uninstall ${app.name}`);
+      dialog.querySelector('.grok-disconnect').setAttribute('aria-label', `Disconnect ${app.name}`);
       groups.replaceChildren(createPolicyGroup('reads', data.reads), createPolicyGroup('writes', data.writes));
       syncControls();
       dialog.showModal();
@@ -423,7 +423,7 @@
         close();
       }
     });
-    dialog.querySelector('.grok-uninstall').addEventListener('click', () => {
+    dialog.querySelector('.grok-disconnect').addEventListener('click', () => {
       const app = activeApp;
       if (!app) return;
       close({restoreFocus:false});

@@ -97,8 +97,6 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
 .grok-app-icon { width: 56px; height: 56px; padding: 10px; object-fit: contain; border: 1px solid #ededed; border-radius: 16px; background: #fff; }
 .grok-app-copy { min-width: 0; }
 .grok-app-summary .grok-app-name { min-width: 0; color: #1d1d1d; font-size: 20px; font-weight: 500; line-height: 28px; overflow-wrap: anywhere; }
-.grok-uninstall { min-height: 40px; padding: 8px 22px; border: 0; border-radius: 24px; background: #f1f1f1; cursor: pointer; }
-.grok-uninstall:hover { background: #e7e7e7; }
 .grok-app-dialog .grok-app-description { margin-top: 4px; color: #707070; font-size: 14px; line-height: 22px; }
 .grok-detail-section { margin-top: 28px; }
 .grok-app-dialog .grok-section-label { margin: 0 12px 8px; color: #858585; font-size: 13px; font-weight: 400; line-height: 20px; }
@@ -150,7 +148,7 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
   .grok-app-summary { grid-template-columns: 44px minmax(0, 1fr); gap: 12px 10px; }
   .grok-app-icon { width: 44px; height: 44px; padding: 7px; border-radius: 12px; }
   .grok-app-summary .grok-app-name { font-size: 18px; line-height: 24px; }
-  .grok-uninstall { grid-column: 2; justify-self: start; min-height: 40px; padding-inline: 14px; font-size: 13px; }
+  .grok-disconnect { grid-column: 2; justify-self: start; }
   .grok-detail-section { margin-top: 24px; }
   .grok-account-row { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
   .grok-always-allow-row { padding: 14px; }
@@ -172,7 +170,6 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
   .grok-checkbox { forced-color-adjust: none; border-color: ButtonText; background: Canvas; color: CanvasText; }
   .grok-checkbox:checked { border-color: Highlight; background: Highlight; color: HighlightText; }
   .grok-connected-badge { border: 1px solid CanvasText; }
-  .grok-uninstall { border: 1px solid ButtonText; }
   .grok-app-dialog .grok-policy-trigger:disabled { color: GrayText; }
   .grok-policy-menu { border-color: CanvasText; }
   .grok-policy-option[aria-checked="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
