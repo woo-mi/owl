@@ -17,6 +17,7 @@
   const normalizeVersion = version => ['connected', 'no', 'claude-style', 'grok-style'].includes(version) ? version : 'connected';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
   const isClaudeStyle = () => readVersion() === 'claude-style';
+  const isGrokStyle = () => readVersion() === 'grok-style';
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
   const accessOptions = [
     {value:'confirm', label:'Always confirm', description:'Ask for approval before every change when Write is enabled.'},
@@ -75,6 +76,16 @@
       (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
     }
   });
+  const grokConnections = window.createGrokConnectionsController({
+    onDisconnect(app) {
+      app.connected = false;
+      render();
+      notice(`${app.name} disconnected`);
+      const reconnect = suggestions.querySelector(`[data-app="${app.id}"] .card-action`);
+      (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
+    },
+    onNotice: notice
+  });
   function appIcon(app) {
     const icon = document.createElement('img');
     icon.className = `app-icon${initialConnections.has(app.id) ? ' app-icon-small' : ''}`;
@@ -91,6 +102,7 @@
     return title;
   }
   function connectedStatus(app) {
+    if (isGrokStyle()) return grokConnections.createStatus(app);
     const status = document.createElement('span');
     status.className = 'card-action is-connected';
     status.setAttribute('role', 'img');
@@ -103,6 +115,7 @@
     return status;
   }
   function connectedRow(app) {
+    if (isGrokStyle()) return grokConnections.createRow(app);
     const row = document.createElement('tr');
     row.dataset.app = app.id;
     if (isClaudeStyle()) row.dataset.appAccess = app.id;
@@ -178,7 +191,7 @@
   }
   function renderPermissionHeadings() {
     const table = current.closest('table');
-    const columns = ['app', ...(isClaudeStyle() ? ['access-confirm', 'access-read-only', 'access-allow'] : ['permission', 'permission']), 'status'];
+    const columns = ['app', ...(isGrokStyle() ? [] : isClaudeStyle() ? ['access-confirm', 'access-read-only', 'access-allow'] : ['permission', 'permission']), 'status'];
     table.querySelector('colgroup').replaceChildren(...columns.map(name => {
       const col = document.createElement('col');
       col.className = `${name}-column`;
@@ -187,7 +200,7 @@
     const appHeading = document.createElement('th');
     appHeading.scope = 'col';
     appHeading.textContent = 'Apps';
-    const permissionHeadings = isClaudeStyle()
+    const permissionHeadings = isGrokStyle() ? [] : isClaudeStyle()
       ? accessOptions.map(option => {
         const heading = document.createElement('th');
         heading.scope = 'col';
@@ -258,7 +271,7 @@
     document.querySelector('#connect-description').textContent = `Give your Owl access to ${app.name} so it can help with your work.`;
     document.querySelector('#connect-icon').src = `assets/connections/${app.icon}`;
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
-    alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
+    alwaysAllowSwitch.setAttribute('aria-checked', String(isGrokStyle() ? grokConnections.getAlwaysAllow(app) : app.alwaysAllow));
     populateAccessOptions(connectAccess, {
       name: 'connect-access', label: 'Access', selections: appAccess[app.id], visibleLegend: true
     });
@@ -279,6 +292,9 @@
       connectionsDescription.textContent = 'Choose what your Owl can do in each app.';
       // Migrate on entry so a stale tab's global switch cannot change these choices.
       try { localStorage.setItem(accessStorageKey, JSON.stringify(appAccess)); } catch {}
+    }
+    else if (isGrokStyle()) {
+      connectionsDescription.textContent = 'Connect your apps to help your Owl do more. Select a connected app to manage its permissions.';
     }
     else connectionsDescription.innerHTML = originalConnectionsDescription;
   }
@@ -303,6 +319,7 @@
         .map(input => [input.value, input.checked]));
       saveAppAccess(pendingApp, selections);
     }
+    else if (isGrokStyle()) grokConnections.setAlwaysAllow(pendingApp, alwaysAllowSwitch.getAttribute('aria-checked') === 'true');
     else pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
@@ -327,6 +344,7 @@
   });
   function dismissConnectionDialogs() {
     permissions.close({immediate:true});
+    grokConnections.close({restoreFocus:false});
     returnToCatalog = false;
     pendingApp = null;
     connectDialog.close();
