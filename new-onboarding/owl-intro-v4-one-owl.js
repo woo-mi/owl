@@ -4,6 +4,13 @@
   // Keep the workspace and original pink plush cutout; V4 stays untouched.
   const prefix = 'intro-v4-one-owl';
   const fill = name => `url(#${prefix}-${name})`;
+  // The source is already magenta: use its green-to-red fur range (14–249),
+  // rather than applying Appearance V2's blue-source filter a second time.
+  const color = '#E76DD8'; // Appearance V2 Pink
+  const tintMatrix = [1, 3, 5].map(index => {
+    const tint = (parseInt(color.slice(index, index + 2), 16) - 14) / 235;
+    return `${tint} ${1 - tint} 0 0 0`;
+  }).join(' ') + ' 0 0 0 1 0';
   /* BLINK STORYBOARD — a relaxed blink, then a soft double blink.
    * 1700ms close → 2190ms fully open; 4550ms close → 5030ms fully open;
    * 5330ms close → 5760ms fully open; rest until the 7900ms loop repeats.
@@ -56,17 +63,26 @@
       <svg class="owl-intro-hero" data-v4-blink-scene="" viewBox="0 0 741 404.5" width="1482" height="809" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
         <title id="${prefix}-title">One pink plush Owl softly blinking beside a shared workspace with chats, insights, and tasks</title>
         <defs>
+          <!-- Tint the complete blink composite, then restore pale face texture.
+               Neutral eyes stay dark; highlights and white fur retain detail. -->
+          <filter id="${prefix}-palette-fur" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="${tintMatrix}" result="tinted-fur"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 5 0 0 -2.5" result="pale-face"/>
+            <feComposite in="pale-face" in2="SourceAlpha" operator="in" result="masked-face"/>
+            <feComponentTransfer in="masked-face" result="soft-face"><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+            <feMerge><feMergeNode in="tinted-fur"/><feMergeNode in="soft-face"/></feMerge>
+          </filter>
           <image id="${prefix}-pink-source" href="assets/intro-v4-one-owl/pink-plush.png" width="546" height="610"/>
           <filter id="${prefix}-repair-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
           ${EYES.map(eye => `<clipPath id="${prefix}-${eye.id}-pupil-clip"><rect x="${-eye.width / 2}" y="${-eye.height / 2}" width="${eye.width}" height="${eye.height}" rx="12"/></clipPath>
             <mask id="${prefix}-${eye.id}-repair-mask" maskUnits="userSpaceOnUse" x="${-eye.width / 2 - 12}" y="${-eye.height / 2 - 12}" width="${eye.width + 24}" height="${eye.height + 24}" style="mask-type:alpha"><rect x="${-eye.width / 2 - 5}" y="${-eye.height / 2 - 5}" width="${eye.width + 10}" height="${eye.height + 10}" rx="20" fill="#FFFFFF" filter="${fill('repair-feather')}"/></mask>`).join('')}
           <filter id="${prefix}-ground-shadow" x="-20%" y="-160%" width="140%" height="420%"><feGaussianBlur stdDeviation="8.3"/></filter>
           <filter id="${prefix}-contact-shadow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5.312"/></filter>
-          <filter id="${prefix}-window-shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="8.632" stdDeviation="7.968" flood-color="#8C6EB1" flood-opacity=".302"/></filter>
+          <filter id="${prefix}-window-shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="8.632" stdDeviation="7.968" flood-color="#E76DD8" flood-opacity=".302"/></filter>
           <clipPath id="${prefix}-pink-join"><path d="M175 210l41 0q13 4 17 15 9 22-2 42-11 23-34 28l-22-15z" transform="scale(.6639784946)"/></clipPath>
         </defs>
-        <ellipse cx="374.152" cy="340.289" rx="313.730" ry="18.259" fill="#A47EC2" opacity=".349" filter="${fill('ground-shadow')}"/>
-        <ellipse cx="97.605" cy="339.957" rx="76.358" ry="7.968" fill="#84436B" opacity=".502" filter="${fill('contact-shadow')}"/>
+        <ellipse cx="374.152" cy="340.289" rx="313.730" ry="18.259" fill="#E76DD8" opacity=".349" filter="${fill('ground-shadow')}"/>
+        <ellipse cx="97.605" cy="339.957" rx="76.358" ry="7.968" fill="#A14C97" opacity=".502" filter="${fill('contact-shadow')}"/>
         <g transform="translate(171.306 108.892) rotate(3 197.866 119.848)">
           <rect width="395.731" height="239.696" rx="14.608" fill="#FFFFFF" fill-opacity=".969" stroke="#FFFFFF" stroke-width="2.656" filter="${fill('window-shadow')}"/>
           <rect width="395.731" height="23.903" rx="13.280" fill="#F7F5FA"/>
@@ -90,11 +106,11 @@
           ${tasks.map(task => `<circle cx="211.145" cy="${task.y + 4.6478}" r="4.648" fill="${task.fill}"/>
             <text x="223.097" y="${task.y + .664}" fill="#171426" font-size="7.304" dominant-baseline="hanging">${task.text}</text>`).join('')}
         </g>
-        <g fill="#EB6FBB">
+        <g fill="#E76DD8">
           <rect x="54.446" y="140.099" width="5.312" height="17.263" rx="2.656" transform="rotate(-30 57.102 148.731)"/>
           <rect x="69.054" y="120.180" width="5.312" height="17.263" rx="2.656" transform="rotate(-58 71.710 128.812)"/>
         </g>
-        <g transform="translate(11.581 146.314)">
+        <g transform="translate(11.581 146.314)" filter="${fill('palette-fur')}">
           <!-- Preserve the original editable lower-join patch beneath the cutout. -->
           <g clip-path="${fill('pink-join')}"><use href="#${prefix}-pink-art" transform="translate(-41.831 -2.023) scale(1.35 1)"/></g>
           <image id="${prefix}-pink-art" data-v4-single-owl="" href="assets/intro-v4-one-owl/pink-plush.png" width="180.942" height="202.258" preserveAspectRatio="xMidYMid meet"/>

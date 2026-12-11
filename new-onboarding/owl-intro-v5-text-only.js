@@ -39,7 +39,7 @@
     shapeEase: 'cubic-bezier(.35, 0, .2, 1)',
   };
   window.OwlIntroScreens ||= {};
-  function registerIntroduction(version, color) {
+  function registerIntroduction(version, color, {nativeSilver = false} = {}) {
     // Tint the fur in sRGB, then restore the original bright face texture through
     // the renderer's pale-fur mask so darker bodies retain a white face.
     const filterId = `intro-${version}-fur-tint`;
@@ -48,8 +48,9 @@
       return `${1 - tint} 0 ${tint} 0 0`;
     }).join(' ') + ' 0 0 0 1 0';
     const tint = `<defs><filter id="${filterId}" color-interpolation-filters="sRGB" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="${matrix}"/></filter></defs>`;
-    const artwork = window.Owl3DArtwork.render(OWL.config, '#B7B9B7', {preserveBodySize:true})
-      .replace('viewBox="0 0 68 68"', `viewBox="${OWL.crop}"`)
+    const silverArtwork = window.Owl3DArtwork.render(OWL.config, '#B7B9B7', {preserveBodySize:true})
+      .replace('viewBox="0 0 68 68"', `viewBox="${OWL.crop}"`);
+    const artwork = nativeSilver ? silverArtwork : silverArtwork
       .replace('data-owl-color="#B7B9B7"', `data-owl-color="${color}"`)
       .replace(/<g data-owl-body style="filter:[^"]*">/, `${tint}<g data-owl-body filter="url(#${filterId})">`)
       .replace('values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5 5 -5 0 0" result="pale-fur"', 'values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  5 5 -5 0 0" result="pale-fur"')
@@ -100,7 +101,7 @@
         targetX:target.left - heading.left + target.width / 2,
         railY:start.top - heading.top + capTop - OWL.size / 2 - OWL.clearance,
         targetY:target.top - heading.top + capTop + diameter / 2,
-        scale:1, // keep the rolling owl's full size after it replaces the O
+        scale:Math.min(diameter, target.width) / OWL.size, // settle into the O's natural footprint
         signature:[heading.width, heading.height, start.x, start.y, target.x, target.y].join(','),
       };
     }
@@ -235,4 +236,5 @@
 
   registerIntroduction('v5-text-only', '#626268');
   registerIntroduction('v5-text-only-black', '#191C1F');
+  registerIntroduction('v5-text-only-silver', '#B7B9B7', {nativeSilver:true});
 })();

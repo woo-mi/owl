@@ -4,6 +4,13 @@
   // silhouette, workspace, and blink; recolor the complete owl composite only.
   const prefix = 'intro-v4-one-owl-silver';
   const fill = name => `url(#${prefix}-${name})`;
+  // The source is already magenta: use its green-to-red fur range (14–249),
+  // rather than applying Appearance V2's blue-source filter a second time.
+  const color = '#B7B9B7'; // Appearance V2 Silver
+  const tintMatrix = [1, 3, 5].map(index => {
+    const tint = (parseInt(color.slice(index, index + 2), 16) - 14) / 235;
+    return `${tint} ${1 - tint} 0 0 0`;
+  }).join(' ') + ' 0 0 0 1 0';
   /* BLINK STORYBOARD — a relaxed blink, then a soft double blink.
    * 1700ms close → 2190ms fully open; 4550ms close → 5030ms fully open;
    * 5330ms close → 5760ms fully open; rest until the 7900ms loop repeats.
@@ -56,10 +63,14 @@
       <svg class="owl-intro-hero" data-v4-silver-blink-scene="" viewBox="0 0 741 404.5" width="1482" height="809" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
         <title id="${prefix}-title">One silver plush Owl softly blinking beside a shared workspace with chats, insights, and tasks</title>
         <defs>
-          <!-- Map Appearance V2 Pink #E76DD8 to Silver #B7B9B7 in sRGB.
-               Each color row sums to one, preserving neutral eyes and white fur. -->
-          <filter id="${prefix}-silver-fur" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values=".606557 .393443 0 0 0  .622951 .377049 0 0 0  .606557 .393443 0 0 0  0 0 0 1 0"/>
+          <!-- Tint the complete blink composite, then restore pale face texture.
+               Neutral eyes stay dark; highlights and white fur retain detail. -->
+          <filter id="${prefix}-palette-fur" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="${tintMatrix}" result="tinted-fur"/>
+            <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 5 0 0 -2.5" result="pale-face"/>
+            <feComposite in="pale-face" in2="SourceAlpha" operator="in" result="masked-face"/>
+            <feComponentTransfer in="masked-face" result="soft-face"><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+            <feMerge><feMergeNode in="tinted-fur"/><feMergeNode in="soft-face"/></feMerge>
           </filter>
           <image id="${prefix}-pink-source" href="assets/intro-v4-one-owl/pink-plush.png" width="546" height="610"/>
           <filter id="${prefix}-repair-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
@@ -99,7 +110,7 @@
           <rect x="54.446" y="140.099" width="5.312" height="17.263" rx="2.656" transform="rotate(-30 57.102 148.731)"/>
           <rect x="69.054" y="120.180" width="5.312" height="17.263" rx="2.656" transform="rotate(-58 71.710 128.812)"/>
         </g>
-        <g transform="translate(11.581 146.314)" filter="${fill('silver-fur')}">
+        <g transform="translate(11.581 146.314)" filter="${fill('palette-fur')}">
           <!-- Preserve the original editable lower-join patch beneath the cutout. -->
           <g clip-path="${fill('pink-join')}"><use href="#${prefix}-pink-art" transform="translate(-41.831 -2.023) scale(1.35 1)"/></g>
           <image id="${prefix}-pink-art" data-v4-silver-single-owl="" href="assets/intro-v4-one-owl/pink-plush.png" width="180.942" height="202.258" preserveAspectRatio="xMidYMid meet"/>

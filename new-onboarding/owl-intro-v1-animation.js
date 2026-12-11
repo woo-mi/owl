@@ -27,7 +27,8 @@
   };
   const OWL = {
     width: 89.7, height: 92, // enlarge the owl 15% while keeping its feet anchored
-    artwork: 'assets/owl-soft-rounded-feathered-blue.png',
+    color: '#2B63DC',                 // Appearance V2 Blue
+    config: {head:'rounded', eyes:'solid', goggles:'classic', horns:'feathered'},
     imageWidth: 1254, imageHeight: 1254,
     crop: '50 73 1156 1136', // retain the front-facing outline and existing landing baseline
     home: {x:165, y:286},  // coordinates locate the owl's feet
@@ -55,7 +56,11 @@
     {at:TIMING.descend, from:'rightTop', to:'rightGround', flight:990, lift:38},
     {at:TIMING.returnHome, from:'rightGround', to:'home', flight:725, lift:64},
   ];
-  const image = (x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${OWL.crop}" overflow="hidden"><image href="${OWL.artwork}" width="${OWL.imageWidth}" height="${OWL.imageHeight}"/></svg>`;
+  // Reuse Appearance V2's exact tint and pale-face treatment at the original
+  // source dimensions, keeping the existing crop and every landing coordinate.
+  const artwork = window.Owl3DArtwork.render(OWL.config, OWL.color, {preserveBodySize:true})
+    .replace('<svg ', `<svg width="${OWL.imageWidth}" height="${OWL.imageHeight}" `);
+  const image = (x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${OWL.crop}" overflow="hidden">${artwork}</svg>`;
 
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v1-animation'] = `
