@@ -4,7 +4,7 @@
   const labels = {v1:'V1', 'v1-animation':'V1 animation', v2:'V2', 'v2-one-owl':'V2 one owl', v3:'V3', v4:'V4', 'v4-one-owl':'V4 one owl', 'v4-one-owl-silver':'V4 one owl — Silver', v5:'V5', 'v5-text-only':'V5 text only', 'v5-text-only-black':'V5 text only — Black', 'v5-text-only-silver':'V5 text only — Silver (original)', 'v5-text-only-yellow':'V5 text only — Yellow', 'v5-text-only-yellow-small':'V5 text only — Yellow (small)', 'v5-text-only-yellow-jump':'V5 text only — Yellow (jumping)', interface:'Interface — Blue', v6:'V6'};
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('introVersion');
-    return versions.includes(version) ? version : 'v5-text-only-yellow-small';
+    return versions.includes(version) ? version : 'interface';
   };
   let selected = readVersion();
   const control = document.createElement('nav');

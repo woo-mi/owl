@@ -293,6 +293,34 @@
       return wrapper;
     }
 
+    function fitPreviewUserBubble(bubble) {
+      if (!introPreview || !bubble?.isConnected || !bubble.getBoundingClientRect().width) return;
+      const copy = bubble.querySelector('.message-copy');
+      if (!copy) return;
+      // Rewrap at the native fit-content/75% cap before tightening to its
+      // longest actual line, rather than measuring a previously fitted width.
+      bubble.style.removeProperty('width');
+      const style = window.getComputedStyle(bubble);
+      const horizontalInset = ['paddingLeft', 'paddingRight', 'borderLeftWidth', 'borderRightWidth']
+        .reduce((sum, key) => sum + (parseFloat(style[key]) || 0), 0);
+      const borderBox = style.boxSizing === 'border-box';
+      const boxWidth = parseFloat(style.width) + (borderBox ? 0 : horizontalInset);
+      const scale = bubble.getBoundingClientRect().width / boxWidth;
+      if (!Number.isFinite(boxWidth) || boxWidth <= 0 || !Number.isFinite(scale) || scale <= 0) return;
+      const range = document.createRange();
+      range.selectNodeContents(copy);
+      const lineWidths = [...range.getClientRects()].map(rect => rect.width / scale).filter(width => width > 0);
+      if (!lineWidths.length) return;
+      // Range rects include the entrance scale; normalize it before adding
+      // unchanged padding and a pixel of room for fractional font metrics.
+      const fittedWidth = Math.min(boxWidth, Math.ceil(Math.max(...lineWidths) + horizontalInset + 1));
+      bubble.style.width = `${borderBox ? fittedWidth : Math.max(0, fittedWidth - horizontalInset)}px`;
+    }
+
+    function refitPreviewUserBubbles() {
+      ui.messages.querySelectorAll('.user-message').forEach(fitPreviewUserBubble);
+    }
+
     function renderAttachments() {
       if (!ui.attachments) return;
       ui.attachments.replaceChildren();
@@ -346,6 +374,7 @@
         userMessage.querySelector('.timeline-bubble').append(reaction);
       }
       ui.messages.append(userMessage);
+      fitPreviewUserBubble(userMessage.querySelector('.user-message'));
       const animateMessages = replyBase() === 'latest-oct-28';
       if (animateMessages) {
         bubblePlayback?.enter(userMessage);
@@ -768,6 +797,18 @@
     // play() emits an initial finish event; arm only after rendering starts it.
     prefillReady = true;
     schedulePrefill();
+
+    if (introPreview) {
+      let previousWidth = 0;
+      const previewWidthObserver = new ResizeObserver(([entry]) => {
+        const width = entry.contentRect.width;
+        if (!width || width === previousWidth) return;
+        previousWidth = width;
+        refitPreviewUserBubbles();
+      });
+      previewWidthObserver.observe(ui['chat-scroll']);
+      document.fonts?.ready.then(refitPreviewUserBubbles);
+    }
 
     if (introPreview && window.parent !== window) {
       const reportPreviewState = (type = 'owl-intro-preview:state') => {
