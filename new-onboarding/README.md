@@ -17,3 +17,5 @@ Continue and Skip for now stay in New Onboarding and advance to the existing Owl
 Connections and permissions are a local interaction simulation. The copied Manage links retain the source prototype's settings destination. No live service authorization or data access is performed by these controls.
 
 The appearance screen is copied from [Being delightful](https://woo-mi.github.io/owl/being-delightful/?version=connected&step=appearance), including its preview spacing, hidden name row, feature/color choices, and Santa/cowboy hats. The selected appearance continues into the existing personality, ready, home, and chat flow. Its artwork renderer keeps the Owl body steady when trying hats and fits accessories into compact previews.
+
+The appearance screen has its own **V1 / V2** selector. V1 remains the default. [V2](https://woo-mi.github.io/owl/new-onboarding/?version=grok-style&step=appearance&appearanceVersion=v2) begins as an independent copy of the current appearance markup, styles, and interactions. Switching versions keeps the current Owl look and preserves the connection version and other URL choices. The selector is only visible on the appearance step.

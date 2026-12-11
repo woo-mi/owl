@@ -1,4 +1,5 @@
 #intro-version-picker,
+#appearance-version-picker,
 #connections-version-picker,
 #ready-version-picker,
 #chat-version-picker,
@@ -91,3 +92,6 @@ body:not([data-flow-step="customize"]) #customize-version-picker { display:none;
 @media(prefers-reduced-motion:reduce) {
   .connections-version-trigger svg { transition:none; }
 }
+
+body.sidebar-open #appearance-version-picker,
+body:not([data-flow-step="appearance"]) #appearance-version-picker { display:none; }

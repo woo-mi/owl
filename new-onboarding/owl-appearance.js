@@ -2,6 +2,8 @@
 (() => {
   'use strict';
   const screen = document.querySelector('#appearance-view');
+  const template = screen.innerHTML;
+  let events;
   const art = window.Owl3DArtwork;
   const optionArt = window.OwlStudioArtwork;
   const tabs = [
@@ -17,14 +19,26 @@
     ['Pink','#FA70AB']
   ];
   const defaultColor = '#1E86FC';
-  const nameButton = screen.querySelector('#appearance-edit-name');
-  const nameInput = screen.querySelector('#appearance-name');
-  const nameError = screen.querySelector('#appearance-name-error');
+  let nameButton, nameInput, nameError;
   let draft, original, currentTab = 'heads', editingName = false;
   const copy = value => ({name:value.name,color:value.color,studio:{...value.studio}});
-  screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="appearance-options" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
-  const colorButton = ([label,color]) => `<button type="button" class="owl-appearance-color" data-appearance-color="${color}" aria-label="${label}" aria-pressed="false" title="${label}"><span style="background:${color}"></span></button>`;
-  screen.querySelector('.owl-appearance-palette').innerHTML = [colors.slice(0,6),colors.slice(6)].map(row => `<div class="owl-appearance-color-row">${row.map(colorButton).join('')}</div>`).join('');
+  function build() {
+    screen.innerHTML = template;
+    events = new AbortController();
+    nameButton = screen.querySelector('#appearance-edit-name');
+    nameInput = screen.querySelector('#appearance-name');
+    nameError = screen.querySelector('#appearance-name-error');
+    screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="appearance-options" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
+    const colorButton = ([label,color]) => `<button type="button" class="owl-appearance-color" data-appearance-color="${color}" aria-label="${label}" aria-pressed="false" title="${label}"><span style="background:${color}"></span></button>`;
+    screen.querySelector('.owl-appearance-palette').innerHTML = [colors.slice(0,6),colors.slice(6)].map(row => `<div class="owl-appearance-color-row">${row.map(colorButton).join('')}</div>`).join('');
+    screen.addEventListener('click', onClick, {signal:events.signal});
+    screen.addEventListener('keydown', onKeydown, {signal:events.signal});
+    nameInput.addEventListener('input', clearNameError, {signal:events.signal});
+    nameInput.addEventListener('blur', () => finishName(), {signal:events.signal});
+  }
+  function close() {
+    events?.abort();
+  }
 
   function renderName() {
     nameButton.textContent = draft.name;
@@ -74,15 +88,17 @@
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
   }
-  function open({name,studio,color} = {}) {
+  function open({name,studio,color} = {}, {initialAppearance} = {}) {
+    close();
+    build();
     draft = {name:name?.trim() || "Ayush's Owl",color:colors.some(([,value]) => value === color) ? color : defaultColor,studio:art.normalize(studio)};
-    original = copy(draft);
+    original = copy(initialAppearance || draft);
     currentTab = 'heads';
     editingName = false;
     clearNameError();
     render();
   }
-  screen.addEventListener('click',event => {
+  function onClick(event) {
     if (event.target.closest('#appearance-edit-name')) {
       editingName = true;
       nameInput.value = draft.name;
@@ -111,8 +127,8 @@
     if (event.target.closest('#appearance-skip')) {
       window.dispatchEvent(new CustomEvent('owl-appearance:save',{detail:copy(original)}));
     }
-  });
-  screen.addEventListener('keydown',event => {
+  }
+  function onKeydown(event) {
     if (event.target === nameInput && !event.isComposing && ['Enter','Escape'].includes(event.key)) {
       event.preventDefault();
       event.stopPropagation();
@@ -127,8 +143,6 @@
     currentTab = tabs[next].id;
     render();
     screen.querySelector(`[data-appearance-tab="${currentTab}"]`).focus({preventScroll:true});
-  });
-  nameInput.addEventListener('input',clearNameError);
-  nameInput.addEventListener('blur',() => finishName());
-  window.OwlAppearance = Object.freeze({open});
+  }
+  window.OwlAppearanceV1 = Object.freeze({open, close, snapshot:() => draft && copy(draft)});
 })();
