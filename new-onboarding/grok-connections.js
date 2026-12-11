@@ -3,10 +3,10 @@
 
   const storageKey = 'owl-new-onboarding-grok-app-permissions';
   const policies = [
-    ['auto-review', 'Auto-review'],
-    ['ask-first', 'Ask first'],
     ['always-allow', 'Always allow'],
-    ['never-allow', 'Never allow']
+    ['auto-review', 'Auto-review'],
+    ['ask-first', 'Needs approval'],
+    ['never-allow', 'Blocked']
   ];
   // Representative capabilities for this interaction prototype.
   const capabilities = {
@@ -28,6 +28,9 @@
     if (text !== undefined) element.textContent = text;
     return element;
   };
+  const toolId = label => label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const appCapabilities = app => capabilities[app.id] || {description:`Connect your work in ${app.name}.`, reads:['Search information', 'Read details'], writes:['Create items', 'Update items']};
+  const policyLabel = value => policies.find(([id]) => id === value)?.[1] || 'Mixed';
   const icon = path => {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -76,7 +79,7 @@
             <input id="grok-always-allow" class="grok-checkbox" type="checkbox" aria-label="Always allow" aria-describedby="grok-allow-description">
             <span class="grok-always-allow-copy"><strong>Always allow</strong><small>Allow this app to run tools without asking first.</small></span>
           </label>
-          <p id="grok-allow-description" class="grok-permission-note">Always allow skips your own Ask first rules for this app. Your team’s rules still apply.</p>
+          <p id="grok-allow-description" class="grok-permission-note">Always allow skips your own approval rules for this app. Your team’s rules still apply.</p>
           <div class="grok-policy-groups"></div>
         </section>
         <section class="grok-detail-section" aria-labelledby="grok-information-heading">
@@ -94,6 +97,28 @@
     const closeButton = dialog.querySelector('.grok-dialog-close');
     const backButton = dialog.querySelector('.grok-dialog-back');
     const groups = dialog.querySelector('.grok-policy-groups');
+    const menu = node('div', 'grok-policy-menu');
+    menu.id = 'grok-policy-menu';
+    menu.setAttribute('popover', 'manual');
+    menu.setAttribute('role', 'menu');
+    menu.hidden = true;
+    menu.style.position = 'fixed';
+    menu.style.inset = 'auto';
+    menu.style.margin = '0';
+    menu.style.overflowY = 'auto';
+    const menuOptions = policies.map(([value, label]) => {
+      const option = node('button', 'grok-policy-option');
+      option.type = 'button';
+      option.dataset.policy = value;
+      option.setAttribute('role', 'menuitemradio');
+      option.setAttribute('aria-checked', 'false');
+      option.tabIndex = -1;
+      option.append(node('span', '', label), icon('m5 12 4 4L19 6'));
+      option.addEventListener('click', () => choosePolicy(value));
+      menu.append(option);
+      return option;
+    });
+    dialog.append(menu);
     backButton.append(icon('m14 5-7 7 7 7'));
     closeButton.append(icon('m6 6 12 12M18 6 6 18'));
     dialog.querySelector('.grok-connector-row').prepend(icon('M8 3v5m8-5v5M6 8h12v4a6 6 0 0 1-12 0V8Zm6 10v4'));
@@ -101,6 +126,10 @@
     let activeApp = null;
     let returnFocus = null;
     let stored = readStored();
+    let menuTrigger = null;
+    let menuLayout = null;
+    let typeahead = '';
+    let typeaheadTimer;
 
     function readStored() {
       try {
@@ -112,10 +141,20 @@
       const saved = stored[app.id];
       const valid = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
       const policy = (value, fallback) => policies.some(([id]) => id === value) ? value : fallback;
+      const savedTools = valid.toolPolicies && typeof valid.toolPolicies === 'object' ? valid.toolPolicies : {};
+      const toolPolicies = Object.fromEntries(['reads', 'writes'].map(kind => {
+        const overrides = savedTools[kind] && typeof savedTools[kind] === 'object' && !Array.isArray(savedTools[kind]) ? savedTools[kind] : {};
+        return [kind, Object.fromEntries(appCapabilities(app)[kind].flatMap(label => {
+          const id = toolId(label);
+          const value = policy(overrides[id], null);
+          return value ? [[id, value]] : [];
+        }))];
+      }));
       return {
         alwaysAllow: valid.alwaysAllow === true,
         reads: policy(valid.reads, 'auto-review'),
-        writes: policy(valid.writes, app.id === 'linear' ? 'never-allow' : 'ask-first')
+        writes: policy(valid.writes, app.id === 'linear' ? 'never-allow' : 'ask-first'),
+        toolPolicies
       };
     }
     function save(app, updates) {
@@ -126,11 +165,121 @@
     function syncControls() {
       if (!activeApp) return;
       const settings = settingsFor(activeApp);
+      const menuHadFocus = menu.contains(document.activeElement);
+      closeMenu({restoreFocus:menuHadFocus && !settings.alwaysAllow});
       allow.checked = settings.alwaysAllow;
-      groups.querySelectorAll('select').forEach(select => {
-        select.value = settings.alwaysAllow ? 'always-allow' : settings[select.dataset.kind];
-        select.disabled = settings.alwaysAllow;
+      groups.querySelectorAll('.grok-policy-trigger').forEach(trigger => {
+        const value = effectivePolicy(settings, trigger.dataset.kind, trigger.dataset.tool);
+        const label = policyLabel(value);
+        trigger.querySelector('.grok-policy-label').textContent = label;
+        trigger.setAttribute('aria-label', `${trigger.dataset.policyName} permission: ${label}`);
+        trigger.disabled = settings.alwaysAllow;
       });
+      if (menuHadFocus && settings.alwaysAllow) allow.focus({preventScroll:true});
+    }
+    function effectivePolicy(settings, kind, tool) {
+      if (settings.alwaysAllow) return 'always-allow';
+      if (tool) return settings.toolPolicies[kind][tool] || settings[kind];
+      const values = appCapabilities(activeApp)[kind].map(label => settings.toolPolicies[kind][toolId(label)] || settings[kind]);
+      return values.every(value => value === values[0]) ? values[0] : 'mixed';
+    }
+    function closeMenu({restoreFocus = true} = {}) {
+      const trigger = menuTrigger;
+      menuTrigger = null;
+      menuLayout = null;
+      clearTimeout(typeaheadTimer);
+      typeahead = '';
+      if (menu.matches(':popover-open')) menu.hidePopover();
+      menu.hidden = true;
+      trigger?.setAttribute('aria-expanded', 'false');
+      if (restoreFocus && trigger?.isConnected && !trigger.disabled) trigger.focus({preventScroll:true});
+    }
+    function positionMenu() {
+      const anchor = menuTrigger.getBoundingClientRect();
+      const inset = 12;
+      const gap = 6;
+      menu.style.maxHeight = `${Math.max(0, innerHeight - inset * 2)}px`;
+      const naturalHeight = menu.getBoundingClientRect().height;
+      const below = innerHeight - anchor.bottom - inset - gap;
+      const above = anchor.top - inset - gap;
+      const openBelow = below >= naturalHeight || below >= above;
+      menu.style.maxHeight = `${Math.max(0, openBelow ? below : above)}px`;
+      const bounds = menu.getBoundingClientRect();
+      const top = openBelow ? anchor.bottom + gap : anchor.top - gap - bounds.height;
+      menu.style.left = `${Math.max(inset, Math.min(anchor.right - bounds.width, innerWidth - bounds.width - inset))}px`;
+      menu.style.top = `${Math.max(inset, Math.min(top, innerHeight - bounds.height - inset))}px`;
+    }
+    function captureMenuLayout(trigger) {
+      const ancestors = [];
+      for (let element = trigger.parentElement; element; element = element.parentElement) {
+        ancestors.push({element, left:element.scrollLeft, top:element.scrollTop});
+      }
+      return {width:innerWidth, height:innerHeight, left:scrollX, top:scrollY, ancestors};
+    }
+    function menuLayoutChanged() {
+      return menuLayout && (menuLayout.width !== innerWidth || menuLayout.height !== innerHeight ||
+        menuLayout.left !== scrollX || menuLayout.top !== scrollY ||
+        menuLayout.ancestors.some(({element, left, top}) => element.scrollLeft !== left || element.scrollTop !== top));
+    }
+    function focusOption(index) {
+      menuOptions.forEach((option, optionIndex) => { option.tabIndex = optionIndex === index ? 0 : -1; });
+      menuOptions[index].focus({preventScroll:true});
+      const item = menuOptions[index].getBoundingClientRect();
+      const bounds = menu.getBoundingClientRect();
+      if (item.top < bounds.top + 8) menu.scrollTop -= bounds.top + 8 - item.top;
+      else if (item.bottom > bounds.bottom - 8) menu.scrollTop += item.bottom - bounds.bottom + 8;
+    }
+    function openMenu(trigger, edge) {
+      if (!activeApp || trigger.disabled) return;
+      if (menuTrigger === trigger && !edge) { closeMenu(); return; }
+      closeMenu({restoreFocus:false});
+      menuTrigger = trigger;
+      trigger.setAttribute('aria-expanded', 'true');
+      const selected = effectivePolicy(settingsFor(activeApp), trigger.dataset.kind, trigger.dataset.tool);
+      menu.setAttribute('aria-label', `${trigger.dataset.policyName} permission`);
+      menuOptions.forEach(option => option.setAttribute('aria-checked', String(option.dataset.policy === selected)));
+      menu.hidden = false;
+      menu.showPopover();
+      positionMenu();
+      // A click can follow automatic scrolling whose event has not fired yet.
+      // Dismiss only when the layout changes after this menu was positioned.
+      menuLayout = captureMenuLayout(trigger);
+      const selectedIndex = menuOptions.findIndex(option => option.dataset.policy === selected);
+      focusOption(edge === 'first' ? 0 : edge === 'last' ? menuOptions.length - 1 : Math.max(0, selectedIndex));
+    }
+    function choosePolicy(value) {
+      if (!activeApp || !menuTrigger || menuTrigger.disabled) return;
+      const app = activeApp;
+      const {kind, tool, policyName} = menuTrigger.dataset;
+      const settings = settingsFor(app);
+      const toolPolicies = {...settings.toolPolicies, [kind]:{...settings.toolPolicies[kind]}};
+      if (tool) {
+        if (value === settings[kind]) delete toolPolicies[kind][tool];
+        else toolPolicies[kind][tool] = value;
+        save(app, {toolPolicies});
+      } else {
+        toolPolicies[kind] = {};
+        save(app, {[kind]:value, toolPolicies});
+      }
+      onNotice?.(`${app.name}: ${policyName} set to ${policyLabel(value)}`);
+    }
+    function createPolicyTrigger(kind, tool) {
+      const trigger = node('button', 'grok-policy-trigger');
+      trigger.type = 'button';
+      trigger.dataset.kind = kind;
+      trigger.dataset.policyName = tool || (kind === 'reads' ? 'Reads' : 'Writes');
+      if (tool) trigger.dataset.tool = toolId(tool);
+      trigger.setAttribute('aria-haspopup', 'menu');
+      trigger.setAttribute('aria-controls', menu.id);
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.append(node('span', 'grok-policy-label'), icon('m6 9 6 6 6-6'));
+      trigger.addEventListener('click', () => openMenu(trigger));
+      trigger.addEventListener('keydown', event => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        openMenu(trigger, event.key === 'ArrowDown' ? 'first' : 'last');
+      });
+      return trigger;
     }
     function createStatus() {
       const status = node('span', 'grok-connected-status');
@@ -170,28 +319,21 @@
       expander.setAttribute('aria-expanded', 'false');
       expander.setAttribute('aria-controls', `grok-${kind}-tools`);
       expander.append(icon('m9 5 7 7-7 7'), node('span', '', label), node('span', 'grok-tool-count', tools.length));
-      const select = node('select', 'grok-policy-select');
-      select.dataset.kind = kind;
-      select.setAttribute('aria-label', `${label} permission`);
-      policies.forEach(([value, text]) => {
-        const option = node('option', '', text);
-        option.value = value;
-        select.append(option);
-      });
+      const trigger = createPolicyTrigger(kind);
       const list = node('ul', 'grok-tool-list');
       list.id = `grok-${kind}-tools`;
       list.hidden = true;
-      tools.forEach(tool => list.append(node('li', '', tool)));
+      tools.forEach(tool => {
+        const toolRow = node('li', 'grok-tool-row');
+        toolRow.append(node('span', 'grok-tool-name', tool), createPolicyTrigger(kind, tool));
+        list.append(toolRow);
+      });
       expander.addEventListener('click', () => {
+        closeMenu({restoreFocus:false});
         list.hidden = !list.hidden;
         expander.setAttribute('aria-expanded', String(!list.hidden));
       });
-      select.addEventListener('change', () => {
-        if (!activeApp) return;
-        save(activeApp, {[kind]:select.value});
-        onNotice?.(`${activeApp.name}: ${label.toLowerCase()} set to ${select.selectedOptions[0].textContent}`);
-      });
-      row.append(expander, select);
+      row.append(expander, trigger);
       group.append(row, list);
       return group;
     }
@@ -199,7 +341,7 @@
       if (dialog.open) close({restoreFocus:false});
       activeApp = app;
       returnFocus = trigger || document.activeElement;
-      const data = capabilities[app.id] || {description:`Connect your work in ${app.name}.`, reads:['Search information', 'Read details'], writes:['Create items', 'Update items']};
+      const data = appCapabilities(app);
       title.textContent = app.name;
       dialog.querySelector('.grok-app-name').textContent = app.name;
       dialog.querySelector('.grok-app-icon').src = `assets/connections/${app.icon}`;
@@ -216,6 +358,7 @@
     }
     function close({restoreFocus = true} = {}) {
       const trigger = returnFocus;
+      closeMenu({restoreFocus:false});
       activeApp = null;
       returnFocus = null;
       if (dialog.open) dialog.close();
@@ -226,6 +369,51 @@
       save(activeApp, {alwaysAllow:allow.checked});
       onNotice?.(`${activeApp.name}: Always allow ${allow.checked ? 'on' : 'off'}`);
     });
+    menu.addEventListener('keydown', event => {
+      let index = menuOptions.indexOf(document.activeElement);
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const controls = [...dialog.querySelectorAll('button:not(:disabled), input:not(:disabled), a[href], [tabindex="0"]')]
+          .filter(element => !menu.contains(element) && element.getClientRects().length && !element.closest('[hidden]'));
+        const origin = controls.indexOf(menuTrigger);
+        const target = controls[(origin + (event.shiftKey ? -1 : 1) + controls.length) % controls.length];
+        closeMenu({restoreFocus:false});
+        target?.focus();
+        return;
+      }
+      if (event.key === 'ArrowDown') index = (index + 1) % menuOptions.length;
+      else if (event.key === 'ArrowUp') index = (index - 1 + menuOptions.length) % menuOptions.length;
+      else if (event.key === 'Home') index = 0;
+      else if (event.key === 'End') index = menuOptions.length - 1;
+      else if (event.key.length === 1 && /[a-z]/i.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        clearTimeout(typeaheadTimer);
+        typeahead += event.key.toLowerCase();
+        const search = [...new Set(typeahead)].length === 1 ? typeahead[0] : typeahead;
+        index = menuOptions.map((_, offset) => (Math.max(index, 0) + offset + 1) % menuOptions.length)
+          .find(next => menuOptions[next].textContent.toLowerCase().startsWith(search)) ?? index;
+        typeaheadTimer = setTimeout(() => { typeahead = ''; }, 700);
+      } else return;
+      event.preventDefault();
+      focusOption(Math.max(0, index));
+    });
+    document.addEventListener('keydown', event => {
+      if (!menuTrigger || event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      closeMenu();
+    }, true);
+    document.addEventListener('pointerdown', event => {
+      if (menuTrigger && !menu.contains(event.target) && !menuTrigger.contains(event.target)) closeMenu({restoreFocus:false});
+    });
+    document.addEventListener('focusin', event => {
+      if (menuTrigger && !menu.contains(event.target) && event.target !== menuTrigger) closeMenu({restoreFocus:false});
+    });
+    window.addEventListener('resize', () => {
+      if (menuTrigger && menuLayoutChanged()) closeMenu({restoreFocus:false});
+    });
+    window.addEventListener('scroll', event => {
+      if (menuTrigger && !menu.contains(event.target) && menuLayoutChanged()) closeMenu({restoreFocus:false});
+    }, true);
     backButton.addEventListener('click', () => close());
     closeButton.addEventListener('click', () => close());
     dialog.addEventListener('cancel', event => {
