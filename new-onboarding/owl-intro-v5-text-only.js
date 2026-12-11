@@ -3,26 +3,26 @@
   /* ANIMATION STORYBOARD — play once, then become the O
    *    0ms   the silver Appearance V2 owl appears above the A
    *  400ms   roll steadily across the letter tops, easing in and out
-   * 3000ms   stop above the O and face forward
-   * 3260ms   a small crouch anticipates the hop
-   * 3380ms   lift off, with a little stretch
-   * 3600ms   reach the top of a compact hop
-   * 3700ms   fade the O as the owl descends into its place
-   * 3880ms   land in the O's original footprint
-   * 4200ms   settle softly and stay in the heading
+   * 3400ms   stop above the O and pause, facing forward
+   * 4020ms   a small crouch anticipates the hop
+   * 4140ms   lift off, with a little stretch
+   * 4360ms   reach the top of a compact hop
+   * 4460ms   fade the O as the owl descends into its place
+   * 4640ms   land in the O's original footprint
+   * 4960ms   settle softly and stay in the heading
    */
   const TIMING = {
     appear: 180,       // reveal the owl above A
     roll: 400,         // begin the roll
-    stop: 3000,        // finish the roll upright
-    crouch: 3260,      // begin anticipation
-    takeoff: 3380,     // leave the letter tops
-    apex: 3600,        // top of the little hop
-    fadeLetter: 3700,  // replace the O during descent
-    hideLetter: 3860,  // the O is gone before contact
-    land: 3880,        // owl reaches the O's center
-    impact: 3960,      // a soft, brief compression
-    settle: 4200,      // return to the round resting shape
+    stop: 3400,        // finish the slower, three-second roll upright
+    crouch: 4020,      // hold still for 620ms before anticipation
+    takeoff: 4140,     // leave the letter tops
+    apex: 4360,        // top of the little hop
+    fadeLetter: 4460,  // replace the O during descent
+    hideLetter: 4620,  // the O is gone before contact
+    land: 4640,        // owl reaches the O's center
+    impact: 4720,      // a soft, brief compression
+    settle: 4960,      // return to the round resting shape
   };
   const OWL = {
     size: 46,                         // moving owl diameter in CSS pixels
@@ -31,12 +31,12 @@
     crop: '2 3 64 62',                 // trim the existing artwork's transparent margin
     clearance: 2,                     // fur rests just above the cap-height line
     hop: 22,                          // compact lift before landing
-    bob: 0.6,                         // restrained movement like the reference
-    acceleration: 0.18,               // eased ends with a steady middle speed
+    bob: 0.35,                        // almost level, with a subtle rolling weight shift
+    acceleration: 0.22,               // smooth velocity ramps with a steady middle speed
     crouchScale: {x:1.055, y:0.925},    // gentle anticipation
     stretchScale: {x:0.975, y:1.035},   // small lift-off stretch
     impactScale: {x:1.055, y:0.94},     // one soft landing, without repeated bouncing
-    samples: 64,                      // smooth, deterministic movement tracks
+    samples: 96,                      // smooth, deterministic movement tracks
     shapeEase: 'cubic-bezier(.35, 0, .2, 1)',
   };
   const artwork = window.Owl3DArtwork.render(OWL.config, OWL.color, {preserveBodySize:true})
@@ -60,8 +60,11 @@
   const smooth = value => value * value * (3 - 2 * value);
   const steadyRoll = progress => {
     const edge = OWL.acceleration;
-    if (progress < edge) return progress ** 2 / (2 * edge * (1 - edge));
-    if (progress > 1 - edge) return 1 - (1 - progress) ** 2 / (2 * edge * (1 - edge));
+    // Integrate a cosine velocity ramp: speed and acceleration both join
+    // smoothly at the start, steady middle, and final resting pose.
+    const ramp = value => (value - edge * Math.sin(Math.PI * value / edge) / Math.PI) / (2 * (1 - edge));
+    if (progress < edge) return ramp(progress);
+    if (progress > 1 - edge) return 1 - ramp(1 - progress);
     return (progress - edge / 2) / (1 - edge);
   };
 
@@ -100,6 +103,7 @@
     position(0, startX, railY);
     position(TIMING.roll, startX, railY);
     shape(0, 0);shape(TIMING.roll, 0);
+    body.at(-1).easing = 'linear'; // match the position track from the first rolling frame
     for (let index = 1; index <= OWL.samples; index++) {
       const progress = index / OWL.samples;
       const eased = steadyRoll(progress);
@@ -185,7 +189,7 @@
           image.src = 'assets/owl-soft-blue.png';
           return image.decode().then(() => true, () => false);
         })();
-        const headingFont = document.fonts.load('600 56px "Inter Display"', 'AI Teammate Owl')
+        const headingFont = document.fonts.load('600 48px "Inter Display"', 'AI Teammate Owl')
           .catch(() => [])
           .then(() => document.fonts.ready);
         Promise.all([headingFont, artworkReady]).then(([, loaded]) => {

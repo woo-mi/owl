@@ -1,15 +1,19 @@
-/* V1's artwork, with room above the W for the orange owl's hops. */
-.owl-intro-v1-animation { --owl-intro-art-gap: 30px; }
+/* Scale the blue owl and W together while preserving their landing coordinates. */
+.owl-intro-v1-animation {
+  --owl-intro-art-gap: 30px;
+  --owl-intro-art-scale: .7;
+}
 .owl-intro-animation-scene {
   position: relative;
   flex: none;
   width: min(390px, 100%);
 }
-.owl-intro-animation-art {
+.owl-intro-v1-animation .owl-intro-animation-art {
   display: block;
-  width: 100%;
+  width: calc(100% * var(--owl-intro-art-scale));
   height: auto;
-  max-height: min(390px, max(260px, calc(100dvh - 350px)));
+  max-height: calc(min(390px, max(260px, calc(100dvh - 350px))) * var(--owl-intro-art-scale));
+  margin-inline: auto;
   overflow: visible;
 }
 .owl-intro-animation-w {
