@@ -44,6 +44,17 @@
     sidebarOwl.title = name;
   }
 
+  function introSidebarAppearance() {
+    if (document.body.dataset.introVersion === 'v1-animation') return {
+      name:'Owls', color:'#2B63DC',
+      studio:{head:'rounded',eyes:'solid',goggles:'classic',horns:'feathered'}
+    };
+    return hasCustomizedThisVisit ? savedSetup || savedOwl : {
+      name:'Owls', color:window.Owl3DArtwork.defaultColor,
+      studio:{...window.Owl3DArtwork.defaults,horns:'none'}
+    };
+  }
+
   function normalizeAppearance(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value)) return;
     const studio = value.studio && typeof value.studio === 'object' && !Array.isArray(value.studio) ? value.studio : {};
@@ -262,11 +273,9 @@
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value.trim() || savedOwl?.name || defaultName,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});
       if (step === 'chat') window.OwlChat.open(savedSetup || {...savedOwl,name:nameInput.value.trim() || savedOwl?.name || defaultName,preferences:savedPreferences});
       const useCustomizedOwl = hasCustomizedThisVisit || ['personality','ready','00','chat'].includes(step);
-      if (step !== 'appearance') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : step === 'intro' ? {
-        name:'Owls', color:window.Owl3DArtwork.defaultColor,
-        studio:{...window.Owl3DArtwork.defaults,horns:'none'}
-      } : undefined);
+      if (step !== 'appearance' && step !== 'intro') renderSidebarOwl(useCustomizedOwl ? savedSetup || savedOwl : undefined);
     }
+    if (step === 'intro') renderSidebarOwl(introSidebarAppearance());
     if (step === 'chat') window.OwlChat.setVersion(new URL(location.href).searchParams.get('chatVersion') === 'no-work' ? 'no-work' : 'live');
     eggStage.hidden = hasCustomizedThisVisit;
     hatchedStage.hidden = !hasCustomizedThisVisit;
@@ -316,6 +325,9 @@
     if (event.persisted && currentStep === 'customize' && !hasCustomizedThisVisit) window.OwlEgg?.start();
   });
   window.addEventListener('connections:version-change', () => renderRoute());
+  window.addEventListener('owl-intro:version-change', () => {
+    if (currentStep === 'intro') renderSidebarOwl(introSidebarAppearance());
+  });
   window.addEventListener('owl-chat:version-change', () => renderRoute());
   window.addEventListener('owl-ready:version-change', () => renderRoute());
   window.addEventListener('owl-home:start-chat', () => {
