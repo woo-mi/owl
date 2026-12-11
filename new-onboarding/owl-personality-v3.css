@@ -17,7 +17,6 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
 .owl-role-section {
   --wisdom-fg-primary:oklch(.200193 0 0);
   --wisdom-fg-secondary:oklch(.558969 0 0);
-  --wisdom-chip-dot-blue:oklch(.68 .173499 252.538729);
   --wisdom-border-default:color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
   --wisdom-border-selected:color-mix(in srgb, oklch(.23075 0 0) 48%, transparent);
   --wisdom-border-pressed:color-mix(in srgb, oklch(.23075 0 0) 64%, transparent);
@@ -52,7 +51,7 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   height:7px;
   flex:none;
   border-radius:50%;
-  background:var(--wisdom-chip-dot-blue);
+  background:var(--personality-owl-color, #959595);
 }
 .personality-role-field { position:relative;min-width:0;overflow:hidden; }
 /* Fit the pill to the editable role's 18px semibold text. */

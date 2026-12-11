@@ -114,8 +114,14 @@
   function renderRoleWidth() {
     host.querySelector('.personality-role-mirror').textContent = settings.role || 'Type your roles';
   }
-  function open() {
+  function open({studio, color} = {}) {
     if (!host?.isConnected && !build()) return;
+    // Resolve through the same renderer as the owl so palette and fallback
+    // colors agree, including when this screen is reopened with a new look.
+    const art = window.Owl3DArtwork;
+    const artwork = art.render(studio || art.defaults, color || window.OwlStudioArtwork.defaultColor);
+    const renderedColor = artwork.match(/data-owl-color="(#[0-9a-f]{6})"/i)?.[1] || art.defaultColor;
+    host.style.setProperty('--personality-owl-color', renderedColor);
     renderRole();
   }
   function close() {

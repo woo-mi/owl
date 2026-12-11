@@ -56,6 +56,8 @@ body[data-flow-step="customize"] #main.connections-main {
 }
 .owl-name:placeholder-shown { font-weight:400; }
 .owl-name::placeholder { color:#8b8d88;font-weight:400;opacity:1; }
+#customize-view[aria-busy="true"] .owl-name { border-bottom:0; }
+#customize-view[aria-busy="true"] .edit-owl-name { display:none; }
 .edit-owl-name {
   position:absolute;
   right:0;
