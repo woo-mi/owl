@@ -8,7 +8,7 @@ The introduction selector includes **V1 animation** at `?version=grok-style&intr
 
 **V5** uses V1's heading, description, and Get started button. Its blue owl smoothly cycles through the existing plain, feathered, Santa hat, and cowboy hat looks over 12.8 seconds. Only the head accessories animate; the face and body keep their size and position. Pause/play, reduced motion, and hidden-page/route pausing are supported.
 
-**V2 one owl** (`introVersion=v2-one-owl`) preserves V2's surrounding illustration and copy with one blue owl at the laptop. **V4 one owl** (`introVersion=v4-one-owl`) preserves V4's workspace illustration and copy with only the pink owl. Both are separate entries beside their original versions.
+**V2 one owl** (`introVersion=v2-one-owl`) preserves V2's surrounding illustration and copy with one blue owl at the laptop. The owl makes a gentle right-left “doridori” head shake, then pauses before repeating; the laptop and surrounding illustration remain still. **V4 one owl** (`introVersion=v4-one-owl`) preserves V4's workspace illustration and copy with only the pink owl, which softly closes and opens its eyes. Both are separate entries beside their original versions, with reduced-motion support and playback paused while the page or introduction is hidden.
 
 The connection screen is copied from [Onbarding connection v2](https://woo-mi.github.io/owl/onbarding-connection/v2/). It includes the single-column current integrations, inline Read/Write controls, permission information, connection settings and disconnection, the Always allow connection option, and the searchable integration catalog. Notion, Google Drive, and Linear start connected; Linear write access starts off. `?version=no` starts with no connections.
 

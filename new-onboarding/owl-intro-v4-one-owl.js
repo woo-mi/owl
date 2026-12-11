@@ -4,6 +4,33 @@
   // Keep the workspace and original pink plush cutout; V4 stays untouched.
   const prefix = 'intro-v4-one-owl';
   const fill = name => `url(#${prefix}-${name})`;
+  /* BLINK STORYBOARD — a relaxed blink, then a soft double blink.
+   * 1700ms close → 2190ms fully open; 4550ms close → 5030ms fully open;
+   * 5330ms close → 5760ms fully open; rest until the 7900ms loop repeats.
+   * The original pupils narrow over feathered patches of the same pink fur.
+   */
+  const BLINK = {
+    loop:7900, closedScale:.055, ease:'cubic-bezier(.4, 0, .2, 1)',
+    beats:[
+      {at:1700,close:160,hold:90,open:240},
+      {at:4550,close:160,hold:80,open:240},
+      {at:5330,close:140,hold:70,open:220},
+    ],
+  };
+  // Source-pixel coordinates preserve the owl's tilted face and pupil texture.
+  const EYES = [
+    {id:'left',x:235,y:254,angle:-20,width:94,height:82,fur:'180 300 104 80'},
+    {id:'right',x:404,y:191,angle:-20,width:76,height:82,fur:'280 160 70 70'},
+  ];
+  const eyeLayers = EYES.map(eye => `
+    <g transform="translate(${eye.x} ${eye.y}) rotate(${eye.angle})">
+      <g data-v4-eye-repair="" opacity="0" mask="${fill(`${eye.id}-repair-mask`)}">
+        <svg x="${-eye.width / 2 - 9}" y="${-eye.height / 2 - 9}" width="${eye.width + 18}" height="${eye.height + 18}" viewBox="${eye.fur}" preserveAspectRatio="none"><use href="#${prefix}-pink-source"/></svg>
+      </g>
+      <g data-v4-eye-scale="" style="transform-origin:0 0">
+        <g clip-path="${fill(`${eye.id}-pupil-clip`)}"><g transform="rotate(${-eye.angle}) translate(${-eye.x} ${-eye.y})"><use href="#${prefix}-pink-source"/></g></g>
+      </g>
+    </g>`).join('');
   const messages = [
     {y:61.086, avatar:'#FFE0F1', fill:'#F8D1EB', width:137.444, text:'Let’s get the plan ready.'},
     {y:105.573, avatar:'#DCE6FF', fill:'#C4D4FF', width:122.172, text:'I found the latest numbers.'},
@@ -26,9 +53,13 @@
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v4-one-owl'] = `
     <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v4">
-      <svg class="owl-intro-hero" viewBox="0 0 741 404.5" width="1482" height="809" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
-        <title id="${prefix}-title">One pink plush Owl beside a shared workspace with chats, insights, and tasks</title>
+      <svg class="owl-intro-hero" data-v4-blink-scene="" viewBox="0 0 741 404.5" width="1482" height="809" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
+        <title id="${prefix}-title">One pink plush Owl softly blinking beside a shared workspace with chats, insights, and tasks</title>
         <defs>
+          <image id="${prefix}-pink-source" href="assets/intro-v4-one-owl/pink-plush.png" width="546" height="610"/>
+          <filter id="${prefix}-repair-feather" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+          ${EYES.map(eye => `<clipPath id="${prefix}-${eye.id}-pupil-clip"><rect x="${-eye.width / 2}" y="${-eye.height / 2}" width="${eye.width}" height="${eye.height}" rx="12"/></clipPath>
+            <mask id="${prefix}-${eye.id}-repair-mask" maskUnits="userSpaceOnUse" x="${-eye.width / 2 - 12}" y="${-eye.height / 2 - 12}" width="${eye.width + 24}" height="${eye.height + 24}" style="mask-type:alpha"><rect x="${-eye.width / 2 - 5}" y="${-eye.height / 2 - 5}" width="${eye.width + 10}" height="${eye.height + 10}" rx="20" fill="#FFFFFF" filter="${fill('repair-feather')}"/></mask>`).join('')}
           <filter id="${prefix}-ground-shadow" x="-20%" y="-160%" width="140%" height="420%"><feGaussianBlur stdDeviation="8.3"/></filter>
           <filter id="${prefix}-contact-shadow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="5.312"/></filter>
           <filter id="${prefix}-window-shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="8.632" stdDeviation="7.968" flood-color="#8C6EB1" flood-opacity=".302"/></filter>
@@ -67,10 +98,77 @@
           <!-- Preserve the original editable lower-join patch beneath the cutout. -->
           <g clip-path="${fill('pink-join')}"><use href="#${prefix}-pink-art" transform="translate(-41.831 -2.023) scale(1.35 1)"/></g>
           <image id="${prefix}-pink-art" data-v4-single-owl="" href="assets/intro-v4-one-owl/pink-plush.png" width="180.942" height="202.258" preserveAspectRatio="xMidYMid meet"/>
+          <g transform="translate(0 .05334) scale(.3313956044)">${eyeLayers}</g>
         </g>
       </svg>
       <h1 id="intro-title" tabindex="-1">Introduce Your AI Teammate Owls</h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v4-one-owl&amp;step=connections">Get started</a>
     </div>`;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scene;
+  let animations = [];
+  let pendingRender = false;
+
+  function blinkFrames() {
+    const eyes = [{offset:0,transform:'scale(1, 1)',easing:BLINK.ease}];
+    const repairs = [{offset:0,opacity:0}];
+    const addEye = (at, scale) => eyes.push({offset:at / BLINK.loop,transform:`scale(1, ${scale})`,easing:BLINK.ease});
+    const addRepair = (at, opacity) => repairs.push({offset:at / BLINK.loop,opacity});
+    BLINK.beats.forEach(beat => {
+      const closed = beat.at + beat.close;
+      const opening = closed + beat.hold;
+      const open = opening + beat.open;
+      addEye(beat.at,1);
+      addEye(closed,BLINK.closedScale);
+      addEye(opening,BLINK.closedScale);
+      addEye(open,1);
+      addRepair(beat.at,0);
+      addRepair(beat.at + 35,1);
+      addRepair(open - 35,1);
+      addRepair(open,0);
+    });
+    addEye(BLINK.loop,1);
+    addRepair(BLINK.loop,0);
+    return {eyes,repairs};
+  }
+
+  function syncPlayback() {
+    const paused = reducedMotion.matches || document.hidden || document.body.dataset.flowStep !== 'intro';
+    animations.forEach(animation => paused ? animation.pause() : animation.play());
+  }
+
+  function mount() {
+    const next = document.querySelector('[data-v4-blink-scene]');
+    if (next !== scene) {
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      scene = next;
+      if (scene) {
+        const frames = blinkFrames();
+        const options = {duration:BLINK.loop,iterations:Infinity,easing:'linear',fill:'both'};
+        scene.querySelectorAll('[data-v4-eye-scale]').forEach(eye => animations.push(eye.animate(frames.eyes,options)));
+        scene.querySelectorAll('[data-v4-eye-repair]').forEach(repair => animations.push(repair.animate(frames.repairs,options)));
+        const start = document.timeline.currentTime;
+        animations.forEach(animation => { animation.startTime = start; });
+      }
+    }
+    syncPlayback();
+  }
+
+  function afterRender() {
+    if (pendingRender) return;
+    pendingRender = true;
+    queueMicrotask(() => { pendingRender = false;mount(); });
+  }
+  window.addEventListener('owl-intro:version-change',afterRender);
+  window.addEventListener('owl-flow:change',afterRender);
+  window.addEventListener('popstate',afterRender);
+  document.addEventListener('visibilitychange',syncPlayback);
+  reducedMotion.addEventListener('change',() => {
+    if (reducedMotion.matches) animations.forEach(animation => { animation.currentTime = 0; });
+    syncPlayback();
+  });
+  document.addEventListener('DOMContentLoaded',afterRender,{once:true});
 })();

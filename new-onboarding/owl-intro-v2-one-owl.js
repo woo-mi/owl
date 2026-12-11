@@ -1,5 +1,16 @@
 (() => {
   'use strict';
+  /* DORIDORI STORYBOARD — a gentle right-left head shake, then a pause
+   *    0ms   look forward behind the laptop
+   *  850ms   turn gently to the right
+   * 1650ms   turn to the left
+   * 2450ms   turn right once more, a little less
+   * 3150ms   make a small left turn
+   * 3800ms   settle back to the center
+   * 5800ms   repeat after a calm pause
+   */
+  const TIMING = {right:850, left:1650, rightAgain:2450, leftAgain:3150, settle:3800, loop:5800};
+  const HEAD = {x:465, y:410, shift:7, lean:5, turn:.975, easing:'cubic-bezier(.45, 0, .2, 1)'};
   // Independent V2 copy: retain the original editable scene and center one
   // original blue plush cutout behind the laptop. V2's image stays untouched.
   const prefix = 'intro-v2-one-owl';
@@ -30,8 +41,9 @@
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v2-one-owl'] = `
     <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v2">
+      <div class="owl-intro-v2-motion-scene">
       <svg class="owl-intro-hero" viewBox="0 0 930 532" width="930" height="532" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
-        <title id="${prefix}-title">One blue plush Owl at a laptop, surrounded by tasks, insights, schedules, and reports</title>
+        <title id="${prefix}-title">One blue plush Owl gently shakes its head right and left behind a laptop, surrounded by tasks, insights, schedules, and reports</title>
         <defs>
           <linearGradient id="${prefix}-rainbow" x1="0" x2="1"><stop stop-color="#0075f4"/><stop offset=".22" stop-color="#0087e5"/><stop offset=".4" stop-color="#1bd82d"/><stop offset=".54" stop-color="#93cb00"/><stop offset=".68" stop-color="#ffb600"/><stop offset=".75" stop-color="#ff7300"/><stop offset=".84" stop-color="#fc0a71"/><stop offset="1" stop-color="#e90063"/></linearGradient>
           <linearGradient id="${prefix}-blue" x2="0" y2="1"><stop stop-color="#0099ff"/><stop offset="1" stop-color="#0062dc"/></linearGradient>
@@ -50,7 +62,11 @@
         ${servers}
         <ellipse cx="465" cy="474" rx="173" ry="13" fill="#8fa6cb" opacity=".22" filter="${fill('soft-shadow')}"/>
         <ellipse cx="465" cy="462" rx="95" ry="6" fill="#1385c9" opacity=".25" filter="${fill('soft-shadow')}"/>
-        <image data-v2-single-owl href="assets/intro-v2-one-owl/blue-plush.png" x="352.5" y="251" width="225" height="212.5" preserveAspectRatio="xMidYMid meet"/>
+        <g transform="translate(${HEAD.x} ${HEAD.y})">
+          <g data-v2-head-shake>
+            <image data-v2-single-owl href="assets/intro-v2-one-owl/blue-plush.png" x="${352.5 - HEAD.x}" y="${251 - HEAD.y}" width="225" height="212.5" preserveAspectRatio="xMidYMid meet"/>
+          </g>
+        </g>
         <g transform="translate(325.4 375.8)">
           <g transform="scale(.833333)">
             <path d="M41 1h282q10 0 8 12l-18 94q-1 7-11 7h-277q-9 0-7-9l11-92q1-12 12-12z" fill="${fill('silver')}" stroke="#f7f9fe" stroke-width="1.5" filter="${fill('tile-shadow')}"/>
@@ -62,8 +78,67 @@
           ${[0,1,2].map(index=>`<rect x="${4.2+index*5}" y="94.2" width="2.5" height="2.5" fill="#697a93"/>`).join('')}
         </g>
       </svg>
+      <button class="owl-intro-animation-control owl-intro-v2-motion-control" type="button" data-v2-motion-toggle data-paused="false" aria-label="Pause owl head shake" title="Pause animation">
+        <svg class="animation-pause-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.5v7m4-7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <svg class="animation-play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2.5 5 3.5-5 3.5Z" fill="currentColor"/></svg>
+      </button>
+      </div>
       <h1 id="intro-title" tabindex="-1">AI teammates</h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v2-one-owl&amp;step=connections">Get started</a>
     </div>`;
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let scene;
+  let animation;
+  let userPaused = reducedMotion.matches;
+  let pendingRender = false;
+  const pose = (at, direction) => ({
+    offset:at / TIMING.loop,
+    transform:`translateX(${direction * HEAD.shift}px) rotate(${direction * HEAD.lean}deg) scaleX(${1 - Math.abs(direction) * (1 - HEAD.turn)})`,
+    easing:HEAD.easing,
+  });
+  const frames = [pose(0,0),pose(TIMING.right,1),pose(TIMING.left,-1),pose(TIMING.rightAgain,.8),pose(TIMING.leftAgain,-.45),pose(TIMING.settle,0),pose(TIMING.loop,0)];
+
+  function syncPlayback() {
+    const paused = userPaused || document.hidden || document.body.dataset.flowStep !== 'intro';
+    if (animation) paused ? animation.pause() : animation.play();
+    const toggle = scene?.querySelector('[data-v2-motion-toggle]');
+    if (!toggle) return;
+    toggle.dataset.paused = String(userPaused);
+    toggle.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} owl head shake`);
+    toggle.title = `${userPaused ? 'Play' : 'Pause'} animation`;
+  }
+  function mount() {
+    const next = document.querySelector('.owl-intro-v2-motion-scene');
+    if (next !== scene) {
+      animation?.cancel();
+      animation = undefined;
+      scene = next;
+      userPaused = reducedMotion.matches;
+      if (scene) {
+        animation = scene.querySelector('[data-v2-head-shake]').animate(frames,{duration:TIMING.loop,iterations:Infinity});
+        scene.querySelector('[data-v2-motion-toggle]').addEventListener('click', () => {
+          userPaused = !userPaused;
+          syncPlayback();
+        });
+      }
+    }
+    syncPlayback();
+  }
+  function afterRender() {
+    if (pendingRender) return;
+    pendingRender = true;
+    queueMicrotask(() => { pendingRender = false; mount(); });
+  }
+  window.addEventListener('owl-intro:version-change',afterRender);
+  window.addEventListener('owl-flow:change',afterRender);
+  window.addEventListener('popstate',afterRender);
+  document.addEventListener('visibilitychange',syncPlayback);
+  reducedMotion.addEventListener('change', () => {
+    userPaused = reducedMotion.matches;
+    if (userPaused && animation) animation.currentTime = 0;
+    syncPlayback();
+  });
+  document.addEventListener('DOMContentLoaded',afterRender,{once:true});
 })();
