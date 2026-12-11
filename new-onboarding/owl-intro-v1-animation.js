@@ -75,13 +75,14 @@
           <svg class="animation-play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2.5 5 3.5-5 3.5Z" fill="currentColor"/></svg>
         </button>
       </div>
-      <h1 id="intro-title" tabindex="-1">Introduce AI Teammate Owls</h1>
+      <h1 id="intro-title" tabindex="-1">AI Teammate Owls</h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v1-animation&amp;step=connections">Get started</a>
     </div>`;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let scene;
+  let toggle;
   let animations = [];
   let userPaused = reducedMotion.matches;
   let pendingRender = false;
@@ -147,7 +148,6 @@
   function syncPlayback() {
     const paused = userPaused || document.hidden || document.body.dataset.flowStep !== 'intro';
     animations.forEach(animation => paused ? animation.pause() : animation.play());
-    const toggle = scene?.querySelector('[data-animation-toggle]');
     if (!toggle) return;
     toggle.dataset.paused = String(userPaused);
     toggle.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} owl animation`);
@@ -156,7 +156,12 @@
 
   function mount() {
     const next = document.querySelector('.owl-intro-animation-scene');
+    const controls = document.querySelector('#intro-version-picker');
+    // The flow can render before the deferred version picker is created.
+    if (next && !controls) return;
     if (next !== scene) {
+      toggle?.remove();
+      toggle = null;
       animations.forEach(animation => animation.cancel());
       animations = [];
       scene = next;
@@ -172,7 +177,9 @@
         // Align all three tracks, including the body squash and contact shadow.
         const start = document.timeline.currentTime;
         animations.forEach(animation => { animation.startTime = start; });
-        scene.querySelector('[data-animation-toggle]').addEventListener('click', () => {
+        toggle = scene.querySelector('[data-animation-toggle]');
+        controls.append(toggle);
+        toggle.addEventListener('click', () => {
           userPaused = !userPaused;
           syncPlayback();
         });

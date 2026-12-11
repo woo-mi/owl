@@ -46,7 +46,6 @@
       <svg class="owl-intro-hero" viewBox="0 0 930 532" width="930" height="532" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
         <title id="${prefix}-title">One blue plush Owl gently shakes its head right and left behind a laptop, surrounded by tasks, insights, schedules, and reports</title>
         <defs>
-          <linearGradient id="${prefix}-rainbow" x1="0" x2="1"><stop stop-color="#0075f4"/><stop offset=".22" stop-color="#0087e5"/><stop offset=".4" stop-color="#1bd82d"/><stop offset=".54" stop-color="#93cb00"/><stop offset=".68" stop-color="#ffb600"/><stop offset=".75" stop-color="#ff7300"/><stop offset=".84" stop-color="#fc0a71"/><stop offset="1" stop-color="#e90063"/></linearGradient>
           <linearGradient id="${prefix}-blue" x2="0" y2="1"><stop stop-color="#0099ff"/><stop offset="1" stop-color="#0062dc"/></linearGradient>
           <linearGradient id="${prefix}-tile" x2=".35" y2="1"><stop stop-color="#fff" stop-opacity=".93"/><stop offset="1" stop-color="#e6f2ff" stop-opacity=".93"/></linearGradient>
           <linearGradient id="${prefix}-silver" x1=".05" y1="1" x2=".9" y2="0"><stop stop-color="#f4f6fa"/><stop offset=".42" stop-color="#c8ccd8"/><stop offset=".7" stop-color="#f1f2f7"/><stop offset="1" stop-color="#b7bdca"/></linearGradient>
@@ -55,7 +54,6 @@
           <filter id="${prefix}-rack-shadow" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="2.5" stdDeviation="1.25" flood-color="#327ab3" flood-opacity=".29"/></filter>
           <filter id="${prefix}-soft-shadow" x="-25%" y="-250%" width="150%" height="600%"><feGaussianBlur stdDeviation="7"/></filter>
         </defs>
-        <text x="465" y="129" text-anchor="middle" font-size="114.35" font-weight="800" letter-spacing="-6.43" fill="${fill('rainbow')}">owls</text>
         ${tile(66.7,179.2,160.8,134.2,-3,'TASKS',taskRows)}
         ${tile(204.2,146.7,135,93.3,5,'INSIGHTS',insights)}
         ${tile(664.2,156.7,139.2,93.3,-7,'SCHEDULE',calendar)}
@@ -85,7 +83,7 @@
         <svg class="animation-play-icon" viewBox="0 0 12 12" aria-hidden="true"><path d="m4 2.5 5 3.5-5 3.5Z" fill="currentColor"/></svg>
       </button>
       </div>
-      <h1 id="intro-title" tabindex="-1">AI teammates</h1>
+      <h1 id="intro-title" tabindex="-1">AI teammate Owl</h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v2-one-owl&amp;step=connections">Get started</a>
     </div>`;

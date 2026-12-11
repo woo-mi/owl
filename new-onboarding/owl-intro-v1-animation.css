@@ -37,6 +37,15 @@
 .owl-intro-animation-control svg { width: 12px; height: 12px; }
 .owl-intro-animation-control[data-paused="true"] .animation-pause-icon,
 .owl-intro-animation-control:not([data-paused="true"]) .animation-play-icon { display: none; }
+#intro-version-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#intro-version-picker > [data-animation-toggle] {
+  position: static;
+  flex: none;
+}
 @media (max-width: 700px) {
   .owl-intro-v1-animation { --owl-intro-art-gap: 24px; }
   .owl-intro-animation-control { right: 0; }
