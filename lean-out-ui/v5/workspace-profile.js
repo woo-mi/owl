@@ -20,7 +20,7 @@
     {id:'phone',label:'Phone',connected:false}
   ];
   const initialState = {
-    name:introPreview ? 'Owl' : 'Minimi',
+    name:introPreview ? 'Sales Ops' : 'Minimi',
     memory:'Requested a revenue analysis app, report, and slide deck for leadership.',
     personality:'Proactive, thoughtful, and direct. Clear updates and practical next steps.',
     activity:'daily',
@@ -36,7 +36,7 @@
   const headerMark = document.querySelector('#chief-profile .agent-profile-mark');
   const sidebarNav = document.querySelector('#sidebar [data-nav="Owls"]');
   const sidebarMark = sidebarNav?.querySelector('.nav-icon');
-  const originalName = introPreview ? 'Owl' : headerName?.textContent;
+  const originalName = introPreview ? 'Sales Ops' : headerName?.textContent;
   // The onboarding capture uses its selected plush avatar in the native profile.
   // Cache it here so identity refreshes and replay preserve the preview artwork.
   function introductionMark() {
