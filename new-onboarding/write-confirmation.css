@@ -37,7 +37,8 @@ body[data-connections-version="claude-style"] #connections-view .status-column {
 }
 
 body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th {
-  height: 40px;
+  height: 32px;
+  padding-bottom: 0;
   font-size: 12px;
 }
 
