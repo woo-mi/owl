@@ -4,7 +4,7 @@ Public prototype: https://woo-mi.github.io/owl/new-onboarding/
 
 **Grok style** is the default when `version` is omitted or unrecognized. The version selector and explicit version URLs select the other variants.
 
-The introduction selector includes **V1 animation** at `?version=grok-style&introVersion=v1-animation`. It copies V1's heading, copy, and original owl artwork into a separate scene: the orange owl hops out of the group, across the W's three peaks, and back to the group in an 8.4-second loop. The other four owls stay in place. A small pause/play control is available beside the artwork, reduced-motion preferences start the scene still, and playback pauses when the page is hidden or another onboarding step is active. V1–V6 remain independent.
+The introduction selector includes **V1 animation** at `?version=grok-style&introVersion=v1-animation`. It copies V1's heading, copy, and original orange owl artwork into a separate scene with just one owl: the owl hops around the W, across its three peaks, and back beneath it in an 8.4-second loop. A small pause/play control is available beside the artwork, reduced-motion preferences start the scene still, and playback pauses when the page is hidden or another onboarding step is active. V1–V6 remain independent.
 
 The connection screen is copied from [Onbarding connection v2](https://woo-mi.github.io/owl/onbarding-connection/v2/). It includes the single-column current integrations, inline Read/Write controls, permission information, connection settings and disconnection, the Always allow connection option, and the searchable integration catalog. Notion, Google Drive, and Linear start connected; Linear write access starts off. `?version=no` starts with no connections.
 

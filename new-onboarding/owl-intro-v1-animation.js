@@ -1,23 +1,23 @@
 (() => {
   'use strict';
   /* ANIMATION STORYBOARD — one 8.4-second loop
-   *    0ms   the five original V1 owls rest beneath the W
+   *    0ms   one orange owl rests beneath the W
    *  900ms   orange crouches, then hops out to the left
    * 1750ms   a high leap lands on the W's left shoulder
    * 2950ms   a short hop lands on its middle peak
    * 3950ms   another hop reaches the right shoulder
    * 5000ms   orange jumps down beside the W
-   * 6100ms   one last hop returns to the group
+   * 6100ms   one last hop returns beneath the W
    * 7000ms   settle and rest before repeating
    */
   const TIMING = {
-    firstHop: 900,      // leave the group
+    firstHop: 900,      // hop to the left of the W
     climb: 1750,        // leap onto the W
     middle: 2950,       // cross to the middle
     right: 3950,        // cross to the right
     descend: 5000,      // jump back to the ground
-    returnHome: 6100,   // rejoin the group
-    rest: 7000,         // hold the original composition
+    returnHome: 6100,   // return beneath the W
+    rest: 7000,         // hold the resting pose
     loop: 8400,        // repeat after a breathing pause
     crouch: 130,        // anticipation before each jump
     impact: 90,         // compress on landing
@@ -48,12 +48,6 @@
     {at:TIMING.descend, from:'rightTop', to:'rightGround', flight:790, lift:38},
     {at:TIMING.returnHome, from:'rightGround', to:'home', flight:580, lift:64},
   ];
-  const TEAM = [
-    {color:'blue', x:23, y:209, width:62, height:63, crop:'82 139 253 258'},
-    {color:'pink', x:245, y:207, width:65, height:63, crop:'72 132 269 259'},
-    {color:'green', x:70, y:225, width:76, height:74, crop:'77 139 260 252'},
-    {color:'purple', x:191, y:225, width:72, height:73, crop:'85 142 245 246'},
-  ];
   const image = (color, crop, x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${crop}" overflow="hidden"><image href="assets/intro-v1-animation/${color}.png" width="416" height="416"/></svg>`;
 
   window.OwlIntroScreens ||= {};
@@ -61,10 +55,9 @@
     <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v1 owl-intro-v1-animation">
       <div class="owl-intro-animation-scene">
         <svg class="owl-intro-animation-art" viewBox="-30 -100 390 420" role="img" aria-labelledby="intro-animation-title">
-          <title id="intro-animation-title">An orange Owl playfully hops around the WisdomAI W while four colorful teammates watch</title>
+          <title id="intro-animation-title">One orange Owl playfully hops around the WisdomAI W</title>
           <defs><filter id="intro-animation-shadow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>
           <path class="owl-intro-animation-w" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
-          ${TEAM.map(owl => `<ellipse cx="${owl.x + owl.width / 2}" cy="${owl.y + owl.height - 1}" rx="${owl.width * .4}" ry="4" fill="#28303d" opacity=".14" filter="url(#intro-animation-shadow)"/>${image(owl.color, owl.crop, owl.x, owl.y, owl.width, owl.height)}`).join('')}
           <g data-owl-shadow transform="translate(165 304)"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
           <g data-owl-position transform="translate(165 304)">
             <g data-owl-body>${image('orange', '83 136 248 253', -OWL.width / 2, -OWL.height, OWL.width, OWL.height)}</g>
