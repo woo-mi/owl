@@ -1,4 +1,4 @@
-/* Local-only interactions for the Lean-out UI prototype. */
+/* Local-only interactions for the Connect apps prototype. */
 (() => {
   'use strict';
 
@@ -16,8 +16,7 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bubblePlayback = window.MVPBubblePlayback.create({
       messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
-      onComplete: schedulePrefill,
-      onReplay: () => resetConversation({ replay: true })
+      onReplay: resetConversation
     });
     let attachmentNames = [];
     let working = false;
@@ -30,38 +29,8 @@
     let currentView = 'text-only';
     let currentStateKey = 'text-only';
     const viewStates = new Map();
-    let prefillPending = Boolean(ui['message-input'].dataset.prefill);
-    let prefillReady = false;
-    let automaticConversation = true;
     const followUp = 'Thanks. Anything left to do on that pull request?';
     const followUpResponse = "it's checks are green; it is waiting on review.";
-    function cancelPrefill() {
-      prefillPending = false;
-      automaticConversation = false;
-      if (!working) bubblePlayback.finish();
-    }
-    function queueDraft(text, delay) {
-      bubblePlayback.hold();
-      bubblePlayback.wait(() => {
-        if (!automaticConversation || currentView !== 'latest-oct-28' || ui['message-input'].value || attachmentNames.length) {
-          cancelPrefill();
-          return;
-        }
-        ui['message-input'].value = text;
-        autosize(ui['message-input']);
-        updateSendButtons();
-        bubblePlayback.wait(() => {
-          if (automaticConversation && currentView === 'latest-oct-28' && ui['message-input'].value === text) sendMain(undefined, { automatic: true });
-          else cancelPrefill();
-        }, 1200);
-      }, delay);
-    }
-    function schedulePrefill() {
-      if (!prefillReady || !prefillPending || currentView !== 'latest-oct-28' || ui.messages.dataset.playback === 'playing') return;
-      prefillPending = false;
-      // Give the completed welcome message a brief reading pause.
-      queueDraft(ui['message-input'].dataset.prefill, 700);
-    }
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
       'multiple-bubbles': 'multiple-bubbles-replies',
@@ -311,11 +280,10 @@
       ui.attachments.hidden = !attachmentNames.length;
     }
 
-    function sendMain(event, { automatic = false } = {}) {
+    function sendMain(event) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
       if (working || (!value && !attachmentNames.length) || !ui.messages) return;
-      if (!automatic) cancelPrefill();
       bubblePlayback?.finish();
       bubblePlayback.hold();
       working = true;
@@ -370,8 +338,7 @@
         }
         working = false;
         updateWorkingStatus('Online');
-        if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
-        else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+        bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }
       advance();
     }
@@ -470,11 +437,7 @@
       updateSendButtons();
       ui['chat-scroll'].scrollTop = previous?.scrollTop || 0;
       syncAgentHeader();
-      document.title = `Lean-out UI · V5 · Grok style 2 · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
-      if (!previous && nextView === 'latest-oct-28') {
-        if (!location.hash) bubblePlayback?.play();
-        schedulePrefill();
-      }
+      document.title = 'UI optimization · Connect apps';
       if (repliesOpen) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && replyViews[view]) {
         const replyOpener = replyOpeners.get(currentStateKey);
@@ -482,14 +445,13 @@
       }
     }
 
-    function resetConversation({ replay = false } = {}) {
-      cancelPrefill();
-      bubblePlayback?.finish();
+    function resetConversation() {
       cancelWork();
       ui.messages?.querySelectorAll('[data-demo-message]').forEach((message) => {
         sources.delete(message.dataset.sourceId);
         message.remove();
       });
+      bubblePlayback?.finish();
       if (ui['message-input']) ui['message-input'].value = '';
       attachmentNames = [];
       renderAttachments();
@@ -497,17 +459,11 @@
       updateSendButtons();
       setSidebarOpen(false);
       ui['message-input']?.focus();
-      if (replay) {
-        automaticConversation = true;
-        prefillPending = true;
-        bubblePlayback.play();
-        schedulePrefill();
-      } else announce('New conversation started.');
+      announce('New conversation started.');
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);
     ui['message-input']?.addEventListener('input', () => {
-      cancelPrefill();
       autosize(ui['message-input']);
       updateSendButtons();
     });
@@ -723,9 +679,6 @@
     });
     const initialView = window.MVPVersions?.getCurrent();
     if (initialView) renderView(initialView.view, initialView.label);
-    // play() emits an initial finish event; arm only after rendering starts it.
-    prefillReady = true;
-    schedulePrefill();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
