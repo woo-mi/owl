@@ -22,12 +22,16 @@
 .owl-intro-v5-text-only-content h1 { position: relative; }
 .owl-intro-v5-word { white-space: nowrap; }
 .owl-intro-v5-word > span { display: inline-block; }
+.owl-intro-v5-word > [data-v5-replaced-letter] {
+  width: var(--owl-intro-rolling-size);
+  text-align: center;
+}
 .owl-intro-v5-rolling-owl {
   position: absolute;
   top: 0;
   left: 0;
-  width: 46px;
-  height: 46px;
+  width: var(--owl-intro-rolling-size);
+  height: var(--owl-intro-rolling-size);
   visibility: hidden;
   pointer-events: none;
   will-change: transform;

@@ -52,7 +52,7 @@
 
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v4-one-owl'] = `
-    <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v4">
+    <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v4 owl-intro-v4-one-owl">
       <svg class="owl-intro-hero" data-v4-blink-scene="" viewBox="0 0 741 404.5" width="1482" height="809" role="img" aria-labelledby="${prefix}-title" style="font-family:Inter,system-ui,sans-serif">
         <title id="${prefix}-title">One pink plush Owl softly blinking beside a shared workspace with chats, insights, and tasks</title>
         <defs>
@@ -101,7 +101,7 @@
           <g transform="translate(0 .05334) scale(.3313956044)">${eyeLayers}</g>
         </g>
       </svg>
-      <h1 id="intro-title" tabindex="-1">Introduce Your AI Teammate Owls</h1>
+      <h1 id="intro-title" tabindex="-1">Your AI Teammate Owls</h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v4-one-owl&amp;step=connections">Get started</a>
     </div>`;

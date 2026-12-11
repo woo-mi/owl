@@ -1,6 +1,6 @@
 /* Scale the blue owl and W together while preserving their landing coordinates. */
 .owl-intro-v1-animation {
-  --owl-intro-art-gap: 30px;
+  --owl-intro-art-gap: 0px;
   --owl-intro-art-scale: .7;
 }
 .owl-intro-animation-scene {
@@ -17,8 +17,7 @@
   overflow: visible;
 }
 .owl-intro-animation-w {
-  fill: #bdc2d4;
-  filter: drop-shadow(0 4px 7px #30374612);
+  fill: #000;
 }
 .owl-intro-animation-control {
   position: absolute;
@@ -51,7 +50,6 @@
   flex: none;
 }
 @media (max-width: 700px) {
-  .owl-intro-v1-animation { --owl-intro-art-gap: 24px; }
   .owl-intro-animation-control { right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

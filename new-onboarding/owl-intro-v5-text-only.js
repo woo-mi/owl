@@ -43,7 +43,7 @@
     .replace('viewBox="0 0 68 68"', `viewBox="${OWL.crop}"`);
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v5-text-only'] = `
-    <div class="owl-intro-content owl-intro-pen-content owl-intro-v5-text-only-content">
+    <div class="owl-intro-content owl-intro-pen-content owl-intro-v5-text-only-content" style="--owl-intro-rolling-size:${OWL.size}px">
       <h1 id="intro-title" class="text-heading-l" tabindex="-1" aria-label="AI Teammate Owl"><span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-start-letter>A</span>I</span> <span class="owl-intro-v5-word" aria-hidden="true">Teammate</span> <span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-replaced-letter>O</span>wl</span><span class="owl-intro-v5-rolling-owl" data-v5-rolling-owl aria-hidden="true"><span data-v5-rolling-body>${artwork}</span></span></h1>
       <p class="owl-intro-description">We are shipping with wisdom which is overlooking everything that is important to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v5-text-only&amp;step=connections">Get started</a>
@@ -88,7 +88,7 @@
       targetX:target.left - heading.left + target.width / 2,
       railY:start.top - heading.top + capTop - OWL.size / 2 - OWL.clearance,
       targetY:target.top - heading.top + capTop + diameter / 2,
-      scale:Math.min(diameter, target.width) / OWL.size,
+      scale:1, // keep the rolling owl's full size after it replaces the O
       signature:[heading.width, heading.height, start.x, start.y, target.x, target.y].join(','),
     };
   }
