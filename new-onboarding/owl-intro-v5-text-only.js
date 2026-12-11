@@ -39,7 +39,7 @@
     shapeEase: 'cubic-bezier(.35, 0, .2, 1)',
   };
   window.OwlIntroScreens ||= {};
-  function registerIntroduction(version, color, {nativeAppearance = false} = {}) {
+  function registerIntroduction(version, color, {nativeAppearance = false, keepRollingSize = false} = {}) {
     // Tint the fur in sRGB, then restore the original bright face texture through
     // the renderer's pale-fur mask so darker bodies retain a white face.
     const filterId = `intro-${version}-fur-tint`;
@@ -57,7 +57,7 @@
       .replace('<feFuncA type="linear" slope=".35"/>', '<feFuncA type="linear" slope="1"/>');
     window.OwlIntroScreens[version] = `
       <div class="owl-intro-content owl-intro-pen-content owl-intro-v5-text-only-content" data-v5-title-variant="${version}" style="--owl-intro-rolling-size:${OWL.size}px">
-        <h1 id="intro-title" class="text-heading-l" tabindex="-1" aria-label="AI Teammate Owl"><span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-start-letter>A</span>I</span> <span class="owl-intro-v5-word" aria-hidden="true">Teammate</span> <span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-replaced-letter>O</span>wl</span><span class="owl-intro-v5-rolling-owl" data-v5-rolling-owl aria-hidden="true"><span data-v5-rolling-body>${artwork}</span></span></h1>
+        <h1 id="intro-title" class="text-heading-l" tabindex="-1" aria-label="AI Teammate Owl"><span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-start-letter>A</span>I</span> <span class="owl-intro-v5-word" aria-hidden="true">Teammate</span> <span class="owl-intro-v5-word" aria-hidden="true"><span data-v5-replaced-letter>O</span><span data-v5-word-tail>wl</span></span><span class="owl-intro-v5-rolling-owl" data-v5-rolling-owl aria-hidden="true"><span data-v5-rolling-body>${artwork}</span></span></h1>
         <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively stay on top of everything that matters to you.</p>
         <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=${version}&amp;step=connections">Get started</a>
       </div>`;
@@ -101,12 +101,13 @@
         targetX:target.left - heading.left + target.width / 2,
         railY:start.top - heading.top + capTop - OWL.size / 2 - OWL.clearance,
         targetY:target.top - heading.top + capTop + diameter / 2,
-        scale:Math.min(diameter, target.width) / OWL.size, // settle into the O's natural footprint
+        scale:keepRollingSize ? 1 : Math.min(diameter, target.width) / OWL.size,
+        tailShift:keepRollingSize ? Math.max(0, (OWL.size - target.width) / 2) : 0,
         signature:[heading.width, heading.height, start.x, start.y, target.x, target.y].join(','),
       };
     }
     function createTracks(geometry) {
-      const {startX, targetX, railY, targetY, scale} = geometry;
+      const {startX, targetX, railY, targetY, scale, tailShift} = geometry;
       const distance = targetX - startX;
       const turns = Math.sign(distance || 1) * Math.max(1, Math.round(Math.abs(distance) / (Math.PI * OWL.size)));
       const rotation = turns * 360;
@@ -150,7 +151,15 @@
         {offset:TIMING.hideLetter / TIMING.settle, opacity:0},
         {offset:1, opacity:0},
       ];
-      return {travel, body, letter};
+      // Make room only as the larger owl replaces O, keeping normal word
+      // spacing during the roll and avoiding layout shifts during the hop.
+      const tail = [
+        {offset:0, transform:'translateX(0)'},
+        {offset:TIMING.fadeLetter / TIMING.settle, transform:'translateX(0)', easing:'cubic-bezier(.4, 0, .2, 1)'},
+        {offset:TIMING.hideLetter / TIMING.settle, transform:`translateX(${tailShift}px)`},
+        {offset:1, transform:`translateX(${tailShift}px)`},
+      ];
+      return {travel, body, letter, tail};
     }
     function syncPlayback() {
       if (!animations.length) return;
@@ -180,6 +189,7 @@
         scene.querySelector('[data-v5-replaced-letter]').animate(tracks.letter, options),
         owl.animate([{offset:0, opacity:0}, {offset:TIMING.appear / TIMING.settle, opacity:1}, {offset:1, opacity:1}], options),
       ];
+      if (keepRollingSize) animations.push(scene.querySelector('[data-v5-word-tail]').animate(tracks.tail, options));
       const start = document.timeline.currentTime - elapsed;
       animations.forEach(animation => { animation.startTime = start; });
       owl.style.visibility = 'visible';
@@ -237,5 +247,5 @@
   registerIntroduction('v5-text-only', '#626268');
   registerIntroduction('v5-text-only-black', '#191C1F');
   registerIntroduction('v5-text-only-silver', '#B7B9B7', {nativeAppearance:true});
-  registerIntroduction('v5-text-only-yellow', '#D6C54D', {nativeAppearance:true});
+  registerIntroduction('v5-text-only-yellow', '#D6C54D', {nativeAppearance:true, keepRollingSize:true});
 })();

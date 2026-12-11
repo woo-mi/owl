@@ -40,12 +40,20 @@
     horizontalEase: .35,  // soften the ends without accelerating the middle
     bodyEase: 'cubic-bezier(.4, 0, .2, 1)',
   };
+  // Shrink only the W about its bottom center; its landing points follow the
+  // same transform while the owl, home position, and ground remain unchanged.
+  const WORDMARK = {scale:.9, centerX:165.33, bottomY:224.3};
+  const wordmarkPoint = (x, y) => ({
+    x:WORDMARK.centerX + (x - WORDMARK.centerX) * WORDMARK.scale,
+    y:WORDMARK.bottomY + (y - WORDMARK.bottomY) * WORDMARK.scale,
+  });
+  const wordmarkTransform = `translate(${WORDMARK.centerX} ${WORDMARK.bottomY}) scale(${WORDMARK.scale}) translate(${-WORDMARK.centerX} ${-WORDMARK.bottomY})`;
   const STOPS = {
     home: OWL.home,
     leftGround: {x:28.2, y:257},
-    leftTop: {x:52.96, y:38},
-    middleTop: {x:165.33, y:38},
-    rightTop: {x:277.71, y:38},
+    leftTop: wordmarkPoint(52.96, 38),
+    middleTop: wordmarkPoint(165.33, 38),
+    rightTop: wordmarkPoint(277.71, 38),
     rightGround: {x:301.8, y:257},
   };
   const HOPS = [
@@ -69,8 +77,8 @@
         <svg class="owl-intro-animation-art" viewBox="-30 -100 390 420" role="img" aria-labelledby="intro-animation-title">
           <title id="intro-animation-title">One front-facing blue Owl playfully hops around the WisdomAI W</title>
           <defs><filter id="intro-animation-shadow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-          <!-- Inter Display Semibold, fitted to the existing 261.9 × 186.3 W ink bounds. -->
-          <text class="owl-intro-animation-w" x="0" y="0" font-family="Inter Display, sans-serif" font-size="1000" font-weight="600" letter-spacing="0" transform="translate(32.810056 224.3) scale(.2704570163 .2560687248)">W</text>
+          <!-- Keep the fitted Inter Display glyph, then scale it with its landing points. -->
+          <text class="owl-intro-animation-w" x="0" y="0" font-family="Inter Display, sans-serif" font-size="1000" font-weight="600" letter-spacing="0" transform="${wordmarkTransform} translate(32.810056 224.3) scale(.2704570163 .2560687248)">W</text>
           <g data-owl-shadow transform="translate(${OWL.home.x} ${OWL.home.y})"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
           <g data-owl-position transform="translate(${OWL.home.x} ${OWL.home.y})">
             <g data-owl-body>${image(-OWL.width / 2, -OWL.height + OWL.footInset, OWL.width, OWL.height)}</g>

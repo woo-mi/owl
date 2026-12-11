@@ -1,4 +1,4 @@
-/* Scale the blue owl and W together while preserving their landing coordinates. */
+/* Keep the owl's scene scale; the W has its own scale and landing transform. */
 .owl-intro-v1-animation {
   --owl-intro-art-gap: 0px;
 }
@@ -10,7 +10,7 @@
 }
 .owl-intro-v1-animation .owl-intro-animation-art {
   display: block;
-  /* 124px W bounds × 390 viewBox units ÷ 265.279343 W bounds units. */
+  /* Preserve the owl size; the W's separate 90% scale makes it about 112px wide. */
   width: 182.3px;
   max-width: 100%;
   height: auto;

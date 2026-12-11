@@ -2,6 +2,9 @@
   align-items: center;
   text-align: center;
 }
+[data-v5-title-variant="v5-text-only-yellow"] .owl-intro-description {
+  margin-top: 22px;
+}
 body[data-flow-step="intro"]:is([data-intro-version="v5-text-only"], [data-intro-version="v5-text-only-black"], [data-intro-version="v5-text-only-silver"], [data-intro-version="v5-text-only-yellow"]) .pet-sidebar [data-nav="Owls"] .nav-icon {
   filter: grayscale(1);
 }
