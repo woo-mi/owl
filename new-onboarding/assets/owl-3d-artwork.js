@@ -35,6 +35,7 @@
     '#7D82DB':'hue-rotate(27.7816deg) saturate(0.537772) brightness(1.140805)',
     '#D6C54D':'hue-rotate(-154.9913deg) saturate(0.598919) brightness(1.560772)'
   };
+  const lighterGoggleColors = new Set(['#31B5D1','#B7B9B7','#E76DD8','#30B178','#2B63DC','#D95C30','#7D82DB','#D6C54D']);
   let sequence = 0;
   const image = (src,extra = '') => `<image href="${src}" width="68" height="68" ${extra}/>`;
 
@@ -43,6 +44,16 @@
     const primary = typeof color === 'string' && Object.hasOwn(COLORS,color.toUpperCase()) ? color.toUpperCase() : defaultColor;
     const id = 'owl-plush-' + (++sequence);
     const ref = name => `url(#${id}-${name})`;
+    // Map the actual blue fur's red-to-blue range to the reference swatch.
+    // Explicit SVG sRGB math avoids hue shifts from CSS filter pipelines;
+    // neutral texture, dark eyes, and highlights keep their original values.
+    const correctedTint = ['#30B178','#D6C54D'].includes(primary);
+    const tintMatrix = correctedTint ? [1,3,5].map(index => {
+      const tint = (parseInt(primary.slice(index,index+2),16)-14)/235;
+      return `${1-tint} 0 ${tint} 0 0`;
+    }).join(' ') + ' 0 0 0 1 0' : '';
+    const tintDefinition = correctedTint ? `<defs><filter id="${id}-body-tint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="${tintMatrix}"/></filter></defs>` : '';
+    const bodyFilter = correctedTint ? ref('body-tint') : COLORS[primary];
     const attributes = `data-owl-renderer="3d" data-owl-material="plush" data-owl-head="${state.head}" data-owl-eyes="${state.eyes}" data-owl-goggles="${state.goggles}" data-owl-horns="${state.horns}" data-owl-color="${primary}"`;
     const hasSantaHat = state.horns === 'santa';
     const hasCowboyHat = state.horns === 'cowboy';
@@ -53,7 +64,19 @@
     const viewBox = !preserveBodySize && hasHat ? (hasCowboyHat ? '-16 -29 96 97' : '-3 -17 78 85') : '0 0 68 68';
     const hat = hasSantaHat ? `<image data-owl-part="santa-hat" href="${SANTA_HAT}" x="0" y="-16" width="73" height="48.667"/>`
       : hasCowboyHat ? `<image data-owl-part="cowboy-hat" href="${COWBOY_HAT}" x="-16" y="-30" width="100" height="61.196" preserveAspectRatio="none" style="filter:drop-shadow(0 .65px .6px #24170e30)"/>` : '';
-    const wrap = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible"><g data-owl-body style="filter:${COLORS[primary]}">${body}</g>${hat}</svg>`;
+    const wrap = body => {
+      if (!lighterGoggleColors.has(primary) || state.goggles === 'none') return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible">${tintDefinition}<g data-owl-body style="filter:${bodyFilter}">${body}</g>${hat}</svg>`;
+      // Select the pale fur from the original texture, then lift it toward
+      // white after the body tint. Dark eyes/beak and saturated body stay out.
+      const goggleLift = `<defs><filter id="${id}-goggle-lift" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5 5 -5 0 0" result="pale-fur"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 5 0 -2.5" result="light-fur"/>
+        <feComposite in="pale-fur" in2="light-fur" operator="in"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+        <feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer>
+      </filter>${state.eyes === 'ring' ? `<mask id="${id}-goggle-region" maskUnits="userSpaceOnUse" x="0" y="0" width="68" height="68" style="mask-type:luminance"><rect width="68" height="68" fill="white"/><circle cx="20.75" cy="32.55" r="6" fill="black"/><circle cx="47.1" cy="32.55" r="6" fill="black"/></mask>` : ''}</defs>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" fill="none" aria-hidden="true" focusable="false" ${attributes} style="display:block;overflow:visible">${tintDefinition}${goggleLift}<g data-owl-body style="filter:${bodyFilter}"><g id="${id}-goggle-source">${body}</g></g><use href="#${id}-goggle-source" data-owl-part="goggle-light" filter="${ref('goggle-lift')}"${state.eyes === 'ring' ? ` mask="${ref('goggle-region')}"` : ''}/>${hat}</svg>`;
+    };
 
     const classic = state.goggles === 'classic';
     const completeSource = HEADS[state.head][hasHat ? 'none' : state.horns];

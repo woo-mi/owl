@@ -110,7 +110,8 @@
     screen.querySelector('#appearance-guidance').textContent = tab.guidance;
     const choices = screen.querySelector('.owl-appearance-options');
     choices.setAttribute('aria-labelledby',`appearance-tab-${currentTab}`);
-    choices.innerHTML = art.options[currentTab].map(({id,label}) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${optionArt.renderOption(currentTab,id,draft.color)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
+    const optionColor = currentTab === 'goggles' ? '#' + [1,3,5].map(index => Math.round(parseInt(draft.color.slice(index,index+2),16)*.65+255*.35).toString(16).padStart(2,'0')).join('') : draft.color;
+    choices.innerHTML = art.options[currentTab].map(({id,label}) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${optionArt.renderOption(currentTab,id,optionColor)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
     screen.querySelector('.owl-appearance-palette').hidden = currentTab !== 'heads';
     screen.querySelectorAll('[data-appearance-color]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.appearanceColor === draft.color)));
     const preview = screen.querySelector('.owl-appearance-preview');
