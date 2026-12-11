@@ -257,7 +257,7 @@
       if (isCustomize && !hasCustomizedThisVisit) window.OwlEgg?.start();
       else window.OwlEgg?.stop();
       if (step === 'appearance') {
-        // A new customization starts blue, including bookmarked appearance links.
+        // A new customization uses the selected appearance version's default.
         // Keep remembered artwork for home until this draft is saved.
         const appearance = hasCustomizedThisVisit ? savedOwl : {
           color:window.Owl3DArtwork.defaultColor,

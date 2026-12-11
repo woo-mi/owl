@@ -50,7 +50,7 @@
     ['Blue','#2B63DC'],['Orange','#D95C30'],
     ['Lavender','#7D82DB'],['Yellow','#D6C54D']
   ];
-  const defaultColor = '#2B63DC';
+  const defaultColor = '#D6C54D';
   let nameButton, nameInput, nameError;
   let draft, original, currentTab = 'heads', editingName = false;
   const copy = value => ({name:value.name,color:value.color,studio:{...value.studio}});
@@ -116,7 +116,7 @@
     screen.querySelectorAll('[data-appearance-color]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.appearanceColor === draft.color)));
     const preview = screen.querySelector('.owl-appearance-preview');
     preview.innerHTML = art.render(draft.studio,draft.color,{preserveBodySize:true});
-    const colorName = colors.find(([,color]) => color === draft.color)?.[0] || 'Blue';
+    const colorName = colors.find(([,color]) => color === draft.color)?.[0] || 'Yellow';
     preview.setAttribute('aria-label',`${colorName} Owl: ${tabs.map(item => art.options[item.id].find(option => option.id === draft.studio[item.key]).label + ' ' + item.label.toLowerCase()).join(', ')}`);
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
