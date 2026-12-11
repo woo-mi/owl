@@ -1,36 +1,40 @@
 (() => {
   'use strict';
-  /* ANIMATION STORYBOARD — one 8.4-second loop
+  /* ANIMATION STORYBOARD — one 10.8-second loop
    *    0ms   one orange owl rests beneath the W
    *  900ms   orange crouches, then hops out to the left
-   * 1750ms   a high leap lands on the W's left shoulder
-   * 2950ms   a short hop lands on its middle peak
-   * 3950ms   another hop reaches the right shoulder
-   * 5000ms   orange jumps down beside the W
-   * 6100ms   one last hop returns beneath the W
-   * 7000ms   settle and rest before repeating
+   * 2100ms   a high leap lands on the W's left shoulder
+   * 3700ms   a short hop lands on its middle peak
+   * 5050ms   another hop reaches the right shoulder
+   * 6400ms   orange jumps down beside the W
+   * 8000ms   one last hop returns beneath the W
+   * 9250ms   settle and rest before repeating
    */
   const TIMING = {
     firstHop: 900,      // hop to the left of the W
-    climb: 1750,        // leap onto the W
-    middle: 2950,       // cross to the middle
-    right: 3950,        // cross to the right
-    descend: 5000,      // jump back to the ground
-    returnHome: 6100,   // return beneath the W
-    rest: 7000,         // hold the resting pose
-    loop: 8400,        // repeat after a breathing pause
-    crouch: 130,        // anticipation before each jump
-    impact: 90,         // compress on landing
-    rebound: 130,       // rebound above resting height
-    settle: 180,        // settle gently
+    climb: 2100,        // leap onto the W
+    middle: 3700,       // cross to the middle
+    right: 5050,        // cross to the right
+    descend: 6400,      // jump back to the ground
+    returnHome: 8000,   // return beneath the W
+    rest: 9250,         // hold the resting pose
+    loop: 10800,        // repeat after a breathing pause
+    crouch: 170,        // anticipation before each jump
+    launchStretch: 120, // ease out of the crouch
+    impact: 80,         // gentle compression after contact
+    rebound: 190,       // small rebound above resting height
+    settle: 300,        // softly ease back to the resting pose
   };
   const OWL = {
     width: 78, height: 80, // match V1's orange owl
     home: {x:165, y:304},  // coordinates locate the owl's feet
-    squatX: 1.12, squatY: .86,
-    stretchX: .94, stretchY: 1.08,
-    reboundX: .98, reboundY: 1.03,
-    tilt: 9, samples: 32,
+    footInset: 3.5,       // compensate for transparent pixels below the feet
+    squatX: 1.07, squatY: .93,
+    stretchX: .97, stretchY: 1.045,
+    reboundX: .99, reboundY: 1.015,
+    tilt: 6, samples: 48,
+    horizontalEase: .35,  // soften the ends without accelerating the middle
+    bodyEase: 'cubic-bezier(.4, 0, .2, 1)',
   };
   const STOPS = {
     home: OWL.home,
@@ -41,12 +45,12 @@
     rightGround: {x:317, y:275},
   };
   const HOPS = [
-    {at:TIMING.firstHop, from:'home', to:'leftGround', flight:520, lift:58},
-    {at:TIMING.climb, from:'leftGround', to:'leftTop', flight:820, lift:28},
-    {at:TIMING.middle, from:'leftTop', to:'middleTop', flight:600, lift:28},
-    {at:TIMING.right, from:'middleTop', to:'rightTop', flight:600, lift:28},
-    {at:TIMING.descend, from:'rightTop', to:'rightGround', flight:790, lift:38},
-    {at:TIMING.returnHome, from:'rightGround', to:'home', flight:580, lift:64},
+    {at:TIMING.firstHop, from:'home', to:'leftGround', flight:650, lift:58},
+    {at:TIMING.climb, from:'leftGround', to:'leftTop', flight:1025, lift:28},
+    {at:TIMING.middle, from:'leftTop', to:'middleTop', flight:750, lift:28},
+    {at:TIMING.right, from:'middleTop', to:'rightTop', flight:750, lift:28},
+    {at:TIMING.descend, from:'rightTop', to:'rightGround', flight:990, lift:38},
+    {at:TIMING.returnHome, from:'rightGround', to:'home', flight:725, lift:64},
   ];
   const image = (color, crop, x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${crop}" overflow="hidden"><image href="assets/intro-v1-animation/${color}.png" width="416" height="416"/></svg>`;
 
@@ -60,7 +64,7 @@
           <path class="owl-intro-animation-w" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
           <g data-owl-shadow transform="translate(165 304)"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
           <g data-owl-position transform="translate(165 304)">
-            <g data-owl-body>${image('orange', '83 136 248 253', -OWL.width / 2, -OWL.height, OWL.width, OWL.height)}</g>
+            <g data-owl-body>${image('orange', '83 136 248 253', -OWL.width / 2, -OWL.height + OWL.footInset, OWL.width, OWL.height)}</g>
           </g>
         </svg>
         <button class="owl-intro-animation-control" type="button" data-animation-toggle data-paused="false" aria-label="Pause owl animation" title="Pause animation">
@@ -84,7 +88,7 @@
     const body = [];
     const shadow = [];
     const addTravel = (at, x, y) => travel.push({offset:at / TIMING.loop, transform:`translate(${x}px, ${y}px)`});
-    const addBody = (at, rotation = 0, sx = 1, sy = 1) => body.push({offset:at / TIMING.loop, transform:`rotate(${rotation}deg) scale(${sx}, ${sy})`});
+    const addBody = (at, rotation = 0, sx = 1, sy = 1) => body.push({offset:at / TIMING.loop, transform:`rotate(${rotation}deg) scale(${sx}, ${sy})`, easing:OWL.bodyEase});
     const addShadow = (at, x, y, altitude = 0) => shadow.push({offset:at / TIMING.loop, transform:`translate(${x}px, ${y}px) scale(${1 - altitude * .55})`, opacity:1 - altitude * .75});
     addTravel(0, OWL.home.x, OWL.home.y);
     addBody(0);
@@ -97,8 +101,8 @@
       const land = takeoff + hop.flight;
       const direction = Math.sign(to.x - from.x);
       const apex = Math.min(from.y, to.y) - hop.lift;
-      // Split a ballistic arc at its apex; asymmetric timing gives a natural
-      // climb/descent even when takeoff and landing heights differ greatly.
+      // Split the arc at its apex, then ease the descent to zero vertical
+      // speed at contact. Unequal heights keep a natural climb/descent balance.
       const rise = Math.sqrt(from.y - apex);
       const fall = Math.sqrt(to.y - apex);
       const apexTime = rise / (rise + fall);
@@ -106,19 +110,23 @@
       addTravel(takeoff, from.x, from.y);
       addBody(hop.at);
       addBody(takeoff, -direction * 3, OWL.squatX, OWL.squatY);
-      addBody(takeoff + TIMING.impact, direction * OWL.tilt, OWL.stretchX, OWL.stretchY);
+      addBody(takeoff + TIMING.launchStretch, direction * OWL.tilt, OWL.stretchX, OWL.stretchY);
       addBody(takeoff + hop.flight * .65, direction * OWL.tilt * .4);
-      addBody(land, 0, OWL.squatX, OWL.squatY);
+      addBody(land);
+      addBody(land + TIMING.impact, 0, OWL.squatX, OWL.squatY);
       addBody(land + TIMING.rebound, 0, OWL.reboundX, OWL.reboundY);
       addBody(land + TIMING.settle);
       addShadow(hop.at, from.x, from.y);
       addShadow(takeoff, from.x, from.y);
       for (let i = 1; i <= OWL.samples; i++) {
         const progress = i / OWL.samples;
-        const x = from.x + (to.x - from.x) * progress;
+        const smoothProgress = progress * progress * (3 - 2 * progress);
+        const xProgress = progress + OWL.horizontalEase * (smoothProgress - progress);
+        const x = from.x + (to.x - from.x) * xProgress;
         const beforeApex = progress < apexTime;
         const phase = beforeApex ? 1 - progress / apexTime : (progress - apexTime) / (1 - apexTime);
-        const y = apex + (beforeApex ? from.y - apex : to.y - apex) * phase * phase;
+        const heightProgress = beforeApex ? phase * phase : phase * phase * (3 - 2 * phase);
+        const y = apex + (beforeApex ? from.y - apex : to.y - apex) * heightProgress;
         const at = takeoff + hop.flight * progress;
         addTravel(at, x, y);
         addShadow(at, x, from.y + (to.y - from.y) * progress, Math.sin(Math.PI * progress));
