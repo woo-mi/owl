@@ -27,7 +27,7 @@
   };
   const OWL = {
     width: 78, height: 80, // match V1's orange owl
-    home: {x:165, y:304},  // coordinates locate the owl's feet
+    home: {x:165, y:286},  // coordinates locate the owl's feet
     footInset: 3.5,       // compensate for transparent pixels below the feet
     squatX: 1.07, squatY: .93,
     stretchX: .97, stretchY: 1.045,
@@ -38,11 +38,11 @@
   };
   const STOPS = {
     home: OWL.home,
-    leftGround: {x:13, y:275},
-    leftTop: {x:53, y:38},
+    leftGround: {x:28.2, y:257},
+    leftTop: {x:64.2, y:38},
     middleTop: {x:165, y:38},
-    rightTop: {x:278, y:38},
-    rightGround: {x:317, y:275},
+    rightTop: {x:266.7, y:38},
+    rightGround: {x:301.8, y:257},
   };
   const HOPS = [
     {at:TIMING.firstHop, from:'home', to:'leftGround', flight:650, lift:58},
@@ -61,9 +61,9 @@
         <svg class="owl-intro-animation-art" viewBox="-30 -100 390 420" role="img" aria-labelledby="intro-animation-title">
           <title id="intro-animation-title">One orange Owl playfully hops around the WisdomAI W</title>
           <defs><filter id="intro-animation-shadow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>
-          <path class="owl-intro-animation-w" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
-          <g data-owl-shadow transform="translate(165 304)"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
-          <g data-owl-position transform="translate(165 304)">
+          <path class="owl-intro-animation-w" transform="translate(165 38) scale(.9) translate(-165 -38)" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
+          <g data-owl-shadow transform="translate(${OWL.home.x} ${OWL.home.y})"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
+          <g data-owl-position transform="translate(${OWL.home.x} ${OWL.home.y})">
             <g data-owl-body>${image('orange', '83 136 248 253', -OWL.width / 2, -OWL.height + OWL.footInset, OWL.width, OWL.height)}</g>
           </g>
         </svg>
