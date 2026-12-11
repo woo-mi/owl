@@ -86,6 +86,7 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 
 .grok-app-dialog {
   width: min(780px, calc(100vw - 48px));
+  height: var(--grok-dialog-height, fit-content);
   max-width: none;
   max-height: min(840px, calc(100dvh - 48px));
   margin: auto;
@@ -110,7 +111,7 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-icon-button svg { width: 18px; height: 18px; color: #63666d; }
 .grok-icon-button:hover { background: #f3f3f3; }
 
-.grok-dialog-body { min-height: 0; padding: 28px 28px 16px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.grok-dialog-body { flex: 1; min-height: 0; padding: 28px 28px 16px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 8px 28px 24px; background: #fff; }
 .grok-dialog-actions .onboarding-button { text-decoration: none; }
 .grok-app-summary { display: flex; align-items: center; gap: 16px; padding-right: 28px; }

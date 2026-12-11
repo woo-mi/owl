@@ -351,6 +351,7 @@
     }
     function open(app, trigger) {
       if (dialog.open) close({restoreFocus:false});
+      dialog.style.removeProperty('--grok-dialog-height');
       stored = readStored(stored);
       activeApp = app;
       draft = settingsFor(app);
@@ -363,6 +364,8 @@
       groups.replaceChildren(createPolicyGroup('reads', data.reads), createPolicyGroup('writes', data.writes));
       syncControls();
       dialog.showModal();
+      // Preserve the collapsed size while expanded tool lists scroll inside.
+      dialog.style.setProperty('--grok-dialog-height', `${dialog.getBoundingClientRect().height}px`);
       body.scrollTop = 0;
       dialog.scrollTop = 0;
       closeButton.focus({preventScroll:true});
@@ -375,6 +378,7 @@
       draft = null;
       returnFocus = null;
       if (dialog.open) dialog.close();
+      dialog.style.removeProperty('--grok-dialog-height');
       if (restoreFocus && trigger?.isConnected) trigger.focus({preventScroll:true});
     }
     allow.addEventListener('change', () => {
