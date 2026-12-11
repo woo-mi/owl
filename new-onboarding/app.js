@@ -78,13 +78,6 @@
   });
   const grokConnections = window.createGrokConnectionsController({
     permissions,
-    onDisconnect(app) {
-      app.connected = false;
-      render();
-      notice(`${app.name} disconnected`);
-      const reconnect = suggestions.querySelector(`[data-app="${app.id}"] .card-action`);
-      (reconnect || document.querySelector('#browse-all')).focus({preventScroll:true});
-    },
     onNotice: notice
   });
   function appIcon(app) {

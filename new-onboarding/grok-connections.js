@@ -46,7 +46,7 @@
     return svg;
   };
 
-  window.createGrokConnectionsController = ({onDisconnect, onNotice, permissions} = {}) => {
+  window.createGrokConnectionsController = ({onNotice, permissions} = {}) => {
     const dialog = node('dialog', 'grok-app-dialog');
     dialog.id = 'grok-app-dialog';
     dialog.setAttribute('aria-labelledby', 'grok-app-title');
@@ -62,7 +62,6 @@
             <h3 class="grok-app-name"></h3>
             <p class="grok-app-description"></p>
           </div>
-          <button class="grok-disconnect onboarding-button secondary" type="button">Disconnect</button>
         </header>
         <section class="grok-detail-section" aria-labelledby="grok-accounts-heading">
           <h3 class="grok-section-label" id="grok-accounts-heading">Accounts</h3>
@@ -85,7 +84,11 @@
             <div><dt>Category</dt><dd>Connected app</dd></div>
           </dl>
         </section>
-      </div>`;
+      </div>
+      <footer class="grok-dialog-actions">
+        <button class="grok-dialog-cancel onboarding-button secondary" type="button">Cancel</button>
+        <button class="grok-dialog-manage onboarding-button primary" type="button">Manage</button>
+      </footer>`;
     document.body.append(dialog);
     const body = dialog.querySelector('.grok-dialog-body');
     const title = dialog.querySelector('#grok-app-title');
@@ -118,6 +121,7 @@
     dialog.querySelector('.grok-connected-badge').append(createConnectedChip());
 
     let activeApp = null;
+    let draft = null;
     let returnFocus = null;
     let stored = readStored();
     let menuTrigger = null;
@@ -125,11 +129,11 @@
     let typeahead = '';
     let typeaheadTimer;
 
-    function readStored() {
+    function readStored(fallback = {}) {
       try {
         const parsed = JSON.parse(localStorage.getItem(storageKey));
         return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-      } catch { return {}; }
+      } catch { return fallback; }
     }
     function settingsFor(app) {
       const saved = stored[app.id];
@@ -152,13 +156,20 @@
       };
     }
     function save(app, updates) {
+      // Merge against the latest committed apps, not the dialog's opening snapshot.
+      stored = readStored(stored);
       stored[app.id] = {...settingsFor(app), ...updates};
       try { localStorage.setItem(storageKey, JSON.stringify(stored)); } catch {}
-      if (activeApp?.id === app.id) syncControls();
+      if (activeApp?.id === app.id && !draft) syncControls();
+    }
+    function updateDraft(updates) {
+      if (!activeApp || !draft) return;
+      draft = {...draft, ...updates};
+      syncControls();
     }
     function syncControls() {
       if (!activeApp) return;
-      const settings = settingsFor(activeApp);
+      const settings = draft || settingsFor(activeApp);
       const menuHadFocus = menu.contains(document.activeElement);
       closeMenu({restoreFocus:menuHadFocus && !settings.alwaysAllow});
       allow.checked = settings.alwaysAllow;
@@ -230,7 +241,7 @@
       closeMenu({restoreFocus:false});
       menuTrigger = trigger;
       trigger.setAttribute('aria-expanded', 'true');
-      const selected = effectivePolicy(settingsFor(activeApp), trigger.dataset.kind, trigger.dataset.tool);
+      const selected = effectivePolicy(draft || settingsFor(activeApp), trigger.dataset.kind, trigger.dataset.tool);
       menu.setAttribute('aria-label', `${trigger.dataset.policyName} permission`);
       menuOptions.forEach(option => option.setAttribute('aria-checked', String(option.dataset.policy === selected)));
       menu.hidden = false;
@@ -243,20 +254,18 @@
       focusOption(edge === 'first' ? 0 : edge === 'last' ? menuOptions.length - 1 : Math.max(0, selectedIndex));
     }
     function choosePolicy(value) {
-      if (!activeApp || !menuTrigger || menuTrigger.disabled) return;
-      const app = activeApp;
-      const {kind, tool, policyName} = menuTrigger.dataset;
-      const settings = settingsFor(app);
+      if (!activeApp || !draft || !menuTrigger || menuTrigger.disabled) return;
+      const {kind, tool} = menuTrigger.dataset;
+      const settings = draft;
       const toolPolicies = {...settings.toolPolicies, [kind]:{...settings.toolPolicies[kind]}};
       if (tool) {
         if (value === settings[kind]) delete toolPolicies[kind][tool];
         else toolPolicies[kind][tool] = value;
-        save(app, {toolPolicies});
+        updateDraft({toolPolicies});
       } else {
         toolPolicies[kind] = {};
-        save(app, {[kind]:value, toolPolicies});
+        updateDraft({[kind]:value, toolPolicies});
       }
-      onNotice?.(`${app.name}: ${policyName} set to ${policyLabel(value)}`);
     }
     function createPolicyTrigger(kind, tool) {
       const trigger = node('button', 'grok-policy-trigger');
@@ -322,7 +331,7 @@
       const info = permissions.createInfo(kind === 'reads' ? 'read' : 'write', {variant:'table', topLayer:true});
       info.addEventListener('pointerenter', () => closeMenu({restoreFocus:false}));
       info.addEventListener('focusin', () => closeMenu({restoreFocus:false}));
-      heading.append(expander, info, node('span', 'grok-tool-count', tools.length));
+      heading.append(expander, node('span', 'grok-tool-count', tools.length), info);
       const trigger = createPolicyTrigger(kind);
       const list = node('ul', 'grok-tool-list');
       list.id = `grok-${kind}-tools`;
@@ -344,7 +353,9 @@
     }
     function open(app, trigger) {
       if (dialog.open) close({restoreFocus:false});
+      stored = readStored(stored);
       activeApp = app;
+      draft = settingsFor(app);
       returnFocus = trigger || document.activeElement;
       const data = appCapabilities(app);
       title.textContent = app.name;
@@ -352,7 +363,6 @@
       dialog.querySelector('.grok-app-icon').src = `assets/connections/${app.icon}`;
       dialog.querySelector('.grok-app-description').textContent = data.description;
       dialog.querySelector('.grok-account-email').textContent = document.querySelector('.account-copy strong')?.textContent.trim() || 'Connected account';
-      dialog.querySelector('.grok-disconnect').setAttribute('aria-label', `Disconnect ${app.name}`);
       groups.replaceChildren(createPolicyGroup('reads', data.reads), createPolicyGroup('writes', data.writes));
       syncControls();
       dialog.showModal();
@@ -365,14 +375,13 @@
       closeMenu({restoreFocus:false});
       permissions.closeInfo();
       activeApp = null;
+      draft = null;
       returnFocus = null;
       if (dialog.open) dialog.close();
       if (restoreFocus && trigger?.isConnected) trigger.focus({preventScroll:true});
     }
     allow.addEventListener('change', () => {
-      if (!activeApp) return;
-      save(activeApp, {alwaysAllow:allow.checked});
-      onNotice?.(`${activeApp.name}: Always allow ${allow.checked ? 'on' : 'off'}`);
+      updateDraft({alwaysAllow:allow.checked});
     });
     menu.addEventListener('keydown', event => {
       let index = menuOptions.indexOf(document.activeElement);
@@ -420,6 +429,14 @@
       if (menuTrigger && !menu.contains(event.target) && menuLayoutChanged()) closeMenu({restoreFocus:false});
     }, true);
     closeButton.addEventListener('click', () => close());
+    dialog.querySelector('.grok-dialog-cancel').addEventListener('click', () => close());
+    dialog.querySelector('.grok-dialog-manage').addEventListener('click', () => {
+      if (!activeApp || !draft) return;
+      const app = activeApp;
+      save(app, draft);
+      close();
+      onNotice?.(`${app.name} permissions updated`);
+    });
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
       close();
@@ -436,16 +453,10 @@
         close();
       }
     });
-    dialog.querySelector('.grok-disconnect').addEventListener('click', () => {
-      const app = activeApp;
-      if (!app) return;
-      close({restoreFocus:false});
-      onDisconnect?.(app);
-    });
     window.addEventListener('storage', event => {
       if (event.key !== storageKey && event.key !== null) return;
-      stored = readStored();
-      syncControls();
+      stored = readStored(stored);
+      if (!draft) syncControls();
     });
 
     return {

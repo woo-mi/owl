@@ -110,7 +110,9 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-icon-button:hover { background: #f4f4f4; }
 
 .grok-dialog-body { min-height: 0; padding: 28px 32px 32px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.grok-app-summary { display: grid; grid-template-columns: 56px minmax(0, 1fr) max-content; align-items: center; gap: 16px; }
+.grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 16px 32px 24px; border-top: 1px solid #ededed; background: #fff; }
+.grok-dialog-actions .onboarding-button { text-decoration: none; }
+.grok-app-summary { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 16px; }
 .grok-app-icon { width: 56px; height: 56px; padding: 10px; object-fit: contain; border: 1px solid #ededed; border-radius: 16px; background: #fff; }
 .grok-app-copy { min-width: 0; }
 .grok-app-summary .grok-app-name { min-width: 0; color: #1d1d1d; font-size: 20px; font-weight: 500; line-height: 28px; overflow-wrap: anywhere; }
@@ -164,10 +166,10 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
   .grok-app-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 18px; }
   .grok-dialog-toolbar { min-height: 60px; padding: 8px; }
   .grok-dialog-body { padding: 20px 16px 24px; }
+  .grok-dialog-actions { padding: 16px; }
   .grok-app-summary { grid-template-columns: 44px minmax(0, 1fr); gap: 12px 10px; }
   .grok-app-icon { width: 44px; height: 44px; padding: 7px; border-radius: 12px; }
   .grok-app-summary .grok-app-name { font-size: 18px; line-height: 24px; }
-  .grok-disconnect { grid-column: 2; justify-self: start; }
   .grok-detail-section { margin-top: 24px; }
   .grok-account-row { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
   .grok-always-allow-row { padding: 14px; }
