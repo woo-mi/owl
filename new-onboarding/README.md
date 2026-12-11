@@ -28,4 +28,4 @@ The appearance screen has its own **V1 / V2** selector. V1 remains the default. 
 
 V2 uses eight casing colors sampled from the supplied reference image, converted to sRGB: Cyan `#31B5D1`, Silver `#B7B9B7`, Pink `#E76DD8`, Green `#30B178`, Blue `#2B63DC`, Orange `#D95C30`, Lavender `#7D82DB`, and Yellow `#D6C54D`. The swatches form two rows of four; V1 retains its original nine colors. These colors are supported by both the onboarding and product-chat Owl renderers.
 
-V2 goggles use a lighter fur treatment while preserving the body, dark facial features, and ring-eye shading. Green and yellow use an explicit sRGB texture tint to match their reference swatches without teal or lime hue shifts. Both treatments carry into loading and chat.
+V2 goggles use a lighter fur treatment while preserving the body, dark facial features, and ring-eye shading. Green, yellow, and orange use an explicit sRGB texture tint to match their reference swatches without teal, lime, or brown hue shifts. Both treatments carry into loading and chat.

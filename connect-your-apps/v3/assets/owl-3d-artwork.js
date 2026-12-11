@@ -45,7 +45,7 @@
     // Map the actual blue fur's red-to-blue range to the reference swatch.
     // Explicit SVG sRGB math avoids hue shifts from CSS filter pipelines;
     // neutral texture, dark eyes, and highlights keep their original values.
-    const correctedTint = ['#30B178','#D6C54D'].includes(primary);
+    const correctedTint = ['#30B178','#D6C54D','#D95C30'].includes(primary);
     const tintMatrix = correctedTint ? [1,3,5].map(index => {
       const tint = (parseInt(primary.slice(index,index+2),16)-14)/235;
       return `${1-tint} 0 ${tint} 0 0`;
