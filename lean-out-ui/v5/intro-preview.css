@@ -45,10 +45,6 @@ html[data-intro-preview="1"] #chat-scroll {
   mask-image: linear-gradient(to bottom, transparent var(--profile-clearance), #000 calc(var(--profile-clearance) + 16px));
 }
 
-html[data-intro-preview="1"] #main:has(> .agent-header.is-compact) #chat-scroll {
-  --profile-clearance: 48px;
-}
-
 html[data-intro-preview="1"] #chat-scroll::-webkit-scrollbar {
   display: none;
 }

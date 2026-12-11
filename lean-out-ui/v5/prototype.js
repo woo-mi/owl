@@ -85,7 +85,8 @@
       if (!agentProfile) return;
       // Separate thresholds prevent flicker near the top of the conversation.
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const compact = !working && headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
+      // Onboarding keeps the owl above its name throughout the conversation.
+      const compact = !introPreview && !working && headerScrolling && !ui.messages.classList.contains('is-animation-paused') &&
         !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
       agentHeader?.classList.toggle('is-compact', compact);
