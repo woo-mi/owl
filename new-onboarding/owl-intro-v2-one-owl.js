@@ -1,16 +1,17 @@
 (() => {
   'use strict';
-  /* DORIDORI STORYBOARD — a gentle right-left head shake, then a pause
+  /* DORIDORI STORYBOARD — two clear side-to-side head shakes, then a pause
    *    0ms   look forward behind the laptop
-   *  850ms   turn gently to the right
-   * 1650ms   turn to the left
-   * 2450ms   turn right once more, a little less
-   * 3150ms   make a small left turn
-   * 3800ms   settle back to the center
-   * 5800ms   repeat after a calm pause
+   *  450ms   begin shaking the head
+   *  800ms   move to the right, keeping the head upright
+   * 1250ms   move to the left
+   * 1700ms   shake right once more, a little less
+   * 2100ms   make a small left shake
+   * 2500ms   settle back to the center
+   * 5000ms   repeat after a calm pause
    */
-  const TIMING = {right:850, left:1650, rightAgain:2450, leftAgain:3150, settle:3800, loop:5800};
-  const HEAD = {x:465, y:410, shift:7, lean:5, turn:.975, easing:'cubic-bezier(.45, 0, .2, 1)'};
+  const TIMING = {start:450, right:800, left:1250, rightAgain:1700, leftAgain:2100, settle:2500, loop:5000};
+  const HEAD = {x:465, y:410, shift:22, lean:1.25, turn:.97, easing:'cubic-bezier(.45, 0, .35, 1)'};
   // Independent V2 copy: retain the original editable scene and center one
   // original blue plush cutout behind the laptop. V2's image stays untouched.
   const prefix = 'intro-v2-one-owl';
@@ -98,7 +99,7 @@
     transform:`translateX(${direction * HEAD.shift}px) rotate(${direction * HEAD.lean}deg) scaleX(${1 - Math.abs(direction) * (1 - HEAD.turn)})`,
     easing:HEAD.easing,
   });
-  const frames = [pose(0,0),pose(TIMING.right,1),pose(TIMING.left,-1),pose(TIMING.rightAgain,.8),pose(TIMING.leftAgain,-.45),pose(TIMING.settle,0),pose(TIMING.loop,0)];
+  const frames = [pose(0,0),pose(TIMING.start,0),pose(TIMING.right,1),pose(TIMING.left,-1),pose(TIMING.rightAgain,.75),pose(TIMING.leftAgain,-.45),pose(TIMING.settle,0),pose(TIMING.loop,0)];
 
   function syncPlayback() {
     const paused = userPaused || document.hidden || document.body.dataset.flowStep !== 'intro';

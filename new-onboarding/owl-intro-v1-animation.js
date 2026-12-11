@@ -1,12 +1,12 @@
 (() => {
   'use strict';
   /* ANIMATION STORYBOARD — one 10.8-second loop
-   *    0ms   one orange owl rests beneath the W
-   *  900ms   orange crouches, then hops out to the left
+   *    0ms   one blue owl rests beneath the W
+   *  900ms   blue crouches, then hops out to the left
    * 2100ms   a high leap lands on the W's left shoulder
    * 3700ms   a short hop lands on its middle peak
    * 5050ms   another hop reaches the right shoulder
-   * 6400ms   orange jumps down beside the W
+   * 6400ms   blue jumps down beside the W
    * 8000ms   one last hop returns beneath the W
    * 9250ms   settle and rest before repeating
    */
@@ -26,7 +26,10 @@
     settle: 300,        // softly ease back to the resting pose
   };
   const OWL = {
-    width: 78, height: 80, // match V1's orange owl
+    width: 78, height: 80, // preserve the existing jumping owl's footprint
+    artwork: 'assets/intro-v2-one-owl/blue-plush.png',
+    imageWidth: 540, imageHeight: 510,
+    crop: '30 19 498 478', // remove transparent margins while retaining the blue plush outline
     home: {x:165, y:286},  // coordinates locate the owl's feet
     footInset: 3.5,       // compensate for transparent pixels below the feet
     squatX: 1.07, squatY: .93,
@@ -52,19 +55,19 @@
     {at:TIMING.descend, from:'rightTop', to:'rightGround', flight:990, lift:38},
     {at:TIMING.returnHome, from:'rightGround', to:'home', flight:725, lift:64},
   ];
-  const image = (color, crop, x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${crop}" overflow="hidden"><image href="assets/intro-v1-animation/${color}.png" width="416" height="416"/></svg>`;
+  const image = (x, y, width, height) => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="${OWL.crop}" overflow="hidden"><image href="${OWL.artwork}" width="${OWL.imageWidth}" height="${OWL.imageHeight}"/></svg>`;
 
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['v1-animation'] = `
     <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v1 owl-intro-v1-animation">
       <div class="owl-intro-animation-scene">
         <svg class="owl-intro-animation-art" viewBox="-30 -100 390 420" role="img" aria-labelledby="intro-animation-title">
-          <title id="intro-animation-title">One orange Owl playfully hops around the WisdomAI W</title>
+          <title id="intro-animation-title">One blue Owl playfully hops around the WisdomAI W</title>
           <defs><filter id="intro-animation-shadow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>
           <path class="owl-intro-animation-w" transform="translate(165 38) scale(.9) translate(-165 -38)" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
           <g data-owl-shadow transform="translate(${OWL.home.x} ${OWL.home.y})"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
           <g data-owl-position transform="translate(${OWL.home.x} ${OWL.home.y})">
-            <g data-owl-body>${image('orange', '83 136 248 253', -OWL.width / 2, -OWL.height + OWL.footInset, OWL.width, OWL.height)}</g>
+            <g data-owl-body>${image(-OWL.width / 2, -OWL.height + OWL.footInset, OWL.width, OWL.height)}</g>
           </g>
         </svg>
         <button class="owl-intro-animation-control" type="button" data-animation-toggle data-paused="false" aria-label="Pause owl animation" title="Pause animation">

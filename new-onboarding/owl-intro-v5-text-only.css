@@ -2,4 +2,12 @@
   align-items: center;
   text-align: center;
 }
-.owl-intro .owl-intro-v5-text-only-content h1 { margin-top: 0; }
+/* Wisdom Design heading typography, enlarged for this text-only introduction. */
+.owl-intro .owl-intro-v5-text-only-content h1.text-heading-l {
+  margin-top: 0;
+  font-family: "Inter Display", "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 40px;
+  font-weight: 550;
+  line-height: 48px;
+  letter-spacing: -0.2px;
+}
