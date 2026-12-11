@@ -49,10 +49,27 @@ body[data-connections-version="grok-style"] #connections-view .current-apps-tabl
 .grok-connection-row:hover::before { background: #f7f7f7; }
 .grok-row-icon { width: 24px; height: 24px; object-fit: contain; flex: none; }
 .grok-row-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.grok-connected-status { display: flex; align-items: center; gap: 8px; margin-left: auto; padding-left: 12px; white-space: nowrap; }
-.grok-connected-check { display: grid; place-items: center; width: 16px; height: 16px; color: #5c8616; flex: none; }
-.grok-connected-check svg { width: 16px; height: 16px; stroke-width: 2; }
-body[data-connections-version="grok-style"] .integration-card .grok-connected-status { margin-left: auto; font-size: 13px; line-height: 20px; }
+.grok-connected-status { display: flex; align-items: center; flex: none; margin-left: auto; padding-left: 12px; }
+/* Wisdom Design Status chip, medium: 32px height with a 7px green dot. */
+.grok-connected-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  gap: 6px;
+  border: 1px solid color(srgb 0.113738 0.113768 0.11377 / .16);
+  border-radius: 32px;
+  background: transparent;
+  color: oklch(.200193 0 0);
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.grok-connected-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: oklch(.68 .183176 146.737); }
 
 .grok-app-dialog {
   width: min(780px, calc(100vw - 48px));
@@ -102,7 +119,7 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
 .grok-app-dialog .grok-section-label { margin: 0 12px 8px; color: #858585; font-size: 13px; font-weight: 400; line-height: 20px; }
 .grok-detail-card { border: 1px solid #e9e9e9; border-radius: 14px; background: #fff; }
 .grok-account-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 16px; overflow-wrap: anywhere; }
-.grok-connected-badge { flex: none; padding: 3px 9px; border-radius: 20px; background: #eaf6ef; color: #008c49; font-size: 13px; line-height: 20px; white-space: nowrap; }
+.grok-connected-badge { display: inline-flex; flex: none; }
 .grok-always-allow-row { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 16px; border: 1px solid #e9e9e9; border-radius: 14px; cursor: pointer; }
 .grok-always-allow-row:hover { background: #fafafa; }
 .grok-checkbox { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin: 0; border: 1px solid #c7c7cc; border-radius: 4px; appearance: none; background: #fff; color: #fff; cursor: pointer; }
@@ -157,7 +174,7 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
   .grok-app-dialog .grok-tool-list { padding-inline: 24px 12px; }
   .grok-tool-row { gap: 8px; }
   .grok-connection-row { gap: 10px; padding-inline: 4px; }
-  .grok-connected-status { gap: 6px; padding-left: 4px; font-size: 13px; }
+  .grok-connected-status { padding-left: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,10 +183,10 @@ body[data-connections-version="grok-style"] .integration-card .grok-connected-st
 
 @media (forced-colors: active) {
   .grok-app-dialog, .grok-detail-card, .grok-policy-group, .grok-always-allow-row, .grok-app-icon { border-color: CanvasText; }
-  .grok-connected-check { color: CanvasText; }
+  .grok-connected-chip { border-color: CanvasText; color: CanvasText; }
+  .grok-connected-dot { background: CanvasText; }
   .grok-checkbox { forced-color-adjust: none; border-color: ButtonText; background: Canvas; color: CanvasText; }
   .grok-checkbox:checked { border-color: Highlight; background: Highlight; color: HighlightText; }
-  .grok-connected-badge { border: 1px solid CanvasText; }
   .grok-app-dialog .grok-policy-trigger:disabled { color: GrayText; }
   .grok-policy-menu { border-color: CanvasText; }
   .grok-policy-option[aria-checked="true"] { outline: 1px solid Highlight; outline-offset: -1px; }

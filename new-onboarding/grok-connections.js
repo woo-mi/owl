@@ -67,7 +67,7 @@
         <section class="grok-detail-section" aria-labelledby="grok-accounts-heading">
           <h3 class="grok-section-label" id="grok-accounts-heading">Accounts</h3>
           <div class="grok-detail-card grok-account-row">
-            <span class="grok-account-email"></span><span class="grok-connected-badge">Connected</span>
+            <span class="grok-account-email"></span><span class="grok-connected-badge"></span>
           </div>
         </section>
         <section class="grok-detail-section grok-permissions" aria-labelledby="grok-permissions-heading">
@@ -115,6 +115,7 @@
     });
     dialog.append(menu);
     closeButton.append(icon('m6 6 12 12M18 6 6 18'));
+    dialog.querySelector('.grok-connected-badge').append(createConnectedChip());
 
     let activeApp = null;
     let returnFocus = null;
@@ -274,12 +275,16 @@
       });
       return trigger;
     }
+    function createConnectedChip() {
+      const chip = node('span', 'grok-connected-chip');
+      const dot = node('span', 'grok-connected-dot');
+      dot.setAttribute('aria-hidden', 'true');
+      chip.append(dot, node('span', 'grok-connected-label', 'Connected'));
+      return chip;
+    }
     function createStatus() {
       const status = node('span', 'grok-connected-status');
-      const check = node('span', 'grok-connected-check');
-      check.setAttribute('aria-hidden', 'true');
-      check.append(icon('m5 12 4 4L19 6'));
-      status.append(check, node('span', '', 'Connected'));
+      status.append(createConnectedChip());
       return status;
     }
     function createRow(app) {
