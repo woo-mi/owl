@@ -1,4 +1,14 @@
 /* Grok style keeps connection status in the list and permissions in app details. */
+body[data-connections-version="grok-style"] #connections-view :is(#primary-account-heading, #current-heading, #suggested-heading) {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+body[data-connections-version="grok-style"] #connections-view .current-apps-table thead th {
+  font-size: 12px;
+}
+
 body[data-connections-version="grok-style"] #connections-view .current-apps-table .status-column {
   width: 132px;
 }
