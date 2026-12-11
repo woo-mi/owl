@@ -56,9 +56,19 @@ html[data-intro-preview="1"] .agent-profile-mark > svg {
   height: 100%;
 }
 
+html[data-intro-preview="1"] #chief-profile .agent-profile-avatar {
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 /* Leave space beside each message while retaining the native turn alignment. */
 html[data-intro-preview="1"] #messages .timeline-bubble {
   max-width: 75%;
+}
+
+html[data-intro-preview="1"] #messages .timeline-bubble.ftux-user-bubble {
+  background: #2B63DC;
 }
 
 /* No selector footer is needed inside the capture. Override its narrow-screen
