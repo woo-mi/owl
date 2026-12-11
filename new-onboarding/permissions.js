@@ -22,6 +22,16 @@
     easing: 'cubic-bezier(.22,1,.36,1)'
   };
   const STAGE = { closed: 0, opening: 1, open: 2, closing: 3 };
+  const INFO_COPY = {
+    standard: {
+      read: 'Your Owl can always look things up in connected apps.',
+      write: 'Allow creating new items, editing existing items, and moving or deleting them.'
+    },
+    table: {
+      read: 'Read access lets Owl read information in this app. It cannot be changed here for connected apps.',
+      write: 'Allow Owl to create, edit, move, or delete items in this app. Turn on Always confirm to approve every change.'
+    }
+  };
   let controllerCount = 0;
 
   window.createPermissionsController = ({ onDisconnect } = {}) => {
@@ -59,20 +69,37 @@
     let settingsRows = null;
     const attached = new WeakSet();
     let activeInfo = null;
+    let infoCount = 0;
 
     function closeInfo() {
       if (!activeInfo) return;
-      activeInfo.panel.hidden = true;
-      activeInfo.button.setAttribute('aria-expanded', 'false');
+      const {panel, button} = activeInfo;
       activeInfo = null;
+      if (panel.matches(':popover-open')) panel.hidePopover();
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
     }
 
-    function attachInfoInteraction(wrap) {
+    function infoLayout(button) {
+      const ancestors = [];
+      for (let element = button.parentElement; element; element = element.parentElement) {
+        ancestors.push({element, left:element.scrollLeft, top:element.scrollTop});
+      }
+      return {width:innerWidth, height:innerHeight, left:scrollX, top:scrollY, ancestors};
+    }
+    function infoLayoutChanged() {
+      const layout = activeInfo?.layout;
+      return !layout || layout.width !== innerWidth || layout.height !== innerHeight ||
+        layout.left !== scrollX || layout.top !== scrollY ||
+        layout.ancestors.some(({element, left, top}) => element.scrollLeft !== left || element.scrollTop !== top);
+    }
+    function attachInfoInteraction(wrap, topLayer) {
       const button = wrap.querySelector('.permission-info-button');
       const panel = wrap.querySelector('.permission-info-panel');
       function showInfo() {
         if (activeInfo?.button !== button) closeInfo();
         panel.hidden = false;
+        if (topLayer && !panel.matches(':popover-open')) panel.showPopover();
         button.setAttribute('aria-expanded', 'true');
         const anchor = button.getBoundingClientRect();
         const box = panel.getBoundingClientRect();
@@ -80,7 +107,7 @@
         const top = anchor.top - box.height - 8;
         panel.style.left = `${Math.max(inset, Math.min(anchor.left + anchor.width / 2 - box.width / 2, innerWidth - box.width - inset))}px`;
         panel.style.top = `${top >= inset ? top : Math.min(anchor.bottom + 8, innerHeight - box.height - inset)}px`;
-        activeInfo = {button, panel, wrap};
+        activeInfo = {button, panel, wrap, layout:topLayer ? infoLayout(button) : null};
       }
       wrap.addEventListener('pointerenter', showInfo);
       wrap.addEventListener('pointerleave', () => {
@@ -93,27 +120,31 @@
       button.addEventListener('click', showInfo);
     }
 
-    function createColumnHeader(kind) {
+    function createInfo(kind, {variant = 'standard', topLayer = false} = {}) {
       const read = kind === 'read';
       const label = read ? 'Read' : 'Write';
-      const id = `${prefix}-column-${kind}`;
-      const heading = document.createElement('div');
-      heading.className = 'permission-column-heading';
-      heading.innerHTML = `
-        <span>${label}</span>
-        <span class="permission-info">
+      const id = `${prefix}-info-${kind}-${++infoCount}`;
+      const wrap = document.createElement('span');
+      wrap.className = 'permission-info';
+      wrap.innerHTML = `
           <button class="permission-info-button" type="button" aria-label="${label} information" aria-controls="${id}-info" aria-expanded="false">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 7v4"/><circle cx="8" cy="4.75" r=".65" fill="currentColor" stroke="none"/></svg>
           </button>
           <span id="${id}-info" class="permission-info-panel" role="region" aria-label="${label} information" hidden>
             <span class="permission-info-description"></span>
             ${read ? '<a class="permissions-manage" href="https://canary.gowisdom.ai/settings/my-connections">Manage</a>' : ''}
-          </span>
-        </span>`;
-      heading.querySelector('.permission-info-description').textContent = read
-        ? 'Your Owl can always look things up in connected apps.'
-        : 'Allow creating new items, editing existing items, and moving or deleting them.';
-      attachInfoInteraction(heading.querySelector('.permission-info'));
+          </span>`;
+      wrap.querySelector('.permission-info-description').textContent = (INFO_COPY[variant] || INFO_COPY.standard)[read ? 'read' : 'write'];
+      if (topLayer) wrap.querySelector('.permission-info-panel').setAttribute('popover', 'manual');
+      attachInfoInteraction(wrap, topLayer);
+      return wrap;
+    }
+    function createColumnHeader(kind, options) {
+      const heading = document.createElement('div');
+      heading.className = 'permission-column-heading';
+      const label = document.createElement('span');
+      label.textContent = kind === 'read' ? 'Read' : 'Write';
+      heading.append(label, createInfo(kind, options));
       return heading;
     }
 
@@ -165,10 +196,12 @@
         button.focus({preventScroll: true});
         closeInfo();
         event.preventDefault();
+        event.stopImmediatePropagation();
       }
-    });
-    window.addEventListener('resize', closeInfo);
-    window.addEventListener('scroll', closeInfo, true);
+    }, true);
+    const closeInfoOnLayoutChange = () => { if (activeInfo && infoLayoutChanged()) closeInfo(); };
+    window.addEventListener('resize', closeInfoOnLayoutChange);
+    window.addEventListener('scroll', closeInfoOnLayoutChange, true);
 
     function announce(text) {
       clearTimeout(announcementTimer);
@@ -436,6 +469,8 @@
     }
 
     return {
+      createInfo,
+      closeInfo,
       createColumnHeader,
       createTableCells,
       attach(trigger, app) {

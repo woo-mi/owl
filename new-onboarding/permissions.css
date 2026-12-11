@@ -54,6 +54,8 @@
   white-space: normal;
 }
 .permission-info-panel[hidden] { display: none; }
+.permission-info-panel[popover] { margin: 0; inset: auto; }
+.permission-info-panel[popover]::backdrop { background: transparent; }
 .permission-info-panel::after { content: ""; position: absolute; inset: -10px 0; z-index: -1; }
 .permission-info-description { display: block; width: 100%; }
 .permission-info-panel .permissions-manage { display: inline-block; margin-top: 4px; color: #0069e0; text-decoration: none; }

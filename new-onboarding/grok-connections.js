@@ -46,7 +46,7 @@
     return svg;
   };
 
-  window.createGrokConnectionsController = ({onDisconnect, onNotice} = {}) => {
+  window.createGrokConnectionsController = ({onDisconnect, onNotice, permissions} = {}) => {
     const dialog = node('dialog', 'grok-app-dialog');
     dialog.id = 'grok-app-dialog';
     dialog.setAttribute('aria-labelledby', 'grok-app-title');
@@ -225,6 +225,7 @@
     }
     function openMenu(trigger, edge) {
       if (!activeApp || trigger.disabled) return;
+      permissions.closeInfo();
       if (menuTrigger === trigger && !edge) { closeMenu(); return; }
       closeMenu({restoreFocus:false});
       menuTrigger = trigger;
@@ -312,11 +313,16 @@
       const label = kind === 'reads' ? 'Reads' : 'Writes';
       const group = node('div', 'grok-policy-group');
       const row = node('div', 'grok-policy-row');
+      const heading = node('div', 'grok-policy-heading');
       const expander = node('button', 'grok-policy-expander');
       expander.type = 'button';
       expander.setAttribute('aria-expanded', 'false');
       expander.setAttribute('aria-controls', `grok-${kind}-tools`);
-      expander.append(icon('m9 5 7 7-7 7'), node('span', '', label), node('span', 'grok-tool-count', tools.length));
+      expander.append(icon('m9 5 7 7-7 7'), node('span', '', label));
+      const info = permissions.createInfo(kind === 'reads' ? 'read' : 'write', {variant:'table', topLayer:true});
+      info.addEventListener('pointerenter', () => closeMenu({restoreFocus:false}));
+      info.addEventListener('focusin', () => closeMenu({restoreFocus:false}));
+      heading.append(expander, info, node('span', 'grok-tool-count', tools.length));
       const trigger = createPolicyTrigger(kind);
       const list = node('ul', 'grok-tool-list');
       list.id = `grok-${kind}-tools`;
@@ -328,10 +334,11 @@
       });
       expander.addEventListener('click', () => {
         closeMenu({restoreFocus:false});
+        permissions.closeInfo();
         list.hidden = !list.hidden;
         expander.setAttribute('aria-expanded', String(!list.hidden));
       });
-      row.append(expander, trigger);
+      row.append(heading, trigger);
       group.append(row, list);
       return group;
     }
@@ -356,6 +363,7 @@
     function close({restoreFocus = true} = {}) {
       const trigger = returnFocus;
       closeMenu({restoreFocus:false});
+      permissions.closeInfo();
       activeApp = null;
       returnFocus = null;
       if (dialog.open) dialog.close();

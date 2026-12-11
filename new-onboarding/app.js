@@ -77,6 +77,7 @@
     }
   });
   const grokConnections = window.createGrokConnectionsController({
+    permissions,
     onDisconnect(app) {
       app.connected = false;
       render();
@@ -207,11 +208,7 @@
         heading.className = 'app-access-heading';
         if (option.value === 'confirm') heading.textContent = option.label;
         else {
-          const info = permissions.createColumnHeader(option.value);
-          info.querySelector('.permission-info-description').textContent = option.value === 'read'
-            ? 'Read access lets Owl read information in this app. It cannot be changed here for connected apps.'
-            : 'Allow Owl to create, edit, move, or delete items in this app. Turn on Always confirm to approve every change.';
-          heading.append(info);
+          heading.append(permissions.createColumnHeader(option.value, {variant:'table'}));
         }
         return heading;
       })
