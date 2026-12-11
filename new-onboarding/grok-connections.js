@@ -169,16 +169,14 @@
       if (!activeApp) return;
       const settings = draft || settingsFor(activeApp);
       const menuHadFocus = menu.contains(document.activeElement);
-      closeMenu({restoreFocus:menuHadFocus && !settings.alwaysAllow});
+      closeMenu({restoreFocus:menuHadFocus});
       allow.checked = settings.alwaysAllow;
       groups.querySelectorAll('.grok-policy-trigger').forEach(trigger => {
         const value = effectivePolicy(settings, trigger.dataset.kind, trigger.dataset.tool);
         const label = policyLabel(value);
         trigger.querySelector('.grok-policy-label').textContent = label;
         trigger.setAttribute('aria-label', `${trigger.dataset.policyName} permission: ${label}`);
-        trigger.disabled = settings.alwaysAllow;
       });
-      if (menuHadFocus && settings.alwaysAllow) allow.focus({preventScroll:true});
     }
     function effectivePolicy(settings, kind, tool) {
       if (settings.alwaysAllow) return 'always-allow';
@@ -254,15 +252,27 @@
     function choosePolicy(value) {
       if (!activeApp || !draft || !menuTrigger || menuTrigger.disabled) return;
       const {kind, tool} = menuTrigger.dataset;
-      const settings = draft;
+      if (draft.alwaysAllow && value === 'always-allow') {
+        closeMenu();
+        return;
+      }
+      // Editing one policy replaces the global override while preserving the
+      // effective Always allow policy for the other groups and tools.
+      const settings = draft.alwaysAllow ? {
+        ...draft,
+        alwaysAllow: false,
+        reads: 'always-allow',
+        writes: 'always-allow',
+        toolPolicies: {reads: {}, writes: {}}
+      } : draft;
       const toolPolicies = {...settings.toolPolicies, [kind]:{...settings.toolPolicies[kind]}};
       if (tool) {
         if (value === settings[kind]) delete toolPolicies[kind][tool];
         else toolPolicies[kind][tool] = value;
-        updateDraft({toolPolicies});
+        updateDraft({...settings, toolPolicies});
       } else {
         toolPolicies[kind] = {};
-        updateDraft({[kind]:value, toolPolicies});
+        updateDraft({...settings, [kind]:value, toolPolicies});
       }
     }
     function createPolicyTrigger(kind, tool) {
