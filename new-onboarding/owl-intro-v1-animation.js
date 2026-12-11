@@ -27,9 +27,9 @@
   };
   const OWL = {
     width: 78, height: 80, // preserve the existing jumping owl's footprint
-    artwork: 'assets/intro-v2-one-owl/blue-plush.png',
-    imageWidth: 540, imageHeight: 510,
-    crop: '30 19 498 478', // remove transparent margins while retaining the blue plush outline
+    artwork: 'assets/owl-soft-rounded-feathered-blue.png',
+    imageWidth: 1254, imageHeight: 1254,
+    crop: '50 73 1156 1136', // retain the front-facing outline and existing landing baseline
     home: {x:165, y:286},  // coordinates locate the owl's feet
     footInset: 3.5,       // compensate for transparent pixels below the feet
     squatX: 1.07, squatY: .93,
@@ -62,7 +62,7 @@
     <div class="owl-intro-content owl-intro-pen-content owl-intro-pen-v1 owl-intro-v1-animation">
       <div class="owl-intro-animation-scene">
         <svg class="owl-intro-animation-art" viewBox="-30 -100 390 420" role="img" aria-labelledby="intro-animation-title">
-          <title id="intro-animation-title">One blue Owl playfully hops around the WisdomAI W</title>
+          <title id="intro-animation-title">One front-facing blue Owl playfully hops around the WisdomAI W</title>
           <defs><filter id="intro-animation-shadow" x="-60%" y="-150%" width="220%" height="400%"><feGaussianBlur stdDeviation="3"/></filter></defs>
           <path class="owl-intro-animation-w" transform="translate(165 38) scale(.9) translate(-165 -38)" d="M20 38H81L108 182L137 38H192L222 182L250 38H311L257 245H195L165 111L135 245H74Z"/>
           <g data-owl-shadow transform="translate(${OWL.home.x} ${OWL.home.y})"><ellipse rx="30" ry="4" fill="#28303d" opacity=".17" filter="url(#intro-animation-shadow)"/></g>
