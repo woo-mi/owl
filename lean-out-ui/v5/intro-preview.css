@@ -56,6 +56,11 @@ html[data-intro-preview="1"] .agent-profile-mark > svg {
   height: 100%;
 }
 
+/* Leave space beside each message while retaining the native turn alignment. */
+html[data-intro-preview="1"] #messages .timeline-bubble {
+  max-width: 75%;
+}
+
 /* No selector footer is needed inside the capture. Override its narrow-screen
    68px reservation without changing the standalone chat's responsive layout. */
 html[data-intro-preview="1"] body #main > .composer-dock {
