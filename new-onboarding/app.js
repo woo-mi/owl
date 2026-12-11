@@ -20,8 +20,8 @@
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
   const accessOptions = [
     {value:'confirm', label:'Always confirm', description:'Owl can read and will ask for approval before every change.'},
-    {value:'read-only', label:'Read only', description:'Owl can read information, but cannot make changes.'},
-    {value:'allow', label:'Always allow', description:'Owl can read and make changes without asking first.'}
+    {value:'read-only', label:'Read', description:'Owl can read information, but cannot make changes.'},
+    {value:'allow', label:'Write', description:'Owl can read and make changes without asking first.'}
   ];
   function readAccessModes() {
     let stored = {};
@@ -192,7 +192,14 @@
         const heading = document.createElement('th');
         heading.scope = 'col';
         heading.className = 'app-access-heading';
-        heading.textContent = option.label;
+        if (option.value === 'confirm') heading.textContent = option.label;
+        else {
+          const info = permissions.createColumnHeader(option.value === 'read-only' ? 'read' : 'write');
+          info.querySelector('.permission-info-description').textContent = option.value === 'read-only'
+            ? 'Owl can read information in this app, but cannot create, edit, move, or delete items.'
+            : 'Owl can read, create, edit, move, or delete items without asking first. Choose Always confirm to approve every change.';
+          heading.append(info);
+        }
         return heading;
       })
       : ['read', 'write'].map(kind => {
