@@ -5,7 +5,7 @@
   const versions = Object.keys(screens);
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('introVersion');
-    return versions.includes(version) ? version : 'v1';
+    return versions.includes(version) ? version : 'v5-text-only-yellow-small';
   };
   let selected;
 

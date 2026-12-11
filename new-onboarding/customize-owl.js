@@ -45,6 +45,10 @@
   }
 
   function introSidebarAppearance() {
+    if (document.body.dataset.introVersion === 'v5-text-only-yellow-small') return {
+      name:'Owls', color:'#D6C54D',
+      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
+    };
     if (document.body.dataset.introVersion === 'v1-animation') return {
       name:'Owls', color:'#2B63DC',
       studio:{head:'rounded',eyes:'solid',goggles:'classic',horns:'feathered'}
