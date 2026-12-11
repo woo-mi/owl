@@ -125,7 +125,7 @@ body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible
   outline-offset: 3px;
 }
 
-/* Read only and Always allow use the existing 24 × 16 permission-switch size. */
+/* Read and Write use the existing 24 × 16 permission-switch size. */
 body[data-connections-version="claude-style"] .app-access-switch {
   position: relative;
   display: block;
@@ -159,6 +159,20 @@ body[data-connections-version="claude-style"] .app-access-switch:checked {
 body[data-connections-version="claude-style"] .app-access-switch:checked::after {
   background: var(--wisdom-fg-on-action-primary, #f8f8f8);
   transform: translateX(10px);
+}
+
+body[data-connections-version="claude-style"] .app-access-choice:has(input:disabled),
+body[data-connections-version="claude-style"] .app-access-switch:disabled {
+  cursor: not-allowed;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:disabled {
+  background: #ebebeb;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:disabled::after {
+  background: #aeaeae;
+  box-shadow: none;
 }
 
 body[data-connections-version="claude-style"] .app-access-option-label {
@@ -229,6 +243,15 @@ body[data-connections-version="claude-style"] .app-access-legend {
 
   body[data-connections-version="claude-style"] .app-access-switch:checked::after {
     background: HighlightText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:disabled {
+    border-color: GrayText;
+    background: Canvas;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:disabled::after {
+    background: GrayText;
   }
 }
 

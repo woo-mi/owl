@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const versions = ['connected', 'no', 'claude-style'];
-  const labels = {connected:'connected', no:'no', 'claude-style':'Claude style'};
+  const versions = ['connected', 'no', 'claude-style', 'grok-style'];
+  const labels = {connected:'connected', no:'no', 'claude-style':'Claude style', 'grok-style':'Grok style'};
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('version');
     return versions.includes(version) ? version : 'connected';

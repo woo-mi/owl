@@ -14,7 +14,7 @@
     {id:'gong',name:'Gong',icon:'gong.png',recommended:false}
   ].map(app => ({...app,writeEnabled:app.id !== 'linear',alwaysAllow:false}));
   const initialConnections = new Set(['notion','google-drive','linear']);
-  const normalizeVersion = version => ['connected', 'no', 'claude-style'].includes(version) ? version : 'connected';
+  const normalizeVersion = version => ['connected', 'no', 'claude-style', 'grok-style'].includes(version) ? version : 'connected';
   const readVersion = () => normalizeVersion(new URL(location.href).searchParams.get('version'));
   const isClaudeStyle = () => readVersion() === 'claude-style';
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
@@ -167,6 +167,7 @@
           notice(`${app.name}: ${option.label} ${checked ? 'on' : 'off'}`);
         }
       });
+      input.disabled = option.value === 'read';
       const label = document.createElement('span');
       label.className = 'permissions-sr-only';
       label.textContent = `${app.name}: ${option.label}`;
@@ -195,7 +196,7 @@
         else {
           const info = permissions.createColumnHeader(option.value);
           info.querySelector('.permission-info-description').textContent = option.value === 'read'
-            ? 'Allow Owl to read information in this app. Read and Write can be selected independently.'
+            ? 'Read access lets Owl read information in this app. It cannot be changed here for connected apps.'
             : 'Allow Owl to create, edit, move, or delete items in this app. Turn on Always confirm to approve every change.';
           heading.append(info);
         }
@@ -273,7 +274,7 @@
     connectAccessField.hidden = !claude;
     alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
     if (claude) {
-      connectionsDescription.textContent = 'Choose what your Owl can do in each app. Select any combination and change access at any time.';
+      connectionsDescription.textContent = 'Choose what your Owl can do in each app.';
       // Migrate on entry so a stale tab's global switch cannot change these choices.
       try { localStorage.setItem(accessStorageKey, JSON.stringify(appAccess)); } catch {}
     }
