@@ -45,6 +45,10 @@
   }
 
   function introSidebarAppearance() {
+    if (document.body.dataset.introVersion === 'dots') return {
+      name:'Owls', color:'#B7B9B7',
+      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
+    };
     if (document.body.dataset.introVersion === 'interface') return {
       name:'Owls', color:'#2B63DC',
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
