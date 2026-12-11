@@ -14,9 +14,9 @@
   height: 175px;
   transform: translateX(-50%);
 }
-.owl-intro-v5-base, .owl-intro-v5-look { position: absolute; inset: 0; }
-.owl-intro-v5-base > svg, .owl-intro-v5-look > svg { width: 100%; height: 100%; overflow: visible; }
-.owl-intro-v5-look { opacity: 0; transform-origin: 50% 20%; pointer-events: none; }
+.owl-intro-v5-look { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+.owl-intro-v5-look > svg { width: 100%; height: 100%; overflow: visible; }
+.owl-intro-v5-look:first-child { opacity: 1; }
 .owl-intro-v5-control { right: 0; bottom: 4px; }
 @media (max-width: 700px) {
   .owl-intro-v5-content { --owl-intro-art-gap: 30px; }
