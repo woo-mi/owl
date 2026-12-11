@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const screens = {v1:window.OwlAppearanceV1, v2:window.OwlAppearanceV2};
-  const readVersion = () => new URL(location.href).searchParams.get('appearanceVersion') === 'v2' ? 'v2' : 'v1';
+  const readVersion = () => new URL(location.href).searchParams.get('appearanceVersion') === 'v1' ? 'v1' : 'v2';
   let selected = readVersion();
   let identity = {};
   let initialAppearance;
