@@ -330,6 +330,7 @@
       bubblePlayback?.finish();
       bubblePlayback.hold();
       working = true;
+      updateSendButtons();
       const generation = ++workGeneration;
       const userMessage = makeMessage('user', value, attachmentNames);
       const reactionAsset = {
@@ -350,7 +351,6 @@
         bubblePlayback?.enter(userMessage);
         if (reactionAsset) bubblePlayback.react(userMessage, { delay: 850 });
       }
-      bubblePlayback.showTyping();
       attachmentNames = [];
       renderAttachments();
       ui['message-input'].value = '';
@@ -404,7 +404,16 @@
         } else if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
         else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
       }
-      advance();
+      function startWork() {
+        if (generation !== workGeneration) return;
+        bubblePlayback.showTyping();
+        advance();
+        scrollToBottom(ui['chat-scroll']);
+      }
+      // Let the reaction arrive (850ms), settle (650ms), and rest (200ms)
+      // before typing starts. The shared clock also pauses and cancels this gap.
+      if (introPreview && reactionAsset && animateMessages) bubblePlayback.wait(startWork, 1700);
+      else startWork();
     }
 
     function closeMenu() {

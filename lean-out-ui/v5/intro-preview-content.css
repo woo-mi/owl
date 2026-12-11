@@ -58,7 +58,7 @@ html[data-intro-preview="1"] .intro-preview-link {
 
 html[data-intro-preview="1"] .intro-preview-opening .owl-chat-approval-slot {
   width: 100%;
-  max-width: 605px;
+  max-width: 454px;
   min-width: 0;
 }
 
@@ -152,4 +152,21 @@ html[data-intro-preview="1"] .owl-chat-approval-card .action.primary {
   color: oklch(.979129 0 0);
   background: oklch(.23075 0 0);
   box-shadow: 0 2px 3px -1px color-mix(in srgb, oklch(.23075 0 0) 3%, transparent);
+}
+
+/* Use the native progress row's 16px icon slot and 6px text gap. */
+html[data-intro-preview="1"] .bubble-work-status[data-status-icon="domains"]::before {
+  background-image: url("assets/status-domains.svg");
+}
+
+html[data-intro-preview="1"] .bubble-work-status[data-status-icon="pipeline"]::before {
+  background-image: url("assets/status-pipeline.svg");
+}
+
+html[data-intro-preview="1"] .bubble-work-status[data-status-icon="summary"]::before {
+  background-image: url("assets/status-summary.svg");
+}
+
+html[data-intro-preview="1"] .bubble-work-status[data-status-icon="routine"]::before {
+  background-image: url("assets/status-routine.svg");
 }
