@@ -1,6 +1,7 @@
 /* Profile frame xJiXZ. Artwork and daily activity cells come from the Pen source. */
 (() => {
   'use strict';
+  const introPreview = document.documentElement.dataset.introPreview === '1';
   const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const cells = [
     '0000000000000000000000000000000000000000000000001111',
@@ -19,7 +20,7 @@
     {id:'phone',label:'Phone',connected:false}
   ];
   const initialState = {
-    name:'Minimi',
+    name:introPreview ? 'Owl' : 'Minimi',
     memory:'Requested a revenue analysis app, report, and slide deck for leadership.',
     personality:'Proactive, thoughtful, and direct. Clear updates and practical next steps.',
     activity:'daily',
@@ -35,11 +36,11 @@
   const headerMark = document.querySelector('#chief-profile .agent-profile-mark');
   const sidebarNav = document.querySelector('#sidebar [data-nav="Owls"]');
   const sidebarMark = sidebarNav?.querySelector('.nav-icon');
-  const originalName = headerName?.textContent;
+  const originalName = introPreview ? 'Owl' : headerName?.textContent;
   // The onboarding capture uses its selected plush avatar in the native profile.
   // Cache it here so identity refreshes and replay preserve the preview artwork.
   function introductionMark() {
-    if (document.documentElement.dataset.introPreview !== '1' || window.parent === window) return null;
+    if (!introPreview || window.parent === window) return null;
     try {
       return window.parent.Owl3DArtwork?.render(
         {head:'round', eyes:'solid', goggles:'classic', horns:'none'},

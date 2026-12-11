@@ -6,7 +6,7 @@
   width: 640px;
   max-width: 100%;
   height: clamp(270px, calc(100dvh - 420px), 380px);
-  margin: 28px 0 0;
+  margin: 44px 0 0;
 }
 .owl-intro-interface-window {
   flex: 1;
