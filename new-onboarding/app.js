@@ -19,11 +19,12 @@
   const isClaudeStyle = () => readVersion() === 'claude-style';
   const accessStorageKey = 'owl-new-onboarding-claude-app-access';
   const accessOptions = [
-    {value:'confirm', label:'Always confirm', description:'Owl can read and will ask for approval before every change.'},
-    {value:'read-only', label:'Read', description:'Owl can read information, but cannot make changes.'},
-    {value:'allow', label:'Write', description:'Owl can read and make changes without asking first.'}
+    {value:'confirm', label:'Always confirm', description:'Ask for approval before every change when Write is enabled.'},
+    {value:'read', label:'Read', description:'Allow Owl to read information in this app.'},
+    {value:'write', label:'Write', description:'Allow Owl to make changes in this app. Always confirm controls whether approval is required.'}
   ];
-  function readAccessModes() {
+  const legacyAccessValues = {'confirm':'confirm', 'read-only':'read', 'allow':'write'};
+  function readAppAccess() {
     let stored = {};
     let defaultWriteMode = 'confirm';
     try {
@@ -36,12 +37,19 @@
         if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
       }
     } catch {}
-    return Object.fromEntries(apps.map(app => [app.id,
-      accessOptions.some(option => option.value === stored[app.id]) ? stored[app.id] :
-        app.id === 'linear' ? 'read-only' : defaultWriteMode
-    ]));
+    return Object.fromEntries(apps.map(app => {
+      const saved = stored[app.id];
+      const defaultValue = app.id === 'linear' ? 'read' : legacyAccessValues[defaultWriteMode];
+      // Keep the previously selected control checked when migrating single-choice values.
+      const selected = typeof saved === 'string' && Object.hasOwn(legacyAccessValues, saved)
+        ? legacyAccessValues[saved] : defaultValue;
+      const selections = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+      return [app.id, Object.fromEntries(accessOptions.map(option => [option.value,
+        typeof selections[option.value] === 'boolean' ? selections[option.value] : option.value === selected
+      ]))];
+    }));
   }
-  let accessModes = readAccessModes();
+  let appAccess = readAppAccess();
   const connectAccessField = document.querySelector('#connect-access-field');
   const connectAccess = document.querySelector('#connect-access');
   const connectionsDescription = document.querySelector('#connections-view .heading p');
@@ -110,35 +118,26 @@
     row.append(appCell, ...(isClaudeStyle() ? createAccessCells(app) : permissions.createTableCells(app)), statusCell);
     return row;
   }
-  function accessOption(value) {
-    return accessOptions.find(option => option.value === value) || accessOptions[0];
+  function saveAppAccess(app, selections) {
+    appAccess[app.id] = selections;
+    try { localStorage.setItem(accessStorageKey, JSON.stringify(appAccess)); } catch {}
   }
-  function saveAccessMode(app, value) {
-    accessModes[app.id] = accessOption(value).value;
-    try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
-  }
-  function createAccessInput(option, {name, value, onChange}) {
+  function createAccessInput(option, {name, selections, onChange}) {
     const input = document.createElement('input');
     const isSwitch = option.value !== 'confirm';
-    input.type = isSwitch ? 'checkbox' : 'radio';
+    input.type = 'checkbox';
     if (isSwitch) input.setAttribute('role', 'switch');
-    input.name = name;
+    input.name = `${name}-${option.value}`;
     input.value = option.value;
     input.className = `app-access-checkbox${isSwitch ? ' app-access-switch' : ''}`;
-    input.checked = option.value === value;
+    input.checked = selections[option.value];
     input.setAttribute('aria-description', option.description);
     input.addEventListener('change', () => {
-      const selected = input.checked ? input.value : 'confirm';
-      const group = input.closest('[data-app-access], .app-access-options');
-      // Turning off a mode returns to confirmation; never leave two modes active.
-      group.querySelectorAll('input').forEach(control => {
-        control.checked = control.value === selected;
-      });
-      onChange?.(selected);
+      onChange?.(option.value, input.checked);
     });
     return input;
   }
-  function populateAccessOptions(group, {name, label, value, onChange, visibleLegend = false}) {
+  function populateAccessOptions(group, {name, label, selections, visibleLegend = false}) {
     const legend = document.createElement('legend');
     legend.className = visibleLegend ? 'app-access-legend' : 'permissions-sr-only';
     legend.textContent = label;
@@ -146,7 +145,7 @@
     accessOptions.forEach(option => {
       const choice = document.createElement('label');
       choice.className = 'app-access-choice';
-      const input = createAccessInput(option, {name, value, onChange});
+      const input = createAccessInput(option, {name, selections});
       const text = document.createElement('span');
       text.className = 'app-access-option-label';
       text.textContent = option.label;
@@ -162,10 +161,10 @@
       choice.className = 'app-access-choice';
       const input = createAccessInput(option, {
         name: `app-access-${app.id}`,
-        value: accessModes[app.id],
-        onChange(value) {
-          saveAccessMode(app, value);
-          notice(`${app.name}: ${accessOption(value).label}`);
+        selections: appAccess[app.id],
+        onChange(value, checked) {
+          saveAppAccess(app, {...appAccess[app.id], [value]:checked});
+          notice(`${app.name}: ${option.label} ${checked ? 'on' : 'off'}`);
         }
       });
       const label = document.createElement('span');
@@ -194,10 +193,10 @@
         heading.className = 'app-access-heading';
         if (option.value === 'confirm') heading.textContent = option.label;
         else {
-          const info = permissions.createColumnHeader(option.value === 'read-only' ? 'read' : 'write');
-          info.querySelector('.permission-info-description').textContent = option.value === 'read-only'
-            ? 'Owl can read information in this app, but cannot create, edit, move, or delete items.'
-            : 'Owl can read, create, edit, move, or delete items without asking first. Choose Always confirm to approve every change.';
+          const info = permissions.createColumnHeader(option.value);
+          info.querySelector('.permission-info-description').textContent = option.value === 'read'
+            ? 'Allow Owl to read information in this app. Read and Write can be selected independently.'
+            : 'Allow Owl to create, edit, move, or delete items in this app. Turn on Always confirm to approve every change.';
           heading.append(info);
         }
         return heading;
@@ -260,7 +259,7 @@
     document.querySelector('#confirm-connect').textContent = `Connect ${app.name}`;
     alwaysAllowSwitch.setAttribute('aria-checked', String(app.alwaysAllow));
     populateAccessOptions(connectAccess, {
-      name: 'connect-access', label: 'Access', value: accessModes[app.id], visibleLegend: true
+      name: 'connect-access', label: 'Access', selections: appAccess[app.id], visibleLegend: true
     });
     connectDialog.showModal();
   }
@@ -274,20 +273,20 @@
     connectAccessField.hidden = !claude;
     alwaysAllowSwitch.closest('.connection-always-allow').hidden = claude;
     if (claude) {
-      connectionsDescription.textContent = 'Choose what your Owl can do in each app. You can change access at any time.';
+      connectionsDescription.textContent = 'Choose what your Owl can do in each app. Select any combination and change access at any time.';
       // Migrate on entry so a stale tab's global switch cannot change these choices.
-      try { localStorage.setItem(accessStorageKey, JSON.stringify(accessModes)); } catch {}
+      try { localStorage.setItem(accessStorageKey, JSON.stringify(appAccess)); } catch {}
     }
     else connectionsDescription.innerHTML = originalConnectionsDescription;
   }
   window.addEventListener('storage', event => {
     if (event.key !== accessStorageKey && event.key !== null) return;
-    accessModes = readAccessModes();
+    appAccess = readAppAccess();
     if (!isClaudeStyle()) return;
     // Update existing controls without closing dialogs or stealing focus.
     current.querySelectorAll('[data-app-access]').forEach(group => {
       group.querySelectorAll('input').forEach(input => {
-        input.checked = input.value === accessModes[group.dataset.appAccess];
+        input.checked = appAccess[group.dataset.appAccess][input.value];
       });
     });
   });
@@ -296,7 +295,11 @@
   });
   document.querySelector('#confirm-connect').addEventListener('click', () => {
     if (!pendingApp) return;
-    if (isClaudeStyle()) saveAccessMode(pendingApp, connectAccess.querySelector('input:checked')?.value);
+    if (isClaudeStyle()) {
+      const selections = Object.fromEntries([...connectAccess.querySelectorAll('input')]
+        .map(input => [input.value, input.checked]));
+      saveAppAccess(pendingApp, selections);
+    }
     else pendingApp.alwaysAllow = alwaysAllowSwitch.getAttribute('aria-checked') === 'true';
     pendingApp.connected = true;
     const name = pendingApp.name;
