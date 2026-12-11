@@ -1,0 +1,46 @@
+/* V1's artwork, with room above the W for the orange owl's hops. */
+.owl-intro-v1-animation { --owl-intro-art-gap: 30px; }
+.owl-intro-animation-scene {
+  position: relative;
+  flex: none;
+  width: min(390px, 100%);
+}
+.owl-intro-animation-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(390px, max(260px, calc(100dvh - 350px)));
+  overflow: visible;
+}
+.owl-intro-animation-w {
+  fill: #bdc2d4;
+  filter: drop-shadow(0 4px 7px #30374612);
+}
+.owl-intro-animation-control {
+  position: absolute;
+  right: 10px;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid #ededee;
+  border-radius: 50%;
+  background: #fff;
+  color: #8c8d94;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.owl-intro-animation-control:hover { background: #f7f7f8; color: #33343b; }
+.owl-intro-animation-control:focus-visible { outline: 2px solid #33343b; outline-offset: 3px; }
+.owl-intro-animation-control svg { width: 12px; height: 12px; }
+.owl-intro-animation-control[data-paused="true"] .animation-pause-icon,
+.owl-intro-animation-control:not([data-paused="true"]) .animation-play-icon { display: none; }
+@media (max-width: 700px) {
+  .owl-intro-v1-animation { --owl-intro-art-gap: 24px; }
+  .owl-intro-animation-control { right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .owl-intro-animation-control { transition: none; }
+}

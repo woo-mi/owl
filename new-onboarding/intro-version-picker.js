@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const versions = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
-  const labels = {v1:'V1', v2:'V2', v3:'V3', v4:'V4', v5:'V5', v6:'V6'};
+  const versions = ['v1', 'v1-animation', 'v2', 'v3', 'v4', 'v5', 'v6'];
+  const labels = {v1:'V1', 'v1-animation':'V1 animation', v2:'V2', v3:'V3', v4:'V4', v5:'V5', v6:'V6'};
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('introVersion');
     return versions.includes(version) ? version : 'v1';
@@ -59,7 +59,7 @@
     else if (event.key === 'ArrowUp') index = (index + options.length - 1) % options.length;
     else if (event.key === 'Home') index = 0;
     else if (event.key === 'End') index = options.length - 1;
-    else if (['1', '2', '3', '4', '5', '6'].includes(event.key)) index = Number(event.key) - 1;
+    else if (['1', '2', '3', '4', '5', '6'].includes(event.key)) index = versions.indexOf(`v${event.key}`);
     else {
       if (event.key === 'Tab') setOpen(false, true);
       return;
