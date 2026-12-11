@@ -24,6 +24,7 @@
       <p class="connected-chat-bubble">Hi Woomi, I have saved your context and setup.</p>
       <section class="connected-chat-bubble connected-chat-context" aria-label="Personal identity"><h2>Personal identity</h2><p>Product at WisdomAI</p>${bullet('Working on launch readiness and customer follow-ups')}<p>You can review it on <button class="connected-chat-link" data-connected-chat-action="profile" type="button" aria-haspopup="dialog">profile</button>.</p></section>
       <section class="connected-chat-bubble connected-chat-context" aria-label="What matters now"><h2>What matters now</h2><p>Wednesday’s launch review</p>${bullet('Get Wednesday’s launch review ready. Bring positioning, demo readiness and next owners together.')}<p>I can do more when you connect more apps <button class="connected-chat-link" data-connected-chat-action="connections" type="button">here</button>.</p></section>
+      <button class="connected-chat-app-card grok-connection-row" data-connected-chat-action="notion-details" type="button" aria-haspopup="dialog" aria-controls="grok-app-dialog" aria-label="Notion, Connected. View app details"><img class="grok-row-icon" src="../../new-onboarding/assets/connections/notion.svg" width="24" height="24" alt=""><span class="grok-row-name">Notion</span><span class="grok-connected-status"><span class="grok-connected-chip"><span class="grok-connected-dot" aria-hidden="true"></span><span class="grok-connected-label">Connected</span></span></span></button>
       <p class="connected-chat-bubble">Would you like to start with setting up the recommended routine?</p>
       <div class="connected-chat-approval-slot">${routineCard()}</div>
     </div>
@@ -40,6 +41,10 @@
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
     document.body.append(status);
+    const appDetails = window.createGrokConnectionsController({
+      permissions: window.createPermissionsController(),
+      onNotice: message => { status.textContent = message; }
+    });
     let infoDialog;
     let dialogOpener;
 
@@ -91,6 +96,8 @@
         status.textContent = useRoutine ? 'Morning brief added in this prototype.' : 'Morning brief skipped.';
       } else if (name === 'profile') {
         showProfile(action);
+      } else if (name === 'notion-details') {
+        appDetails.open({ id: 'notion', name: 'Notion', icon: 'notion.svg' }, action);
       } else if (name === 'connections') {
         window.location.href = '../../new-onboarding/?step=connections';
       }
