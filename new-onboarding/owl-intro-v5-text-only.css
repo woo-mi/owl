@@ -18,3 +18,20 @@
     max-width: none;
   }
 }
+
+.owl-intro-v5-text-only-content h1 { position: relative; }
+.owl-intro-v5-word { white-space: nowrap; }
+.owl-intro-v5-word > span { display: inline-block; }
+.owl-intro-v5-rolling-owl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+.owl-intro-v5-rolling-owl > span,
+.owl-intro-v5-rolling-owl svg { display: block; width: 100%; height: 100%; }
+.owl-intro-v5-rolling-owl > span { transform-origin: 50% 50%; }
