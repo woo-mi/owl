@@ -2,7 +2,7 @@
   align-items: center;
   text-align: center;
 }
-body[data-flow-step="intro"]:is([data-intro-version="v5-text-only"], [data-intro-version="v5-text-only-black"], [data-intro-version="v5-text-only-silver"]) .pet-sidebar [data-nav="Owls"] .nav-icon {
+body[data-flow-step="intro"]:is([data-intro-version="v5-text-only"], [data-intro-version="v5-text-only-black"], [data-intro-version="v5-text-only-silver"], [data-intro-version="v5-text-only-yellow"]) .pet-sidebar [data-nav="Owls"] .nav-icon {
   filter: grayscale(1);
 }
 /* Wisdom Design heading typography, enlarged for this text-only introduction. */
