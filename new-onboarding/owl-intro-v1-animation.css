@@ -18,7 +18,7 @@
   overflow: visible;
 }
 .owl-intro-animation-w {
-  fill: #000;
+  fill: var(--wisdom-fg-secondary, oklch(.558969 0 0));
 }
 .owl-intro-animation-control {
   position: absolute;

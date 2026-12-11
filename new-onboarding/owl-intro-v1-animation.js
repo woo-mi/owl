@@ -26,12 +26,12 @@
     settle: 300,        // softly ease back to the resting pose
   };
   const OWL = {
-    width: 78, height: 80, // preserve the existing jumping owl's footprint
+    width: 89.7, height: 92, // enlarge the owl 15% while keeping its feet anchored
     artwork: 'assets/owl-soft-rounded-feathered-blue.png',
     imageWidth: 1254, imageHeight: 1254,
     crop: '50 73 1156 1136', // retain the front-facing outline and existing landing baseline
     home: {x:165, y:286},  // coordinates locate the owl's feet
-    footInset: 3.5,       // compensate for transparent pixels below the feet
+    footInset: 4.025,     // scale the transparent foot inset with the larger owl
     squatX: 1.07, squatY: .93,
     stretchX: .97, stretchY: 1.045,
     reboundX: .99, reboundY: 1.015,
@@ -77,7 +77,7 @@
         </button>
       </div>
       <h1 id="intro-title" tabindex="-1">AI Teammate Owls</h1>
-      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including Reports, Apps, and Domains, to proactively stay on top of everything that matters to you.</p>
+      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively stay on top of everything that matters to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v1-animation&amp;step=connections">Get started</a>
     </div>`;
 

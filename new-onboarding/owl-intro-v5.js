@@ -32,7 +32,7 @@
         </button>
       </div>
       <h1 id="intro-title" tabindex="-1">Introduce AI Teammate Owls</h1>
-      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including Reports, Apps, and Domains, to proactively stay on top of everything that matters to you.</p>
+      <p class="owl-intro-description">We’re shipping Wisdom across the entire product, including <strong>Reports</strong>, <strong>Apps</strong>, and <strong>Domains</strong>, to proactively stay on top of everything that matters to you.</p>
       <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=v5&amp;step=connections">Get started</a>
     </div>`;
 
