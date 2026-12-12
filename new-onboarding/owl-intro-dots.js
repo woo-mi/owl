@@ -2,10 +2,10 @@
   'use strict';
   /* DOTS STORYBOARD — a 14-second, 4:5 introduction
    *    0–1800ms  Meet your Owl: the Silver Owl floats beneath the wordmark.
-   * 1800–5400ms  Reveal the proactive-assistant copy; Yellow peeks up.
+   * 1800–5400ms  Reveal the proactive-assistant copy; Yellow floats into view.
    * 5400–8600ms  Let the learning message breathe on a clean white canvas.
-   * 8600–11400ms Pink and Green peek in around the next four lines.
-   * 11400–13800ms Six Owls sweep into the final group: Try Owl on WisdomAI.
+   * 8600–11400ms Pink and Green float in around the next four lines.
+   * 11400–13800ms Six Owls drift into the final group: Try Owl on WisdomAI.
    * 13800–14000ms Return softly to the opening pose, ready for the next loop.
    * All movement shares one clock. Pause, visibility, and route changes
    * suspend every track together; reduced motion keeps the opening still.
@@ -21,7 +21,7 @@
     finaleExit: 13600,
     openingReturn: 13780,
   });
-  const STAGE = Object.freeze({width:440, height:550});
+  const STAGE = Object.freeze({width:640, height:800});
   const MOTION = Object.freeze({
     entrance:'cubic-bezier(.22, 1, .36, 1)',
     drift:'cubic-bezier(.45, 0, .55, 1)',
@@ -38,8 +38,7 @@
   const artworkSources = new Set();
   function owl(name, className = '', attribute = '') {
     const {config, color} = OWLS[name];
-    const artwork = window.Owl3DArtwork.render(config, color, {preserveBodySize:true})
-      .replace('viewBox="0 0 68 68"', 'viewBox="2 3 64 62"');
+    const artwork = window.Owl3DArtwork.render(config, color, {preserveBodySize:true});
     for (const match of artwork.matchAll(/href="(assets\/[^"]+)"/g)) artworkSources.add(match[1]);
     return `<div class="owl-dots-owl ${className}" ${attribute}>${artwork}</div>`;
   }
@@ -69,7 +68,6 @@
           </div>
         </div>
       </div>
-      <a class="owl-intro-continue" data-intro-continue href="?version=grok-style&amp;introVersion=dots&amp;step=connections">Get started</a>
     </div>`;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -120,23 +118,23 @@
     animateCopy('finale', [11760, 11960], TIMING.finaleExit);
     animate(scene.querySelector('[data-dots-opening-owl]'), [
       pose(0, 0, 6, -6), pose(700, 0, -5, 4), pose(1320, 0, 3, -2),
-      pose(1710, -22, 150, 13, 0), pose(13600, -10, 90, -10, 0),
+      pose(1710, -10, 35, 13, 0), pose(13600, -10, 35, -10, 0),
       pose(13980, 0, 6, -6), pose(TIMING.loop, 0, 6, -6),
     ]);
     animate(scene.querySelector('[data-dots-yellow]'), [
-      pose(0, 50, 240, 12, 0), pose(1700, 50, 240, 12, 0, 1, MOTION.sweep),
+      pose(0, 12, 28, 12, 0), pose(1700, 12, 28, 12, 0, 1, MOTION.sweep),
       pose(2210, 0, 0, -6), pose(3250, -5, -10, 3), pose(4400, 3, -3, -4),
-      pose(5050, 0, 0, -3), pose(5510, 60, 250, 12, 0), pose(TIMING.loop, 60, 250, 12, 0),
+      pose(5050, 0, 0, -3), pose(5510, 12, 28, 12, 0), pose(TIMING.loop, 12, 28, 12, 0),
     ]);
     animate(scene.querySelector('[data-dots-pink]'), [
-      pose(0, 220, -100, 40, 0), pose(8580, 220, -100, 40, 0, 1, MOTION.sweep),
+      pose(0, 10, 12, 32, 0), pose(8580, 10, 12, 32, 0, 1, MOTION.sweep),
       pose(9150, 0, 0, 24), pose(10000, -4, 8, 20), pose(10850, 0, 0, 25),
-      pose(11400, 240, -110, 42, 0), pose(TIMING.loop, 240, -110, 42, 0),
+      pose(11400, 10, 12, 32, 0), pose(TIMING.loop, 10, 12, 32, 0),
     ]);
     animate(scene.querySelector('[data-dots-green]'), [
-      pose(0, -230, 120, -24, 0), pose(8750, -230, 120, -24, 0, 1, MOTION.sweep),
+      pose(0, -8, 22, -18, 0), pose(8750, -8, 22, -18, 0, 1, MOTION.sweep),
       pose(9340, 0, 0, -7), pose(10150, 5, -8, 1), pose(10900, 0, 0, -5),
-      pose(11440, -240, 140, -25, 0), pose(TIMING.loop, -240, 140, -25, 0),
+      pose(11440, -8, 22, -18, 0), pose(TIMING.loop, -8, 22, -18, 0),
     ]);
     ['pink', 'green'].forEach((name, index) => {
       const start = 9210 + index * 180;
@@ -152,11 +150,11 @@
       const arrival = 11220 + index * 65;
       const tilt = finalTilts[node.dataset.dotsFinalOwl];
       animate(node, [
-        pose(0, -620, -150, -32, 0), pose(arrival, -620, -150, -32, 0, 1, MOTION.sweep),
-        pose(arrival + 250, -180, -70, tilt - 14, 1, 1, MOTION.sweep),
+        pose(0, -24, -30, -24, 0), pose(arrival, -24, -30, -24, 0, 1, MOTION.sweep),
+        pose(arrival + 250, -12, -15, tilt - 6, 1, 1, MOTION.sweep),
         pose(arrival + 850, 0, 0, tilt), pose(13000, index % 2 ? 2 : -2, -4, tilt + 2),
-        pose(13520, 0, 0, tilt), pose(13830, index % 2 ? 30 : -30, 75, tilt, 0),
-        pose(TIMING.loop, -620, -150, -32, 0),
+        pose(13520, 0, 0, tilt), pose(13830, index % 2 ? 16 : -16, 35, tilt, 0),
+        pose(TIMING.loop, -24, -30, -24, 0),
       ]);
     });
     const start = document.timeline.currentTime;

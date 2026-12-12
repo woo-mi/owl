@@ -1,5 +1,5 @@
 body[data-intro-version="dots"] .owl-intro {
-  padding: 28px 24px 72px;
+  padding: 44px 24px;
 }
 
 .owl-intro-dots-content { --owl-intro-art-gap: 0px; }
@@ -20,9 +20,9 @@ body[data-intro-version="dots"] .owl-intro {
 .owl-dots-stage {
   position: relative;
   flex: none;
-  width: min(440px, 100%, calc((100dvh - 176px) * .8));
+  width: min(640px, 100%, calc((100dvh - 88px) * .8));
   aspect-ratio: 4 / 5;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
   background: #fff;
   visibility: hidden;
@@ -32,7 +32,8 @@ body[data-intro-version="dots"] .owl-intro {
 
 .owl-dots-canvas {
   position: absolute;
-  inset: 0 auto auto 0;
+  left: calc(70px * var(--dots-scale, 1));
+  top: calc(100px * var(--dots-scale, 1));
   width: 440px;
   height: 550px;
   transform: scale(var(--dots-scale, 1));
@@ -121,13 +122,6 @@ body[data-intro-version="dots"] .owl-intro {
 .owl-dots-controls > .owl-dots-control { position: static; flex: none; }
 .owl-dots-control:disabled { opacity: .45; cursor: default; }
 
-#main #intro-onboarding .owl-intro-dots-content .owl-intro-continue { margin-top: 24px; }
-
 @media (max-width: 700px) {
-  body[data-intro-version="dots"] .owl-intro { padding: 28px 16px 72px; }
-  .owl-dots-stage { width: min(440px, 100%); }
-}
-
-@media (max-height: 560px) and (min-width: 701px) {
-  .owl-dots-stage { width: min(320px, 100%); }
+  body[data-intro-version="dots"] .owl-intro { padding: 44px 16px; }
 }
