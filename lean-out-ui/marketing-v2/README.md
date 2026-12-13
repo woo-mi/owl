@@ -1,0 +1,9 @@
+# Owl · Marketing V2
+
+Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing-v2/
+
+Independent copy of the marketing prototype, created December 13, 2026. It retains Maya’s forecast conversation, playback timing, motion, layout, and workspace. The Forecast Tracker uses the compact unfurling card from Animation Optimization After 3, with the Build forecast tracker button removed. The whole card opens the existing Artifacts workspace.
+
+Original marketing version: https://woo-mi.github.io/owl/lean-out-ui/marketing/
+
+All activity is a local simulation. Static HTML/CSS/JavaScript; no build step. Serve the repository over HTTP. Shared workspace and timeline card styles load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
