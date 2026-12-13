@@ -385,7 +385,7 @@
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
-      if (!introPreview) ui['message-input'].focus();
+      if (!introPreview && !document.querySelector('.prototype-versions [aria-haspopup="menu"][aria-expanded="true"]')) ui['message-input'].focus();
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;

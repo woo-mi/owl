@@ -7,3 +7,5 @@ Independent copy of the marketing prototype, created December 13, 2026. It retai
 Original marketing version: https://woo-mi.github.io/owl/lean-out-ui/marketing/
 
 All activity is a local simulation. Static HTML/CSS/JavaScript; no build step. Serve the repository over HTTP. Shared workspace and timeline card styles load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
+
+The bottom-right version selector switches between V1 (original card with build button) and V2 (compact unfurling card).

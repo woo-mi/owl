@@ -1,0 +1,6 @@
+/* Keep the marketing selector clear of the composer on narrow screens. */
+@media (max-width: 1200px) {
+  body[data-marketing-version].ftux-prototype.has-mvp-versions[data-prototype-view="latest-oct-28"]:not(.replies-open) .composer-dock {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+}

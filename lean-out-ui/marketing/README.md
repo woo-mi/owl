@@ -2,10 +2,12 @@
 
 Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing/
 
-An independent copy of Lean-out UI V5, created December 13, 2026 for marketing. It preserves V5’s animations, interactions, assets, layout, and workspace, with the prototype version selector removed. The marketing conversation uses Maya’s forecast scenario and Forecast Tracker card from the supplied reference image.
+An independent copy of Lean-out UI V5, created December 13, 2026 for marketing. It preserves V5’s animations, interactions, assets, layout, and workspace, with a selector for the marketing V1 and V2 versions. The marketing conversation uses Maya’s forecast scenario and Forecast Tracker card from the supplied reference image.
 
 The original V5 remains at https://woo-mi.github.io/owl/lean-out-ui/v5/.
 
 All activity is a local simulation without external AI or integration requests. Static HTML/CSS/JavaScript; no build step. Serve the repository over HTTP.
 
 The copy owns its files and assets. Shared workspace resources load from `../../animation-optimization/` and `../../reply-ux-pattern/`. The internal `version-control.js` initialization remains to preserve the copied view state; its controls are detached and are not displayed.
+
+The bottom-right version selector switches between V1 (original card with build button) and V2 (compact unfurling card).
