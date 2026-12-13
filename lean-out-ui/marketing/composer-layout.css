@@ -1,0 +1,106 @@
+/* Short conversations start 24px above the composer, then grow upward. */
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) #chat-scroll > .conversation {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: calc(var(--lean-out-composer-clearance, 77px) + 24px);
+}
+
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) #messages {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+body.ftux-prototype .message:is(.user-message, .assistant-message) {
+  border-radius: 20px;
+}
+
+/* Grow upward from the fixed dock while the buttons stay at the bottom. */
+#message-form.composer {
+  position: relative;
+  display: block;
+  height: 56px;
+  min-height: 56px;
+  padding: 0;
+  border-radius: 28px;
+  transition: height 320ms cubic-bezier(.22, 1, .36, 1), border-radius 320ms cubic-bezier(.22, 1, .36, 1);
+}
+#message-form.composer.is-expanded { border-radius: 18px; }
+#message-form > textarea {
+  position: absolute;
+  left: 56px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(100% - 150px);
+  padding: 0;
+  line-height: 20px;
+  transition: height 320ms cubic-bezier(.22, 1, .36, 1);
+}
+#message-form > .composer-attach {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+}
+#message-form > .composer-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: auto;
+}
+
+.composer > .composer-attach {
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  color: #14181f;
+  border-radius: 50%;
+}
+.composer > .composer-attach svg { width: 24px; height: 24px; }
+.composer > .composer-attach:focus-visible {
+  outline: 2px solid #0069e0;
+  outline-offset: 3px;
+}
+
+/* Keep the microphone small beside a filled Send control. */
+body.ftux-prototype .composer .composer-actions > .icon-button {
+  width: 26px;
+  height: 26px;
+  padding: 1px;
+  border-radius: 50%;
+  color: #14181f;
+  background: transparent;
+}
+body.ftux-prototype .composer .composer-actions > .icon-button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+}
+body.ftux-prototype .composer .composer-actions > .icon-button:enabled:hover {
+  background: #f0f1f4;
+}
+body.ftux-prototype .composer .composer-actions > .send-button {
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: #000;
+}
+body.ftux-prototype .composer .composer-actions > .send-button svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.75;
+}
+body.ftux-prototype .composer .composer-actions > .send-button:enabled:hover {
+  background: #252525;
+}
+body.ftux-prototype .composer .composer-actions > :is(.icon-button, .send-button):focus-visible {
+  outline: 2px solid #0069e0;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #message-form.composer,
+  #message-form > textarea { transition: none; }
+}
