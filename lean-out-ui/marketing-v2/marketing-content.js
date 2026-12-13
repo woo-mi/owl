@@ -8,7 +8,7 @@
     message.dataset.demoMessage = 'true';
     message.innerHTML = `
       <div class="timeline-group timeline-stack" style="--timeline-gap:16px">
-      <a class="timeline-link-chip marketing-forecast-link" href="#fsw-section-artifacts" aria-label="Open Forecast Tracker in Wisdom"><span class="marketing-forecast-link-icon" aria-hidden="true"></span><span>Open in Wisdom</span></a>
+      <a class="timeline-link-chip marketing-forecast-link" href="#fsw-section-artifacts"><span class="marketing-forecast-link-icon" aria-hidden="true"></span><span>Forecast track live app</span></a>
       <a class="timeline-card marketing-forecast-card" href="#fsw-section-artifacts" aria-label="Open Forecast Tracker">
         <span class="timeline-card-details">
           <span class="timeline-card-copy"><strong>Forecast Tracker</strong><span>Next quarter's forecast, pipeline coverage, and the gap to plan.</span></span>
