@@ -20,7 +20,7 @@
     {id:'phone',label:'Phone',connected:false}
   ];
   const initialState = {
-    name:introPreview ? 'Owl' : 'Minimi',
+    name:introPreview ? 'Owl' : "Maya's Owl",
     memory:'Requested a revenue analysis app, report, and slide deck for leadership.',
     personality:'Proactive, thoughtful, and direct. Clear updates and practical next steps.',
     activity:'daily',

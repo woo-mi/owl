@@ -37,6 +37,7 @@
     let prefillReady = false;
     let automaticConversation = true;
     const previewTurns = introPreview && Array.isArray(window.OwlIntroPreviewTurns) ? window.OwlIntroPreviewTurns : [];
+    const marketingContent = introPreview ? null : window.OwlMarketingContent;
     let previewTurnIndex = 0;
     const followUp = 'Thanks. Anything left to do on that pull request?';
     const followUpResponse = "it's checks are green; it is waiting on review.";
@@ -388,7 +389,7 @@
       scrollToBottom(ui['chat-scroll'], { force:true });
       const sentFromState = currentStateKey;
       const isFollowUp = value === followUp;
-      const steps = previewTurn ? previewTurn.steps : isFollowUp
+      const steps = previewTurn ? previewTurn.steps : marketingContent ? marketingContent.steps : isFollowUp
         ? [
           { label: 'Working', icon: 'working' },
           { label: 'Checking pull request', icon: 'github' },
@@ -402,8 +403,49 @@
           { label: 'Searching official ...', icon: 'globe' },
           { label: 'Gathering Github ...', icon: 'github' }
         ];
-      const response = previewTurn ? previewTurn.answer : isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
+      const response = previewTurn ? previewTurn.answer : marketingContent ? marketingContent.answers[0] : isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
+      function appendResponse(message, source = true) {
+        if (source) message.classList.add('message-source');
+        if (currentStateKey === sentFromState) {
+          ui.messages.append(message);
+          if (animateMessages) bubblePlayback?.enter(message);
+          if (source) registerSource(message);
+          scrollToBottom(ui['chat-scroll']);
+        } else {
+          viewStates.get(sentFromState)?.nodes.push(message);
+        }
+      }
+      function completeResponse() {
+        working = false;
+        updateWorkingStatus('Online');
+        if (previewTurn) {
+          previewTurnIndex += 1;
+          const nextTurn = previewTurns[previewTurnIndex];
+          if (automaticConversation && nextTurn) queueDraft(nextTurn.question, 1600);
+          else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+        } else if (!marketingContent && automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
+        else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+      }
+      function appendForecastContent(index = 1) {
+        if (generation !== workGeneration) return;
+        if (index < marketingContent.answers.length) {
+          bubblePlayback.showTyping();
+          scrollToBottom(ui['chat-scroll']);
+          bubblePlayback.wait(() => {
+            if (generation !== workGeneration) return;
+            bubblePlayback.hideTyping();
+            appendResponse(makeMessage('assistant', marketingContent.answers[index]));
+            bubblePlayback.wait(() => appendForecastContent(index + 1), 700);
+          }, bubblePlayback.replyDelay);
+        } else {
+          bubblePlayback.wait(() => {
+            if (generation !== workGeneration) return;
+            appendResponse(marketingContent.createCard(), false);
+            completeResponse();
+          }, 1000);
+        }
+      }
       function advance() {
         if (generation !== workGeneration) return;
         if (step < steps.length) {
@@ -413,25 +455,9 @@
           return;
         }
         bubblePlayback.hideTyping();
-        const message = makeMessage('assistant', response);
-        message.classList.add('message-source');
-        if (currentStateKey === sentFromState) {
-          ui.messages.append(message);
-          if (animateMessages) bubblePlayback?.enter(message);
-          registerSource(message);
-          scrollToBottom(ui['chat-scroll']);
-        } else {
-          viewStates.get(sentFromState)?.nodes.push(message);
-        }
-        working = false;
-        updateWorkingStatus('Online');
-        if (previewTurn) {
-          previewTurnIndex += 1;
-          const nextTurn = previewTurns[previewTurnIndex];
-          if (automaticConversation && nextTurn) queueDraft(nextTurn.question, 1600);
-          else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
-        } else if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
-        else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+        appendResponse(makeMessage('assistant', response));
+        if (marketingContent) bubblePlayback.wait(() => appendForecastContent(), 700);
+        else completeResponse();
       }
       function startWork() {
         if (generation !== workGeneration) return;
