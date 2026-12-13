@@ -1,0 +1,9 @@
+.marketing-forecast-link-icon {
+  display:block;
+  flex:none;
+  width:14px;
+  height:14px;
+  background:currentColor;
+  -webkit-mask:url('assets/central-icons/link-1.5.svg') center/contain no-repeat;
+  mask:url('assets/central-icons/link-1.5.svg') center/contain no-repeat;
+}

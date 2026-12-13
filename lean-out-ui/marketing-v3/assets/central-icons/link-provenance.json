@@ -1,0 +1,38 @@
+{
+  "library": "central-icon-system-v1.35",
+  "fileKey": "DHvlntO88oQJCoiawCCr3d",
+  "sourceFile": "central+icon+system+v1.35.fig",
+  "sourceSha256": "499a69a8967e76f6fcd7e05d2abe5d3584afa871f6454a57f88c13fea2d721c5",
+  "component": "chain-link-1,url",
+  "familyNodeId": "5473:1037",
+  "nodeId": "5473:1103",
+  "variant": {
+    "filled": "off",
+    "stroke": 1.5,
+    "radius": 2,
+    "join": "round"
+  },
+  "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=5473-1103",
+  "method": "Native strokeGeometry command decoding (M/L/Q/C/Z), preserving source float32 coordinates, child transforms and draw order; black expanded stroke fill changed to currentColor.",
+  "paths": [
+    {
+      "nodeId": "11438:26579",
+      "blob": 48393,
+      "sha256": "1df7612c6528c2fef82acef901992a7d47ed5cc46ae6cfb5220d1ab1824e8288",
+      "commands": 60
+    },
+    {
+      "nodeId": "11438:26580",
+      "blob": 48395,
+      "sha256": "95e13811030e5a8b5b78c5684443b92361c5dc3c9877b1c0cae3738a2a59c2c7",
+      "commands": 60
+    },
+    {
+      "nodeId": "11438:26581",
+      "blob": 48362,
+      "sha256": "122deb43de216e7b0f4dad4e005504365b7da2088a338726dcc2efc399a5a306",
+      "commands": 16
+    }
+  ],
+  "svgSha256": "df52a55c055a3baff797f406218bad6c65bee073b583ee1457cfce686910cf59"
+}
