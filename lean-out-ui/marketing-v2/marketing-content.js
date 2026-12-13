@@ -7,6 +7,8 @@
     message.className = 'ftux-flow reply-timeline marketing-forecast-message';
     message.dataset.demoMessage = 'true';
     message.innerHTML = `
+      <div class="timeline-group timeline-stack" style="--timeline-gap:16px">
+      <a class="timeline-link-chip marketing-forecast-link" href="#fsw-section-artifacts" aria-label="Open Forecast Tracker in Wisdom"><span class="marketing-forecast-link-icon" aria-hidden="true"></span><span>Open in Wisdom</span></a>
       <a class="timeline-card marketing-forecast-card" href="#fsw-section-artifacts" aria-label="Open Forecast Tracker">
         <span class="timeline-card-details">
           <span class="timeline-card-copy"><strong>Forecast Tracker</strong><span>Next quarter's forecast, pipeline coverage, and the gap to plan.</span></span>
@@ -17,12 +19,13 @@
           <text x="12" y="20" fill="#5e6e86" font-family="Inter, sans-serif" font-size="8" font-weight="600">FORECAST TRACKER</text>
           <rect x="12" y="31" width="87" height="25" rx="7" fill="#e7ebf2"/><rect x="20" y="39" width="71" height="3" rx="1.5" fill="#abb9cd"/><rect x="20" y="46" width="53" height="3" rx="1.5" fill="#c6d0df"/><rect x="35" y="64" width="77" height="22" rx="7" fill="#dcebfb"/><rect x="43" y="74" width="60" height="3" rx="1.5" fill="#79a7d9"/><rect x="12" y="94" width="72" height="19" rx="6" fill="#e7ebf2"/><rect x="20" y="102" width="55" height="3" rx="1.5" fill="#adbbd0"/>
         </svg>
-      </a>`;
-    message.querySelector('.timeline-card').addEventListener('click', event => {
+      </a>
+      </div>`;
+    message.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       window.MVPFullscreenWorkspace?.open();
       window.MVPFullscreenWorkspace?.setTab('artifacts');
-    });
+    }));
     return message;
   }
 

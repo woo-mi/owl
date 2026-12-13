@@ -9,3 +9,5 @@ Original marketing version: https://woo-mi.github.io/owl/lean-out-ui/marketing/
 All activity is a local simulation. Static HTML/CSS/JavaScript; no build step. Serve the repository over HTTP. Shared workspace and timeline card styles load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
 
 The bottom-right version selector switches between V1 (original card with build button) and V2 (compact unfurling card).
+
+The “Open in Wisdom” link above the card uses the link icon from the shared Central Icon System Figma library. It and the card use the existing local Artifacts workspace interaction.
