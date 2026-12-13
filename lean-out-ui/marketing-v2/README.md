@@ -2,7 +2,7 @@
 
 Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing-v2/
 
-Independent copy of the marketing prototype, created December 13, 2026. It retains Maya’s forecast conversation, playback timing, motion, layout, and workspace. The Forecast Tracker uses the compact unfurling card from Animation Optimization After 3, with the Build forecast tracker button removed. The whole card opens the existing Artifacts workspace.
+Independent copy of the marketing prototype, created December 13, 2026. It retains Maya’s forecast conversation, playback timing, motion, layout, and workspace. The Forecast Tracker uses the compact unfurling card from Animation Optimization After 3, with the Build forecast tracker button removed. The card opens the shared marketing video player.
 
 Original marketing version: https://woo-mi.github.io/owl/lean-out-ui/marketing/
 
@@ -10,4 +10,6 @@ All activity is a local simulation. Static HTML/CSS/JavaScript; no build step. S
 
 The bottom-right version selector switches between V1 (original card with build button) and V2 (compact unfurling card).
 
-The “Forecast track live app” link above the card uses the link icon from the shared Central Icon System Figma library. It and the card use the existing local Artifacts workspace interaction.
+The “Forecast track live app” link above the card uses the link icon from the shared Central Icon System Figma library. It and the card open the shared marketing video player.
+
+The forecast action plays `../marketing-assets/owl-marketing.mp4` in a shared video dialog with native playback controls. Closing the dialog or pressing Escape stops and resets playback.

@@ -4,6 +4,8 @@ Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing-v3/
 
 Independent copy of Marketing V2. After the forecast summary, Owl asks “Would you like to build a live app?” The scripted user answers “Yes”, then “Building your live app…” appears for three seconds before the existing live-app link and unfurling card appear. Typing a different response cancels the automatic Yes; a declined confirmation does not reveal the app.
 
-The V1/V2/V3 selector, native animation, Pause/Resume/Replay, New Chat, layout, workspace, and original Figma link icon are retained. All activity is a local simulation. The card and link open the existing Artifacts workspace.
+The V1/V2/V3 selector, native animation, Pause/Resume/Replay, New Chat, layout, workspace, and original Figma link icon are retained. All activity is a local simulation. The card and link open the shared marketing video player.
 
 Static HTML/CSS/JavaScript; no build step. Shared resources load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
+
+The forecast action plays `../marketing-assets/owl-marketing.mp4` in a shared video dialog with native playback controls. Closing the dialog or pressing Escape stops and resets playback.

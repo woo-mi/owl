@@ -18,8 +18,7 @@
         </div>
       </section>`;
     message.querySelector('button').addEventListener('click', () => {
-      window.MVPFullscreenWorkspace?.open();
-      window.MVPFullscreenWorkspace?.setTab('artifacts');
+      window.OwlMarketingVideo.open();
     });
     return message;
   }
