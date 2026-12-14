@@ -80,7 +80,7 @@
 .cro-app .cro-chat-answer ul { margin:calc(18 * var(--cro-u)) 0; padding-left:calc(32 * var(--cro-u)); }
 .cro-app .cro-chat-answer li { margin:calc(16 * var(--cro-u)) 0; padding-left:calc(2 * var(--cro-u)); }
 .cro-app .cro-chat-answer strong { font-weight:650; letter-spacing:calc(-.4 * var(--cro-u)); }
-.cro-app .cro-chat-user { width:fit-content; max-width:100%; padding:calc(16 * var(--cro-u)) calc(24 * var(--cro-u)); margin-top:calc(32 * var(--cro-u)); margin-bottom:calc(32 * var(--cro-u)); background:#f2f2f5; border-radius:calc(22 * var(--cro-u)); font-size:calc(21.25 * var(--cro-u)); line-height:1.5; }
+.cro-app .cro-chat-user { width:fit-content; max-width:90%; padding:calc(16 * var(--cro-u)) calc(24 * var(--cro-u)); margin:calc(32 * var(--cro-u)) 0 calc(32 * var(--cro-u)) auto; background:#f2f2f5; border-radius:calc(22 * var(--cro-u)); font-size:calc(21.25 * var(--cro-u)); line-height:1.5; }
 .cro-app .cro-thought { color:#717178; font-size:calc(21.25 * var(--cro-u)); line-height:1.5; margin-bottom:calc(16 * var(--cro-u)); }
 .cro-app .cro-response-actions { display:flex; align-items:center; gap:calc(30 * var(--cro-u)); margin-top:calc(23 * var(--cro-u)); height:calc(28 * var(--cro-u)); color:#51525b; }
 .cro-app .cro-response-actions button,.cro-app .cro-response-actions span { display:grid; place-items:center; border:0; padding:0; width:calc(24 * var(--cro-u)); height:calc(26 * var(--cro-u)); background:transparent; color:inherit; }
