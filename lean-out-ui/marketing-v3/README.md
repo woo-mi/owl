@@ -10,6 +10,6 @@ The app follows full-v2.mp4: complete conversation replies with typing animation
 
 Standalone app: https://woo-mi.github.io/owl/lean-out-ui/forecast-tracker/
 
-Static HTML/CSS/JavaScript; no build step. Shared native app files live in the parent directory. Original recordings are retained as reference assets only. The marketing version selector switches between V1, V2, and V3.
+Static HTML/CSS/JavaScript; no build step. Shared native app files live in the parent directory. Original recordings are retained as reference assets only. This direct marketing link omits the pause/replay control and version selector; its conversation still starts automatically.
 
 Reference timings are relative to the app crossfade at 12.9 seconds in full-v2.mp4. Shared camera and runtime files coordinate the 24.5–28.5 second focus move.

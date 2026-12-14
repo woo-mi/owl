@@ -41,7 +41,7 @@
   const isAssistant = node => node.matches('.pen-bubble, .assistant-message') ||
     (node.matches('.timeline-message') && !node.matches(OUTGOING));
 
-  function create({ messages, scroll, reducedMotion, onComplete, onReplay, initiallyPaused = false }) {
+  function create({ messages, scroll, reducedMotion, onComplete, onReplay, initiallyPaused = false, showControls = true }) {
     let sequence = null;
     let continuation = false;
     let timer = 0;
@@ -81,10 +81,10 @@
     control.type = 'button';
     control.hidden = true;
     control.setAttribute('aria-controls', messages.id);
-    document.querySelector('.main').append(control);
+    if (showControls) document.querySelector('.main').append(control);
 
     function syncControl() {
-      control.hidden = reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
+      control.hidden = !showControls || reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
       const active = sequence || continuation;
       const label = active ? isPaused() ? 'Resume' : 'Pause' : 'Replay';
       const icon = active && !isPaused()
@@ -112,7 +112,7 @@
       if (sequence || continuation) scrollFollow.followLatest();
     }
 
-    control.addEventListener('click', () => {
+    if (showControls) control.addEventListener('click', () => {
       if (!sequence && !continuation) { (onReplay || play)(); return; }
       paused = !paused;
       if (paused) suspend();

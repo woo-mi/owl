@@ -19,6 +19,7 @@
     const bubblePlayback = window.MVPBubblePlayback.create({
       messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
       initiallyPaused: introPreview,
+      showControls: false,
       onComplete: schedulePrefill,
       onReplay: () => resetConversation({ replay: true })
     });
