@@ -29,21 +29,21 @@ body[data-marketing-version] .bubble-work-status:is(
 }
 
 body[data-marketing-version] .bubble-work-status[data-status-icon="target"] {
-  --marketing-progress-icon: url("marketing-assets/central-icons/target.svg");
+  --marketing-progress-icon: url("marketing-assets/central-icons/target.svg?v=semantic-icons-2");
 }
 
 body[data-marketing-version] .bubble-work-status[data-status-icon="pipeline"] {
-  --marketing-progress-icon: url("marketing-assets/central-icons/pipeline.svg");
+  --marketing-progress-icon: url("marketing-assets/central-icons/pipeline.svg?v=semantic-icons-2");
 }
 
 body[data-marketing-version] .bubble-work-status[data-status-icon="coverage"] {
-  --marketing-progress-icon: url("marketing-assets/central-icons/coverage.svg");
+  --marketing-progress-icon: url("marketing-assets/central-icons/coverage.svg?v=semantic-icons-2");
 }
 
 body[data-marketing-version] .bubble-work-status[data-status-icon="summary"] {
-  --marketing-progress-icon: url("marketing-assets/central-icons/summary.svg");
+  --marketing-progress-icon: url("marketing-assets/central-icons/summary.svg?v=semantic-icons-2");
 }
 
 body[data-marketing-version] .bubble-work-status[data-status-icon="app-building"] {
-  --marketing-progress-icon: url("marketing-assets/central-icons/app-building.svg");
+  --marketing-progress-icon: url("marketing-assets/central-icons/app-building.svg?v=semantic-icons-2");
 }

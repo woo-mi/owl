@@ -1,4 +1,4 @@
-/* Native CRO Cockpit demo: editable forecasts, vector charts, and a repeating story. */
+/* Native CRO Cockpit demo: editable forecasts, vector charts, and a single walkthrough. */
 (() => {
   'use strict';
 
@@ -31,8 +31,7 @@
     firstSlide: 18750,
     slideInterval: 250,
     finalAnswer: 19700,
-    shareReady: 20400,
-    repeat: 23500
+    shareReady: 20400
   };
   const QUESTION = 'What are the highest leverage areas to focus on to help us get to our coverage target?';
   const DECK_QUESTION = 'Turn this into a deck and send it to #sales-leaders in Slack.';
@@ -53,7 +52,7 @@
     const timers = new Set();
     const frames = new Set();
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-    const state = { quarter: 'q2', levers: [0, 0, 0, 0], tab: 'simulator', manual: false, running: false, generation: 0, wisdomSet: false, visibleSlides: 4 };
+    const state = { quarter: 'q2', levers: [0, 0, 0, 0], tab: 'simulator', manual: false, running: false, completed: false, generation: 0, wisdomSet: false, visibleSlides: 4 };
 
     function data() { return QUARTERS[state.quarter] || QUARTERS.q2; }
     function metrics() {
@@ -324,6 +323,7 @@
     function reset() {
       stop();
       state.manual = false;
+      state.completed = false;
       resetView();
     }
     function beginStory() {
@@ -361,11 +361,12 @@
         // This reproduces the recorded product demonstration. No external message is sent.
         finalAnswer.querySelector('.cro-chat-answer-body').insertAdjacentHTML('beforeend', shareCard(true));
         scrollChat();
+        state.completed = true;
+        state.running = false;
       });
-      schedule(TIMING.repeat, () => { if (!state.manual) beginStory(); });
     }
     function start() {
-      if (state.manual) { renderMetrics(); return; }
+      if (state.manual || state.completed) { renderMetrics(); return; }
       if (!state.running) beginStory();
     }
 

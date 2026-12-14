@@ -3,7 +3,7 @@
   "fileKey": "DHvlntO88oQJCoiawCCr3d",
   "sourceFile": "/Users/woomijeong/Downloads/central+icon+system+v1.35.fig",
   "sourceSha256": "499a69a8967e76f6fcd7e05d2abe5d3584afa871f6454a57f88c13fea2d721c5",
-  "method": "Native Figma strokeGeometry command decoding (M/L/Q/C/Z). Preserves source float32 coordinates, child transforms, winding rules and draw order. Expanded black stroke fills use currentColor for CSS masking. No artwork substitution.",
+  "method": "Native Figma fillGeometry and strokeGeometry command decoding (M/L/Q/C/Z). Preserves source float32 coordinates, child transforms, winding rules and draw order. Black source fills and expanded stroke fills use currentColor for CSS masking. No artwork substitution.",
   "variant": {
     "filled": "off",
     "stroke": 1.5,
@@ -13,49 +13,79 @@
   "icons": {
     "target": {
       "file": "target.svg",
-      "component": "target, focus, do-not-disdurb, darts",
-      "familyNodeId": "11426:25556",
-      "nodeId": "11426:25597",
+      "component": "target-arrow, goal, aim, focus, do-not-disdurb",
+      "familyNodeId": "5532:3068",
+      "nodeId": "5532:3150",
       "variant": "filled=off, stroke=1.5, radius=2, join=round",
-      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=11426-25597",
+      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=5532-3150",
       "paths": [
         {
-          "nodeId": "11426:25926",
-          "commandsBlob": 47767,
-          "geometrySha256": "9c01dc9ff62d019926175da4d655eef2b09d69792e6024569ac1a1c45f978fe0",
-          "commandCount": 24
+          "nodeId": "12923:26226",
+          "commandsBlob": 69365,
+          "geometrySha256": "f7297c2a66a6bbb742fde78b960c05dd754a62652733be2d29ed93cf2aff92fd",
+          "commandCount": 120
         },
         {
-          "nodeId": "11426:25930",
-          "commandsBlob": 47768,
-          "geometrySha256": "d8ca1a5736ed357677f6dcd1a6a8bf0ce22ebc584404944a24bd5317cbe92bf2",
-          "commandCount": 24
+          "nodeId": "12923:26227",
+          "commandsBlob": 69363,
+          "geometrySha256": "4a0b0572c172d286dd7843d1add87542a1b0fa28f0039649c4db7fa25202dab5",
+          "commandCount": 34
         },
         {
-          "nodeId": "11426:25934",
-          "commandsBlob": 47769,
-          "geometrySha256": "6aa93723bb3d807b49495d362ac07e20d20c33fc48b3f1df881c66f4ea366102",
-          "commandCount": 24
+          "nodeId": "12923:26228",
+          "commandsBlob": 69359,
+          "geometrySha256": "86214abfeb59f5b5871a8bf7511ac474a37a9a2af996631d7b76059d865eca0b",
+          "commandCount": 50
+        },
+        {
+          "nodeId": "12923:26270",
+          "commandsBlob": 69388,
+          "geometrySha256": "7e4121fd522073ba4ccaaf31fb5b50759097f970e5f48d0cf8db7ab32eba1611",
+          "commandCount": 18
         }
       ],
-      "svgSha256": "b62ef855fe4fc690d0e67857e6f206955286c41eeeef69652e4ad0d033d3dcbd"
+      "svgSha256": "0ad0a34d7b13099f24b24c55b538256963edd8a8c206dd98493dc82223042b73"
     },
     "pipeline": {
       "file": "pipeline.svg",
-      "component": "chart-3, statistics, graph, signal",
-      "familyNodeId": "5728:61610",
-      "nodeId": "5728:61643",
+      "component": "chart-compare-horizontal",
+      "familyNodeId": "14736:28184",
+      "nodeId": "14736:28249",
       "variant": "filled=off, stroke=1.5, radius=2, join=round",
-      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=5728-61643",
+      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=14736-28249",
       "paths": [
         {
-          "nodeId": "5728:61644",
-          "commandsBlob": 11615,
-          "geometrySha256": "6cba38b5fd17b5762e303dd30c4a74f59aabb1a81dce88afbadb866746000466",
-          "commandCount": 108
+          "nodeId": "14736:28250",
+          "commandsBlob": 100971,
+          "geometrySha256": "c63ea28fcc0080b1f56552524dce0d7ddf36eeb36e579e55d66654dce47417f3",
+          "commandCount": 36
+        },
+        {
+          "nodeId": "14736:28251",
+          "commandsBlob": 95671,
+          "geometrySha256": "31e2cd87e9718a6b2ec64ba30e2a104819969ffa4cd028c65da3178754fb27c0",
+          "commandCount": 20
+        },
+        {
+          "nodeId": "14736:28252",
+          "commandsBlob": 71184,
+          "geometrySha256": "c4188b40f0d8fa9531c912ee30dccc8a770f7e8e326f126a1a731e2f4421e2da",
+          "commandCount": 20
+        },
+        {
+          "nodeId": "14736:28253",
+          "commandsBlob": 95479,
+          "geometrySha256": "710251baf404b9c38d15537fd8b02182a4b8231a07f8c37befdfa5a981ee62e4",
+          "commandCount": 20
+        },
+        {
+          "nodeId": "14736:28254",
+          "commandsBlob": 79147,
+          "geometrySha256": "0d64a15875b39a32f19083a68995c6422d8e22085ad66cd273aa0c63619a0f64",
+          "commandCount": 20
         }
       ],
-      "svgSha256": "3d4852a66b0020d64d4b673d04b4f17f5d8ea1ec70f203acbcf71e903ab5e884"
+      "svgSha256": "9ff5e1c7a7208c52743545c9b1fde8253f5763acd143dcbd3e06a845dfa592cc"
     },
     "coverage": {
       "file": "coverage.svg",
@@ -76,67 +106,91 @@
     },
     "summary": {
       "file": "summary.svg",
-      "component": "file-text, document",
-      "familyNodeId": "5640:60302",
-      "nodeId": "5640:60335",
+      "component": "file-chart, document",
+      "familyNodeId": "5640:60180",
+      "nodeId": "5640:60213",
       "variant": "filled=off, stroke=1.5, radius=2, join=round",
-      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=5640-60335",
+      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=5640-60213",
       "paths": [
         {
-          "nodeId": "13492:26459",
+          "nodeId": "13492:26611",
           "commandsBlob": 74011,
           "geometrySha256": "c92309e5716f3fd86b77c742ffa1ff865b17f98a8a43af842664a8b7829b22af",
           "commandCount": 90
         },
         {
-          "nodeId": "13492:26460",
+          "nodeId": "13492:26612",
           "commandsBlob": 74013,
           "geometrySha256": "d420fd1f4ebf265855b078d88ae6028ae8f29878f17e6d25b1f4ac1d5f1936ae",
           "commandCount": 24
         },
         {
-          "nodeId": "13492:26461",
-          "commandsBlob": 74094,
-          "geometrySha256": "83b101eaf4ece909f10d38aedf339215dc528e46d2b59730b433717e00d07398",
+          "nodeId": "13492:26613",
+          "commandsBlob": 74172,
+          "geometrySha256": "3ac85e69ee6fdfe4a647396f4c93b6a79ad820844e5148b3a1fb944446401c42",
           "commandCount": 20
         },
         {
-          "nodeId": "13492:26462",
-          "commandsBlob": 74096,
-          "geometrySha256": "fe1cb84355e049fcc58899625b8a816a29b99d72ebbb5ee195f8f5a7cc20277a",
+          "nodeId": "13492:26614",
+          "commandsBlob": 74173,
+          "geometrySha256": "0fa368101809b38f9d14ad14dd3ede2e6d857e048cbda34eb192d3036caafa8a",
+          "commandCount": 20
+        },
+        {
+          "nodeId": "13492:26615",
+          "commandsBlob": 74174,
+          "geometrySha256": "b7993caa8de821e9e097b1defe003a2d50c08756b0a247aa47f7dace42b677a8",
           "commandCount": 20
         }
       ],
-      "svgSha256": "9cb33c30eab36628313c20866eeff12e8c68a13c7cb2c260488f2c7f131fa018"
+      "svgSha256": "1346af5bdd27a5ef53b1482cefc918093d5486fc6694df2212f378602cf35d1e"
     },
     "app-building": {
       "file": "app-building.svg",
-      "component": "layout-window, grid, window",
-      "familyNodeId": "10805:25275",
-      "nodeId": "10805:25324",
+      "component": "window-sparkle, whisper, api, app, software",
+      "familyNodeId": "5758:63403",
+      "nodeId": "13579:27950",
       "variant": "filled=off, stroke=1.5, radius=2, join=round",
-      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=10805-25324",
+      "figmaUrl": "https://www.figma.com/design/DHvlntO88oQJCoiawCCr3d/central-icon-system-v1.35?node-id=13579-27950",
       "paths": [
         {
-          "nodeId": "10805:25325",
-          "commandsBlob": 39215,
-          "geometrySha256": "ae9e7813f4d89d4f9cdcc01d8ee6f854bdb8b184ad365cb0d872525e800ad12e",
-          "commandCount": 152
+          "nodeId": "13579:27951",
+          "commandsBlob": 2450,
+          "geometrySha256": "55ceb2dc113fd1426de5c727ff83c56c6fdb90fa2799904674bf565d7403e7b7",
+          "commandCount": 6
         },
         {
-          "nodeId": "10805:25326",
-          "commandsBlob": 39446,
-          "geometrySha256": "a83732235f00b245864a6ec613f7ef32686fd374113d3b52f66d19dcd0dfa2d0",
-          "commandCount": 18
+          "nodeId": "13579:27951",
+          "commandsBlob": 3530,
+          "geometrySha256": "72b6a5b63b97b5f41f40a2e2114f8c40affdcc64ebf454423928b67fd2279933",
+          "commandCount": 6
         },
         {
-          "nodeId": "10805:25327",
-          "commandsBlob": 39448,
-          "geometrySha256": "251cd207a5c3982f3f00b85e39ce4994ab21009b68502ded604c92af6056907c",
-          "commandCount": 24
+          "nodeId": "13579:27951",
+          "commandsBlob": 3531,
+          "geometrySha256": "8ef8105a9429828f02896743757642f7383a2b26a8a9b0d3ee1640e36e5025ee",
+          "commandCount": 6
+        },
+        {
+          "nodeId": "13579:27951",
+          "commandsBlob": 84722,
+          "geometrySha256": "5f39ea6ce4905295d7d508d33af74481bf839352dc5bd45480752848c6a86d2d",
+          "commandCount": 96
+        },
+        {
+          "nodeId": "13579:27952",
+          "commandsBlob": 84739,
+          "geometrySha256": "f5b3b58f2315a6edaa384c934378487133f6896fe21c837310e3cb0c912e02f4",
+          "commandCount": 68
+        },
+        {
+          "nodeId": "13579:27953",
+          "commandsBlob": 71689,
+          "geometrySha256": "2b2c60677be03ee93f9ee3ce891afc4bc170410b628bf2c0247e44b5dbf7e7d8",
+          "commandCount": 22
         }
       ],
-      "svgSha256": "38ef3f1945e90efd8f2da6a2c4981416244b6e799f14f814089c1066c83c3d9a"
+      "svgSha256": "afda636d8c91a96356c9c7d02a7730a4b30714495c100b0f075cedd2a06bf149"
     }
   }
 }
