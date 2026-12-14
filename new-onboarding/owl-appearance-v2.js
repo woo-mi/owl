@@ -50,7 +50,7 @@
     ['Blue','#2B63DC'],['Orange','#D95C30'],
     ['Lavender','#7D82DB'],['Yellow','#D6C54D']
   ];
-  const defaultColor = '#D6C54D';
+  const defaultColor = () => !['connected','no','claude-style'].includes(new URL(location.href).searchParams.get('version')) ? '#2B63DC' : '#D6C54D';
   let nameButton, nameInput, nameError;
   let draft, original, currentTab = 'heads', editingName = false;
   const copy = value => ({name:value.name,color:value.color,studio:{...value.studio}});
@@ -124,7 +124,7 @@
   function open({name,studio,color} = {}, {initialAppearance} = {}) {
     close();
     build();
-    draft = {name:name?.trim() || "Ayush's Owl",color:colors.some(([,value]) => value === color) ? color : defaultColor,studio:art.normalize(studio)};
+    draft = {name:name?.trim() || "Ayush's Owl",color:colors.some(([,value]) => value === color) ? color : defaultColor(),studio:art.normalize(studio)};
     original = copy(initialAppearance || draft);
     currentTab = 'heads';
     editingName = false;

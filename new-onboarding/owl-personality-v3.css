@@ -34,6 +34,9 @@ body[data-personality-version="v3"] .connections-main > .owl-personality-onboard
   text-align:center;
   color:var(--wisdom-fg-primary);
 }
+body[data-connections-version="grok-style"][data-personality-version="v3"] .owl-role-section {
+  padding-block-start:40px;
+}
 .personality-role-editor {
   display:inline-flex;
   align-items:center;

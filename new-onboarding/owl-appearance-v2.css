@@ -78,6 +78,14 @@ body[data-flow-step="appearance"] #main.connections-main {
   flex: none;
 }
 
+body[data-connections-version="grok-style"] .owl-appearance-identity {
+  margin-top: 40px;
+}
+
+body[data-connections-version="grok-style"] .owl-appearance-preview {
+  margin-top: 0;
+}
+
 .owl-appearance-preview svg,
 .owl-appearance-option-art svg {
   display: block;
