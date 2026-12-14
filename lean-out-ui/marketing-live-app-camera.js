@@ -5,7 +5,7 @@
  */
 (() => {
   'use strict';
-  const CAMERA = { scale: 1.56, duration: 1000, referenceWidth: 1920, leftInset: 40, topInset: 22, easing: 'cubic-bezier(0.42, 0, 0.58, 1)' };
+  const CAMERA = { scale: 1.56, duration: 1000, referenceWidth: 1920, referenceHeight: 1200, leftInset: 40, topInset: 22, easing: 'cubic-bezier(0.42, 0, 0.58, 1)' };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const motions = new WeakMap();
 
@@ -28,7 +28,7 @@
       if (!grid) return;
       const frame = root.getBoundingClientRect();
       const bounds = grid.getBoundingClientRect();
-      const unit = root.clientWidth / CAMERA.referenceWidth;
+      const unit = Math.min(root.clientWidth / CAMERA.referenceWidth, root.clientHeight / CAMERA.referenceHeight);
       const desiredX = (bounds.left - frame.left - CAMERA.leftInset * unit) * CAMERA.scale;
       const desiredY = (bounds.top - frame.top - CAMERA.topInset * unit) * CAMERA.scale;
       const x = -Math.max(0, Math.min(desiredX, root.clientWidth * (CAMERA.scale - 1)));

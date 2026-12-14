@@ -7,7 +7,9 @@
   font-display:swap;
 }
 .cro-app {
-  --cro-u:calc(100vw / 1920);
+  /* Fit the reference's full 1920 × 1200 composition into either dimension.
+     Panels still fill the viewport; type and controls scale together. */
+  --cro-u:min(calc(100vw / 1920), calc(100dvh / 1200));
   --cro-blue:#2e56ef;
   --cro-ink:#121617;
   --cro-muted:#687079;
@@ -244,10 +246,6 @@
 .cro-app .cro-toast { position:absolute; right:calc(24 * var(--cro-u)); bottom:calc(24 * var(--cro-u)); padding:calc(12 * var(--cro-u)) calc(18 * var(--cro-u)); border:1px solid #dbe0e6; border-radius:calc(10 * var(--cro-u)); background:#fff; box-shadow:0 5px 20px #142b4d15; font-size:calc(18 * var(--cro-u)); color:#3c4755; z-index:4; }
 @keyframes cro-coverage-ready { 0%,25% { box-shadow:0 0 0 calc(3 * var(--cro-u)) #7cb99d; } 100% { box-shadow:0 0 0 1px #c7ded2; } }
 @keyframes cro-typing-dot { to { opacity:.35; transform:translateY(-2px); } }
-/* Keep the complete simulator visible on wider desktop windows. */
-@media (min-width:761px) and (min-aspect-ratio:17/10) {
-  .cro-app .cro-main-content:has(#cro-panel-simulator:not([hidden])) { padding-top:calc(16 * var(--cro-u)); }
-}
 @media (max-width:760px) {
   .cro-app { --cro-u:.72px; --cro-chat-width:290px; }
   .cro-app .cro-header-actions > .cro-header-decoration { display:none; }
