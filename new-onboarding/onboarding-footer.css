@@ -30,6 +30,7 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
   padding:0;
   border:0;
   box-shadow:none;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
 }
 /* Cover scrolling content beneath the controls without adding a visible panel. */
 #main .flow-footer::before {
@@ -40,19 +41,25 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
   background:#fff;
   pointer-events:none;
 }
-/* Derive the visible count from the dots so every version stays in sync. */
+/* Keep the count centered and derive it from each version's accessible steps. */
 #main .flow-footer .progress {
+  position:relative;
+  justify-self:center;
   counter-reset:onboarding-step onboarding-total;
 }
 #main .flow-footer .progress li {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
   counter-increment:onboarding-step onboarding-total;
 }
 #main .flow-footer .progress li:is(.is-current,[aria-current="step"]) ~ li {
   counter-increment:onboarding-total;
 }
 #main .flow-footer .progress::after {
-  content:"Step " counter(onboarding-step) "/" counter(onboarding-total);
-  margin-left:8px;
+  content:counter(onboarding-step) "/" counter(onboarding-total);
   color:var(--wisdom-fg-secondary,oklch(.558969 0 0));
   font-family:Inter,system-ui,sans-serif;
   font-size:14px;
@@ -70,14 +77,4 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
 }
 @media(max-width:700px) {
   #main { --onboarding-stage-inset:16px; }
-  #main .flow-footer .progress {
-    width:60px;
-    flex-wrap:wrap;
-    justify-content:center;
-  }
-  #main .flow-footer .progress::after {
-    flex-basis:100%;
-    margin-left:0;
-    text-align:center;
-  }
 }
