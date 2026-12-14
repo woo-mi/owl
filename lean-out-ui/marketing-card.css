@@ -1,0 +1,5 @@
+/* Shared Forecast Tracker card treatment across marketing V1–V3. */
+body[data-marketing-version] .reply-timeline .marketing-forecast-card {
+  border-radius: 16px;
+  overflow: hidden;
+}

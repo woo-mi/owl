@@ -8,4 +8,4 @@ The V1/V2/V3 selector, native animation, Pause/Resume/Replay, New Chat, layout, 
 
 Static HTML/CSS/JavaScript; no build step. Shared resources load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
 
-The forecast action plays `../marketing-assets/owl-marketing.mp4` in a shared video dialog with native playback controls. Closing the dialog or pressing Escape stops and resets playback.
+The forecast action plays `../marketing-assets/owl-marketing.mp4` as a borderless fullscreen app preview without video controls. If native fullscreen is unavailable, it fills the browser viewport. Back to Owl or Escape returns to the conversation and resets playback.

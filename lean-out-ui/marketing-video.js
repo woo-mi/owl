@@ -1,30 +1,42 @@
-/* Shared video destination for the three marketing prototypes. */
+/* Seamless fullscreen app view shared by the three marketing prototypes. */
 (() => {
   'use strict';
 
   const videoUrl = new URL('marketing-assets/owl-marketing.mp4', document.currentScript.src).href;
   let dialog;
+  let screen;
   let video;
+  let ownsFullscreen = false;
 
   function createPlayer() {
+    // The dialog provides focus management; its surface covers the entire viewport.
     dialog = document.createElement('dialog');
     dialog.className = 'marketing-video-dialog';
-    dialog.setAttribute('aria-labelledby', 'marketing-video-title');
+    dialog.setAttribute('aria-label', 'Forecast Tracker');
     dialog.innerHTML = `
-      <div class="marketing-video-header">
-        <h2 id="marketing-video-title">Forecast Tracker</h2>
-        <button class="marketing-video-close" type="button" aria-label="Close video" autofocus>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      <div class="marketing-video-screen">
+        <video class="marketing-video-player" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Forecast Tracker app preview"></video>
+        <button class="marketing-video-back" type="button" aria-label="Back to Owl" title="Back to Owl" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
         </button>
-      </div>
-      <video class="marketing-video-player" controls playsinline preload="metadata" aria-label="Owl Forecast Tracker demo"></video>`;
+      </div>`;
+    screen = dialog.querySelector('.marketing-video-screen');
     video = dialog.querySelector('video');
     video.src = videoUrl;
     dialog.addEventListener('keydown', event => event.stopPropagation());
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
     dialog.addEventListener('close', () => {
+      ownsFullscreen = false;
       video.pause();
       video.currentTime = 0;
+      if (document.fullscreenElement === screen) document.exitFullscreen().catch(() => {});
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (document.fullscreenElement === screen) ownsFullscreen = true;
+      else if (ownsFullscreen) {
+        ownsFullscreen = false;
+        if (dialog.open) dialog.close();
+      }
     });
     document.body.append(dialog);
   }
@@ -34,8 +46,10 @@
     if (dialog.open) return;
     dialog.showModal();
     video.currentTime = 0;
-    // Native controls remain available if the browser blocks autoplay.
     video.play().catch(() => {});
+    // Fullscreen the app surface rather than invoking a native video player.
+    // If unavailable, the same borderless view still fills the browser viewport.
+    if (screen.requestFullscreen) screen.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
   }
 
   window.OwlMarketingVideo = Object.freeze({ open });

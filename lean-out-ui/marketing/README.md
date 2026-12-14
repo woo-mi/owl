@@ -12,4 +12,4 @@ The copy owns its files and assets. Shared workspace resources load from `../../
 
 The bottom-right version selector switches between V1 (original card with build button) and V2 (compact unfurling card).
 
-The forecast action plays `../marketing-assets/owl-marketing.mp4` in a shared video dialog with native playback controls. Closing the dialog or pressing Escape stops and resets playback.
+The forecast action plays `../marketing-assets/owl-marketing.mp4` as a borderless fullscreen app preview without video controls. If native fullscreen is unavailable, it fills the browser viewport. Back to Owl or Escape returns to the conversation and resets playback.
