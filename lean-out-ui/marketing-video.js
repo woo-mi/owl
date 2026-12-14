@@ -15,7 +15,7 @@
     dialog.setAttribute('aria-label', 'Forecast Tracker');
     dialog.innerHTML = `
       <div class="marketing-video-screen">
-        <video class="marketing-video-player" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Forecast Tracker app preview"></video>
+        <video class="marketing-video-player" loop muted playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Forecast Tracker app preview"></video>
         <button class="marketing-video-back" type="button" aria-label="Back to Owl" title="Back to Owl" autofocus>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>
         </button>
