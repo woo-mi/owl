@@ -14,6 +14,7 @@
     link: '<path d="m10 14 4-4m-6 7-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1"/>',
     plus: '<path d="M12 4v16M4 12h16"/>',
     download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
+    presentation: '<rect x="3" y="3" width="18" height="13" rx="1"/><path d="M12 16v5m-4 0 4-5 4 5"/>',
     upload: '<path d="M12 21V9m-4 4 4-4 4 4M4 8V4h16v4"/>',
     arrow: '<path d="M12 20V4m-6 6 6-6 6 6"/>',
     mic: '<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v2a7 7 0 0 0 14 0v-2M12 20v2"/>',
@@ -83,7 +84,7 @@
               <select id="cro-quarter" aria-label="Forecast quarter">
                 <option value="q2" selected>Q2 FY27 (Oct–Dec 2026) – next quarter</option>
               </select>
-              <button id="cro-export" class="cro-button cro-button-outline" type="button">${icon('download')}<span>Export forecast</span></button>
+              <button id="cro-export" class="cro-button cro-button-outline" type="button" aria-label="Download as PowerPoint">${icon('presentation')}<span>Download as PowerPoint</span></button>
             </div>
           </div>
           <nav class="cro-tabs" role="tablist" aria-label="CRO Cockpit sections">
@@ -104,16 +105,16 @@
               </div>
               <div class="cro-simulator-grid">
                 <section class="cro-card cro-levers-card" aria-labelledby="cro-levers-heading">
-                  <div class="cro-card-heading"><div><h2 id="cro-levers-heading">Levers</h2><p>Added to next-quarter pipeline</p></div><span id="cro-wisdom-badge" class="cro-wisdom-badge" hidden>${icon('sparkle')}Set by Wisdom</span></div>
+                  <div class="cro-card-heading"><div><h2 id="cro-levers-heading">Levers</h2><p>Added to next-quarter pipeline</p></div><span id="cro-drag-hint" class="cro-levers-hint">Drag to adjust</span><span id="cro-wisdom-badge" class="cro-wisdom-badge" hidden>${icon('sparkle')}Set by Wisdom</span></div>
                   <div class="cro-lever-list">${leverNames.map((name, i) => `
                     <div class="cro-lever">
                       <div class="cro-lever-heading"><label for="cro-lever-${i}">${name}</label><output for="cro-lever-${i}" data-cro-lever-value="${i}">$0</output></div>
-                      <input id="cro-lever-${i}" type="range" min="0" max="${i === 3 ? 30 : 80}" step="1" value="0" data-cro-lever="${i}" aria-label="${name}, millions of dollars">
-                      <div class="cro-lever-scale"><span>$0</span><span>$${i === 3 ? 30 : 80}M</span></div>
+                      <input id="cro-lever-${i}" type="range" min="0" max="80" step="1" value="0" data-cro-lever="${i}" aria-label="${name}, millions of dollars">
+                      <div class="cro-lever-scale"><span>$0</span><span>$80M</span></div>
                     </div>`).join('')}
                   </div>
                 </section>
-                <section class="cro-card cro-chart-card" aria-labelledby="cro-coverage-heading"><div class="cro-card-heading"><h2 id="cro-coverage-heading">Coverage bridge</h2><span class="cro-card-unit">Pipeline, $M</span></div><svg id="cro-coverage-chart" class="cro-coverage-chart" viewBox="0 0 520 280" role="img" aria-label="Pipeline coverage bridge"></svg></section>
+                <section class="cro-card cro-chart-card" aria-labelledby="cro-coverage-heading"><div class="cro-card-heading"><h2 id="cro-coverage-heading">Coverage bridge</h2><span class="cro-card-unit">Pipeline, $M</span></div><svg id="cro-coverage-chart" class="cro-coverage-chart" viewBox="0 0 520 340" role="img" aria-label="Pipeline coverage bridge"></svg></section>
               </div>
             </section>
 
@@ -130,7 +131,7 @@
             </section>
 
             <section id="cro-panel-meeting" class="cro-panel" data-cro-panel="meeting" role="tabpanel" aria-labelledby="cro-tab-meeting" hidden>
-              <div class="cro-section-heading"><span class="cro-eyebrow">Step 4 | Meeting prep</span><h1>Forecast call deck</h1><div class="cro-meeting-intro"><p>Built from the Forecast Simulator. 4 slides, ready for Monday’s forecast call.</p><button id="cro-download-deck" class="cro-button cro-button-primary" type="button">${icon('download')} Download deck</button></div></div>
+              <div class="cro-section-heading"><span class="cro-eyebrow">Step 4 | Meeting prep</span><h1>Forecast call deck</h1><div class="cro-meeting-intro"><p>Built from the Forecast Simulator. 4 slides, ready for Monday’s forecast call.</p><div class="cro-deck-downloads"><span class="cro-deck-filename">${icon('file')}Northwind_Q2_Forecast_Call.pptx</span><button id="cro-download-deck" class="cro-button cro-button-primary" type="button">${icon('download')} Download deck</button></div></div></div>
               <div id="cro-deck-grid" class="cro-deck-grid"></div>
             </section>
           </div>

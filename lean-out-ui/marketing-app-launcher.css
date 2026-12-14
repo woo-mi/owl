@@ -42,6 +42,7 @@
   border-radius: 50%;
   animation: marketing-app-opening 700ms linear infinite;
 }
+.marketing-forecast-build[aria-busy="true"]::after { order: -1; margin: 0 2px 0 0; }
 @keyframes marketing-app-opening { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .marketing-forecast-link[aria-busy="true"]::after,

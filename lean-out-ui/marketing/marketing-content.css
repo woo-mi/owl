@@ -24,7 +24,6 @@
   scale:var(--marketing-button-press-scale);
   transition:scale 160ms cubic-bezier(.2,.8,.2,1);
 }
-.marketing-forecast-build svg { width:16px; height:16px; flex:none; }
 .marketing-forecast-build:hover { --marketing-button-background:#333; }
 .marketing-forecast-build:active { --marketing-button-background:#4a4a4a; --marketing-button-press-scale:.99; }
 .marketing-forecast-build:focus-visible { outline:2px solid #484848; outline-offset:3px; }

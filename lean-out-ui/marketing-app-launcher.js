@@ -2,15 +2,15 @@
  * APP-OPENING STORYBOARD — matched to full-v2.mp4 around 13 seconds
  *
  *    0ms   acknowledge the link click; prepare the native app view
- *  180ms   chat → full-page CRO Cockpit crossfade begins
- *  600ms   app is fully visible; interactive app and scripted walkthrough are visible
+ *  300ms   chat → full-page CRO Cockpit crossfade begins; app story starts
+ *  900ms   app is fully visible, matching full-v2.mp4 at 13.5 seconds
  *  Back    app → original conversation crossfade (240ms)
  */
 (() => {
   'use strict';
 
-  const TIMING = { openingFeedback: 180, enter: 420, exit: 240 };
-  const MOTION = { easing: 'cubic-bezier(0.2, 0, 0.2, 1)' };
+  const TIMING = { openingFeedback: 300, enter: 600, exit: 240 };
+  const MOTION = { easing: 'cubic-bezier(0.42, 0, 0.58, 1)' };
   const STAGE = { closed: 0, opening: 1, open: 2, closing: 3 };
   const HISTORY_KEY = 'owlMarketingLiveApp';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,6 +26,8 @@
     if (!busyControl) return;
     if (value) busyControl.setAttribute('aria-busy', 'true');
     else busyControl.removeAttribute('aria-busy');
+    const label = busyControl.querySelector('.marketing-forecast-build-content');
+    if (label) label.textContent = value ? 'Building…' : 'Build Live app';
   }
 
   async function fadeTo(opacity, duration) {
@@ -85,9 +87,9 @@
       dialog.showModal();
     }
     screen.focus({ preventScroll: true });
-    app.start();
     await new Promise(resolve => setTimeout(resolve, reducedMotion.matches ? 0 : TIMING.openingFeedback));
     if (turn !== generation) return;
+    app.start();
     document.title = 'CRO Cockpit · WisdomAI';
     await fadeTo(1, TIMING.enter);
     if (turn !== generation) return;

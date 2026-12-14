@@ -2,12 +2,14 @@
 
 Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing/
 
-Compact unfurling card with the medium primary Build Live app button. Cards have 16px corners. Consecutive Owl text bubbles within a response share one timestamp. The composer placeholder is Message Owl.
+Compact unfurling card with the medium primary Build Live app button without an icon. Cards have 16px corners. Consecutive Owl text bubbles within a response share one timestamp. The composer placeholder is Message Owl.
 
 The forecast action crossfades into the native CRO Cockpit interface. Text, controls, and SVG charts render directly at the browser's resolution. There is no embedded video, popup frame, or overlaid back control. Escape or browser Back returns to the unchanged conversation; Forward reopens the app.
 
-The app includes interactive forecast levers, a coverage chart, tabs, and local forecast/deck exports. Its automatic walkthrough loops until the user interacts. Manual edits persist when returning to the app. No messages are sent to external services.
+The app follows full-v2.mp4: streamed replies, sequential forecast levers, a camera zoom over the coverage results, staggered deck cards, and the simulated Slack confirmation. The reference PowerPoint deck downloads locally. Its automatic walkthrough loops until the user interacts. Manual edits persist when returning to the app. No messages are sent to external services.
 
 Standalone app: https://woo-mi.github.io/owl/lean-out-ui/forecast-tracker/
 
 Static HTML/CSS/JavaScript; no build step. Shared native app files live in the parent directory. Original recordings are retained as reference assets only. The marketing version selector switches between V1, V2, and V3.
+
+Reference timings are relative to the app crossfade at 12.9 seconds in full-v2.mp4. Shared camera and runtime files coordinate the 24.5–28.5 second focus move.
