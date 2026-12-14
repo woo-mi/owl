@@ -405,7 +405,16 @@
         ];
       const response = previewTurn ? previewTurn.answer : marketingContent ? marketingContent.answers[0] : isFollowUp ? followUpResponse : "Owls' opening promises end-to-end ownership; your latest open PR saves oversized MCP results; other assistants show live research steps as they work.";
       let step = 0;
+      let responseTimestamp = null;
       function appendResponse(message, source = true) {
+        // Consecutive Owl bubbles in one response share the final timestamp.
+        if (marketingContent) {
+          const timestamp = message.querySelector('.timeline-stamp');
+          if (timestamp) {
+            responseTimestamp?.remove();
+            responseTimestamp = timestamp;
+          }
+        }
         if (source) message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
           ui.messages.append(message);

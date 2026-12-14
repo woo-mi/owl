@@ -12,6 +12,8 @@ The bottom-right version selector switches between V1 (original card with build 
 
 The “Forecast track live app” link above the card uses the link icon from the shared Central Icon System Figma library. It and the card open the shared marketing video player.
 
-The forecast action plays `../marketing-assets/owl-marketing.mp4` as a borderless fullscreen app preview without video controls. If native fullscreen is unavailable, it fills the browser viewport. Back to Owl or Escape returns to the conversation and resets playback.
+The forecast action plays `../marketing-assets/owl-marketing.mp4` as a full-page app preview without video controls. A short crossfade matches the chat-to-CRO-Cockpit transition in the full reference video. Back to Owl, Escape, or browser Back returns to the same conversation; Forward reopens the app. No native browser fullscreen switch is used.
 
 The video loops automatically at its original 1920 × 1200 resolution. The shared MP4 is byte-identical to the supplied recording; it is not recompressed or transcoded.
+
+Consecutive Owl text bubbles within a response share one timestamp, shown under the last bubble.

@@ -24,7 +24,7 @@
     message.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      window.OwlMarketingVideo.open();
+      window.OwlMarketingVideo.open(event.currentTarget);
     }));
     return message;
   }
