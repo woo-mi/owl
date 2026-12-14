@@ -6,6 +6,9 @@ This repository publishes its `main` branch root through GitHub Pages. No build
 step is required.
 
 - `index.html` and `owl-mark.svg` provide the overview page.
+- `goal/` is **Goal**, an independent copy of
+  `full-page-workspace-layout-including-goals/` with separate saved goals and
+  approval preferences. Published at https://woo-mi.github.io/owl/goal/.
 - `new-onboarding/` is **New Onboarding**, a standalone copy of the
   `connect-your-apps/v3/` onboarding prototype. It defaults to Grok style
   and retains its screens, animations, and simulated integrations. Published at
