@@ -1,0 +1,18 @@
+/* Match the onboarding tapback, on outgoing Owl-chat messages only. */
+#messages .user-message {
+  position: relative;
+  overflow: visible;
+}
+
+#messages .timeline-outgoing[data-demo-message] {
+  padding-top: 18px;
+}
+
+#messages .user-message > .unfurl-reaction {
+  left: -13px;
+  top: -18px;
+  width: 32px;
+  height: 36.5px;
+  z-index: 1;
+  transform-origin: center bottom;
+}

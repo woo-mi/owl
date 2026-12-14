@@ -370,7 +370,7 @@
       const reactionAsset = {
         'thumbs-up': { src: 'assets/y1jENV.png', alt: 'Thumbs-up reaction' },
         eyes: { src: 'assets/a7kDVP.png', alt: 'Eyes reaction' }
-      }[previewTurn?.reaction];
+      }[previewTurn?.reaction || (marketingContent ? 'thumbs-up' : null)];
       if (reactionAsset) {
         const reaction = document.createElement('img');
         reaction.className = 'unfurl-reaction';
@@ -487,7 +487,7 @@
       }
       // Let the reaction arrive (850ms), settle (650ms), and rest (200ms)
       // before typing starts. The shared clock also pauses and cancels this gap.
-      if (introPreview && reactionAsset && animateMessages) bubblePlayback.wait(startWork, 1700);
+      if (reactionAsset && animateMessages) bubblePlayback.wait(startWork, 1700);
       else startWork();
     }
 

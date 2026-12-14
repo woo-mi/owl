@@ -12,16 +12,14 @@
     'Partner-sourced deals'
   ];
   // Reference timeline starts at 12.9s, when the app crossfade begins.
-  // 13.05–15.0 stream intro; 15.7–18.9 type question; 20.6–24.5
-  // reveal/apply four levers in order; 24.5–28.5 camera focus;
-  // 28.3–30.7 type deck request; 31.4–33.3 build deck and sent preview.
+  // Conversation responses appear complete; only the composer types characters.
+  // 15.7–18.9 type question; 20.8–24.5 apply four levers in order;
+  // 24.5–28.5 camera focus; 28.3–30.7 type deck request;
+  // 31.4–33.3 build deck and show the complete sent preview.
   const TIMING = {
-    initial: 150,
-    initialStream: 1950,
     questionStart: 2800,
     questionSend: 6000,
     answer: 6900,
-    bulletStart: 7700,
     applyLevers: 7900,
     leverInterval: 1000,
     leverMotion: 600,
@@ -54,7 +52,6 @@
     const listeners = new AbortController();
     const timers = new Set();
     const frames = new Set();
-    const streamCompletions = new Set();
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     const state = { quarter: 'q2', levers: [0, 0, 0, 0], tab: 'simulator', manual: false, running: false, generation: 0, wisdomSet: false, visibleSlides: 4 };
 
@@ -99,12 +96,10 @@
       timers.clear();
       frames.forEach(cancelAnimationFrame);
       frames.clear();
-      streamCompletions.clear();
       camera('reset');
       removeTyping();
     }
     function takeControl() {
-      [...streamCompletions].forEach(finish => finish());
       state.visibleSlides = 4;
       if (state.tab === 'meeting') renderDeck();
       state.manual = true;
@@ -153,41 +148,6 @@
       if (actions) responseActions(message);
       scrollChat();
       return message;
-    }
-    function streamContent(container, content, duration, done) {
-      const fragment = document.createElement('div');
-      fragment.innerHTML = content;
-      const added = [...fragment.childNodes];
-      container.append(...added);
-      const nodes = [];
-      for (const element of added) {
-        if (element.nodeType === Node.TEXT_NODE) nodes.push(element);
-        else {
-          const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
-          while (walker.nextNode()) nodes.push(walker.currentNode);
-        }
-      }
-      const values = nodes.map(node => node.textContent);
-      const length = values.reduce((sum, value) => sum + value.length, 0);
-      nodes.forEach(node => { node.textContent = ''; });
-      let finished = false;
-      function reveal(progress) {
-        let visible = Math.floor(length * progress);
-        nodes.forEach((node, index) => {
-          node.textContent = values[index].slice(0, Math.max(0, visible));
-          visible -= values[index].length;
-        });
-        scrollChat();
-      }
-      function finish() {
-        if (finished) return;
-        finished = true;
-        reveal(1);
-        streamCompletions.delete(finish);
-        done?.();
-      }
-      streamCompletions.add(finish);
-      animate(duration, progress => { if (!finished) reveal(progress); }, finish);
     }
     function thinking() {
       removeTyping();
@@ -344,27 +304,13 @@
     function sharePreview() {
       assistantMessage(`<p>I prepared a four-slide deck and a message for <strong>#sales-leaders</strong>.</p>${shareCard()}`, 'Prepared for sharing', false);
     }
-    function initialChat(stream = false) {
+    function initialChat() {
       const m = metrics();
       messages.replaceChildren();
       const content = `<p>Your <strong>CRO Cockpit</strong> is ready. Next quarter’s pipeline covers <strong>${(m.pipeline / m.target).toFixed(2)}x</strong> of the ${millions(m.target)} target, about <strong>${millions(m.initialGap)}</strong> short of 1.7x.</p><p>Open the Forecast Simulator to try a lever, or ask me where to focus first.</p>`;
-      const message = assistantMessage(stream ? '' : content, 'Thought for 9 seconds', !stream);
-      if (stream) {
-        const body = message.querySelector('.cro-chat-answer-body');
-        const completeBeforeStart = () => {
-          streamCompletions.delete(completeBeforeStart);
-          body.innerHTML = content;
-          responseActions(message);
-        };
-        // Manual interaction can arrive before the delayed stream starts.
-        streamCompletions.add(completeBeforeStart);
-        schedule(TIMING.initial, () => {
-          streamCompletions.delete(completeBeforeStart);
-          streamContent(body, content, TIMING.initialStream, () => responseActions(message));
-        });
-      }
+      assistantMessage(content, 'Thought for 9 seconds');
     }
-    function resetView(stream = false) {
+    function resetView() {
       state.quarter = 'q2';
       state.levers = [0, 0, 0, 0];
       state.wisdomSet = false;
@@ -373,7 +319,7 @@
       setDraft('');
       showTab('simulator');
       renderMetrics();
-      initialChat(stream);
+      initialChat();
     }
     function reset() {
       stop();
@@ -382,26 +328,20 @@
     }
     function beginStory() {
       stop();
-      resetView(true);
+      resetView();
       state.running = true;
       let leverAnswer;
       let finalAnswer;
       schedule(TIMING.questionStart, () => typeDraft(QUESTION, TIMING.questionSend - TIMING.questionStart - 100));
       schedule(TIMING.questionSend, () => { userMessage(QUESTION); thinking(); });
       schedule(TIMING.answer, () => {
-        leverAnswer = assistantMessage('', 'Thought for 4 seconds', false);
-        streamContent(leverAnswer.querySelector('.cro-chat-answer-body'), `<p>Four levers close the <strong>${millions(metrics().initialGap)}</strong> gap:</p>`, 500);
+        leverAnswer = assistantMessage(recommendation(), 'Thought for 4 seconds');
       });
-      data().levers.forEach((value, index) => schedule(TIMING.bulletStart + index * TIMING.leverInterval, () => {
-        const body = leverAnswer.querySelector('.cro-chat-answer-body');
-        let list = body.querySelector('ul');
-        if (!list) { list = document.createElement('ul'); body.append(list); }
-        streamContent(list, `<li><strong>${escapeHTML(LEVERS[index])}:</strong> +${millions(value)}</li>`, 350);
-      }));
       schedule(TIMING.applyLevers, () => applyRecommended(true));
       schedule(TIMING.applied, () => {
         camera('in');
-        streamContent(leverAnswer.querySelector('.cro-chat-answer-body'), `<p>I’ve applied them to the simulator. That gets you to <strong>1.70x</strong> coverage.</p>`, 1000, () => responseActions(leverAnswer));
+        leverAnswer.querySelector('.cro-chat-answer-body').insertAdjacentHTML('beforeend', '<p>I’ve applied them to the simulator. That gets you to <strong>1.70x</strong> coverage.</p>');
+        scrollChat();
       });
       schedule(TIMING.cameraOut, () => camera('out'));
       schedule(TIMING.deckQuestionStart, () => typeDraft(DECK_QUESTION, TIMING.deckQuestionSend - TIMING.deckQuestionStart - 100));
@@ -409,13 +349,14 @@
       schedule(TIMING.deckReady, () => {
         state.visibleSlides = 0;
         showTab('meeting');
-        finalAnswer = assistantMessage('', 'Thought for 6 seconds', false);
       });
       for (let index = 0; index < 4; index++) schedule(TIMING.firstSlide + index * TIMING.slideInterval, () => {
         state.visibleSlides = index + 1;
         all('.cro-deck-slide').forEach((slide, slideIndex) => { slide.hidden = slideIndex >= state.visibleSlides; });
       });
-      schedule(TIMING.finalAnswer, () => streamContent(finalAnswer.querySelector('.cro-chat-answer-body'), '<p>Done. I built a 4-slide deck on the <strong>Meeting Prep</strong> tab and posted it to #sales-leaders:</p>', 650));
+      schedule(TIMING.finalAnswer, () => {
+        finalAnswer = assistantMessage('<p>Done. I built a 4-slide deck on the <strong>Meeting Prep</strong> tab and posted it to #sales-leaders:</p>', 'Thought for 6 seconds', false);
+      });
       schedule(TIMING.shareReady, () => {
         // This reproduces the recorded product demonstration. No external message is sent.
         finalAnswer.querySelector('.cro-chat-answer-body').insertAdjacentHTML('beforeend', shareCard(true));
