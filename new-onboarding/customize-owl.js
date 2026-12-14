@@ -232,6 +232,8 @@
       return;
     }
     const isCustomize = step === 'customize';
+    const isGrokStyle = !['connected','no','claude-style'].includes(url.searchParams.get('version'));
+    if (isCustomize && isGrokStyle && !nameInput.value.trim()) suggestName();
     const changed = currentStep !== step;
     if (changed) { clearTransition();window.OwlReady.close();window.OwlChat.close();window.OwlHome.close(); }
     if (changed && step !== 'connections') window.dispatchEvent(new CustomEvent('connections:leave'));
@@ -350,6 +352,12 @@
   window.OwlFlow = {intro:() => navigate('intro'), connections:() => navigate('connections'), home:() => navigate(currentStep === 'intro' ? 'intro' : '00'), chat:() => navigate('chat')};
 
   function sizeName() { nameInput.size = Math.min(24, Math.max(8, (nameInput.value || nameInput.placeholder).length)); }
+  function suggestName() {
+    const previousName = currentName().toLowerCase();
+    const choices = suggestedNames.filter(name => name.toLowerCase() !== previousName);
+    nameInput.value = choices[Math.floor(Math.random() * choices.length)];
+    sizeName();
+  }
   nameInput.addEventListener('input', sizeName);
   nameInput.addEventListener('blur', () => {
     nameInput.value = nameInput.value.trim();
@@ -361,10 +369,7 @@
   document.querySelector('#edit-owl-name').addEventListener('click', () => { nameInput.focus();nameInput.select(); });
   document.querySelector('#shuffle-owl-name').addEventListener('click', () => {
     if (document.body.dataset.connectionsVersion !== 'grok-style' || customizeView.inert || hatchButton.disabled) return;
-    const previousName = currentName().toLowerCase();
-    const choices = suggestedNames.filter(name => name.toLowerCase() !== previousName);
-    nameInput.value = choices[Math.floor(Math.random() * choices.length)];
-    sizeName();
+    suggestName();
   });
   hatchButton.addEventListener('click', async () => {
     if (hatchButton.disabled) return;
