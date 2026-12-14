@@ -5,6 +5,10 @@ body[data-connections-version="grok-style"] .owl-intro-interface-content #intro-
 }
 body[data-connections-version="grok-style"] .owl-intro-interface-content .owl-intro-description {
   font-size: 16px;
+  margin-top: 8px;
+}
+body[data-connections-version="grok-style"] .owl-intro-interface-scene {
+  margin-top: 40px;
 }
 .owl-intro-interface-scene {
   display: flex;

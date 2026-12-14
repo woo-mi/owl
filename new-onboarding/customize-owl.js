@@ -15,6 +15,7 @@
   const status = document.querySelector('#hatch-status');
   const defaultName = 'Owl';
   const currentName = () => nameInput.value.trim() || defaultName;
+  const suggestedNames = ['Tommy','Minimi','Mochi','Pip','Olive','Luna','Teddy','Coco','Milo','Sunny','Clover','Peanut'];
   const hatchButton = document.querySelector('#hatch-owl');
   const eggStage = document.querySelector('#egg-stage');
   const hatchedStage = document.querySelector('#hatched-owl-stage');
@@ -358,6 +359,13 @@
     if (event.key === 'Enter') { event.preventDefault();nameInput.blur();document.querySelector('#hatch-owl').focus(); }
   });
   document.querySelector('#edit-owl-name').addEventListener('click', () => { nameInput.focus();nameInput.select(); });
+  document.querySelector('#shuffle-owl-name').addEventListener('click', () => {
+    if (document.body.dataset.connectionsVersion !== 'grok-style' || customizeView.inert || hatchButton.disabled) return;
+    const previousName = currentName().toLowerCase();
+    const choices = suggestedNames.filter(name => name.toLowerCase() !== previousName);
+    nameInput.value = choices[Math.floor(Math.random() * choices.length)];
+    sizeName();
+  });
   hatchButton.addEventListener('click', async () => {
     if (hatchButton.disabled) return;
     if (hasCustomizedThisVisit) { navigate('appearance');return; }
