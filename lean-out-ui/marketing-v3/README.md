@@ -2,7 +2,7 @@
 
 Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing-v3/
 
-Owl asks to build a live app, the user says Yes, and a building status precedes the live-app link and card. Cards have 16px corners. Consecutive Owl text bubbles within a response share one timestamp. The composer placeholder is Message Owl. User messages receive the onboarding eyes tapback with the same delayed bounce; Owl messages do not receive reactions.
+Owl asks to build a live app, the user says Yes, and a building status precedes the live-app link and card. Cards have 16px corners. Consecutive Owl text bubbles within a response share one timestamp. The composer placeholder is Message Owl. The forecast request receives the onboarding eyes tapback; the Yes confirmation receives thumbs-up. Both keep the same delayed bounce, and Owl messages do not receive reactions.
 
 The forecast action crossfades into the native CRO Cockpit interface. Text, controls, and SVG charts render directly at the browser's resolution. The interface scales uniformly against both viewport dimensions from the 1920 × 1200 reference, while its panels fill the screen. There is no embedded video, popup frame, or overlaid back control. Escape or browser Back returns to the unchanged conversation; Forward reopens the app.
 

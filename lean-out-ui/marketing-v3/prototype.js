@@ -370,7 +370,7 @@
       const reactionAsset = {
         'thumbs-up': { src: 'assets/y1jENV.png', alt: 'Thumbs-up reaction' },
         eyes: { src: 'assets/a7kDVP.png', alt: 'Eyes reaction' }
-      }[previewTurn?.reaction || (marketingContent ? 'eyes' : null)];
+      }[previewTurn?.reaction || (marketingContent ? (acceptedBuild ? 'thumbs-up' : 'eyes') : null)];
       if (reactionAsset) {
         const reaction = document.createElement('img');
         reaction.className = 'unfurl-reaction';
