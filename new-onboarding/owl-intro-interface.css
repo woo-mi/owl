@@ -1,4 +1,11 @@
 .owl-intro-interface-content { --owl-intro-art-gap: 0px; }
+body[data-connections-version="grok-style"] .owl-intro-interface-content #intro-title {
+  font-size: 32px;
+  font-weight: 700;
+}
+body[data-connections-version="grok-style"] .owl-intro-interface-content .owl-intro-description {
+  font-size: 16px;
+}
 .owl-intro-interface-scene {
   display: flex;
   flex-direction: column;
