@@ -1,4 +1,4 @@
-/* One viewport anchor for every three-stage setup footer. */
+/* One viewport anchor for every four-stage setup footer. */
 #main {
   --onboarding-stage-width:728px;
   --onboarding-stage-inset:24px;
@@ -40,6 +40,26 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
   background:#fff;
   pointer-events:none;
 }
+/* Derive the visible count from the dots so every version stays in sync. */
+#main .flow-footer .progress {
+  counter-reset:onboarding-step onboarding-total;
+}
+#main .flow-footer .progress li {
+  counter-increment:onboarding-step onboarding-total;
+}
+#main .flow-footer .progress li:is(.is-current,[aria-current="step"]) ~ li {
+  counter-increment:onboarding-total;
+}
+#main .flow-footer .progress::after {
+  content:"Step " counter(onboarding-step) "/" counter(onboarding-total);
+  margin-left:8px;
+  color:var(--wisdom-fg-secondary,oklch(.558969 0 0));
+  font-family:Inter,system-ui,sans-serif;
+  font-size:14px;
+  font-weight:400;
+  line-height:20px;
+  white-space:nowrap;
+}
 /* Keep the naming actions in the same bottom area as the setup footers. */
 #main > #customize-view {
   padding-bottom:calc(var(--onboarding-footer-bottom) + 80px);
@@ -50,4 +70,14 @@ body:is([data-flow-step="connections"],[data-flow-step="appearance"],[data-flow-
 }
 @media(max-width:700px) {
   #main { --onboarding-stage-inset:16px; }
+  #main .flow-footer .progress {
+    width:60px;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  #main .flow-footer .progress::after {
+    flex-basis:100%;
+    margin-left:0;
+    text-align:center;
+  }
 }
