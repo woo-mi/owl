@@ -9,16 +9,18 @@
     message.innerHTML = `
       <section class="timeline-card marketing-forecast-card" aria-label="Forecast Tracker">
         <div class="timeline-card-details">
-          <div class="timeline-card-copy"><strong>Forecast Tracker</strong></div>
+          <div class="timeline-card-copy"><strong>Forecast Tracker</strong><span>Next quarter's forecast, pipeline coverage, and the gap to plan.</span></div>
           <div class="timeline-card-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11h18M10 11v10"/></svg><span>Live App · Ready to build</span></div>
           <button class="marketing-forecast-build" type="button"><span class="marketing-forecast-build-content"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 2 2.2 6.8L18 11l-6.8 2.2L9 20l-2.2-6.8L0 11l6.8-2.2L9 2Zm11 12 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></svg>Build Live app</span></button>
         </div>
-        <div class="timeline-card-thumbnail marketing-forecast-thumbnail" aria-hidden="true">
-          <div class="marketing-forecast-cockpit"><span class="marketing-forecast-accent"></span><strong>CRO Cockpit</strong><div class="marketing-forecast-tiles"><i></i><i></i><i></i><i></i></div><div class="marketing-forecast-lines"><i></i><i></i><i></i><i></i></div><div class="marketing-forecast-chart"></div></div>
-        </div>
+        <svg class="timeline-card-thumbnail" viewBox="0 0 124 125" role="img" aria-label="Forecast Tracker preview">
+          <rect width="124" height="125" fill="#f6f8fb"/>
+          <text x="12" y="20" fill="#5e6e86" font-family="Inter, sans-serif" font-size="8" font-weight="600">FORECAST TRACKER</text>
+          <rect x="12" y="31" width="87" height="25" rx="7" fill="#e7ebf2"/><rect x="20" y="39" width="71" height="3" rx="1.5" fill="#abb9cd"/><rect x="20" y="46" width="53" height="3" rx="1.5" fill="#c6d0df"/><rect x="35" y="64" width="77" height="22" rx="7" fill="#dcebfb"/><rect x="43" y="74" width="60" height="3" rx="1.5" fill="#79a7d9"/><rect x="12" y="94" width="72" height="19" rx="6" fill="#e7ebf2"/><rect x="20" y="102" width="55" height="3" rx="1.5" fill="#adbbd0"/>
+        </svg>
       </section>`;
     message.querySelector('button').addEventListener('click', event => {
-      window.OwlMarketingVideo.open(event.currentTarget);
+      window.OwlMarketingAppLauncher.open(event.currentTarget);
     });
     return message;
   }
@@ -27,9 +29,9 @@
     question: "I need to dive into next quarter's forecast and what we need to do to make plan.",
     steps: Object.freeze([
       { label: 'Working', icon: 'working' },
-      { label: 'Reading forecast target', icon: 'pipeline' },
+      { label: 'Reading forecast target', icon: 'target' },
       { label: 'Reviewing open pipeline', icon: 'pipeline' },
-      { label: 'Checking coverage', icon: 'pipeline' },
+      { label: 'Checking coverage', icon: 'coverage' },
       { label: 'Preparing forecast summary', icon: 'summary' }
     ]),
     answers: Object.freeze([

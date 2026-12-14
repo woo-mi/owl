@@ -8,8 +8,8 @@
     message.dataset.demoMessage = 'true';
     message.innerHTML = `
       <div class="timeline-group timeline-stack" style="--timeline-gap:16px">
-      <a class="timeline-link-chip marketing-forecast-link" href="../marketing-assets/owl-marketing.mp4"><span class="marketing-forecast-link-icon" aria-hidden="true"></span><span>Forecast track live app</span></a>
-      <a class="timeline-card marketing-forecast-card" href="../marketing-assets/owl-marketing.mp4" aria-label="Open Forecast Tracker">
+      <a class="timeline-link-chip marketing-forecast-link" href="../forecast-tracker/"><span class="marketing-forecast-link-icon" aria-hidden="true"></span><span>Forecast track live app</span></a>
+      <a class="timeline-card marketing-forecast-card" href="../forecast-tracker/" aria-label="Open Forecast Tracker">
         <span class="timeline-card-details">
           <span class="timeline-card-copy"><strong>Forecast Tracker</strong><span>Next quarter's forecast, pipeline coverage, and the gap to plan.</span></span>
           <span class="timeline-card-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 11h18M10 11v10"/></svg>Live App · Ready to build</span>
@@ -24,7 +24,7 @@
     message.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      window.OwlMarketingVideo.open(event.currentTarget);
+      window.OwlMarketingAppLauncher.open(event.currentTarget);
     }));
     return message;
   }
@@ -33,9 +33,9 @@
     question: "I need to dive into next quarter's forecast and what we need to do to make plan.",
     steps: Object.freeze([
       { label: 'Working', icon: 'working' },
-      { label: 'Reading forecast target', icon: 'pipeline' },
+      { label: 'Reading forecast target', icon: 'target' },
       { label: 'Reviewing open pipeline', icon: 'pipeline' },
-      { label: 'Checking coverage', icon: 'pipeline' },
+      { label: 'Checking coverage', icon: 'coverage' },
       { label: 'Preparing forecast summary', icon: 'summary' }
     ]),
     answers: Object.freeze([

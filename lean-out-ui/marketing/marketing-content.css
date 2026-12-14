@@ -1,7 +1,4 @@
-/* Only the new forecast artifact content is styled here. */
-.marketing-forecast-card .timeline-card-details { gap:14px; padding:22px 26px; }
-.marketing-forecast-card .timeline-card-copy strong { font-size:18px; line-height:24px; }
-.marketing-forecast-card .timeline-card-meta { font-size:14px; line-height:20px; color:#6b7079; }
+/* The card uses the shared compact timeline styling; only its CTA differs from V2. */
 .marketing-forecast-card:hover .timeline-card-copy strong { text-decoration:none; }
 .marketing-forecast-build {
   /* Wisdom Design Button: primary variant, default M size. */
@@ -31,31 +28,6 @@
 .marketing-forecast-build:hover { --marketing-button-background:#333; }
 .marketing-forecast-build:active { --marketing-button-background:#4a4a4a; --marketing-button-press-scale:.99; }
 .marketing-forecast-build:focus-visible { outline:2px solid #484848; outline-offset:3px; }
-.marketing-forecast-card .marketing-forecast-thumbnail {
-  display:flex; align-items:flex-end; width:142px; padding:14px 0 0 14px;
-  border-left:1px solid #e8e9ee; background:#f7f7fa; overflow:hidden;
-}
-.marketing-forecast-cockpit {
-  flex:none; width:142px; min-height:145px; padding:10px; border:1px solid #e8e9ee;
-  border-radius:9px 0 0 0; background:white; box-sizing:border-box;
-}
-.marketing-forecast-cockpit > strong { display:block; margin:6px 0 8px; font:600 9px/13px Inter,system-ui,sans-serif; }
-.marketing-forecast-accent { display:block; width:46px; height:4px; border-radius:3px; background:#c1bff4; }
-.marketing-forecast-tiles { display:flex; gap:4px; }
-.marketing-forecast-tiles i { display:block; width:24px; height:16px; border-radius:3px; background:#f1f2f5; }
-.marketing-forecast-tiles i:first-child { background:#e6efff; }
-.marketing-forecast-tiles i:last-child { background:#fcecef; }
-.marketing-forecast-lines { display:flex; flex-direction:column; gap:8px; margin:10px 0; }
-.marketing-forecast-lines i { display:block; width:72px; height:3px; border-radius:2px; background:#e1e2e8; }
-.marketing-forecast-lines i::before { content:''; display:block; width:48%; height:3px; border-radius:2px; background:#c8cad2; }
-.marketing-forecast-lines i:nth-child(2)::before { width:76%; }
-.marketing-forecast-lines i:nth-child(3)::before { width:36%; }
-.marketing-forecast-lines i:nth-child(4)::before { width:63%; }
-.marketing-forecast-chart { height:40px; border-radius:5px; background:#f2f3f5; }
-@media (max-width:600px) {
-  .marketing-forecast-card .timeline-card-details { padding:16px; }
-  .marketing-forecast-card .marketing-forecast-thumbnail { width:96px; padding-left:10px; }
-}
 @media (prefers-reduced-motion:reduce) {
   .marketing-forecast-build::before,.marketing-forecast-build-content { transition:none; }
 }

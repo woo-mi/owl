@@ -1,0 +1,49 @@
+/* Authentic central-icon-system-v1.35 progress icons for marketing V1–V3.
+   Native Figma geometry and source node IDs: marketing-assets/central-icons/manifest.json. */
+body[data-marketing-version] .bubble-work-status:is(
+  [data-status-icon="target"],
+  [data-status-icon="pipeline"],
+  [data-status-icon="coverage"],
+  [data-status-icon="summary"],
+  [data-status-icon="app-building"]
+) {
+  gap: 6px;
+}
+
+body[data-marketing-version] .bubble-work-status:is(
+  [data-status-icon="target"],
+  [data-status-icon="pipeline"],
+  [data-status-icon="coverage"],
+  [data-status-icon="summary"],
+  [data-status-icon="app-building"]
+)::before {
+  content: "";
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  background-image: none;
+  -webkit-mask: var(--marketing-progress-icon) center / 16px 16px no-repeat;
+  mask: var(--marketing-progress-icon) center / 16px 16px no-repeat;
+}
+
+body[data-marketing-version] .bubble-work-status[data-status-icon="target"] {
+  --marketing-progress-icon: url("marketing-assets/central-icons/target.svg");
+}
+
+body[data-marketing-version] .bubble-work-status[data-status-icon="pipeline"] {
+  --marketing-progress-icon: url("marketing-assets/central-icons/pipeline.svg");
+}
+
+body[data-marketing-version] .bubble-work-status[data-status-icon="coverage"] {
+  --marketing-progress-icon: url("marketing-assets/central-icons/coverage.svg");
+}
+
+body[data-marketing-version] .bubble-work-status[data-status-icon="summary"] {
+  --marketing-progress-icon: url("marketing-assets/central-icons/summary.svg");
+}
+
+body[data-marketing-version] .bubble-work-status[data-status-icon="app-building"] {
+  --marketing-progress-icon: url("marketing-assets/central-icons/app-building.svg");
+}

@@ -2,14 +2,12 @@
 
 Live URL: https://woo-mi.github.io/owl/lean-out-ui/marketing-v3/
 
-Independent copy of Marketing V2. After the forecast summary, Owl asks “Would you like to build a live app?” The scripted user answers “Yes”, then “Building your live app…” appears for three seconds before the existing live-app link and unfurling card appear. Typing a different response cancels the automatic Yes; a declined confirmation does not reveal the app.
+Owl asks to build a live app, the user says Yes, and a building status precedes the live-app link and card. Cards have 16px corners. Consecutive Owl text bubbles within a response share one timestamp. The composer placeholder is Message Owl.
 
-The V1/V2/V3 selector, native animation, Pause/Resume/Replay, New Chat, layout, workspace, and original Figma link icon are retained. All activity is a local simulation. The card and link open the shared marketing video player.
+The forecast action crossfades into the native CRO Cockpit interface. Text, controls, and SVG charts render directly at the browser's resolution. There is no embedded video, popup frame, or overlaid back control. Escape or browser Back returns to the unchanged conversation; Forward reopens the app.
 
-Static HTML/CSS/JavaScript; no build step. Shared resources load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
+The app includes interactive forecast levers, a coverage chart, tabs, and local forecast/deck exports. Its automatic walkthrough loops until the user interacts. Manual edits persist when returning to the app. No messages are sent to external services.
 
-The forecast action plays `../marketing-assets/owl-marketing.mp4` as a full-page app preview without video controls. A short crossfade matches the chat-to-CRO-Cockpit transition in the full reference video. Back to Owl, Escape, or browser Back returns to the same conversation; Forward reopens the app. No native browser fullscreen switch is used.
+Standalone app: https://woo-mi.github.io/owl/lean-out-ui/forecast-tracker/
 
-The video loops automatically at its original 1920 × 1200 resolution. The shared MP4 is byte-identical to the supplied recording; it is not recompressed or transcoded.
-
-Consecutive Owl text bubbles within a response share one timestamp, shown under the last bubble.
+Static HTML/CSS/JavaScript; no build step. Shared native app files live in the parent directory. Original recordings are retained as reference assets only. The marketing version selector switches between V1, V2, and V3.
