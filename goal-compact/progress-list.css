@@ -1,0 +1,125 @@
+#progress-list-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  color: #242529;
+}
+#progress-list-view[hidden] { display: none !important; }
+.progress-list-overview { min-width: 0; padding: 24px; }
+.progress-list-portfolio { padding-bottom: 22px; }
+.progress-list-portfolio h2 { font-size: 16px; line-height: 22px; font-weight: 600; }
+.progress-list-status-summary { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.progress-list-status { display: inline-flex; align-items: center; gap: 6px; color: #74757c; font-size: 11px; line-height: 16px; font-weight: 400; white-space: nowrap; }
+.progress-list-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.progress-list-status-on-track { color: #46745b; }
+.progress-list-status-at-risk { color: #996a24; }
+.progress-list-status-blocked { color: #b34a43; }
+.progress-list-status-paused { color: #96979f; }
+.progress-list-columns, .progress-list-row { display: grid; grid-template-columns: minmax(0, 1fr) 130px 80px 10px; column-gap: 12px; align-items: center; }
+.progress-list-columns { height: 32px; border-bottom: 1px solid #e8e8eb; color: #74757c; font-size: 11px; line-height: 15px; }
+.progress-list-row { min-height: 86px; padding: 12px 0; border-bottom: 1px solid #e8e8eb; cursor: pointer; }
+.progress-list-row:hover { background: #f7f7f9; }
+.progress-list-row.selected { background: #f2f2f5; }
+.progress-list-row:focus-visible { outline: 2px solid #5d626d; outline-offset: -2px; }
+.progress-list-summary { min-width: 0; }
+.progress-list-goal-title { font-size: 13px; line-height: 19px; font-weight: 500; overflow-wrap: anywhere; }
+.progress-list-subtitle { margin-top: 5px; color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-reference-count { margin-top: 4px; padding: 0; color: #92939a; font-size: 10px; line-height: 15px; text-align: left; }
+.progress-list-reference-count:hover { color: #303136; text-decoration: underline; }
+.progress-list-measure { min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; }
+.progress-list-target { margin-top: 3px; color: #74757c; font-size: 10px; line-height: 15px; font-weight: 400; }
+.progress-list-row[data-goal="renewals"] .progress-list-measure { color: #74757c; }
+.progress-list-chevron { display: flex; color: #92939a; }
+.progress-list-chevron svg { width: 10px; height: 10px; }
+.progress-list-row.selected .progress-list-chevron { color: #242529; }
+.progress-list-paused-heading { display: flex; gap: 6px; padding: 20px 0 9px; color: #74757c; font-size: 11px; line-height: 15px; }
+.progress-list-paused-heading span { color: #a0a1a8; }
+.progress-list-paused-row { min-height: 58px; padding: 9px 0; }
+.progress-list-paused-row .progress-list-goal-title, .progress-list-paused-row .progress-list-measure { color: #707178; }
+.progress-list-paused-row .progress-list-measure { font-size: 12px; font-weight: 400; }
+.progress-list-paused-row .progress-list-reference-count { margin: 0; font-size: inherit; vertical-align: baseline; }
+.progress-list-suggestions { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; }
+.progress-list-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.progress-list-section-heading h3 { font-size: 12px; line-height: 17px; font-weight: 500; }
+.progress-list-text-button { padding: 0; color: #74757c; font-size: 11px; line-height: 18px; text-align: left; }
+.progress-list-text-button:hover { color: #242529; text-decoration: underline; }
+.progress-list-suggestion { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 0; text-align: left; }
+.progress-list-suggestion > span { font-size: 12px; line-height: 18px; }
+.progress-list-suggestion small { color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-suggestion:hover > span { text-decoration: underline; }
+.progress-list-detail { min-width: 0; padding: 24px; background: #fcfcfd; border-left: 1px solid #e8e8eb; scroll-margin-top: 16px; }
+.progress-list-eyebrow { color: #74757c; font-size: 10px; line-height: 14px; font-weight: 500; letter-spacing: .7px; }
+.progress-list-detail h2 { margin: 0; font-size: 19px; line-height: 27px; font-weight: 600; letter-spacing: -.15px; }
+.progress-list-detail-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 12px 0 16px; color: #74757c; font-size: 10px; line-height: 16px; }
+.progress-list-metric-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.progress-list-metric-line strong { font-size: 34px; line-height: 44px; letter-spacing: -.6px; font-weight: 600; }
+.progress-list-metric-line > span { color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-baseline { color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-trend { padding-top: 14px; }
+.progress-list-chart { display: block; width: 100%; height: auto; overflow: visible; font-family: Inter, system-ui, sans-serif; }
+.progress-list-chart-legend { display: flex; gap: 16px; padding-bottom: 12px; color: #74757c; font-size: 10px; line-height: 14px; }
+.progress-list-chart-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.progress-list-chart-legend i { width: 20px; height: 0; border-top: 2px solid #242529; }
+.progress-list-chart-legend i.progress-list-expected-line { border-top: 1px dashed #a7a9b2; }
+.progress-list-pace { padding: 14px 0; border-top: 1px solid #e8e8eb; border-bottom: 1px solid #e8e8eb; }
+.progress-list-pace p { font-size: 13px; line-height: 19px; font-weight: 500; }
+.progress-list-pace > span { display: block; margin-top: 4px; color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-pace-on-track p { color: #46745b; }
+.progress-list-pace-at-risk p { color: #996a24; }
+.progress-list-pace-blocked p { color: #b34a43; }
+.progress-list-pace-paused p { color: #74757c; }
+.progress-list-progress-summary { padding: 18px 0; }
+.progress-list-progress-track { height: 5px; overflow: hidden; background: #e7e7eb; border-radius: 3px; }
+.progress-list-progress-track span { display: block; height: 100%; background: #74767e; border-radius: inherit; }
+.progress-list-change { margin-top: 8px; color: #74757c; font-size: 11px; line-height: 16px; }
+.progress-list-no-baseline { padding: 18px 0; color: #92939a; font-size: 12px; line-height: 18px; }
+.progress-list-owl-read { padding-top: 18px; }
+.progress-list-owl-read h3 { margin: 0 0 8px; font-size: 12px; line-height: 17px; font-weight: 600; }
+.progress-list-owl-read p { font-size: 13px; line-height: 19px; }
+.progress-list-references { padding-top: 18px; }
+.progress-list-references .progress-list-section-heading { margin-bottom: 6px; }
+.progress-list-reference-heading { padding: 0; color: #242529; font-size: 12px; line-height: 17px; font-weight: 500; }
+.progress-list-reference-heading:hover { text-decoration: underline; }
+.progress-list-reference-link { display: flex; align-items: center; gap: 7px; width: 100%; min-height: 30px; padding: 4px 0; color: #303136; font-size: 11px; line-height: 16px; text-align: left; }
+.progress-list-reference-link > svg { flex: none; color: #777980; }
+.progress-list-reference-link > span:first-of-type { overflow-wrap: anywhere; }
+.progress-list-reference-link > span:last-of-type { margin-left: auto; color: #777980; flex: none; }
+.progress-list-reference-link:hover { color: #0878e8; }
+.progress-list-add-reference { display: inline-flex; align-items: center; gap: 6px; margin-top: 3px; }
+.progress-list-reference-helper { margin-top: 6px; color: #92939a; font-size: 10px; line-height: 14px; }
+.progress-list-chat-button { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 37px; margin-top: 18px; padding: 8px 12px; border: 1px solid #27282d; border-radius: 5px; background: #27282d; color: #fff; font-size: 12px; line-height: 18px; font-weight: 500; }
+.progress-list-chat-button:hover { background: #3c3d44; border-color: #3c3d44; }
+
+@media (max-width: 1200px) and (min-width: 1001px) {
+  #progress-list-view { grid-template-columns: minmax(0, 1fr) 340px; }
+  .progress-list-overview { padding: 22px 20px; }
+  .progress-list-detail { padding: 22px; }
+  .progress-list-columns, .progress-list-row { grid-template-columns: minmax(0, 1fr) 102px 68px 8px; gap: 9px; }
+  .progress-list-goal-title { font-size: 12px; }
+}
+@media (max-width: 1000px) {
+  #progress-list-view { grid-template-columns: minmax(0, 1fr); }
+  .progress-list-detail { border-left: 0; border-top: 1px solid #e8e8eb; }
+  .progress-list-trend { max-width: 460px; }
+  .progress-list-references, .progress-list-chat-button { max-width: 500px; }
+  .progress-list-goal-title { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .progress-list-overview, .progress-list-detail { padding: 20px 16px; }
+  .progress-list-columns, .progress-list-row { grid-template-columns: minmax(0, 1fr) 96px 8px; gap: 8px; }
+  .progress-list-columns > :nth-child(3) { display: none; }
+  .progress-list-summary { grid-column: 1; grid-row: 1 / span 2; }
+  .progress-list-measure { grid-column: 2; grid-row: 1; font-size: 13px; }
+  .progress-list-row-status { grid-column: 2; grid-row: 2; margin-top: 4px; }
+  .progress-list-chevron { grid-column: 3; grid-row: 1 / span 2; }
+  .progress-list-row { min-height: 102px; align-content: center; }
+  .progress-list-paused-row { min-height: 76px; }
+  .progress-list-goal-title { font-size: 13px; }
+  .progress-list-status-summary { gap: 12px; }
+  .progress-list-row-status .progress-list-status { font-size: 10px; }
+  .progress-list-section-heading { gap: 8px; align-items: flex-start; }
+  .progress-list-section-heading .progress-list-text-button { white-space: nowrap; }
+  .progress-list-chart-legend { gap: 12px; }
+}

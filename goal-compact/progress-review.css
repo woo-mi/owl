@@ -1,0 +1,130 @@
+#progress-review-view { display: flex; flex: 1; flex-direction: column; min-width: 0; max-width: 100%; color: #18191c; }
+#progress-review-view[hidden] { display: none; }
+#progress-review-view svg { width: 13px; height: 13px; }
+.progress-review-goal-list, .progress-review-goal { min-width: 0; }
+.progress-review-row { display: grid; grid-template-columns: 14px 7px minmax(0, 1fr) 224px 60px 64px; align-items: center; gap: 10px; min-height: 63px; padding: 10px 28px; border-bottom: 1px solid #e9e9ed; cursor: pointer; }
+.progress-review-row:hover { background: #fafafb; }
+.progress-review-row.selected { grid-template-columns: 14px 7px minmax(0, 1fr) auto auto; min-height: 58px; background: #f7f7f9; }
+.progress-review-chevron { display: flex; color: #777982; }
+.progress-review-row.selected .progress-review-chevron { transform: rotate(90deg); }
+.progress-review-status-dot { width: 7px; height: 7px; background: currentColor; border-radius: 50%; }
+.progress-review-on-track { color: #3e7e59; }
+.progress-review-at-risk { color: #b48a35; }
+.progress-review-blocked { color: #c16658; }
+.progress-review-paused { color: #999ba4; }
+.progress-review-row-labels { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.progress-review-goal-title { color: #18191c; font-size: 13px; line-height: 18px; font-weight: 500; }
+.progress-review-row.selected .progress-review-goal-title { font-size: 14px; }
+.progress-review-goal-context { color: #777982; font-size: 11px; line-height: 16px; }
+.progress-review-row-metric { color: #18191c; font-size: 14px; line-height: 20px; font-weight: 500; text-align: right; }
+.progress-review-status { font-size: 11px; line-height: 16px; text-align: right; }
+.progress-review-deadline { color: #777982; font-size: 11px; line-height: 16px; }
+.progress-review-row-reference { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.progress-review-reference-link { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; color: #4c4e55; font-size: 11px; line-height: 16px; text-align: left; }
+.progress-review-reference-link span { overflow-wrap: anywhere; }
+.progress-review-reference-link > svg:first-child { flex: none; color: #858791; }
+#progress-review-view .progress-review-reference-link > svg:last-child { flex: none; width: 10px; height: 10px; }
+.progress-review-reference-link:hover { color: #0878e8; }
+.progress-review-reference-category { padding-left: 19px; color: #8a8c94; font-size: 10px; line-height: 14px; }
+.progress-review-reference-category button { padding: 0; color: #777982; font-size: inherit; }
+.progress-review-reference-category button:hover { text-decoration: underline; }
+.progress-review-expanded { padding: 20px 28px 20px 52px; border-bottom: 1px solid #e9e9ed; scroll-margin-top: 16px; }
+.progress-review-overview { display: grid; grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr); gap: 28px; min-height: 270px; }
+.progress-review-chart-column { min-width: 0; }
+.progress-review-metric-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 44px; }
+.progress-review-metric-heading > strong { font-size: 28px; line-height: 36px; letter-spacing: -.6px; font-weight: 600; white-space: nowrap; }
+.progress-review-metric-heading > div { display: flex; flex-direction: column; gap: 3px; color: #777982; font-size: 11px; line-height: 15px; }
+#progress-review-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
+.progress-review-check-ins { margin-top: 10px; color: #777982; font-size: 10px; line-height: 16px; }
+.progress-review-owl-read { min-width: 0; border-left: 1px solid #e9e9ed; padding: 2px 0 0 24px; }
+.progress-review-owl-read > h3 { font-size: 12px; line-height: 17px; font-weight: 500; }
+.progress-review-owl-read > p { margin-top: 10px; font-size: 12px; line-height: 20px; }
+.progress-review-updated { display: block; margin-top: 10px; color: #777982; font-size: 11px; line-height: 17px; }
+.progress-review-meters { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.progress-review-meter > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #777982; font-size: 11px; line-height: 16px; }
+.progress-review-meter strong { color: #18191c; font-weight: 500; }
+.progress-review-meter-track { height: 4px; margin-top: 6px; border-radius: 2px; background: #e6e6eb; overflow: hidden; }
+.progress-review-meter-track > span { display: block; height: 100%; border-radius: 2px; background: #2c2d32; }
+.progress-review-meter-muted .progress-review-meter-track > span { background: #bec0c8; }
+.progress-review-unavailable { color: #777982; font-size: 11px; line-height: 17px; }
+.progress-review-references { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 10px; padding-top: 12px; border-top: 1px solid #e8e8ed; }
+.progress-review-text-button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; padding: 2px 0; color: #18191c; font-size: 11px; line-height: 17px; text-align: left; }
+.progress-review-text-button:hover { color: #0878e8; text-decoration: underline; text-underline-offset: 3px; }
+.progress-review-reference-heading { font-weight: 500; white-space: nowrap; }
+.progress-review-reference-previews { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; min-width: 0; }
+.progress-review-reference-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-left: auto; }
+.progress-review-reference-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 22px; margin-top: 8px; }
+.progress-review-reference-footer > p { color: #777982; font-size: 10px; line-height: 16px; }
+.progress-review-reference-footer > button { flex: none; }
+.progress-review-suggestions { flex: 1; min-height: 117px; padding: 18px 28px 26px 52px; background: #fafafb; }
+.progress-review-suggestions-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.progress-review-suggestions-heading h3 { color: #777982; font-size: 11px; line-height: 17px; font-weight: 400; }
+.progress-review-suggestion-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 36px; margin-top: 12px; }
+.progress-review-suggestion-list > button { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; padding: 0; text-align: left; }
+.progress-review-suggestion-list > button > span { color: #18191c; font-size: 12px; line-height: 17px; }
+.progress-review-suggestion-list > button > small { color: #777982; font-size: 11px; line-height: 17px; }
+.progress-review-suggestion-list > button:hover > span { text-decoration: underline; text-underline-offset: 3px; }
+.progress-review-measurement { min-height: 170px; margin-top: 12px; padding-top: 8px; }
+.progress-review-measurement-title { color: #777982; font-size: 11px; line-height: 17px; }
+.progress-review-measurement-labels { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; color: #777982; font-size: 10px; line-height: 16px; }
+.progress-review-measurement-track { position: relative; height: 4px; margin-top: 7px; background: #e6e6eb; }
+.progress-review-measurement-fill { display: block; height: 100%; background: #b48a35; }
+.progress-review-current-marker, .progress-review-expected-marker { position: absolute; top: -3px; width: 1px; height: 12px; background: #b48a35; }
+.progress-review-expected-marker { background: #989ba5; }
+.progress-review-measurement-track strong, .progress-review-measurement-track small { position: absolute; left: 0; top: 19px; transform: translateX(-50%); color: #18191c; font-size: 11px; line-height: 16px; font-weight: 500; }
+.progress-review-measurement-track small { top: 36px; color: #777982; font-size: 10px; font-weight: 400; }
+.progress-review-measurement > p { margin-top: 62px; color: #777982; font-size: 11px; line-height: 17px; }
+.progress-review-unmeasured { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; min-height: 190px; }
+.progress-review-empty-symbol { color: #a1a3ac; font-size: 24px; line-height: 30px; }
+.progress-review-unmeasured h3 { font-size: 13px; line-height: 19px; font-weight: 500; }
+.progress-review-unmeasured p { max-width: 400px; color: #777982; font-size: 12px; line-height: 19px; }
+
+@media (max-width: 1200px) {
+  .progress-review-row { grid-template-columns: 14px 7px minmax(0, 1fr) 180px 48px 54px; gap: 8px; }
+  .progress-review-overview { gap: 20px; }
+  .progress-review-owl-read { padding-left: 18px; }
+}
+
+@media (max-width: 1000px) {
+  .progress-review-expanded { padding: 20px 24px 20px 48px; }
+  .progress-review-overview { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .progress-review-chart-column { max-width: 700px; }
+  .progress-review-owl-read { border-left: 0; border-top: 1px solid #e9e9ed; padding: 16px 0 0; }
+  .progress-review-meters { max-width: 450px; margin-top: 16px; }
+  .progress-review-row { grid-template-columns: 14px 7px minmax(0, 1fr) 60px 54px; padding: 12px 24px; }
+  .progress-review-row-reference { grid-column: 3; grid-row: 2; margin-top: 4px; }
+  .progress-review-row-metric { grid-column: 4; grid-row: 1; }
+  .progress-review-row > .progress-review-status { grid-column: 5; grid-row: 1; }
+  .progress-review-row.selected { grid-template-columns: 14px 7px minmax(0, 1fr) auto; }
+  .progress-review-row.selected > .progress-review-status { grid-column: 4; }
+  .progress-review-deadline { grid-column: 3; grid-row: 2; }
+  .progress-review-reference-footer { align-items: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 700px) {
+  .progress-review-row { grid-template-columns: 12px 6px minmax(0, 1fr) 48px; padding: 14px 16px; gap: 6px 8px; }
+  .progress-review-row-labels { grid-column: 3; grid-row: 1; }
+  .progress-review-row > .progress-review-status { grid-column: 4; grid-row: 2; }
+  .progress-review-row-reference { grid-row: 2; }
+  .progress-review-row-metric { font-size: 12px; }
+  .progress-review-goal-title { font-size: 12px; }
+  .progress-review-goal-context { font-size: 10px; }
+  .progress-review-row.selected { grid-template-columns: 12px 6px minmax(0, 1fr); }
+  .progress-review-row.selected .progress-review-goal-title { font-size: 13px; }
+  .progress-review-row.selected > .progress-review-status { grid-column: 3; grid-row: 2; text-align: left; }
+  .progress-review-deadline { grid-column: 3; grid-row: 3; font-size: 10px; }
+  .progress-review-expanded { padding: 18px 16px; }
+  .progress-review-metric-heading > strong { font-size: 26px; }
+  .progress-review-reference-actions { margin-left: 0; width: 100%; }
+  .progress-review-reference-previews { gap: 10px; }
+  .progress-review-reference-footer { gap: 6px; }
+  .progress-review-suggestions { padding: 18px 16px 24px; }
+  .progress-review-suggestions-heading { flex-wrap: wrap; gap: 6px; }
+  .progress-review-suggestion-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+#progress-review-view .progress-review-chart-compact { display: none; }
+@media (max-width: 700px) {
+  #progress-review-view .progress-review-chart-desktop { display: none; }
+  #progress-review-view .progress-review-chart-compact { display: block; }
+}

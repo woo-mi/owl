@@ -1,0 +1,72 @@
+#briefing-view { flex: 1; min-width: 0; }
+.briefing-content { padding: 24px 28px 20px; color: #242529; min-width: 0; }
+.briefing-content *, .briefing-content *::before, .briefing-content *::after { box-sizing: border-box; }
+.briefing-introduction { padding-bottom: 22px; }
+.briefing-introduction h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 32px; letter-spacing: -.3px; }
+.briefing-introduction p { margin: 7px 0 0; color: #74757c; font-size: 13px; line-height: 19px; }
+.briefing-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) 174px; column-gap: 18px; border-top: 1px solid #e8e8eb; padding: 18px 0; }
+.briefing-status-marker { width: 8px; height: 8px; margin-top: 5px; background: #46745b; border-radius: 50%; }
+.briefing-blocked .briefing-status-marker { border-radius: 1px; background: #b64b42; }
+.briefing-at-risk .briefing-status-marker { border: 1.3px solid #9c6b22; background: transparent; }
+.briefing-goal-copy { min-width: 0; }
+.briefing-goal-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.briefing-goal-heading h3 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -.1px; }
+.briefing-status { font-size: 11px; line-height: 16px; color: #46745b; white-space: nowrap; }
+.briefing-blocked .briefing-status { color: #b64b42; }
+.briefing-at-risk .briefing-status { color: #9c6b22; }
+.briefing-update { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: #55565c; overflow-wrap: anywhere; }
+.briefing-update-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; min-height: 23px; margin-top: 6px; }
+.briefing-timing { color: #85868e; font-size: 11px; line-height: 16px; }
+.briefing-action { display: inline-flex; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; color: #55565c; text-align: left; font-size: 11px; line-height: 17px; cursor: pointer; }
+.briefing-open-chat { color: #242529; font-size: 12px; }
+.briefing-action:hover, .briefing-reference-link:hover, .briefing-reference-count:hover { color: #0878e8; text-decoration: underline; }
+.briefing-references { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; min-height: 27px; margin-top: 4px; }
+.briefing-reference-count { display: inline-flex; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: #85868e; text-align: left; font-size: 10px; line-height: 15px; cursor: pointer; white-space: nowrap; }
+.briefing-reference-link { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 0; border: 0; background: transparent; color: #55565c; text-align: left; font-size: 11px; line-height: 17px; cursor: pointer; }
+.briefing-reference-link span:not(.briefing-arrow) { overflow-wrap: anywhere; }
+.briefing-reference-link svg, .briefing-reference-count svg { width: 12px; height: 12px; flex: none; color: #85868e; }
+.briefing-arrow { color: #85868e; font-size: 10px; }
+.briefing-view-all { white-space: nowrap; }
+.briefing-add-reference { margin-left: auto; white-space: nowrap; }
+.briefing-measure { text-align: right; min-width: 0; padding-top: 2px; }
+.briefing-metric { font-size: 25px; line-height: 35px; font-weight: 600; letter-spacing: -.3px; }
+.briefing-target { margin-top: 4px; color: #85868e; font-size: 11px; line-height: 16px; }
+.briefing-paused-row { display: flex; align-items: center; flex-wrap: wrap; min-height: 53px; gap: 7px 10px; padding: 11px 0; border-top: 1px solid #e8e8eb; border-bottom: 1px solid #e8e8eb; color: #74757c; }
+.briefing-pause-icon { display: inline-flex; gap: 2px; width: 13px; flex: none; padding-left: 2px; }
+.briefing-pause-icon i { display: block; width: 3px; height: 10px; border: 1px solid #8a8c94; border-radius: 1px; }
+.briefing-paused-row h3 { margin: 0; font-size: 13px; line-height: 19px; font-weight: 400; }
+.briefing-paused-state { font-size: 11px; line-height: 16px; color: #85868e; }
+.briefing-paused-references { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.briefing-paused-references .briefing-reference-link { color: #74757c; }
+.briefing-paused-references .briefing-reference-link > svg { display: none; }
+.briefing-reference-dot { font-size: 11px; color: #85868e; }
+.briefing-paused-metric { margin-left: auto; font-size: 12px; line-height: 17px; white-space: nowrap; }
+.briefing-suggestions { padding-top: 20px; }
+.briefing-suggestions-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.briefing-suggestions-heading h3 { margin: 0; color: #74757c; font-size: 12px; line-height: 17px; font-weight: 400; }
+.briefing-suggestions-heading .briefing-action { color: #242529; font-size: 12px; }
+.briefing-suggestion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 10px; }
+.briefing-suggestion { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 0; background: transparent; border: 0; text-align: left; cursor: pointer; }
+.briefing-suggestion-title { font-size: 13px; line-height: 19px; color: #303136; overflow-wrap: anywhere; }
+.briefing-suggestion-reason { font-size: 11px; line-height: 16px; color: #85868e; }
+.briefing-suggestion:hover .briefing-suggestion-title { color: #0878e8; text-decoration: underline; }
+.briefing-content button:focus-visible { outline: 2px solid #2687ed; outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 1150px) {
+  .briefing-row { grid-template-columns: 12px minmax(0, 1fr) 140px; column-gap: 14px; }
+  .briefing-add-reference { margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .briefing-content { padding: 20px 16px; }
+  .briefing-introduction h2 { font-size: 20px; line-height: 28px; }
+  .briefing-row { grid-template-columns: 12px minmax(0, 1fr); column-gap: 10px; row-gap: 10px; }
+  .briefing-goal-heading h3 { font-size: 14px; line-height: 21px; }
+  .briefing-measure { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; text-align: left; padding: 0; }
+  .briefing-metric { font-size: 22px; line-height: 30px; }
+  .briefing-target { margin: 0; }
+  .briefing-paused-row { gap: 7px; }
+  .briefing-paused-references { flex-basis: calc(100% - 23px); margin-left: 20px; }
+  .briefing-paused-metric { margin-left: 20px; }
+  .briefing-suggestion-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .briefing-suggestions-heading { align-items: flex-start; }
+  .briefing-suggestions-heading .briefing-action { font-size: 11px; }
+}

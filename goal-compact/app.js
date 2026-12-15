@@ -22,19 +22,28 @@
     deals: { id: 'deals', title: 'Close enterprise deals faster', subtitle: 'Legal review is the slowest stage', status: 'On track', statusClass: 'on-track', metric: '38 days', target: 'target 30 days', rowTarget: 'target 30 · from 45', baseline: 'From 45 days', change: '7 days faster', progress: 7 / 15 * 100, progressLabel: '7 of 15 days improved toward the target', pace: '2.5 days ahead of pace', expected: 'Expected 40.5 days by now · Day 27 of 91', read: 'Legal review is the slowest stage.', work: 'Chasing open redlines this week.', next: 'Review legal bottlenecks with Owl', updated: 'Updated 2 days ago', references: [...dealReferences] },
     apac: { id: 'apac', title: 'Build APAC sales coverage', subtitle: 'Not started', status: 'Paused', statusClass: 'paused', metric: '0 / 6 roles', target: 'target 6 roles', baseline: 'From 0 roles', change: 'Not started', progress: 0, progressLabel: '0 of 6 roles filled', pace: 'Goal is paused', expected: 'Sales roles filled · 0 of 6', read: 'APAC sales coverage has not started.', work: 'Progress will continue when this goal is resumed in Owl Chat.', next: 'Review APAC coverage with Owl', updated: 'Paused', references: [library.find(item => item.name === 'APAC hiring Q&A')] }
   };
-  const versionFromUrl = () => new URLSearchParams(window.location.search).get('v') === '2' ? '2' : '1';
-  const state = { version: versionFromUrl(), selected: versionFromUrl() === '2' ? 'deals' : 'forecast', chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
+  const layouts = {
+    '1': { view: '#compact-view', row: '.goal-row', detail: '#goal-detail', defaultGoal: 'forecast' },
+    '2': { view: '#timeline-view', row: '.timeline-row', detail: '#timeline-detail', defaultGoal: 'deals', renderer: 'goalTimeline' },
+    '3': { view: '#progress-review-view', row: '.progress-review-row', detail: '#progress-review-detail', defaultGoal: 'deals', renderer: 'goalProgressReview' },
+    '4': { view: '#briefing-view', defaultGoal: 'renewals', renderer: 'goalBriefing' },
+    '5': { view: '#progress-list-view', row: '.progress-list-row', detail: '#progress-list-detail', defaultGoal: 'deals', renderer: 'goalProgressList' }
+  };
+  const normalizeVersion = value => Object.hasOwn(layouts, String(value)) ? String(value) : '1';
+  const versionFromUrl = () => normalizeVersion(new URLSearchParams(window.location.search).get('v'));
+  const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
   const modalReturnFocus = new WeakMap();
   let toastTimer;
   const $ = selector => document.querySelector(selector);
   const validGoal = id => goals[id] || goals[state.selected];
   const status = goal => `<span class="status ${goal.statusClass}">${escape(goal.status)}</span>`;
   const referenceCount = goal => `${goal.references.length} reference${goal.references.length === 1 ? '' : 's'}`;
-  const activeRowSelector = () => state.version === '2' ? '.timeline-row' : '.goal-row';
-  const activeDetail = () => $(state.version === '2' ? '#timeline-detail' : '#goal-detail');
+  const activeRowSelector = () => layouts[state.version].row;
+  const activeDetail = () => $(layouts[state.version].detail || layouts[state.version].view);
+  const selectedRow = () => activeRowSelector() ? $(`${activeRowSelector()}[data-goal="${state.selected}"]`) : $(layouts[state.version].view);
 
   function setVersion(version, updateUrl = true) {
-    const nextVersion = String(version) === '2' ? '2' : '1';
+    const nextVersion = normalizeVersion(version);
     const changed = state.version !== nextVersion;
     state.version = nextVersion;
     if (updateUrl) {
@@ -60,9 +69,14 @@
   }
 
   function render() {
-    $('#compact-view').hidden = state.version !== '1';
-    $('#timeline-view').hidden = state.version !== '2';
-    $('.skip-link').href = state.version === '2' ? '#timeline-view' : '#goal-list';
+    for (const [version, layout] of Object.entries(layouts)) $(layout.view).hidden = state.version !== version;
+    const layout = layouts[state.version];
+    $('.skip-link').href = state.version === '1' ? '#goal-list' : layout.view;
+    if (layout.renderer) $(layout.view).innerHTML = window[layout.renderer].render({ goals, selected: state.selected, escape, icon });
+    else renderCompact();
+  }
+
+  function renderCompact() {
     $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals'].map(id => renderRow(goals[id])).join('');
     $('#paused-list').innerHTML = renderRow(goals.apac);
     const goal = goals[state.selected];
@@ -73,15 +87,14 @@
       <section class="owl-read"><h3>Owl’s latest read</h3><p>${escape(goal.read)}</p><p class="muted">${escape(goal.work)}</p></section>
       <section class="references-preview"><div class="section-heading"><button type="button" class="text-button" data-action="open-references" data-goal="${goal.id}">References ${goal.references.length}</button>${goal.references.length > 1 ? `<button class="text-button" type="button" data-action="open-references" data-goal="${goal.id}">View all ${goal.references.length}</button>` : ''}</div>${goal.references.slice(0, 3).map(item => referenceLink(item, goal.id)).join('')}<button class="text-button" type="button" data-action="add-reference" data-goal="${goal.id}">Add in Owl Chat ↗</button><p class="muted">References open in Owl Chat.</p></section>
       <div class="chat-handoff"><p>${escape(goal.next)}</p><button class="button primary" type="button" data-action="open-chat" data-goal="${goal.id}">Open in Owl Chat ${icon('external')}</button></div>`;
-    $('#timeline-view').innerHTML = window.goalTimeline.render({ goals, selected: state.selected, escape, icon });
   }
 
   function selectGoal(id) {
     if (!goals[id]) return;
-    const focusRow = document.activeElement?.matches('.goal-row, .timeline-row');
+    const focusRow = document.activeElement?.matches('[data-action="select-goal"]');
     state.selected = id;
     render();
-    if (focusRow) $(`${activeRowSelector()}[data-goal="${id}"]`)?.focus({ preventScroll: true });
+    if (focusRow) selectedRow()?.focus({ preventScroll: true });
     if (window.matchMedia('(max-width: 1000px)').matches) {
       activeDetail()?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
@@ -102,7 +115,7 @@
     if (dialog.open) dialog.close();
     if (restore) {
       const replacement = previous?.dataset?.action && [...document.querySelectorAll('[data-action]')].find(node => node.getClientRects().length && node.dataset.action === previous.dataset.action && node.dataset.goal === previous.dataset.goal && node.dataset.ref === previous.dataset.ref);
-      const target = previous?.isConnected && previous.getClientRects().length ? previous : replacement || $(`${activeRowSelector()}[data-goal="${state.selected}"]`);
+      const target = previous?.isConnected && previous.getClientRects().length ? previous : replacement || selectedRow();
       target?.focus({ preventScroll: true });
     }
   }
@@ -248,10 +261,10 @@
       }
     });
     document.addEventListener('keydown', event => {
-      const row = event.target.closest('.goal-row, .timeline-row');
+      const row = event.target.closest('[data-action="select-goal"]');
       if (!row || event.target !== row) return;
       if (['Enter', ' '].includes(event.key)) { event.preventDefault(); selectGoal(row.dataset.goal); }
-      const ids = state.version === '2' ? ['deals', 'forecast', 'renewals', 'apac'] : ['renewals', 'forecast', 'deals', 'apac'];
+      const ids = [...document.querySelectorAll(`${layouts[state.version].view} ${activeRowSelector()}`)].map(item => item.dataset.goal);
       const index = ids.indexOf(row.dataset.goal);
       const next = event.key === 'ArrowDown' ? (index + 1) % ids.length : event.key === 'ArrowUp' ? (index + ids.length - 1) % ids.length : event.key === 'Home' ? 0 : event.key === 'End' ? ids.length - 1 : -1;
       if (next >= 0) { event.preventDefault(); selectGoal(ids[next]); }
