@@ -24,8 +24,12 @@
 #goal-fix-view .goal-fix-list,
 #goal-fix-view .goal-fix-item { min-width: 0; }
 #goal-fix-view .goal-fix-row { min-height: 144px; align-items: start; align-content: center; cursor: pointer; }
-#goal-fix-view .goal-fix-row:hover { background: #fafafb; }
-#goal-fix-view .goal-fix-row.selected { background: #f7f7f9; }
+#goal-fix-view .goal-fix-item { position: relative; isolation: isolate; }
+#goal-fix-view .goal-fix-item::before { content: ''; position: absolute; inset: 4px max(4px, calc(var(--goal-fix-separator-inset) - 12px)); z-index: -1; border-radius: 12px; pointer-events: none; }
+#goal-fix-view .goal-fix-item:has(> .goal-fix-row:hover)::before,
+#goal-fix-view .goal-fix-item:has(> .goal-fix-row:focus-visible)::before,
+#goal-fix-view .goal-fix-item:has(> .goal-fix-row.selected)::before { background: #f7f7f9; }
+#goal-fix-view .goal-fix-row.selected::after { display: none; }
 #goal-fix-view .goal-fix-row-main { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; }
 #goal-fix-view .goal-fix-chevron { margin-top: 3px; display: flex; align-items: center; justify-content: center; color: #777982; }
 #goal-fix-view .goal-fix-chevron svg { width: 14px; height: 14px; }
@@ -46,7 +50,7 @@
 #goal-fix-view .goal-fix-row-status { display: flex; align-items: baseline; gap: 8px; min-width: 0; color: var(--goal-fix-primary); font-size: 14px; line-height: 20px; font-weight: 500; }
 #goal-fix-view .goal-fix-status-label { display: inline-flex; flex: none; align-items: center; gap: 6px; white-space: nowrap; }
 #goal-fix-view .goal-fix-row-status .goal-fix-description { min-width: 0; padding: 0; }
-#goal-fix-view .goal-fix-detail { min-width: 0; padding: 24px 28px 22px 50px; border-bottom: 1px solid var(--goal-fix-border); background: #fff; scroll-margin-top: 16px; }
+#goal-fix-view .goal-fix-detail { min-width: 0; padding: 24px 28px 22px 50px; border-bottom: 1px solid var(--goal-fix-border); background: transparent; scroll-margin-top: 16px; }
 #goal-fix-view .goal-fix-table-head,
 #goal-fix-view .goal-fix-row,
 #goal-fix-view .goal-fix-detail { position: relative; border-bottom-color: transparent; }
