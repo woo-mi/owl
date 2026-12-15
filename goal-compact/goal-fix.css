@@ -38,7 +38,6 @@
 #goal-fix-view .goal-fix-target { min-width: 0; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-current { font-weight: 500; }
 #goal-fix-view .goal-fix-target { font-weight: 400; }
-#goal-fix-view .goal-fix-baseline { display: block; margin-top: 3px; color: var(--goal-fix-muted); font-size: 16px; line-height: 24px; font-weight: 400; }
 #goal-fix-view .goal-fix-row-status { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; color: var(--goal-fix-status-color); font-size: 16px; line-height: 24px; font-weight: 500; }
 #goal-fix-view .goal-fix-status-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 #goal-fix-view .goal-fix-row-status .goal-fix-description { padding-left: 13px; }
