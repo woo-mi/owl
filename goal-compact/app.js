@@ -81,7 +81,7 @@
   function renderCompact() {
     $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals', 'apac'].map(id => renderRow(goals[id])).join('');
     const goal = goals[state.selected];
-    $('#goal-detail').innerHTML = `<div class="eyebrow">GOAL OVERVIEW</div><h2>${escape(goal.title)}</h2><div class="detail-status">${status(goal)}<span class="detail-updated">· ${escape(goal.updated)}</span></div>
+    $('#goal-detail').innerHTML = `<h2>${escape(goal.title)}</h2><div class="detail-status">${status(goal)}<span class="detail-updated">· ${escape(goal.updated)}</span></div>
       <div class="metric-line"><span class="metric-big">${escape(goal.metric)}</span><span class="metric-caption">${escape(goal.target)}</span></div>
       ${goal.progress === undefined ? '' : `<div class="progress-track" role="progressbar" aria-label="Progress toward target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(goal.progress)}" aria-valuetext="${escape(goal.progressLabel)}"><div class="progress-fill" style="width:${goal.progress}%"></div></div>`}
       <div class="baseline-row"><span>${escape(goal.baseline)}</span><span>${escape(goal.change)}</span></div><div class="pace-block ${goal.statusClass}"><div class="pace-main">${escape(goal.pace)}</div><div class="pace-sub">${escape(goal.expected)}</div></div>
