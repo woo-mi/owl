@@ -18,3 +18,13 @@ dialog{padding:0;border:1px solid #e4e5e8;border-radius:12px;background:#fff;col
 .has-goal-version-control #compact-view>.goal-detail{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
 #compact-view .status-summary.text-body-l{font-size:14px;font-weight:600}
+
+#compact-view{--wisdom-fg-primary:oklch(.200193 0 0);--wisdom-border-default:color-mix(in srgb,oklch(.23075 0 0) 16%,transparent)}
+#compact-view .pace-main{color:var(--wisdom-fg-primary)}
+#compact-view .pace-status{display:flex;margin-bottom:10px}
+#compact-view .detail-status-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--wisdom-border-default);border-radius:32px;color:var(--wisdom-fg-primary);font-size:14px;line-height:20px;font-weight:400;white-space:nowrap}
+#compact-view .detail-status-chip::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--status-dot)}
+#compact-view .detail-status-chip.at-risk{--status-dot:oklch(.68 .157539 61.2723)}
+#compact-view .detail-status-chip.on-track{--status-dot:#46745b}
+#compact-view .detail-status-chip.blocked{--status-dot:#b34a43}
+#compact-view .detail-status-chip.paused{--status-dot:#96979f}
