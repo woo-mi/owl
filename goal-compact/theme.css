@@ -99,17 +99,17 @@ html[data-theme="dark"] :is(.progress-list-columns, .progress-list-subtitle, .pr
 html[data-theme="dark"] :is(.reference-count:hover, .text-button:hover, .reference-link:hover, .timeline-text-button:hover, .timeline-suggestion-links button:hover, .progress-review-reference-link:hover, .progress-review-text-button:hover, .briefing-action:hover, .briefing-reference-link:hover, .briefing-reference-count:hover, .briefing-suggestion:hover .briefing-suggestion-title, .progress-list-reference-count:hover, .progress-list-text-button:hover, .progress-list-reference-link:hover) { color: var(--theme-link); }
 
 /* Keep status colors identifiable and readable on dark surfaces. */
-html[data-theme="dark"] :is(.on-track, .progress-review-on-track, .progress-list-status-on-track, .progress-list-pace-on-track p, .timeline-row-status, .briefing-status) { color: var(--theme-green); }
-html[data-theme="dark"] :is(.at-risk, .progress-review-at-risk, .progress-list-status-at-risk, .progress-list-pace-at-risk p, .timeline-row-at-risk .timeline-row-status, .briefing-at-risk .briefing-status) { color: var(--theme-amber); }
-html[data-theme="dark"] :is(.blocked, .progress-review-blocked, .progress-list-status-blocked, .progress-list-pace-blocked p, .timeline-row-blocked .timeline-row-status, .briefing-blocked .briefing-status) { color: var(--theme-red); }
+html[data-theme="dark"] :is(.on-track, .progress-review-on-track, .progress-list-status-on-track, .progress-list-pace-on-track p, .timeline-row-status) { color: var(--theme-green); }
+html[data-theme="dark"] :is(.at-risk, .progress-review-at-risk, .progress-list-status-at-risk, .progress-list-pace-at-risk p, .timeline-row-at-risk .timeline-row-status) { color: var(--theme-amber); }
+html[data-theme="dark"] :is(.blocked, .progress-review-blocked, .progress-list-status-blocked, .progress-list-pace-blocked p, .timeline-row-blocked .timeline-row-status) { color: var(--theme-red); }
 html[data-theme="dark"] :is(.paused, .progress-review-paused, .progress-list-status-paused, .progress-list-pace-paused p, .timeline-row-paused .timeline-row-status, .timeline-row-paused .timeline-goal-title, .timeline-row-paused .timeline-measure-line strong) { color: var(--theme-paused); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-on-track { --goal-fix-status-color: oklch(.6 .179421 146.774285); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-at-risk { --goal-fix-status-color: oklch(.6 .128234 72.350332); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-blocked { --goal-fix-status-color: oklch(.6 .225389 24.214141); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-paused { --goal-fix-status-color: var(--theme-paused); }
-html[data-theme="dark"] .briefing-status-marker { background: var(--theme-green); }
-html[data-theme="dark"] .briefing-blocked .briefing-status-marker { background: var(--theme-red); }
-html[data-theme="dark"] .briefing-at-risk .briefing-status-marker { background: transparent; border-color: var(--theme-amber); }
+html[data-theme="dark"] #briefing-view .briefing-on-track { --briefing-status-color: oklch(.6 .179421 146.774285); }
+html[data-theme="dark"] #briefing-view .briefing-blocked { --briefing-status-color: oklch(.6 .225389 24.214141); }
+html[data-theme="dark"] #briefing-view .briefing-at-risk { --briefing-status-color: oklch(.6 .128234 72.350332); }
 
 /* Progress bars and charts use the same dark palette as their labels. */
 html[data-theme="dark"] :is(.progress-track, .progress-review-meter-track, .progress-review-measurement-track, .progress-list-progress-track, .timeline-time-track, .timeline-row-paused .timeline-time-track) { background: #3a3a43; }

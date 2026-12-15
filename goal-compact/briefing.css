@@ -1,19 +1,20 @@
 #briefing-view { flex: 1; min-width: 0; }
+#briefing-view .briefing-on-track { --briefing-status-color: oklch(.59 .154901 147.45443); }
+#briefing-view .briefing-at-risk { --briefing-status-color: oklch(.59 .14175 57.652585); }
+#briefing-view .briefing-blocked { --briefing-status-color: oklch(.59 .239045 24.751694); }
 .briefing-content { padding: 24px 28px 20px; color: #242529; min-width: 0; }
 .briefing-content *, .briefing-content *::before, .briefing-content *::after { box-sizing: border-box; }
 .briefing-introduction { padding-bottom: 22px; }
 .briefing-introduction h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 32px; letter-spacing: -.3px; }
 .briefing-introduction p { margin: 7px 0 0; color: #74757c; font-size: 13px; line-height: 19px; }
 .briefing-row { display: grid; grid-template-columns: 16px minmax(0, 1fr) 174px; column-gap: 18px; border-top: 1px solid #e8e8eb; padding: 18px 0; }
-.briefing-status-marker { width: 8px; height: 8px; margin-top: 5px; background: #46745b; border-radius: 50%; }
-.briefing-blocked .briefing-status-marker { border-radius: 1px; background: #b64b42; }
-.briefing-at-risk .briefing-status-marker { border: 1.3px solid #9c6b22; background: transparent; }
+.briefing-status-marker { width: 8px; height: 8px; margin-top: 5px; background: var(--briefing-status-color); border-radius: 50%; }
+.briefing-blocked .briefing-status-marker { border-radius: 1px; }
+.briefing-at-risk .briefing-status-marker { border: 1.3px solid var(--briefing-status-color); background: transparent; }
 .briefing-goal-copy { min-width: 0; }
 .briefing-goal-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .briefing-goal-heading h3 { margin: 0; font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -.1px; }
-.briefing-status { font-size: 11px; line-height: 16px; color: #46745b; white-space: nowrap; }
-.briefing-blocked .briefing-status { color: #b64b42; }
-.briefing-at-risk .briefing-status { color: #9c6b22; }
+.briefing-status { font-size: 11px; line-height: 16px; color: var(--briefing-status-color); white-space: nowrap; }
 .briefing-update { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: #55565c; overflow-wrap: anywhere; }
 .briefing-update-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; min-height: 23px; margin-top: 6px; }
 .briefing-timing { color: #85868e; font-size: 11px; line-height: 16px; }
