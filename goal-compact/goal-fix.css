@@ -70,11 +70,11 @@
 #goal-fix-view .goal-fix-table-head::after,
 #goal-fix-view .goal-fix-row::after,
 #goal-fix-view .goal-fix-detail::after { content: ''; position: absolute; left: var(--goal-fix-separator-inset); right: var(--goal-fix-separator-inset); bottom: -1px; height: 1px; background: var(--goal-fix-border); pointer-events: none; }
-#goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: 24px; min-height: 0; }
+#goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.8fr) repeat(2, minmax(0, 1fr)); gap: 24px; min-height: 0; }
 #goal-fix-view .goal-fix-chart-column { min-width: 0; container: goal-fix-chart / inline-size; }
 #goal-fix-view .goal-fix-column-heading { margin: 0 0 4px; }
-#goal-fix-view .goal-fix-metric-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border: 1px solid #d9d9dd; border-radius: 999px; color: var(--goal-fix-muted); font-size: 11px; line-height: 16px; font-weight: 400; white-space: nowrap; }
-#goal-fix-view .goal-fix-metric-chip .goal-fix-status-dot { width: 6px; height: 6px; }
+#goal-fix-view .goal-fix-metric-chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border: 1px solid #d9d9dd; border-radius: 999px; color: var(--goal-fix-muted); font-size: 14px; line-height: 20px; font-weight: 400; white-space: nowrap; }
+#goal-fix-view .goal-fix-metric-chip .goal-fix-status-dot { width: 7px; height: 7px; }
 #goal-fix-view .progress-review-measurement-title { display: none; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
@@ -165,7 +165,8 @@
   #goal-fix-view .goal-fix-status-label { border: 1px solid #d9d9dd; border-radius: 999px; color: var(--goal-fix-muted); font-weight: 400; }
   #goal-fix-view .goal-fix-status-label,
   #goal-fix-view .goal-fix-metric-chip { gap: 6px; height: 26px; padding: 0 10px; font-size: 12px; line-height: 18px; }
-  #goal-fix-view .goal-fix-status-label .goal-fix-status-dot { width: 6px; height: 6px; }
+  #goal-fix-view .goal-fix-status-label .goal-fix-status-dot,
+  #goal-fix-view .goal-fix-metric-chip .goal-fix-status-dot { width: 6px; height: 6px; }
   #goal-fix-view .goal-fix-row-status .goal-fix-description,
   #goal-fix-view .goal-fix-measure { display: none; }
   #goal-fix-view .goal-fix-item::before,
