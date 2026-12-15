@@ -2,7 +2,6 @@
   --goal-fix-primary: oklch(.200193 0 0);
   --goal-fix-muted: #74757c;
   --goal-fix-border: #e8e8eb;
-  --goal-fix-chip-border: color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -41,25 +40,14 @@
 #goal-fix-view .goal-fix-baseline { display: block; margin-top: 3px; color: var(--goal-fix-muted); font-size: 11px; line-height: 16px; font-weight: 400; }
 #goal-fix-view .goal-fix-row-status { display: inline-flex; align-items: center; gap: 6px; color: var(--goal-fix-status-color); font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 #goal-fix-view .goal-fix-detail { min-width: 0; padding: 24px 28px 22px 50px; border-bottom: 1px solid var(--goal-fix-border); background: #fff; scroll-margin-top: 16px; }
-#goal-fix-view .goal-fix-chart-column { width: 100%; max-width: 1000px; min-width: 0; }
-#goal-fix-view .goal-fix-chart-column h2 { font-size: 19px; line-height: 27px; font-weight: 600; letter-spacing: -.25px; margin-bottom: 12px; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-metric-heading { display: flex; align-items: baseline; min-width: 0; }
-#goal-fix-view .goal-fix-metric-heading strong { font-size: 34px; line-height: 48px; font-weight: 600; letter-spacing: -.6px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr); gap: 28px; min-height: 270px; }
+#goal-fix-view .goal-fix-chart-column { min-width: 0; }
 #goal-fix-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
 #goal-fix-view .progress-review-chart-compact { display: none; }
-#goal-fix-view .progress-review-measurement > p,
-#goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
-#goal-fix-view .goal-fix-owl-read { min-width: 0; max-width: 1000px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--goal-fix-border); }
-#goal-fix-view .goal-fix-owl-read > h3 { font-size: 12px; line-height: 17px; font-weight: 600; }
-#goal-fix-view .goal-fix-owl-read > p { margin-top: 10px; font-size: 13px; line-height: 20px; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-owl-read > .goal-fix-work { color: var(--goal-fix-muted); font-size: 12px; line-height: 19px; }
+#goal-fix-view .goal-fix-owl-read { min-width: 0; margin: 0; border-left: 1px solid var(--goal-fix-border); padding: 2px 0 0 24px; }
+#goal-fix-view .goal-fix-owl-read > h3 { font-size: 12px; line-height: 17px; font-weight: 500; }
+#goal-fix-view .goal-fix-owl-read > p { margin-top: 10px; font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-updated { display: block; margin-top: 10px; color: var(--goal-fix-muted); font-size: 11px; line-height: 17px; }
-#goal-fix-view .goal-fix-pace { display: flex; flex-direction: column; align-items: flex-start; padding-top: 18px; }
-#goal-fix-view .goal-fix-status-chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px; border: 1px solid var(--goal-fix-chip-border); border-radius: 32px; color: var(--goal-fix-primary); font-size: 13.2px; line-height: 20px; font-weight: 400; white-space: nowrap; }
-#goal-fix-view .goal-fix-status-chip::before { content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--goal-fix-status-color); }
-#goal-fix-view .goal-fix-status-chip.goal-fix-at-risk { --goal-fix-status-color: oklch(.68 .157539 61.2723); }
-#goal-fix-view .goal-fix-pace-main { margin-top: 10px; font-size: 13px; line-height: 19px; font-weight: 500; }
-#goal-fix-view .goal-fix-pace-sub { margin-top: 5px; color: var(--goal-fix-muted); font-size: 11px; line-height: 16px; }
 #goal-fix-view .goal-fix-references { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--goal-fix-border); }
 #goal-fix-view .goal-fix-text-button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; padding: 2px 0; color: var(--goal-fix-primary); font-size: 11px; line-height: 17px; text-align: left; }
 #goal-fix-view .goal-fix-text-button:hover { color: #0878e8; text-decoration: underline; text-underline-offset: 3px; }
@@ -91,6 +79,16 @@
   #goal-fix-view .goal-fix-suggestions { padding-left: 46px; padding-right: 24px; }
   #goal-fix-view .goal-fix-reference-footer { flex-wrap: wrap; align-items: flex-start; }
 }
+@media (max-width: 1200px) {
+  #goal-fix-view .goal-fix-overview { gap: 20px; }
+  #goal-fix-view .goal-fix-owl-read { padding-left: 18px; }
+}
+@media (max-width: 1000px) {
+  #goal-fix-view .goal-fix-overview { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  #goal-fix-view .goal-fix-chart-column { max-width: 700px; }
+  #goal-fix-view .goal-fix-owl-read { border-left: 0; border-top: 1px solid var(--goal-fix-border); padding: 16px 0 0; }
+  #goal-fix-view .goal-fix-owl-read .progress-review-meters { max-width: 450px; margin-top: 16px; }
+}
 @media (max-width: 700px) {
   #goal-fix-view .goal-fix-summary { gap: 10px 14px; padding: 20px 16px 18px; }
   #goal-fix-view .goal-fix-table-head,
@@ -108,7 +106,6 @@
   #goal-fix-view .goal-fix-baseline { font-size: 10px; line-height: 15px; }
   #goal-fix-view .goal-fix-row-status { grid-column: 1; grid-row: 2; padding-left: 20px; font-size: 10px; line-height: 15px; }
   #goal-fix-view .goal-fix-detail { padding: 18px 16px; }
-  #goal-fix-view .goal-fix-chart-column h2 { font-size: 18px; line-height: 26px; }
   #goal-fix-view .goal-fix-reference-actions { width: 100%; margin-left: 0; }
   #goal-fix-view .goal-fix-reference-footer { gap: 8px; }
   #goal-fix-view .goal-fix-suggestions { padding: 18px 16px calc(76px + env(safe-area-inset-bottom)); }

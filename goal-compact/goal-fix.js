@@ -11,14 +11,22 @@
     const referenceLink = (item, goal) => `<button class="goal-fix-reference-link" type="button" data-action="open-reference" data-goal="${text(goal.id)}" data-ref="${text(item.id)}" aria-label="Open ${text(item.name)} in an Owl Chat draft">${icon('paperclip', 13)}<span>${text(item.name)}</span>${icon('external', 11)}</button>`;
     const summary = [['on-track', 'on track'], ['at-risk', 'at risk'], ['blocked', 'blocked'], ['paused', 'paused']].map(([statusClass, label]) => `<span class="goal-fix-summary-status goal-fix-${statusClass}">${order.filter(id => goals[id].statusClass === statusClass).length} ${label}</span>`).join('');
 
+    function meter(label, value, muted = false, description) {
+      const progress = Math.max(0, Math.min(100, Number(value) || 0));
+      const rounded = Math.round(progress);
+      return `<div class="progress-review-meter${muted ? ' progress-review-meter-muted' : ''}"><div><span>${text(label)}</span><strong>${rounded}%</strong></div><div class="progress-review-meter-track" role="progressbar" aria-label="${text(label)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rounded}" aria-valuetext="${text(description || `${rounded}%`)}"><span style="width:${progress}%"></span></div></div>`;
+    }
+
     function detail(goal) {
       const preferred = ['Deal velocity dashboard', 'Enterprise pipeline report', 'Root-cause chat'];
       const previews = goal.id === 'deals' ? preferred.map(name => references(goal).find(item => item.name === name)).filter(Boolean) : references(goal).slice(0, 3);
       const categoryCounts = categories.map(category => [category, references(goal).filter(item => item.category === category).length]).filter(([, count]) => count).map(([category, count]) => `${category} ${count}`).join(' · ');
-      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape, includeHeader: false });
-      return `<section id="goal-fix-detail" class="goal-fix-detail" aria-labelledby="goal-fix-detail-heading">
-        <div class="goal-fix-chart-column"><h2 id="goal-fix-detail-heading">${text(goal.subtitle)}</h2><div class="goal-fix-metric-heading"><strong>${text(goal.metric)}</strong></div>${measurement}</div>
-        <section class="goal-fix-owl-read" aria-labelledby="goal-fix-read-heading"><h3 id="goal-fix-read-heading">Owl’s read</h3><p>${text(goal.read)}</p><p class="goal-fix-work">${text(goal.work)}</p>${goal.updated === goal.status ? '' : `<span class="goal-fix-updated">${text(goal.updated)}</span>`}<div class="goal-fix-pace"><span class="goal-fix-status-chip goal-fix-${text(goal.statusClass)}">${text(goal.status)}</span><p class="goal-fix-pace-main">${text(goal.pace)}</p><p class="goal-fix-pace-sub">${text(goal.expected)}</p></div></section>
+      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape });
+      const improvement = goal.progress === undefined
+        ? '<p class="progress-review-unavailable">Improvement to target is not measured yet.</p>'
+        : meter(goal.id === 'apac' ? 'Roles filled toward target' : 'Improvement to target', goal.progress, false, goal.progressLabel);
+      return `<section id="goal-fix-detail" class="goal-fix-detail" aria-label="${text(goal.title)} overview">
+        <div class="goal-fix-overview"><div class="goal-fix-chart-column">${measurement}</div><aside class="goal-fix-owl-read" aria-labelledby="goal-fix-read-heading"><h3 id="goal-fix-read-heading">Owl’s read</h3><p>${text(goal.read)} ${text(goal.work)}</p><span class="goal-fix-updated">${text(goal.updated)}</span><div class="progress-review-meters">${improvement}${meter('Quarter elapsed', 27 / 91 * 100, true, '27 of 91 days elapsed')}</div></aside></div>
         <div class="goal-fix-references"><button class="goal-fix-text-button goal-fix-reference-heading" type="button" data-action="open-references" data-goal="${text(goal.id)}">References ${references(goal).length}</button><div class="goal-fix-reference-previews">${previews.map(item => referenceLink(item, goal)).join('')}</div><div class="goal-fix-reference-actions"><button class="goal-fix-text-button" type="button" data-action="open-references" data-goal="${text(goal.id)}">View all ${references(goal).length}</button><button class="goal-fix-text-button" type="button" data-action="add-reference" data-goal="${text(goal.id)}">Add in Owl Chat ${icon('external', 11)}</button></div></div>
         <div class="goal-fix-reference-footer"><p>${text(categoryCounts)}</p><button class="goal-fix-text-button" type="button" data-action="open-chat" data-goal="${text(goal.id)}">Open in Owl Chat ${icon('external', 11)}</button></div>
       </section>`;
