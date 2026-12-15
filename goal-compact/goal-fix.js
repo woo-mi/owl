@@ -21,7 +21,7 @@
       const preferred = ['Deal velocity dashboard', 'Enterprise pipeline report', 'Root-cause chat'];
       const previews = goal.id === 'deals' ? preferred.map(name => references(goal).find(item => item.name === name)).filter(Boolean) : references(goal).slice(0, 3);
       const categoryCounts = categories.map(category => [category, references(goal).filter(item => item.category === category).length]).filter(([, count]) => count).map(([category, count]) => `${category} ${count}`).join(' · ');
-      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape });
+      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape, pacePlacement: goal.id === 'forecast' ? 'explanation' : 'header' });
       const improvement = goal.progress === undefined
         ? '<p class="progress-review-unavailable">Improvement to target is not measured yet.</p>'
         : meter(goal.id === 'apac' ? 'Roles filled toward target' : 'Improvement to target', goal.progress, false, goal.progressLabel);

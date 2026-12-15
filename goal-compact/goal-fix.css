@@ -45,6 +45,9 @@
 #goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.83fr) minmax(0, 1fr); gap: 28px; min-height: 270px; }
 #goal-fix-view .goal-fix-chart-column { min-width: 0; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
+#goal-fix-view .progress-review-explanation-with-pace { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 62px; font-size: 11px; line-height: 17px; }
+#goal-fix-view .progress-review-explanation-with-pace > p { margin: 0; color: #777982; }
+#goal-fix-view .progress-review-explanation-with-pace > .progress-review-pace { white-space: nowrap; }
 #goal-fix-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
 #goal-fix-view .progress-review-chart-compact { display: none; }
 #goal-fix-view .goal-fix-owl-read { min-width: 0; margin: 0; border-left: 1px solid var(--goal-fix-border); padding: 2px 0 0 24px; }
