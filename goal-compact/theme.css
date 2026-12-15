@@ -30,9 +30,9 @@ html[data-theme="dark"] #compact-view {
   --wisdom-chip-fg: oklch(.949119 0 0);
   --wisdom-border-default: color-mix(in srgb, oklch(.91887 0 0) 16%, transparent);
   --wisdom-fg-tertiary: oklch(.449533 0 0);
-  --wisdom-fg-feedback-success: oklch(.76 .196178 148.495717);
-  --wisdom-fg-feedback-warning: oklch(.76 .165017 69.627857);
-  --wisdom-fg-feedback-danger: oklch(.76 .143162 21.411253);
+  --wisdom-palette-green-6: oklch(.6 .179421 146.774285);
+  --wisdom-palette-amber-6: oklch(.6 .128234 72.350332);
+  --wisdom-palette-red-6: oklch(.6 .225389 24.214141);
 }
 html[data-theme="dark"] #goal-fix-view {
   --goal-fix-primary: var(--theme-fg);

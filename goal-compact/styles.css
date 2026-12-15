@@ -20,16 +20,16 @@ dialog{padding:0;border:1px solid #e4e5e8;border-radius:12px;background:#fff;col
 #compact-view .status-summary.text-body-l{font-size:14px;font-weight:600}
 
 #compact-view{--wisdom-fg-primary:oklch(.200193 0 0);--wisdom-border-default:color-mix(in srgb,oklch(.23075 0 0) 16%,transparent)}
-/* Wisdom semantic colors for V1 status chips. */
-#compact-view{--wisdom-chip-fg:oklch(.200193 0 0);--wisdom-fg-tertiary:oklch(.750824 0 0);--wisdom-fg-feedback-success:oklch(.5 .143318 147.632538);--wisdom-fg-feedback-warning:oklch(.5 .125555 53.846984);--wisdom-fg-feedback-danger:oklch(.5 .202587 24.766153)}
+/* Wisdom palette shade 6 for V1 chip and table status dots. */
+#compact-view{--wisdom-chip-fg:oklch(.200193 0 0);--wisdom-fg-tertiary:oklch(.750824 0 0);--wisdom-palette-green-6:oklch(.59 .154901 147.45443);--wisdom-palette-amber-6:oklch(.59 .14175 57.652585);--wisdom-palette-red-6:oklch(.59 .239045 24.751694)}
 #compact-view .pace-main{color:var(--wisdom-fg-primary)}
 #compact-view .pace-status{display:flex;margin-bottom:10px}
 #compact-view .detail-status-chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 12px;border:1px solid var(--wisdom-border-default);border-radius:32px;color:var(--wisdom-chip-fg);font-size:13.2px;line-height:20px;font-weight:400;white-space:nowrap}
 #compact-view .detail-status-chip::before{content:"";width:6px;height:6px;flex:none;border-radius:50%;background:var(--status-dot)}
 #compact-view .goal-status .status::before{background:var(--status-dot)}
-#compact-view .detail-status-chip.at-risk,#compact-view .goal-status .status.at-risk{--status-dot:var(--wisdom-fg-feedback-warning)}
-#compact-view .detail-status-chip.on-track,#compact-view .goal-status .status.on-track{--status-dot:var(--wisdom-fg-feedback-success)}
-#compact-view .detail-status-chip.blocked,#compact-view .goal-status .status.blocked{--status-dot:var(--wisdom-fg-feedback-danger)}
+#compact-view .detail-status-chip.at-risk,#compact-view .goal-status .status.at-risk{--status-dot:var(--wisdom-palette-amber-6)}
+#compact-view .detail-status-chip.on-track,#compact-view .goal-status .status.on-track{--status-dot:var(--wisdom-palette-green-6)}
+#compact-view .detail-status-chip.blocked,#compact-view .goal-status .status.blocked{--status-dot:var(--wisdom-palette-red-6)}
 #compact-view .detail-status-chip.paused,#compact-view .goal-status .status.paused{--status-dot:var(--wisdom-fg-tertiary)}
 
 /* V1 uses the Progress review structure inside its expanded table row. */
