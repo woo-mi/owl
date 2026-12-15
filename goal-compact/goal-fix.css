@@ -62,9 +62,9 @@
 #goal-fix-view .progress-review-measurement-title { display: none; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
-#goal-fix-view .progress-review-explanation-with-pace { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 62px; font-size: 11px; line-height: 17px; }
-#goal-fix-view .progress-review-explanation-with-pace > p { margin: 0; color: #777982; }
-#goal-fix-view .progress-review-explanation-with-pace > .progress-review-pace { white-space: nowrap; }
+#goal-fix-view .goal-fix-forecast-description { margin: 0 0 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; }
+#goal-fix-view .progress-review-explanation-with-pace { display: none; }
+#goal-fix-view .progress-review-measurement { min-height: 112px; }
 #goal-fix-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
 #goal-fix-view .progress-review-chart-compact { display: none; }
 #goal-fix-view .goal-fix-owl-read,
