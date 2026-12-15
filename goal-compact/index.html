@@ -8,7 +8,7 @@
   <meta name="description" content="Owl goals — a clear view of progress, supporting references, and your next conversation.">
   <link rel="icon" href="assets/owl-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=headerless">
   <link rel="stylesheet" href="sidebar.css">
   <link rel="stylesheet" href="timeline.css">
   <link rel="stylesheet" href="progress-review.css">
@@ -193,12 +193,8 @@
 </aside>
 </div>
 
-  <main class="workspace" id="app-shell">
-    <header class="page-header">
-      <div class="page-title"><button class="mobile-menu icon-button" data-toggle-sidebar aria-label="Open workspace navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><h1>Goals</h1></div>
-      <button class="button" data-action="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-4 3V11.5a10 10 0 0 1 20 0Z"/></svg>Open Owl Chat</button>
-    </header>
-    <div class="scope-bar"><strong>All goals</strong><span>3 active · 1 paused</span><span class="tracking-period">Oct 1 – Dec 31</span></div>
+  <main class="workspace" id="app-shell" aria-label="Goals">
+    <div class="scope-bar"><button type="button" class="mobile-menu icon-button" data-toggle-sidebar aria-label="Open workspace navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><strong>All goals</strong><span>3 active · 1 paused</span><span class="tracking-period">Oct 1 – Dec 31</span></div>
     <div class="goals-body" id="compact-view">
       <section class="overview" aria-label="Goals overview">
         <div class="portfolio-summary"><h2>Quarter at a glance</h2><div class="status-summary"><span class="status on-track">1 on track</span><span class="status at-risk">1 at risk</span><span class="status blocked">1 blocked</span></div></div>
