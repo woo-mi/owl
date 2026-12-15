@@ -159,7 +159,7 @@
   #goal-fix-view .goal-fix-table-head,
   #goal-fix-view .goal-fix-row { padding-left: 0; padding-right: 0; grid-template-columns: minmax(0, 1fr); }
   #goal-fix-view .goal-fix-table-head { display: none; }
-  #goal-fix-view .goal-fix-row { display: flex; align-items: center; gap: 8px; padding-top: 9px; padding-bottom: 9px; }
+  #goal-fix-view .goal-fix-row { display: flex; align-items: center; gap: 8px; min-height: 112px; padding-top: 17px; padding-bottom: 17px; }
   #goal-fix-view .goal-fix-row-main { flex: 0 1 auto; }
   #goal-fix-view .goal-fix-row-status { flex: none; padding: 0; margin: 0; }
   #goal-fix-view .goal-fix-status-label { gap: 5px; height: 22px; padding: 0 8px; border: 1px solid #d9d9dd; border-radius: 999px; color: var(--goal-fix-muted); font-size: 11px; line-height: 16px; font-weight: 400; }
