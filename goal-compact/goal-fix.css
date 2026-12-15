@@ -24,7 +24,7 @@
 #goal-fix-view .goal-fix-header-goal { padding-left: 22px; }
 #goal-fix-view .goal-fix-list,
 #goal-fix-view .goal-fix-item { min-width: 0; }
-#goal-fix-view .goal-fix-row { min-height: 64px; cursor: pointer; }
+#goal-fix-view .goal-fix-row { min-height: 112px; cursor: pointer; }
 #goal-fix-view .goal-fix-row:hover { background: #fafafb; }
 #goal-fix-view .goal-fix-row.selected { background: #f7f7f9; }
 #goal-fix-view .goal-fix-row-main { display: grid; grid-template-columns: 14px minmax(0, 1fr); align-items: center; gap: 8px; min-width: 0; }
@@ -32,6 +32,8 @@
 #goal-fix-view .goal-fix-chevron svg { width: 14px; height: 14px; }
 #goal-fix-view .goal-fix-row.selected .goal-fix-chevron { transform: rotate(90deg); }
 #goal-fix-view .goal-fix-status-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--goal-fix-status-color); }
+#goal-fix-view .goal-fix-row-labels { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#goal-fix-view .goal-fix-description { color: var(--goal-fix-muted); font-size: 12px; line-height: 18px; font-weight: 400; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-title { min-width: 0; font-size: 13px; line-height: 19px; font-weight: 500; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-current,
 #goal-fix-view .goal-fix-target { min-width: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
@@ -96,7 +98,7 @@
   #goal-fix-view .goal-fix-table-head { padding-top: 9px; padding-bottom: 9px; }
   #goal-fix-view .goal-fix-header-goal { padding-left: 20px; }
   #goal-fix-view .goal-fix-header-status { display: none; }
-  #goal-fix-view .goal-fix-row { min-height: 84px; align-content: center; }
+  #goal-fix-view .goal-fix-row { min-height: 128px; align-content: center; }
   #goal-fix-view .goal-fix-row-main { grid-column: 1; grid-row: 1; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; }
   #goal-fix-view .goal-fix-title { font-size: 12px; line-height: 18px; }
   #goal-fix-view .goal-fix-current { grid-column: 2; grid-row: 1 / span 2; }
