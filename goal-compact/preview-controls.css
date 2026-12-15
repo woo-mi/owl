@@ -1,0 +1,24 @@
+.goal-preview-host { overflow: hidden; }
+.goal-preview-host body > :is(.prototype-sidebar, .workspace, .skip-link, dialog, .toast) { display: none !important; }
+.goal-preview-embedded #goal-version-control { display: none; }
+#goal-preview-stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: #efeff2; }
+#goal-preview-stage[data-device="desktop"] { align-items: flex-start; background: #fff; }
+.goal-preview-frame-box { position: relative; flex: none; overflow: hidden; background: #fff; }
+#goal-preview-stage[data-device="mobile"] .goal-preview-frame-box { border-radius: 12px; box-shadow: 0 0 0 1px #d4d4da, 0 16px 48px #16161c14; }
+#goal-preview-frame { display: block; border: 0; transform-origin: top left; background: #fff; }
+#goal-preview-toolbar { position: fixed; bottom: 16px; right: 16px; z-index: 200; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; max-width: calc(100vw - 32px); color: #fff; font: 400 12px/18px Inter, system-ui, sans-serif; }
+#goal-preview-toolbar .goal-version-control { position: relative; inset: auto; max-width: none; }
+.goal-preview-select { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; border: 1px solid #ffffff14; border-radius: 16px; background: #4a4a4a; box-shadow: 0 12px 40px #0000001a; white-space: nowrap; }
+.goal-preview-select > span { color: #ceced2; }
+.goal-preview-select select { min-width: 0; border: 0; padding: 2px 0; background: transparent; color: #fff; font: inherit; cursor: pointer; color-scheme: dark; }
+.goal-preview-select select:focus-visible { outline: 2px solid #b4d6ff; outline-offset: 3px; border-radius: 3px; }
+#goal-preview-toolbar .goal-version-trigger { font-size: 12px; }
+html[data-theme="dark"] #goal-preview-stage { background: #0c0c0e; }
+html[data-theme="dark"] #goal-preview-stage[data-device="desktop"],
+html[data-theme="dark"] .goal-preview-frame-box,
+html[data-theme="dark"] #goal-preview-frame { background: #151517; }
+html[data-theme="dark"] #goal-preview-stage[data-device="mobile"] .goal-preview-frame-box { box-shadow: 0 0 0 1px #34343a, 0 16px 48px #0006; }
+@media (max-width: 500px) {
+  #goal-preview-toolbar { bottom: 12px; right: 12px; gap: 6px; max-width: calc(100vw - 24px); }
+  .goal-preview-select { padding: 0 8px; }
+}

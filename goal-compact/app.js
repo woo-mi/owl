@@ -30,7 +30,7 @@
     '4': { view: '#briefing-view', defaultGoal: 'renewals', renderer: 'goalBriefing' },
     '5': { view: '#progress-list-view', row: '.progress-list-row', detail: '#progress-list-detail', defaultGoal: 'deals', renderer: 'goalProgressList' }
   };
-  const normalizeVersion = value => Object.hasOwn(layouts, String(value)) ? String(value) : '1';
+  const normalizeVersion = value => Object.hasOwn(layouts, String(value)) ? String(value) : '1-fix';
   const versionFromUrl = () => normalizeVersion(new URLSearchParams(window.location.search).get('v'));
   const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, compactExpanded: true, fixExpanded: true, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
   const modalReturnFocus = new WeakMap();

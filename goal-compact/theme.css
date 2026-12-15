@@ -1,0 +1,139 @@
+/* Theme overrides only. The existing styles remain the light-theme source. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-bg: #121214;
+  --theme-surface: #19191d;
+  --theme-elevated: #202025;
+  --theme-hover: #26262d;
+  --theme-selected: #2b2b33;
+  --theme-fg: #f0f0f3;
+  --theme-secondary: #c6c6ce;
+  --theme-muted: #a5a5b0;
+  --theme-border: #34343d;
+  --theme-link: #78beff;
+  --theme-link-surface: #15334a;
+  --theme-green: #8ac6a5;
+  --theme-amber: #dfb878;
+  --theme-red: #f08c83;
+  --theme-paused: #a5a5b0;
+  --border: var(--theme-border);
+  --muted: var(--theme-muted);
+  background: var(--theme-bg);
+  color: var(--theme-fg);
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .workspace { background: var(--theme-bg); color: var(--theme-fg); }
+html[data-theme="dark"] :is(#timeline-view, #progress-review-view, #progress-list-view, .briefing-content) { color: var(--theme-fg); }
+html[data-theme="dark"] #compact-view { --wisdom-fg-primary: var(--theme-fg); --wisdom-border-default: var(--theme-border); }
+html[data-theme="dark"] #goal-fix-view {
+  --goal-fix-primary: var(--theme-fg);
+  --goal-fix-muted: var(--theme-muted);
+  --goal-fix-border: var(--theme-border);
+  background: var(--theme-bg);
+}
+
+/* Navigation preserves the same hierarchy and artwork in either theme. */
+html[data-theme="dark"] .prototype-sidebar { color: var(--theme-fg); }
+html[data-theme="dark"] .prototype-sidebar .app-rail { background: #18181b; border-color: var(--border); color: var(--theme-secondary); }
+html[data-theme="dark"] .prototype-sidebar .workspace-sidebar { background: var(--theme-surface); border-color: var(--border); }
+html[data-theme="dark"] .prototype-sidebar :is(.workspace-chat-back, .sidebar-footer .nav-item) { color: var(--theme-fg); }
+html[data-theme="dark"] .prototype-sidebar .workspace-nav-button { color: var(--theme-secondary); }
+html[data-theme="dark"] .prototype-sidebar :is(.app-rail .nav-item:hover, .workspace-chat-back:hover, .workspace-nav-button:hover) { background: var(--theme-hover); }
+html[data-theme="dark"] .prototype-sidebar .workspace-nav-button[aria-current="page"] { background: var(--theme-selected); color: var(--theme-fg); }
+html[data-theme="dark"] .prototype-sidebar [stroke="#626268"] { stroke: var(--theme-muted); }
+html[data-theme="dark"] .prototype-sidebar :is([fill="#626268"], [fill="#333444"], [fill="rgb(98, 98, 104)"]) { fill: var(--theme-secondary); }
+html[data-theme="dark"] .prototype-sidebar [fill="#000000"] { fill: var(--theme-fg); }
+
+/* Common controls, modal references, and goal-context chat. */
+html[data-theme="dark"] :is(.button, .skip-link, .chat-reference-picker select) { background: var(--theme-elevated); border-color: var(--border); color: var(--theme-fg); }
+html[data-theme="dark"] .button:hover { background: var(--theme-hover); border-color: #50505b; }
+html[data-theme="dark"] :is(.button.primary, .progress-list-chat-button),
+html[data-theme="dark"] #goal-fix-view .goal-fix-reference-chat { background: #ededf1; border-color: transparent; color: #1d1d22; }
+html[data-theme="dark"] :is(.button.primary:hover, .progress-list-chat-button:hover),
+html[data-theme="dark"] #goal-fix-view .goal-fix-reference-chat:hover { background: #d5d5dd; border-color: transparent; color: #1d1d22; }
+html[data-theme="dark"] :is(dialog, .toast) { background: var(--theme-surface); border-color: var(--border); color: var(--theme-fg); box-shadow: 0 18px 70px #0007; }
+html[data-theme="dark"] dialog::backdrop { background: #0009; }
+html[data-theme="dark"] :is(.dialog-close, .reference-category, .chat-goal-context) { color: var(--theme-secondary); }
+html[data-theme="dark"] :is(.dialog-close:hover, .icon-button:hover, .chat-message.user) { background: var(--theme-hover); }
+html[data-theme="dark"] :is(.chat-goal-context, .chat-composer, .chat-message.assistant) { background: var(--theme-elevated); border-color: var(--border); }
+html[data-theme="dark"] .chat-composer textarea { color: var(--theme-fg); }
+html[data-theme="dark"] :is(.reference-links button, .reference-links a) { color: var(--theme-link); }
+html[data-theme="dark"] :is(button:focus-visible, a:focus-visible, [tabindex]:focus-visible, textarea:focus-visible, select:focus-visible) { outline-color: #78beff; }
+html[data-theme="dark"] :is(.page-footer, .scope-bar) { border-color: var(--border); color: var(--theme-muted); }
+html[data-theme="dark"] .scope-bar strong { color: var(--theme-fg); }
+
+/* Row and panel surfaces across the six layouts. */
+html[data-theme="dark"] :is(.goal-detail, .progress-list-detail, .timeline-selected-goal, .progress-review-suggestions) { background: var(--theme-surface); border-color: var(--border); }
+html[data-theme="dark"] #compact-view .goal-inline-detail { background: var(--theme-surface); }
+html[data-theme="dark"] :is(.goal-row:hover, .timeline-row:hover, .progress-review-row:hover, .progress-list-row:hover) { background: var(--theme-hover); }
+html[data-theme="dark"] :is(.goal-row.selected, .timeline-row.selected, .progress-review-row.selected, .progress-list-row.selected) { background: var(--theme-selected); }
+html[data-theme="dark"] :is(.timeline-axis, .timeline-row, .timeline-references-heading, .progress-review-row, .progress-review-expanded, .progress-review-owl-read, .progress-review-references, .briefing-row, .briefing-paused-row, .progress-list-columns, .progress-list-row, .progress-list-pace) { border-color: var(--border); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-item:has(> .goal-fix-row:hover)::before,
+html[data-theme="dark"] #goal-fix-view .goal-fix-item:has(> .goal-fix-row:focus-visible)::before { background: var(--theme-hover); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-item:has(> .goal-fix-row.selected)::before { background: var(--theme-surface); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-row.selected::before { background: var(--theme-selected); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-row.selected::after { background: var(--theme-border); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-metric-chip { border-color: #50505b; }
+html[data-theme="dark"] #goal-fix-view .goal-fix-reference-link { background: var(--theme-link-surface); color: var(--theme-link); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-reference-link:hover { background: #1d435f; color: #a0d2ff; }
+html[data-theme="dark"] #goal-fix-view .goal-fix-chevron { color: var(--theme-muted); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-text-button:hover { color: var(--theme-link); }
+
+/* Explicit text colors in the original layout styles. */
+html[data-theme="dark"] :is(.reference-link, .references-preview .section-heading > .text-button:first-child, .timeline-measure-line strong, .timeline-open-chat, .timeline-references-heading h4, .progress-review-goal-title, .progress-review-row-metric, .progress-review-meter strong, .progress-review-text-button, .progress-review-suggestion-list > button > span, .progress-review-measurement-track strong, .briefing-open-chat, .briefing-suggestion-title, .briefing-suggestions-heading .briefing-action, .progress-list-row.selected .progress-list-chevron, .progress-list-reference-heading, .progress-list-reference-link) { color: var(--theme-fg); }
+html[data-theme="dark"] :is(.reference-count, .goal-chevron, .paused-heading span, .paused-row .goal-title, .paused-row .goal-measure, .timeline-intro p, .timeline-intro p span, .timeline-quarter-day, .timeline-column-label, .timeline-months, .timeline-reference-count, .timeline-measure-line, .timeline-status-detail, .timeline-progress-caption, .timeline-legend, .timeline-updated, .timeline-text-button, .timeline-owl-read, .timeline-references-heading > div > span, .timeline-suggestions-heading h3, .timeline-suggestion-links button, .progress-review-chevron, .progress-review-goal-context, .progress-review-deadline, .progress-review-reference-link, .progress-review-reference-link > svg:first-child, .progress-review-reference-category, .progress-review-reference-category button, .progress-review-metric-heading > div, .progress-review-check-ins, .progress-review-updated, .progress-review-meter > div:first-child, .progress-review-unavailable, .progress-review-reference-footer > p, .progress-review-suggestions-heading h3, .progress-review-suggestion-list > button > small, .progress-review-measurement-title, .progress-review-measurement-labels, .progress-review-measurement-track small, .progress-review-measurement > p, .progress-review-unmeasured p, .progress-review-empty-symbol) { color: var(--theme-muted); }
+html[data-theme="dark"] :is(.briefing-introduction p, .briefing-timing, .briefing-action, .briefing-reference-count, .briefing-reference-link, .briefing-reference-link svg, .briefing-reference-count svg, .briefing-arrow, .briefing-target, .briefing-paused-row, .briefing-paused-state, .briefing-paused-references .briefing-reference-link, .briefing-reference-dot, .briefing-suggestions-heading h3, .briefing-suggestion-reason) { color: var(--theme-muted); }
+html[data-theme="dark"] .briefing-update { color: var(--theme-secondary); }
+html[data-theme="dark"] :is(.progress-list-columns, .progress-list-subtitle, .progress-list-reference-count, .progress-list-target, .progress-list-row[data-goal="renewals"] .progress-list-measure, .progress-list-chevron, .progress-list-paused-heading, .progress-list-paused-heading span, .progress-list-paused-row .progress-list-goal-title, .progress-list-paused-row .progress-list-measure, .progress-list-text-button, .progress-list-suggestion small, .progress-list-eyebrow, .progress-list-detail-status, .progress-list-metric-line > span, .progress-list-baseline, .progress-list-chart-legend, .progress-list-pace > span, .progress-list-change, .progress-list-no-baseline, .progress-list-reference-link > svg, .progress-list-reference-link > span:last-of-type, .progress-list-reference-helper) { color: var(--theme-muted); }
+html[data-theme="dark"] :is(.reference-count:hover, .text-button:hover, .reference-link:hover, .timeline-text-button:hover, .timeline-suggestion-links button:hover, .progress-review-reference-link:hover, .progress-review-text-button:hover, .briefing-action:hover, .briefing-reference-link:hover, .briefing-reference-count:hover, .briefing-suggestion:hover .briefing-suggestion-title, .progress-list-reference-count:hover, .progress-list-text-button:hover, .progress-list-reference-link:hover) { color: var(--theme-link); }
+
+/* Keep status colors identifiable and readable on dark surfaces. */
+html[data-theme="dark"] :is(.on-track, .progress-review-on-track, .progress-list-status-on-track, .progress-list-pace-on-track p, .timeline-row-status, .briefing-status) { color: var(--theme-green); }
+html[data-theme="dark"] :is(.at-risk, .progress-review-at-risk, .progress-list-status-at-risk, .progress-list-pace-at-risk p, .timeline-row-at-risk .timeline-row-status, .briefing-at-risk .briefing-status) { color: var(--theme-amber); }
+html[data-theme="dark"] :is(.blocked, .progress-review-blocked, .progress-list-status-blocked, .progress-list-pace-blocked p, .timeline-row-blocked .timeline-row-status, .briefing-blocked .briefing-status) { color: var(--theme-red); }
+html[data-theme="dark"] :is(.paused, .progress-review-paused, .progress-list-status-paused, .progress-list-pace-paused p, .timeline-row-paused .timeline-row-status, .timeline-row-paused .timeline-goal-title, .timeline-row-paused .timeline-measure-line strong) { color: var(--theme-paused); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-on-track { --goal-fix-status-color: var(--theme-green); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-at-risk { --goal-fix-status-color: var(--theme-amber); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-blocked { --goal-fix-status-color: var(--theme-red); }
+html[data-theme="dark"] #goal-fix-view .goal-fix-paused { --goal-fix-status-color: var(--theme-paused); }
+html[data-theme="dark"] #compact-view .detail-status-chip.on-track { --status-dot: var(--theme-green); }
+html[data-theme="dark"] #compact-view .detail-status-chip.at-risk { --status-dot: var(--theme-amber); }
+html[data-theme="dark"] #compact-view .detail-status-chip.blocked { --status-dot: var(--theme-red); }
+html[data-theme="dark"] #compact-view .detail-status-chip.paused { --status-dot: var(--theme-paused); }
+html[data-theme="dark"] .briefing-status-marker { background: var(--theme-green); }
+html[data-theme="dark"] .briefing-blocked .briefing-status-marker { background: var(--theme-red); }
+html[data-theme="dark"] .briefing-at-risk .briefing-status-marker { background: transparent; border-color: var(--theme-amber); }
+
+/* Progress bars and charts use the same dark palette as their labels. */
+html[data-theme="dark"] :is(.progress-track, .progress-review-meter-track, .progress-review-measurement-track, .progress-list-progress-track, .timeline-time-track, .timeline-row-paused .timeline-time-track) { background: #3a3a43; }
+html[data-theme="dark"] :is(.progress-fill, .progress-list-progress-track span) { background: #b8bac5; }
+html[data-theme="dark"] :is(.progress-review-meter-track > span, .timeline-time-fill, .timeline-legend > span) { background: var(--theme-fg); }
+html[data-theme="dark"] .progress-review-meter-muted .progress-review-meter-track > span { background: #7d7f8c; }
+html[data-theme="dark"] :is(.progress-review-measurement-fill, .progress-review-current-marker, .timeline-row-at-risk .timeline-time-fill) { background: var(--theme-amber); }
+html[data-theme="dark"] .progress-review-expected-marker { background: #b5b7c2; }
+html[data-theme="dark"] .timeline-month-line { background: #2b2b32; }
+html[data-theme="dark"] .timeline-today-line { background: #9295a3; }
+html[data-theme="dark"] .timeline-check-in { background: var(--theme-bg); }
+html[data-theme="dark"] .timeline-row-blocked .timeline-time-track { background: transparent; border-color: #666975; }
+html[data-theme="dark"] .timeline-blocked-marker { background: var(--theme-surface); border-color: var(--theme-red); }
+html[data-theme="dark"] .timeline-months .timeline-today-label { background: var(--theme-fg); color: var(--theme-bg); }
+html[data-theme="dark"] .timeline-reference-chip { background: var(--theme-elevated); border-color: var(--border) !important; color: var(--theme-secondary); }
+html[data-theme="dark"] .timeline-reference-chip:hover { border-color: var(--theme-link) !important; color: var(--theme-link); }
+html[data-theme="dark"] .timeline-reference-count:hover { background: var(--theme-hover); color: var(--theme-fg); }
+html[data-theme="dark"] .progress-list-chart-legend i { border-color: var(--theme-fg); }
+html[data-theme="dark"] .progress-list-chart-legend i.progress-list-expected-line { border-color: var(--theme-muted); }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) rect { fill: #24242b; }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) line { stroke: var(--border); }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) [stroke-dasharray] { stroke: #868997; }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) polyline { stroke: var(--theme-fg); }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) circle { fill: var(--theme-fg); }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) text { fill: var(--theme-muted); }
+html[data-theme="dark"] :is(.progress-review-line-chart, .progress-list-chart) text[fill="#18191c" i] { fill: var(--theme-fg); }
+
+/* The existing version picker stays legible above either page surface. */
+html[data-theme="dark"] .goal-version-control { color: var(--theme-fg); }
+html[data-theme="dark"] .goal-version-trigger { background: #35353d; border-color: #51515b; color: var(--theme-fg); }
+html[data-theme="dark"] .goal-version-trigger:hover { background: #454550; }
+html[data-theme="dark"] .goal-version-menu { background: var(--theme-elevated); border-color: var(--border); box-shadow: 0 8px 24px #0006; }
+html[data-theme="dark"] :is(.goal-version-option:hover, .goal-version-option:focus-visible) { background: var(--theme-hover); }

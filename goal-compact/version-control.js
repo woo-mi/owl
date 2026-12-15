@@ -42,10 +42,10 @@
     const label = control.querySelector('.goal-version-label');
     const menu = control.querySelector('.goal-version-menu');
     const options = [...control.querySelectorAll('[role="menuitemradio"]')];
-    let currentVersion = '1';
+    let currentVersion = '1-fix';
 
     function syncVersion(value) {
-      const version = versions.find(item => item.id === String(value)) || versions[0];
+      const version = versions.find(item => item.id === String(value)) || versions.find(item => item.id === '1-fix');
       currentVersion = version.id;
       label.textContent = version.label || `V${version.id}`;
       trigger.setAttribute('aria-label', `Workspace layout version, ${version.label || `V${version.id}`} ${version.name}`);
