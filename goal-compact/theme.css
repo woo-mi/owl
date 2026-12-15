@@ -25,7 +25,15 @@ html[data-theme="dark"] {
 html[data-theme="dark"] body,
 html[data-theme="dark"] .workspace { background: var(--theme-bg); color: var(--theme-fg); }
 html[data-theme="dark"] :is(#timeline-view, #progress-review-view, #progress-list-view, .briefing-content) { color: var(--theme-fg); }
-html[data-theme="dark"] #compact-view { --wisdom-fg-primary: var(--theme-fg); --wisdom-border-default: var(--theme-border); }
+html[data-theme="dark"] #compact-view {
+  --wisdom-fg-primary: var(--theme-fg);
+  --wisdom-chip-fg: oklch(.949119 0 0);
+  --wisdom-border-default: color-mix(in srgb, oklch(.91887 0 0) 16%, transparent);
+  --wisdom-fg-tertiary: oklch(.449533 0 0);
+  --wisdom-fg-feedback-success: oklch(.76 .196178 148.495717);
+  --wisdom-fg-feedback-warning: oklch(.76 .165017 69.627857);
+  --wisdom-fg-feedback-danger: oklch(.76 .143162 21.411253);
+}
 html[data-theme="dark"] #goal-fix-view {
   --goal-fix-primary: var(--theme-fg);
   --goal-fix-muted: var(--theme-muted);
@@ -74,14 +82,8 @@ html[data-theme="dark"] #goal-fix-view .goal-fix-item:has(> .goal-fix-row:focus-
 html[data-theme="dark"] #goal-fix-view .goal-fix-item:has(> .goal-fix-row.selected)::before { background: var(--theme-surface); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-row.selected::before { background: var(--theme-selected); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-row.selected::after { background: var(--theme-border); }
-html[data-theme="dark"] #goal-fix-view {
-  --wisdom-fg-secondary: oklch(.699261 0 0);
-  --wisdom-fg-tertiary: oklch(.449533 0 0);
-  --wisdom-border-default: color-mix(in srgb, oklch(.91887 0 0) 16%, transparent);
-  --wisdom-fg-feedback-success: oklch(.76 .196178 148.495717);
-  --wisdom-fg-feedback-warning: oklch(.76 .165017 69.627857);
-  --wisdom-fg-feedback-danger: oklch(.76 .143162 21.411253);
-}
+html[data-theme="dark"] #goal-fix-view .goal-fix-metric-chip,
+html[data-theme="dark"] #goal-fix-view .goal-fix-status-label { border-color: #50505b; }
 html[data-theme="dark"] #goal-fix-view .goal-fix-scale-break { background: var(--theme-surface); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-reference-link { background: var(--theme-link-surface); color: var(--theme-link); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-reference-link:hover { background: #1d435f; color: #a0d2ff; }
@@ -105,10 +107,6 @@ html[data-theme="dark"] #goal-fix-view .goal-fix-on-track { --goal-fix-status-co
 html[data-theme="dark"] #goal-fix-view .goal-fix-at-risk { --goal-fix-status-color: var(--theme-amber); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-blocked { --goal-fix-status-color: var(--theme-red); }
 html[data-theme="dark"] #goal-fix-view .goal-fix-paused { --goal-fix-status-color: var(--theme-paused); }
-html[data-theme="dark"] #compact-view .detail-status-chip.on-track { --status-dot: var(--theme-green); }
-html[data-theme="dark"] #compact-view .detail-status-chip.at-risk { --status-dot: var(--theme-amber); }
-html[data-theme="dark"] #compact-view .detail-status-chip.blocked { --status-dot: var(--theme-red); }
-html[data-theme="dark"] #compact-view .detail-status-chip.paused { --status-dot: var(--theme-paused); }
 html[data-theme="dark"] .briefing-status-marker { background: var(--theme-green); }
 html[data-theme="dark"] .briefing-blocked .briefing-status-marker { background: var(--theme-red); }
 html[data-theme="dark"] .briefing-at-risk .briefing-status-marker { background: transparent; border-color: var(--theme-amber); }
