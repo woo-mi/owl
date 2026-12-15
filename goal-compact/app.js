@@ -68,6 +68,7 @@
 
   function render() {
     for (const [version, layout] of Object.entries(layouts)) $(layout.view).hidden = state.version !== version;
+    $('.page-footer').hidden = state.version === '1';
     const layout = layouts[state.version];
     $('.skip-link').href = state.version === '1' ? '#goal-list' : layout.view;
     if (layout.renderer) $(layout.view).innerHTML = window[layout.renderer].render({ goals, selected: state.selected, escape, icon });
