@@ -31,7 +31,7 @@
   };
   const normalizeVersion = value => Object.hasOwn(layouts, String(value)) ? String(value) : '1';
   const versionFromUrl = () => normalizeVersion(new URLSearchParams(window.location.search).get('v'));
-  const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
+  const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, compactExpanded: true, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
   const modalReturnFocus = new WeakMap();
   let toastTimer;
   const $ = selector => document.querySelector(selector);
@@ -45,6 +45,7 @@
     const nextVersion = normalizeVersion(version);
     const changed = state.version !== nextVersion;
     state.version = nextVersion;
+    if (changed && nextVersion === '1') state.compactExpanded = true;
     if (updateUrl) {
       const url = new URL(window.location.href);
       url.searchParams.set('v', state.version);
@@ -57,10 +58,11 @@
 
   function renderRow(goal) {
     const selected = goal.id === state.selected;
+    const expanded = selected && state.compactExpanded;
     const current = goal.id === 'apac' ? '0 roles' : goal.metric;
     const target = goal.target.replace(/^target /, '');
     const baseline = ['forecast', 'deals'].includes(goal.id) ? `<div class="metric-baseline">${escape(goal.baseline)}</div>` : '';
-    return `<div class="goal-row${selected ? ' selected' : ''}" role="listitem" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-label="${escape(goal.title)}. Current: ${escape(current)}. Target: ${escape(target)}. ${escape(goal.status)}. Select for overview."${selected ? ' aria-current="true"' : ''}>
+    return `<div class="goal-row${expanded ? ' selected' : ''}" role="button" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-expanded="${expanded}"${expanded ? ' aria-controls="goal-detail"' : ''} aria-label="${escape(goal.title)}. Current: ${escape(current)}. Target: ${escape(target)}. ${escape(goal.status)}. ${expanded ? 'Collapse details' : 'Expand details'}."${selected ? ' aria-current="true"' : ''}>
       <div class="goal-summary"><div class="goal-title">${escape(goal.title)}</div></div>
       <div class="goal-measure" aria-label="Current: ${escape(current)}">${escape(current)}${baseline}</div><div class="goal-target" aria-label="Target: ${escape(target)}">${escape(target)}</div><div class="goal-status">${status(goal)}</div></div>`;
   }
@@ -78,25 +80,42 @@
     else renderCompact();
   }
 
-  function renderCompact() {
-    $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals', 'apac'].map(id => renderRow(goals[id])).join('');
-    const goal = goals[state.selected];
-    $('#goal-detail').innerHTML = `<h2>${escape(goal.subtitle)}</h2><div class="detail-status">${goal.updated === goal.status ? '' : `<span class="detail-updated">${escape(goal.updated)}</span>`}</div>
-      <div class="metric-line"><span class="metric-big">${escape(goal.metric)}</span></div>
-      ${goal.progress === undefined ? '' : `<div class="progress-track" role="progressbar" aria-label="Progress toward target" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(goal.progress)}" aria-valuetext="${escape(goal.progressLabel)}"><div class="progress-fill" style="width:${goal.progress}%"></div></div>`}
-      <div class="baseline-row"><span>${escape(goal.baseline)}</span><span class="metric-caption">${escape(goal.target)}</span></div><div class="pace-block"><div class="pace-status"><span class="detail-status-chip ${goal.statusClass}">${escape(goal.status)}</span></div><div class="pace-main">${escape(goal.pace)}</div><div class="pace-sub">${escape(goal.expected)}</div></div>
-      <section class="owl-read"><h3>Owl’s latest read</h3><p>${escape(goal.read)}</p><p class="muted">${escape(goal.work)}</p></section>
-      <section class="references-preview"><div class="section-heading"><button type="button" class="text-button" data-action="open-references" data-goal="${goal.id}">References ${goal.references.length}</button>${goal.references.length > 1 ? `<button class="text-button" type="button" data-action="open-references" data-goal="${goal.id}">View all ${goal.references.length}</button>` : ''}</div>${goal.references.slice(0, 3).map(item => referenceLink(item, goal.id)).join('')}<button class="text-button" type="button" data-action="add-reference" data-goal="${goal.id}">Add in Owl Chat ↗</button><p class="muted">References open in Owl Chat.</p></section>
-      <div class="chat-handoff"><p>${escape(goal.next)}</p><button class="button primary" type="button" data-action="open-chat" data-goal="${goal.id}">Open in Owl Chat ${icon('external')}</button></div>`;
+  function renderCompactDetail(goal) {
+    const preferred = ['Deal velocity dashboard', 'Enterprise pipeline report', 'Root-cause chat'];
+    const previews = goal.id === 'deals' ? preferred.map(name => goal.references.find(item => item.name === name)).filter(Boolean) : goal.references.slice(0, 3);
+    const categoryCounts = groupNames.map(category => [category, goal.references.filter(item => item.category === category).length]).filter(([, count]) => count).map(([category, count]) => `${category} ${count}`).join(' · ');
+    return `<section class="goal-detail goal-inline-detail" id="goal-detail" aria-labelledby="goal-detail-heading">
+      <header class="goal-inline-heading"><h2 id="goal-detail-heading">${escape(goal.subtitle)}</h2></header>
+      <div class="goal-inline-grid"><div class="goal-inline-progress">
+        <div class="metric-line"><span class="metric-big">${escape(goal.metric)}</span></div>
+        ${window.goalProgressReview.renderMeasurement({ goal, escape, includeHeader: false })}
+      </div><div class="goal-inline-context">
+        <section class="owl-read"><h3>Owl’s latest read</h3><p>${escape(goal.read)}</p><p class="muted">${escape(goal.work)}</p>${goal.updated === goal.status ? '' : `<div class="detail-status"><span class="detail-updated">${escape(goal.updated)}</span></div>`}</section>
+        <div class="pace-block"><div class="pace-status"><span class="detail-status-chip ${goal.statusClass}">${escape(goal.status)}</span></div><div class="pace-main">${escape(goal.pace)}</div><div class="pace-sub">${escape(goal.expected)}</div></div>
+      </div></div>
+      <div class="goal-inline-references"><button type="button" class="text-button goal-inline-reference-heading" data-action="open-references" data-goal="${goal.id}">References ${goal.references.length}</button><div class="goal-inline-reference-previews">${previews.map(item => referenceLink(item, goal.id)).join('')}</div><div class="goal-inline-reference-actions">${goal.references.length > 1 ? `<button class="text-button" type="button" data-action="open-references" data-goal="${goal.id}">View all ${goal.references.length}</button>` : ''}<button class="text-button" type="button" data-action="add-reference" data-goal="${goal.id}">Add in Owl Chat ${icon('external', 11)}</button></div></div>
+      <div class="goal-inline-reference-footer"><p>${escape(categoryCounts)}</p><button class="text-button" type="button" data-action="open-chat" data-goal="${goal.id}">Open in Owl Chat ${icon('external', 11)}</button></div>
+    </section>`;
   }
 
-  function selectGoal(id) {
+  function renderCompact() {
+    $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals', 'apac'].map(id => {
+      const goal = goals[id];
+      const expanded = id === state.selected && state.compactExpanded;
+      return `<div class="compact-goal-item" role="listitem">${renderRow(goal)}${expanded ? renderCompactDetail(goal) : ''}</div>`;
+    }).join('');
+  }
+
+  function selectGoal(id, { toggle = false } = {}) {
     if (!goals[id]) return;
     const focusRow = document.activeElement?.matches('[data-action="select-goal"]');
+    if (state.version === '1') state.compactExpanded = !(toggle && id === state.selected && state.compactExpanded);
     state.selected = id;
     render();
     if (focusRow) selectedRow()?.focus({ preventScroll: true });
-    if (window.matchMedia('(max-width: 1000px)').matches) {
+    if (state.version === '1') {
+      selectedRow()?.scrollIntoView({ behavior: 'auto', block: 'nearest' });
+    } else if (window.matchMedia('(max-width: 1000px)').matches) {
       activeDetail()?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   }
@@ -222,7 +241,7 @@
     if (!control) return;
     const goalId = control.dataset.goal || state.selected;
     switch (control.dataset.action) {
-      case 'select-goal': selectGoal(goalId); break;
+      case 'select-goal': selectGoal(goalId, { toggle: true }); break;
       case 'open-references': openReferences(goalId); break;
       case 'open-reference': {
         const goal = validGoal(goalId);
@@ -263,7 +282,7 @@
     document.addEventListener('keydown', event => {
       const row = event.target.closest('[data-action="select-goal"]');
       if (!row || event.target !== row) return;
-      if (['Enter', ' '].includes(event.key)) { event.preventDefault(); selectGoal(row.dataset.goal); }
+      if (['Enter', ' '].includes(event.key)) { event.preventDefault(); selectGoal(row.dataset.goal, { toggle: true }); }
       const ids = [...document.querySelectorAll(`${layouts[state.version].view} ${activeRowSelector()}`)].map(item => item.dataset.goal);
       const index = ids.indexOf(row.dataset.goal);
       const next = event.key === 'ArrowDown' ? (index + 1) % ids.length : event.key === 'ArrowUp' ? (index + ids.length - 1) % ids.length : event.key === 'Home' ? 0 : event.key === 'End' ? ids.length - 1 : -1;

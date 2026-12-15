@@ -8,7 +8,7 @@
   <meta name="description" content="Owl goals — a clear view of progress, supporting references, and your next conversation.">
   <link rel="icon" href="assets/owl-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=v1-small-status-chip">
+  <link rel="stylesheet" href="styles.css?v=v1-progress-review-expanded">
   <link rel="stylesheet" href="sidebar.css?v=scope-removed">
   <link rel="stylesheet" href="timeline.css?v=status-summary">
   <link rel="stylesheet" href="progress-review.css">
@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="progress-list.css?v=status-summary">
   <link rel="stylesheet" href="version-control.css">
   <script src="timeline.js?v=status-summary" defer></script>
-  <script src="progress-review.js" defer></script>
+  <script src="progress-review.js?v=shared-measurement" defer></script>
   <script src="briefing.js" defer></script>
   <script src="progress-list.js?v=status-summary" defer></script>
-  <script src="app.js?v=v1-pace-status-chip" defer></script>
+  <script src="app.js?v=v1-progress-review-expanded" defer></script>
   <script src="navigation.js" defer></script>
   <script src="version-control.js?v=v3-after-v1" defer></script>
 </head>
@@ -205,7 +205,6 @@
           <button class="suggestion" data-action="suggestion" data-suggestion="Get managers using Pipeline Health"><span>Get managers using Pipeline Health</span><small>The app is built; usage is still mostly you.</small></button>
         </section>
       </section>
-      <aside class="goal-detail" id="goal-detail" aria-label="Selected goal overview" aria-live="polite"></aside>
     </div>
     <section id="timeline-view" class="timeline-view" aria-label="Quarter timeline" tabindex="-1" hidden></section>
     <section id="progress-review-view" aria-label="Progress review" tabindex="-1" hidden></section>
