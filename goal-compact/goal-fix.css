@@ -9,6 +9,7 @@
   min-width: 0;
   width: 100%;
   max-width: 960px;
+  margin-inline: auto;
   padding-top: 70px;
   background: #fff;
   color: var(--goal-fix-primary);
