@@ -7,6 +7,7 @@
   flex-direction: column;
   min-width: 0;
   max-width: 100%;
+  padding-top: 70px;
   background: #fff;
   color: var(--goal-fix-primary);
 }
@@ -42,6 +43,8 @@
 #goal-fix-view .goal-fix-detail { min-width: 0; padding: 24px 28px 22px 50px; border-bottom: 1px solid var(--goal-fix-border); background: #fff; scroll-margin-top: 16px; }
 #goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 24px; min-height: 270px; }
 #goal-fix-view .goal-fix-chart-column { min-width: 0; container: goal-fix-chart / inline-size; }
+#goal-fix-view .goal-fix-column-heading { margin: 0 0 14px; }
+#goal-fix-view .progress-review-measurement-title { display: none; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
 #goal-fix-view .progress-review-explanation-with-pace { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 62px; font-size: 11px; line-height: 17px; }
@@ -50,10 +53,12 @@
 #goal-fix-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
 #goal-fix-view .progress-review-chart-compact { display: none; }
 #goal-fix-view .goal-fix-owl-read,
-#goal-fix-view .goal-fix-reference-column { min-width: 0; margin: 0; border-left: 1px solid var(--goal-fix-border); padding: 2px 0 0 24px; }
+#goal-fix-view .goal-fix-reference-column { min-width: 0; margin: 0; border-left: 1px solid var(--goal-fix-border); padding: 0 0 0 24px; }
+#goal-fix-view .goal-fix-column-heading,
 #goal-fix-view .goal-fix-owl-read > h3,
-#goal-fix-view .goal-fix-reference-column > h3 { font-size: 12px; line-height: 17px; font-weight: 500; }
-#goal-fix-view .goal-fix-owl-read > p { margin-top: 10px; font-size: 12px; line-height: 20px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-reference-column > h3 { color: var(--goal-fix-primary); font-size: 12px; line-height: 18px; font-weight: 600; }
+#goal-fix-view .goal-fix-owl-read > p { margin-top: 14px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-owl-read > .goal-fix-read-followup { margin-top: 10px; color: var(--goal-fix-muted); }
 #goal-fix-view .goal-fix-updated { display: block; margin-top: 10px; color: var(--goal-fix-muted); font-size: 11px; line-height: 17px; }
 #goal-fix-view .goal-fix-text-button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; padding: 2px 0; color: var(--goal-fix-primary); font-size: 11px; line-height: 17px; text-align: left; }
 #goal-fix-view .goal-fix-text-button:hover { color: #0878e8; text-decoration: underline; text-underline-offset: 3px; }
@@ -85,11 +90,11 @@
 @media (max-width: 1200px) {
   #goal-fix-view .goal-fix-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; min-height: 0; }
   #goal-fix-view .goal-fix-chart-column { grid-column: 1 / -1; padding-bottom: 20px; border-bottom: 1px solid var(--goal-fix-border); }
-  #goal-fix-view .goal-fix-owl-read { border-left: 0; padding: 2px 0 0; }
+  #goal-fix-view .goal-fix-owl-read { border-left: 0; padding: 0; }
   #goal-fix-view .goal-fix-reference-column { padding-left: 24px; }
-  #goal-fix-view .goal-fix-owl-read .progress-review-meters { max-width: 450px; margin-top: 16px; }
 }
 @media (max-width: 1100px) {
+  #goal-fix-view { padding-top: 62px; }
   #goal-fix-view .goal-fix-table-head,
   #goal-fix-view .goal-fix-row { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding-left: 16px; padding-right: 16px; }
   #goal-fix-view .goal-fix-table-head { padding-top: 9px; padding-bottom: 9px; }
@@ -103,6 +108,9 @@
   #goal-fix-view .goal-fix-detail { padding: 18px 16px; }
   #goal-fix-view .goal-fix-suggestions { padding: 18px 16px calc(76px + env(safe-area-inset-bottom)); }
   #goal-fix-view .goal-fix-suggestion-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 500px) {
+  #goal-fix-view { padding-top: 96px; }
 }
 @media (max-width: 400px) {
   #goal-fix-view .progress-review-current-marker small { transform: translateX(-100%); }
