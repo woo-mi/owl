@@ -15,7 +15,7 @@
       const preferred = ['Deal velocity dashboard', 'Enterprise pipeline report', 'Root-cause chat'];
       const previews = goal.id === 'deals' ? preferred.map(name => references(goal).find(item => item.name === name)).filter(Boolean) : references(goal).slice(0, 3);
       const referenceCategories = categories.filter(category => references(goal).some(item => item.category === category)).join(' · ');
-      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape, includeHeader: goal.id !== 'forecast', pacePlacement: goal.id === 'forecast' ? 'explanation' : 'header' });
+      const measurement = window.goalProgressReview.renderMeasurement({ goal, escape, includeHeader: goal.id !== 'forecast', pacePlacement: goal.id === 'forecast' ? 'explanation' : 'header', expandForecastScale: true });
       const metricHeader = goal.id === 'forecast' ? `<div class="progress-review-metric-heading"><strong>${text(goal.metric)}</strong><span class="goal-fix-metric-chip goal-fix-${text(goal.statusClass)}"><span class="goal-fix-status-dot" aria-hidden="true"></span>${text(goal.status)}</span></div>` : '';
       const forecastDescription = goal.id === 'forecast' ? '<p class="goal-fix-forecast-description">Current accuracy is 3 percentage points behind the expected pace of 77%.</p>' : '';
       const measurementLabel = { forecast: 'Forecast accuracy', deals: 'Close time', renewals: 'Renewal health', apac: 'Sales roles filled' }[goal.id];
