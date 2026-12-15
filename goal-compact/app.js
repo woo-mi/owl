@@ -57,7 +57,7 @@
 
   function renderRow(goal) {
     const selected = goal.id === state.selected;
-    return `<div class="goal-row${selected ? ' selected' : ''}${goal.id === 'apac' ? ' paused-row' : ''}" role="listitem" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-label="${escape(goal.title)}. ${escape(goal.status)}. Select for overview."${selected ? ' aria-current="true"' : ''}>
+    return `<div class="goal-row${selected ? ' selected' : ''}" role="listitem" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-label="${escape(goal.title)}. ${escape(goal.status)}. Select for overview."${selected ? ' aria-current="true"' : ''}>
       <div class="goal-summary"><div class="goal-title">${escape(goal.title)}</div><div class="goal-subtitle">${escape(goal.subtitle)}</div></div>
       <div class="goal-measure">${escape(goal.metric)}${goal.id === 'apac' ? '' : `<div class="metric-target">${escape(goal.rowTarget || goal.target)}</div>`}</div><div class="goal-status">${status(goal)}</div><span class="row-chevron">${icon('chevron', 13)}</span></div>`;
   }
@@ -75,8 +75,7 @@
   }
 
   function renderCompact() {
-    $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals'].map(id => renderRow(goals[id])).join('');
-    $('#paused-list').innerHTML = renderRow(goals.apac);
+    $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals', 'apac'].map(id => renderRow(goals[id])).join('');
     const goal = goals[state.selected];
     $('#goal-detail').innerHTML = `<div class="eyebrow">GOAL OVERVIEW</div><h2>${escape(goal.title)}</h2><div class="detail-status">${status(goal)}<span class="detail-updated">· ${escape(goal.updated)}</span></div>
       <div class="metric-line"><span class="metric-big">${escape(goal.metric)}</span><span class="metric-caption">${escape(goal.target)}</span></div>
@@ -242,7 +241,6 @@
 
   function initialize() {
     $('#goal-list').setAttribute('role', 'list');
-    $('#paused-list').setAttribute('role', 'list');
     $('#toast').setAttribute('role', 'status');
     $('#toast').setAttribute('aria-live', 'polite');
     render();
