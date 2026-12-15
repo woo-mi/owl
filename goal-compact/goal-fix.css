@@ -38,8 +38,9 @@
 #goal-fix-view .goal-fix-description { color: var(--goal-fix-muted); font-size: 12px; line-height: 18px; font-weight: 400; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 #goal-fix-view .goal-fix-title { min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-measure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
-#goal-fix-view .goal-fix-metric-pair { font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-current-group { display: inline-flex; align-items: baseline; gap: 8px; max-width: 100%; }
+#goal-fix-view .goal-fix-metric-pair { min-width: 0; max-width: 100%; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-current-group { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; max-width: 100%; }
+#goal-fix-view .goal-fix-current-group > span { flex: none; }
 #goal-fix-view .goal-fix-metric-divider { padding: 0 3px; color: var(--goal-fix-muted); }
 #goal-fix-view .goal-fix-current,
 #goal-fix-view .goal-fix-target { min-width: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
@@ -90,7 +91,6 @@
 #goal-fix-view .goal-fix-reference-link > svg { width: 13px; height: 13px; flex: none; color: #858791; }
 #goal-fix-view .goal-fix-reference-link > svg:last-child { width: 10px; height: 10px; }
 #goal-fix-view .goal-fix-reference-link:hover { color: #0878e8; }
-#goal-fix-view .goal-fix-reference-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
 #goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-muted); font-size: 10px; line-height: 16px; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-reference-chat { margin-top: 14px; }
 #goal-fix-view .goal-fix-suggestions { flex: 1; min-width: 0; padding: 20px 28px calc(76px + env(safe-area-inset-bottom)) 50px; background: #fafafb; }
