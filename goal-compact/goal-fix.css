@@ -90,12 +90,11 @@
 #goal-fix-view .goal-fix-text-button svg { width: 11px; height: 11px; }
 #goal-fix-view .goal-fix-reference-heading { padding: 0; color: inherit; font: inherit; white-space: nowrap; vertical-align: top; }
 #goal-fix-view .goal-fix-reference-previews { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; margin-top: 14px; }
-#goal-fix-view .goal-fix-reference-link { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; color: #4c4e55; font-size: 11px; line-height: 16px; text-align: left; }
+#goal-fix-view .goal-fix-reference-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; min-width: 0; max-width: 100%; padding: 2px 4px; border-radius: 4px; background: #e3f4fb; color: #0069b8; font-size: 14px; line-height: 21px; font-weight: 400; text-align: left; }
 #goal-fix-view .goal-fix-reference-link > span { min-width: 0; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-reference-link > svg { width: 13px; height: 13px; flex: none; color: #858791; }
-#goal-fix-view .goal-fix-reference-link > svg:last-child { width: 10px; height: 10px; }
-#goal-fix-view .goal-fix-reference-link:hover { color: #0878e8; }
-#goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-muted); font-size: 10px; line-height: 16px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-reference-link > svg { width: 16px; height: 16px; flex: none; color: currentColor; }
+#goal-fix-view .goal-fix-reference-link:hover { background: #d4ecf8; color: #005a9e; }
+#goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-reference-chat { margin-top: 14px; }
 #goal-fix-view .goal-fix-suggestions { flex: 1; min-width: 0; padding: 20px 28px calc(76px + env(safe-area-inset-bottom)) 50px; background: #fafafb; }
 #goal-fix-view .goal-fix-suggestions-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }

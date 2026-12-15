@@ -8,12 +8,13 @@
     const selectedId = goals[selected] ? selected : 'deals';
     const text = value => escape(value);
     const references = goal => goal.references || [];
-    const referenceLink = (item, goal) => `<button class="goal-fix-reference-link" type="button" data-action="open-reference" data-goal="${text(goal.id)}" data-ref="${text(item.id)}" aria-label="Open ${text(item.name)} in an Owl Chat draft">${icon('paperclip', 13)}<span>${text(item.name)}</span>${icon('external', 11)}</button>`;
+    const referenceIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    const referenceLink = (item, goal) => `<button class="goal-fix-reference-link" type="button" data-action="open-reference" data-goal="${text(goal.id)}" data-ref="${text(item.id)}" aria-label="Open ${text(item.name)} in an Owl Chat draft">${referenceIcon}<span>${text(item.name)}</span></button>`;
 
     function detail(goal) {
       const preferred = ['Deal velocity dashboard', 'Enterprise pipeline report', 'Root-cause chat'];
       const previews = goal.id === 'deals' ? preferred.map(name => references(goal).find(item => item.name === name)).filter(Boolean) : references(goal).slice(0, 3);
-      const categoryCounts = categories.map(category => [category, references(goal).filter(item => item.category === category).length]).filter(([, count]) => count).map(([category, count]) => `${category} ${count}`).join(' · ');
+      const referenceCategories = categories.filter(category => references(goal).some(item => item.category === category)).join(' · ');
       const measurement = window.goalProgressReview.renderMeasurement({ goal, escape, includeHeader: goal.id !== 'forecast', pacePlacement: goal.id === 'forecast' ? 'explanation' : 'header' });
       const metricHeader = goal.id === 'forecast' ? `<div class="progress-review-metric-heading"><strong>${text(goal.metric)}</strong><span class="goal-fix-metric-chip goal-fix-${text(goal.statusClass)}"><span class="goal-fix-status-dot" aria-hidden="true"></span>${text(goal.status)}</span></div>` : '';
       const forecastDescription = goal.id === 'forecast' ? '<p class="goal-fix-forecast-description">Current accuracy is 3 percentage points behind the expected pace of 77%.</p>' : '';
@@ -22,7 +23,7 @@
         <div class="goal-fix-overview">
           <div class="goal-fix-chart-column"><h3 class="goal-fix-column-heading">${text(measurementLabel)}</h3>${forecastDescription}${metricHeader}${measurement}</div>
           <aside class="goal-fix-owl-read" aria-labelledby="goal-fix-read-heading"><h3 id="goal-fix-read-heading">Owl’s latest read</h3><p>${text(goal.read)}</p><p class="goal-fix-read-followup">${text(goal.work)}</p><span class="goal-fix-updated">${text(goal.updated)}</span></aside>
-          <aside class="goal-fix-reference-column" aria-labelledby="goal-fix-reference-heading"><h3 id="goal-fix-reference-heading"><button class="goal-fix-text-button goal-fix-reference-heading" type="button" data-action="open-references" data-goal="${text(goal.id)}">References ${references(goal).length}</button></h3><div class="goal-fix-reference-previews">${previews.map(item => referenceLink(item, goal)).join('')}</div><p class="goal-fix-reference-categories">${text(categoryCounts)}</p><button class="button goal-fix-reference-chat" type="button" data-action="open-chat" data-goal="${text(goal.id)}">Open in Owl Chat ${icon('external', 14)}</button></aside>
+          <aside class="goal-fix-reference-column" aria-labelledby="goal-fix-reference-heading"><h3 id="goal-fix-reference-heading"><button class="goal-fix-text-button goal-fix-reference-heading" type="button" data-action="open-references" data-goal="${text(goal.id)}">References ${references(goal).length}</button></h3><div class="goal-fix-reference-previews">${previews.map(item => referenceLink(item, goal)).join('')}</div><p class="goal-fix-reference-categories">${text(referenceCategories)}</p><button class="button goal-fix-reference-chat" type="button" data-action="open-chat" data-goal="${text(goal.id)}">Open in Owl Chat ${icon('external', 14)}</button></aside>
         </div>
       </section>`;
     }
