@@ -78,7 +78,7 @@
 #goal-fix-view .progress-review-measurement-title { display: none; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
-#goal-fix-view .goal-fix-forecast-description { margin: 0 0 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; }
+#goal-fix-view .goal-fix-forecast-description { margin: 0 0 18px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; }
 #goal-fix-view .progress-review-explanation-with-pace { display: none; }
 #goal-fix-view .progress-review-measurement { min-height: 80px; margin-top: 14px; padding-top: 0; }
 #goal-fix-view .progress-review-measurement-labels { margin-top: 0; }
