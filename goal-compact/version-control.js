@@ -2,11 +2,11 @@
   'use strict';
 
   const versions = [
-    { id: '1', name: 'Compact list' },
     { id: '1-fix', label: 'V1 fix', name: 'Progress review' },
+    { id: '4', name: 'Owl briefing', separatorAfter: true },
+    { id: '1', name: 'Compact list' },
     { id: '3', name: 'Progress review' },
     { id: '2', name: 'Quarter timeline' },
-    { id: '4', name: 'Owl briefing' },
     { id: '5', name: 'List with progress' }
   ];
 
@@ -33,7 +33,7 @@
           class="goal-version-option" role="menuitemradio" aria-checked="false"
           tabindex="-1" data-goal-version="${version.id}">
           <span>${version.label || `V${version.id}`} · ${version.name}</span><span class="goal-version-check" aria-hidden="true"></span>
-        </button></li>`).join('')}
+        </button></li>${version.separatorAfter ? '<li class="goal-version-separator" role="separator"></li>' : ''}`).join('')}
       </ul>`;
     document.body.append(control);
     document.body.classList.add('has-goal-version-control');

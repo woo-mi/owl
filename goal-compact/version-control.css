@@ -50,6 +50,7 @@
 }
 
 .goal-version-menu[hidden] { display: none; }
+.goal-version-separator { height: 1px; margin: 6px 8px; background: var(--theme-border, #e5e5e7); }
 .goal-version-option {
   display: flex;
   align-items: center;
