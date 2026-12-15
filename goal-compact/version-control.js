@@ -3,8 +3,8 @@
 
   const versions = [
     { id: '1', name: 'Compact list' },
-    { id: '2', name: 'Quarter timeline' },
     { id: '3', name: 'Progress review' },
+    { id: '2', name: 'Quarter timeline' },
     { id: '4', name: 'Owl briefing' },
     { id: '5', name: 'List with progress' }
   ];
