@@ -17,4 +17,4 @@ dialog{padding:0;border:1px solid #e4e5e8;border-radius:12px;background:#fff;col
 .status-summary.text-body-l>.status,.progress-list-status-summary.text-body-l>.progress-list-status{font:inherit}
 .has-goal-version-control #compact-view>.goal-detail{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 
-#compact-view .status-summary.text-body-l{font-weight:600}
+#compact-view .status-summary.text-body-l{font-size:14px;font-weight:600}
