@@ -95,7 +95,9 @@
 #goal-fix-view .goal-fix-reference-link > svg { width: 16px; height: 16px; flex: none; color: currentColor; }
 #goal-fix-view .goal-fix-reference-link:hover { background: #d4ecf8; color: #005a9e; }
 #goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-reference-chat { margin-top: 14px; }
+#goal-fix-view .goal-fix-reference-chat { margin-top: 14px; min-height: 32px; height: 32px; max-width: 100%; padding: 0 8px; gap: 6px; border: 1px solid rgb(29 29 29 / 16%); border-radius: 8px; background: oklch(.994048 0 0); color: var(--goal-fix-primary); box-shadow: 0 2px 3px -1px rgb(29 29 29 / 3%); font-size: 14px; line-height: 20px; font-weight: 400; }
+#goal-fix-view .goal-fix-reference-chat:hover { background: #f5f5f5; border-color: rgb(29 29 29 / 20%); }
+#goal-fix-view .goal-fix-reference-chat > svg { width: 16px; height: 16px; }
 #goal-fix-view .goal-fix-suggestions { flex: 1; min-width: 0; padding: 20px 28px calc(76px + env(safe-area-inset-bottom)) 50px; background: #fafafb; }
 #goal-fix-view .goal-fix-suggestions-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
 #goal-fix-view .goal-fix-suggestions-heading h3 { font-size: 12px; line-height: 17px; font-weight: 500; }
