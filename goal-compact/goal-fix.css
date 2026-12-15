@@ -51,6 +51,8 @@
 #goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 24px; min-height: 270px; }
 #goal-fix-view .goal-fix-chart-column { min-width: 0; container: goal-fix-chart / inline-size; }
 #goal-fix-view .goal-fix-column-heading { margin: 0 0 14px; }
+#goal-fix-view .goal-fix-metric-chip { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border: 1px solid #d9d9dd; border-radius: 999px; color: var(--goal-fix-muted); font-size: 11px; line-height: 16px; font-weight: 400; white-space: nowrap; }
+#goal-fix-view .goal-fix-metric-chip .goal-fix-status-dot { width: 6px; height: 6px; }
 #goal-fix-view .progress-review-measurement-title { display: none; }
 #goal-fix-view .progress-review-metric-heading > div > span:first-child { display: none; }
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
@@ -63,14 +65,14 @@
 #goal-fix-view .goal-fix-reference-column { min-width: 0; margin: 0; border-left: 1px solid var(--goal-fix-border); padding: 0 0 0 24px; }
 #goal-fix-view .goal-fix-column-heading,
 #goal-fix-view .goal-fix-owl-read > h3,
-#goal-fix-view .goal-fix-reference-column > h3 { color: var(--goal-fix-primary); font-size: 12px; line-height: 18px; font-weight: 600; }
+#goal-fix-view .goal-fix-reference-column > h3 { color: var(--goal-fix-muted); font-size: 12px; line-height: 18px; font-weight: 600; }
 #goal-fix-view .goal-fix-owl-read > p { margin-top: 14px; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-owl-read > .goal-fix-read-followup { margin-top: 10px; color: var(--goal-fix-muted); }
 #goal-fix-view .goal-fix-updated { display: block; margin-top: 10px; color: var(--goal-fix-muted); font-size: 11px; line-height: 17px; }
 #goal-fix-view .goal-fix-text-button { display: inline-flex; align-items: center; justify-content: flex-start; gap: 4px; padding: 2px 0; color: var(--goal-fix-primary); font-size: 11px; line-height: 17px; text-align: left; }
 #goal-fix-view .goal-fix-text-button:hover { color: #0878e8; text-decoration: underline; text-underline-offset: 3px; }
 #goal-fix-view .goal-fix-text-button svg { width: 11px; height: 11px; }
-#goal-fix-view .goal-fix-reference-heading { padding: 0; font: inherit; white-space: nowrap; vertical-align: top; }
+#goal-fix-view .goal-fix-reference-heading { padding: 0; color: inherit; font: inherit; white-space: nowrap; vertical-align: top; }
 #goal-fix-view .goal-fix-reference-previews { display: flex; flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; margin-top: 14px; }
 #goal-fix-view .goal-fix-reference-link { display: inline-flex; align-items: center; gap: 6px; min-width: 0; padding: 0; color: #4c4e55; font-size: 11px; line-height: 16px; text-align: left; }
 #goal-fix-view .goal-fix-reference-link > span { min-width: 0; overflow-wrap: anywhere; }
