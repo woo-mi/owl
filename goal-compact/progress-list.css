@@ -9,8 +9,7 @@
 #progress-list-view[hidden] { display: none !important; }
 .progress-list-overview { min-width: 0; padding: 24px; }
 .progress-list-portfolio { padding-bottom: 22px; }
-.progress-list-portfolio h2 { font-size: 16px; line-height: 22px; font-weight: 600; }
-.progress-list-status-summary { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.progress-list-status-summary { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 0; }
 .progress-list-status { display: inline-flex; align-items: center; gap: 6px; color: #74757c; font-size: 11px; line-height: 16px; font-weight: 400; white-space: nowrap; }
 .progress-list-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .progress-list-status-on-track { color: #46745b; }

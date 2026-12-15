@@ -37,7 +37,6 @@
   const $ = selector => document.querySelector(selector);
   const validGoal = id => goals[id] || goals[state.selected];
   const status = goal => `<span class="status ${goal.statusClass}">${escape(goal.status)}</span>`;
-  const referenceCount = goal => `${goal.references.length} reference${goal.references.length === 1 ? '' : 's'}`;
   const activeRowSelector = () => layouts[state.version].row;
   const activeDetail = () => $(layouts[state.version].detail || layouts[state.version].view);
   const selectedRow = () => activeRowSelector() ? $(`${activeRowSelector()}[data-goal="${state.selected}"]`) : $(layouts[state.version].view);
@@ -58,9 +57,8 @@
 
   function renderRow(goal) {
     const selected = goal.id === state.selected;
-    const countButton = `<button class="reference-count" type="button" data-action="open-references" data-goal="${goal.id}" aria-label="View ${referenceCount(goal)} for ${escape(goal.title)}">${icon('paperclip', 12)}<span>${referenceCount(goal)}</span></button>`;
     return `<div class="goal-row${selected ? ' selected' : ''}${goal.id === 'apac' ? ' paused-row' : ''}" role="listitem" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-label="${escape(goal.title)}. ${escape(goal.status)}. Select for overview."${selected ? ' aria-current="true"' : ''}>
-      <div class="goal-summary"><div class="goal-title">${escape(goal.title)}</div><div class="goal-subtitle">${escape(goal.subtitle)}${goal.id === 'apac' ? ` · ${countButton}` : ''}</div>${goal.id === 'apac' ? '' : countButton}</div>
+      <div class="goal-summary"><div class="goal-title">${escape(goal.title)}</div><div class="goal-subtitle">${escape(goal.subtitle)}</div></div>
       <div class="goal-measure">${escape(goal.metric)}${goal.id === 'apac' ? '' : `<div class="metric-target">${escape(goal.rowTarget || goal.target)}</div>`}</div><div class="goal-status">${status(goal)}</div><span class="row-chevron">${icon('chevron', 13)}</span></div>`;
   }
 

@@ -8,18 +8,18 @@
   <meta name="description" content="Owl goals — a clear view of progress, supporting references, and your next conversation.">
   <link rel="icon" href="assets/owl-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=headerless">
+  <link rel="stylesheet" href="styles.css?v=status-summary">
   <link rel="stylesheet" href="sidebar.css?v=scope-removed">
-  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="timeline.css?v=status-summary">
   <link rel="stylesheet" href="progress-review.css">
   <link rel="stylesheet" href="briefing.css">
-  <link rel="stylesheet" href="progress-list.css">
+  <link rel="stylesheet" href="progress-list.css?v=status-summary">
   <link rel="stylesheet" href="version-control.css">
-  <script src="timeline.js" defer></script>
+  <script src="timeline.js?v=status-summary" defer></script>
   <script src="progress-review.js" defer></script>
   <script src="briefing.js" defer></script>
-  <script src="progress-list.js" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="progress-list.js?v=status-summary" defer></script>
+  <script src="app.js?v=status-summary" defer></script>
   <script src="navigation.js" defer></script>
   <script src="version-control.js?v=5" defer></script>
 </head>
@@ -196,7 +196,7 @@
   <main class="workspace" id="app-shell" aria-label="Goals">
     <div class="goals-body" id="compact-view">
       <section class="overview" aria-label="Goals overview">
-        <div class="portfolio-summary"><h2>Quarter at a glance</h2><div class="status-summary"><span class="status on-track">1 on track</span><span class="status at-risk">1 at risk</span><span class="status blocked">1 blocked</span></div></div>
+        <div class="portfolio-summary"><div class="status-summary text-body-l"><span class="status on-track">1 on track</span><span class="status at-risk">1 at risk</span><span class="status blocked">1 blocked</span></div></div>
         <div class="list-head" aria-hidden="true"><span>Goal</span><span>Current / target</span><span>Status</span><span></span></div>
         <div id="goal-list" tabindex="-1" aria-label="Active goals"></div>
         <div class="paused-heading">Paused <span>1</span></div>

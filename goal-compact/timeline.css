@@ -16,8 +16,7 @@
 #timeline-view button { border-radius: 4px; }
 #timeline-view svg { width: 12px; height: 12px; }
 .timeline-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.timeline-intro h2 { font-size: 18px; line-height: 24px; font-weight: 600; letter-spacing: -.2px; }
-.timeline-intro p { margin-top: 7px; color: #777980; font-size: 12px; line-height: 18px; }
+.timeline-intro p { margin-top: 0; color: #777980; font-size: 12px; line-height: 18px; }
 .timeline-intro p span { margin: 0 4px; color: #a2a3aa; }
 .timeline-quarter-day { flex: none; color: #777980; font-size: 12px; line-height: 18px; }
 .timeline-chart-section { min-width: 0; }
@@ -104,7 +103,6 @@
 @media (max-width: 700px) {
   #timeline-view { padding: 20px 16px; gap: 20px; }
   .timeline-intro { align-items: flex-start; flex-wrap: wrap; gap: 7px; }
-  .timeline-intro h2 { font-size: 17px; }
   .timeline-intro p { font-size: 11px; }
   .timeline-quarter-day { font-size: 11px; }
   .timeline-selected-goal { padding: 14px; }
