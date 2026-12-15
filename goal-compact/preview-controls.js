@@ -102,6 +102,8 @@
       });
     });
     const source = new URL(location.href);
+    // Each preview load gets current HTML instead of a cached document with old asset URLs.
+    source.searchParams.set('previewRevision', Date.now().toString(36));
     source.searchParams.set('preview', '1');
     source.searchParams.delete('device');
     source.searchParams.set('theme', theme);
