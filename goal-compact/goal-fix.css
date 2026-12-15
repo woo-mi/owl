@@ -2,6 +2,7 @@
   --goal-fix-primary: oklch(.200193 0 0);
   --goal-fix-muted: #74757c;
   --goal-fix-border: #e8e8eb;
+  --goal-fix-separator-inset: 28px;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -41,6 +42,12 @@
 #goal-fix-view .goal-fix-status-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 #goal-fix-view .goal-fix-row-status .goal-fix-description { padding-left: 13px; }
 #goal-fix-view .goal-fix-detail { min-width: 0; padding: 24px 28px 22px 50px; border-bottom: 1px solid var(--goal-fix-border); background: #fff; scroll-margin-top: 16px; }
+#goal-fix-view .goal-fix-table-head,
+#goal-fix-view .goal-fix-row,
+#goal-fix-view .goal-fix-detail { position: relative; border-bottom-color: transparent; }
+#goal-fix-view .goal-fix-table-head::after,
+#goal-fix-view .goal-fix-row::after,
+#goal-fix-view .goal-fix-detail::after { content: ''; position: absolute; left: var(--goal-fix-separator-inset); right: var(--goal-fix-separator-inset); bottom: -1px; height: 1px; background: var(--goal-fix-border); pointer-events: none; }
 #goal-fix-view .goal-fix-overview { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 24px; min-height: 270px; }
 #goal-fix-view .goal-fix-chart-column { min-width: 0; container: goal-fix-chart / inline-size; }
 #goal-fix-view .goal-fix-column-heading { margin: 0 0 14px; }
@@ -82,6 +89,7 @@
 #goal-fix-view .goal-fix-suggestion-list > button > small { color: var(--goal-fix-muted); font-size: 11px; line-height: 17px; }
 #goal-fix-view .goal-fix-suggestion-list > button:hover > span { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1250px) {
+  #goal-fix-view { --goal-fix-separator-inset: 24px; }
   #goal-fix-view .goal-fix-table-head,
   #goal-fix-view .goal-fix-row { padding-left: 24px; padding-right: 24px; }
   #goal-fix-view .goal-fix-detail,
@@ -94,7 +102,7 @@
   #goal-fix-view .goal-fix-reference-column { padding-left: 24px; }
 }
 @media (max-width: 1100px) {
-  #goal-fix-view { padding-top: 62px; }
+  #goal-fix-view { padding-top: 62px; --goal-fix-separator-inset: 16px; }
   #goal-fix-view .goal-fix-table-head,
   #goal-fix-view .goal-fix-row { grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 6px 8px; padding-left: 16px; padding-right: 16px; }
   #goal-fix-view .goal-fix-table-head { padding-top: 9px; padding-bottom: 9px; }
