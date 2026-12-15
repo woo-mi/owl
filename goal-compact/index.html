@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="sidebar.css?v=scope-removed">
   <link rel="stylesheet" href="timeline.css?v=status-summary">
   <link rel="stylesheet" href="progress-review.css">
+  <link rel="stylesheet" href="goal-fix.css?v=1">
   <link rel="stylesheet" href="briefing.css">
   <link rel="stylesheet" href="progress-list.css?v=status-summary">
   <link rel="stylesheet" href="version-control.css">
@@ -19,9 +20,10 @@
   <script src="progress-review.js?v=shared-measurement" defer></script>
   <script src="briefing.js" defer></script>
   <script src="progress-list.js?v=status-summary" defer></script>
-  <script src="app.js?v=v1-progress-review-expanded" defer></script>
+  <script src="goal-fix.js?v=1" defer></script>
+  <script src="app.js?v=v1-fix-layout" defer></script>
   <script src="navigation.js" defer></script>
-  <script src="version-control.js?v=v3-after-v1" defer></script>
+  <script src="version-control.js?v=v1-fix-layout" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#goal-list">Skip to goals</a>
@@ -206,6 +208,7 @@
         </section>
       </section>
     </div>
+    <section id="goal-fix-view" aria-label="Goals — V1 fix" tabindex="-1" hidden></section>
     <section id="timeline-view" class="timeline-view" aria-label="Quarter timeline" tabindex="-1" hidden></section>
     <section id="progress-review-view" aria-label="Progress review" tabindex="-1" hidden></section>
     <section id="briefing-view" aria-label="Owl briefing" tabindex="-1" hidden></section>

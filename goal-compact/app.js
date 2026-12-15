@@ -24,6 +24,7 @@
   };
   const layouts = {
     '1': { view: '#compact-view', row: '.goal-row', detail: '#goal-detail', defaultGoal: 'forecast' },
+    '1-fix': { view: '#goal-fix-view', row: '.goal-fix-row', detail: '#goal-fix-detail', defaultGoal: 'deals', renderer: 'goalFix' },
     '2': { view: '#timeline-view', row: '.timeline-row', detail: '#timeline-detail', defaultGoal: 'deals', renderer: 'goalTimeline' },
     '3': { view: '#progress-review-view', row: '.progress-review-row', detail: '#progress-review-detail', defaultGoal: 'deals', renderer: 'goalProgressReview' },
     '4': { view: '#briefing-view', defaultGoal: 'renewals', renderer: 'goalBriefing' },
@@ -31,7 +32,7 @@
   };
   const normalizeVersion = value => Object.hasOwn(layouts, String(value)) ? String(value) : '1';
   const versionFromUrl = () => normalizeVersion(new URLSearchParams(window.location.search).get('v'));
-  const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, compactExpanded: true, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
+  const state = { version: versionFromUrl(), selected: layouts[versionFromUrl()].defaultGoal, compactExpanded: true, fixExpanded: true, chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
   const modalReturnFocus = new WeakMap();
   let toastTimer;
   const $ = selector => document.querySelector(selector);
@@ -46,6 +47,7 @@
     const changed = state.version !== nextVersion;
     state.version = nextVersion;
     if (changed && nextVersion === '1') state.compactExpanded = true;
+    if (changed && nextVersion === '1-fix') state.fixExpanded = true;
     if (updateUrl) {
       const url = new URL(window.location.href);
       url.searchParams.set('v', state.version);
@@ -73,10 +75,10 @@
 
   function render() {
     for (const [version, layout] of Object.entries(layouts)) $(layout.view).hidden = state.version !== version;
-    $('.page-footer').hidden = state.version === '1';
+    $('.page-footer').hidden = ['1', '1-fix'].includes(state.version);
     const layout = layouts[state.version];
     $('.skip-link').href = state.version === '1' ? '#goal-list' : layout.view;
-    if (layout.renderer) $(layout.view).innerHTML = window[layout.renderer].render({ goals, selected: state.selected, escape, icon });
+    if (layout.renderer) $(layout.view).innerHTML = window[layout.renderer].render({ goals, selected: state.selected, expanded: state.fixExpanded, escape, icon });
     else renderCompact();
   }
 
@@ -110,10 +112,11 @@
     if (!goals[id]) return;
     const focusRow = document.activeElement?.matches('[data-action="select-goal"]');
     if (state.version === '1') state.compactExpanded = !(toggle && id === state.selected && state.compactExpanded);
+    if (state.version === '1-fix') state.fixExpanded = !(toggle && id === state.selected && state.fixExpanded);
     state.selected = id;
     render();
     if (focusRow) selectedRow()?.focus({ preventScroll: true });
-    if (state.version === '1') {
+    if (['1', '1-fix'].includes(state.version)) {
       selectedRow()?.scrollIntoView({ behavior: 'auto', block: 'nearest' });
     } else if (window.matchMedia('(max-width: 1000px)').matches) {
       activeDetail()?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

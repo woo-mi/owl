@@ -3,6 +3,7 @@
 
   const versions = [
     { id: '1', name: 'Compact list' },
+    { id: '1-fix', label: 'V1 fix', name: 'Progress review' },
     { id: '3', name: 'Progress review' },
     { id: '2', name: 'Quarter timeline' },
     { id: '4', name: 'Owl briefing' },
@@ -31,7 +32,7 @@
         ${versions.map(version => `<li role="none"><button type="button"
           class="goal-version-option" role="menuitemradio" aria-checked="false"
           tabindex="-1" data-goal-version="${version.id}">
-          <span>V${version.id} · ${version.name}</span><span class="goal-version-check" aria-hidden="true"></span>
+          <span>${version.label || `V${version.id}`} · ${version.name}</span><span class="goal-version-check" aria-hidden="true"></span>
         </button></li>`).join('')}
       </ul>`;
     document.body.append(control);
@@ -46,8 +47,8 @@
     function syncVersion(value) {
       const version = versions.find(item => item.id === String(value)) || versions[0];
       currentVersion = version.id;
-      label.textContent = `V${version.id}`;
-      trigger.setAttribute('aria-label', `Workspace layout version, V${version.id} ${version.name}`);
+      label.textContent = version.label || `V${version.id}`;
+      trigger.setAttribute('aria-label', `Workspace layout version, ${version.label || `V${version.id}`} ${version.name}`);
       options.forEach(option => {
         option.setAttribute('aria-checked', String(option.dataset.goalVersion === version.id));
       });
