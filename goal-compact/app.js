@@ -24,7 +24,7 @@
   };
   const layouts = {
     '1': { view: '#compact-view', row: '.goal-row', detail: '#goal-detail', defaultGoal: 'forecast' },
-    '1-fix': { view: '#goal-fix-view', row: '.goal-fix-row', detail: '#goal-fix-detail', defaultGoal: 'deals', renderer: 'goalFix' },
+    '1-fix': { view: '#goal-fix-view', row: '.goal-fix-row', detail: '#goal-fix-detail', defaultGoal: 'forecast', renderer: 'goalFix' },
     '2': { view: '#timeline-view', row: '.timeline-row', detail: '#timeline-detail', defaultGoal: 'deals', renderer: 'goalTimeline' },
     '3': { view: '#progress-review-view', row: '.progress-review-row', detail: '#progress-review-detail', defaultGoal: 'deals', renderer: 'goalProgressReview' },
     '4': { view: '#briefing-view', defaultGoal: 'renewals', renderer: 'goalBriefing' },
