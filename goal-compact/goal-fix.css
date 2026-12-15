@@ -95,7 +95,7 @@
 #goal-fix-view .goal-fix-reference-link > svg { width: 16px; height: 16px; flex: none; color: currentColor; }
 #goal-fix-view .goal-fix-reference-link:hover { background: #d4ecf8; color: #005a9e; }
 #goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-detail-actions { display: flex; justify-content: flex-end; margin-top: 24px; }
+#goal-fix-view .goal-fix-detail-actions { display: flex; justify-content: flex-end; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--goal-fix-border); }
 #goal-fix-view .goal-fix-reference-chat { margin: 0; min-height: 32px; height: 32px; max-width: 100%; padding: 0 8px; gap: 6px; border: 1px solid transparent; border-radius: 8px; background: oklch(.23075 0 0); color: oklch(.979129 0 0); box-shadow: 0 2px 3px -1px rgb(29 29 29 / 3%); font-size: 14px; line-height: 20px; font-weight: 400; }
 #goal-fix-view .goal-fix-reference-chat:hover { background: #333; border-color: transparent; }
 #goal-fix-view .goal-fix-reference-chat > svg { width: 16px; height: 16px; }
