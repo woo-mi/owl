@@ -61,9 +61,11 @@
 .prototype-sidebar .workspace-nav-button[aria-current="page"]:hover { background: #e7e7e7; }
 .prototype-sidebar .workspace-sidebar button > svg { width: 16px; height: 16px; flex: none; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
 .prototype-sidebar .workspace-sidebar button > svg * { vector-effect: non-scaling-stroke; }
+.prototype-sidebar .app-rail .rail-workspace-toggle { display: none; }
 @media (max-width: 1250px) { .prototype-sidebar { --workspace-sidebar-width: 190px; } }
 @media (max-width: 1000px) { .prototype-sidebar { --workspace-sidebar-width: 170px; } }
 @media (max-width: 700px) {
+  .prototype-sidebar .app-rail .rail-workspace-toggle { display: flex; }
   .prototype-sidebar { width: 48px; }
   .prototype-sidebar .workspace-sidebar { display: none; }
   .sidebar-open .prototype-sidebar .workspace-sidebar,
