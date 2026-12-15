@@ -39,6 +39,7 @@
 #goal-fix-view .goal-fix-title { min-width: 0; font-size: 14px; line-height: 20px; font-weight: 500; overflow-wrap: anywhere; }
 #goal-fix-view .goal-fix-measure { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; }
 #goal-fix-view .goal-fix-metric-pair { font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+#goal-fix-view .goal-fix-current-group { display: inline-flex; align-items: baseline; gap: 8px; max-width: 100%; }
 #goal-fix-view .goal-fix-metric-divider { padding: 0 3px; color: var(--goal-fix-muted); }
 #goal-fix-view .goal-fix-current,
 #goal-fix-view .goal-fix-target { min-width: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
@@ -67,7 +68,8 @@
 #goal-fix-view .progress-review-measurement + .progress-review-check-ins { display: none; }
 #goal-fix-view .goal-fix-forecast-description { margin: 0 0 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; }
 #goal-fix-view .progress-review-explanation-with-pace { display: none; }
-#goal-fix-view .progress-review-measurement { min-height: 112px; }
+#goal-fix-view .progress-review-measurement { min-height: 112px; margin-top: 14px; padding-top: 0; }
+#goal-fix-view .progress-review-measurement-labels { margin-top: 0; }
 #goal-fix-view .progress-review-line-chart { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; font-family: inherit; }
 #goal-fix-view .progress-review-chart-compact { display: none; }
 #goal-fix-view .goal-fix-owl-read,
