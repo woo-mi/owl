@@ -63,7 +63,7 @@
 #goal-fix-view .goal-fix-row-status { display: flex; align-items: baseline; gap: 8px; min-width: 0; color: var(--goal-fix-primary); font-size: 14px; line-height: 20px; font-weight: 500; }
 #goal-fix-view .goal-fix-status-label { display: inline-flex; flex: none; align-items: center; gap: 6px; white-space: nowrap; }
 #goal-fix-view .goal-fix-row-status .goal-fix-description { min-width: 0; padding: 0; }
-#goal-fix-view .goal-fix-detail { --goal-fix-detail-inset-left: 50px; --goal-fix-detail-inset-right: 28px; --goal-fix-card-inset: max(4px, calc(var(--goal-fix-separator-inset) - 12px)); min-width: 0; padding: 24px var(--goal-fix-detail-inset-right) calc(var(--goal-fix-action-space) - 1px) var(--goal-fix-detail-inset-left); border-bottom: 1px solid var(--goal-fix-border); background: transparent; scroll-margin-top: 16px; }
+#goal-fix-view .goal-fix-detail { --goal-fix-detail-space: 24px; --goal-fix-detail-inset-left: 50px; --goal-fix-detail-inset-right: 28px; --goal-fix-card-inset: max(4px, calc(var(--goal-fix-separator-inset) - 12px)); min-width: 0; padding: var(--goal-fix-detail-space) var(--goal-fix-detail-inset-right) calc(var(--goal-fix-action-space) - 1px) var(--goal-fix-detail-inset-left); border-bottom: 1px solid var(--goal-fix-border); background: transparent; scroll-margin-top: 16px; }
 #goal-fix-view .goal-fix-table-head,
 #goal-fix-view .goal-fix-row,
 #goal-fix-view .goal-fix-detail { position: relative; border-bottom-color: transparent; }
@@ -102,7 +102,7 @@
 #goal-fix-view .goal-fix-reference-link > svg { width: 16px; height: 16px; flex: none; color: currentColor; }
 #goal-fix-view .goal-fix-reference-link:hover { background: #d4ecf8; color: #005a9e; }
 #goal-fix-view .goal-fix-reference-categories { margin-top: 14px; color: var(--goal-fix-primary); font-size: 14px; line-height: 21px; font-weight: 400; overflow-wrap: anywhere; }
-#goal-fix-view .goal-fix-detail-actions { position: relative; display: flex; justify-content: flex-end; margin-top: 12px; padding-top: var(--goal-fix-action-space); padding-right: 16px; border-top: 1px solid transparent; }
+#goal-fix-view .goal-fix-detail-actions { position: relative; display: flex; justify-content: flex-end; margin-top: var(--goal-fix-detail-space); padding-top: var(--goal-fix-action-space); padding-right: 16px; border-top: 1px solid transparent; }
 #goal-fix-view .goal-fix-detail-actions::before { content: ''; position: absolute; top: -1px; left: calc(var(--goal-fix-card-inset) - var(--goal-fix-detail-inset-left)); right: calc(var(--goal-fix-card-inset) - var(--goal-fix-detail-inset-right)); height: 1px; background: var(--goal-fix-border); pointer-events: none; }
 #goal-fix-view .goal-fix-reference-chat { margin: 0; min-height: 32px; height: 32px; max-width: 100%; padding: 0 8px; gap: 6px; border: 1px solid transparent; border-radius: 8px; background: oklch(.23075 0 0); color: oklch(.979129 0 0); box-shadow: 0 2px 3px -1px rgb(29 29 29 / 3%); font-size: 14px; line-height: 20px; font-weight: 400; }
 #goal-fix-view .goal-fix-reference-chat:hover { background: #333; border-color: transparent; }
@@ -139,7 +139,7 @@
   #goal-fix-view .goal-fix-row-main { grid-column: 1; grid-row: 1; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; }
   #goal-fix-view .goal-fix-measure { grid-column: 2; grid-row: 1; }
   #goal-fix-view .goal-fix-row-status { grid-column: 1 / -1; grid-row: 2; padding-left: 20px; margin-top: 8px; }
-  #goal-fix-view .goal-fix-detail { --goal-fix-detail-inset-left: 16px; --goal-fix-detail-inset-right: 16px; padding: 18px var(--goal-fix-detail-inset-right) calc(var(--goal-fix-action-space) - 1px) var(--goal-fix-detail-inset-left); }
+  #goal-fix-view .goal-fix-detail { --goal-fix-detail-space: 18px; --goal-fix-detail-inset-left: 16px; --goal-fix-detail-inset-right: 16px; padding: var(--goal-fix-detail-space) var(--goal-fix-detail-inset-right) calc(var(--goal-fix-action-space) - 1px) var(--goal-fix-detail-inset-left); }
   #goal-fix-view .goal-fix-suggestions { padding: 18px 16px calc(76px + env(safe-area-inset-bottom)); }
   #goal-fix-view .goal-fix-suggestion-list { grid-template-columns: minmax(0, 1fr); }
 }
