@@ -62,7 +62,7 @@
     const baseline = ['forecast', 'deals'].includes(goal.id) ? `<div class="metric-baseline">${escape(goal.baseline)}</div>` : '';
     return `<div class="goal-row${selected ? ' selected' : ''}" role="listitem" tabindex="${selected ? 0 : -1}" data-action="select-goal" data-goal="${goal.id}" aria-label="${escape(goal.title)}. Current: ${escape(current)}. Target: ${escape(target)}. ${escape(goal.status)}. Select for overview."${selected ? ' aria-current="true"' : ''}>
       <div class="goal-summary"><div class="goal-title">${escape(goal.title)}</div><div class="goal-subtitle">${escape(goal.subtitle)}</div></div>
-      <div class="goal-measure" aria-label="Current: ${escape(current)}">${escape(current)}${baseline}</div><div class="goal-target" aria-label="Target: ${escape(target)}">${escape(target)}</div><div class="goal-status">${status(goal)}</div><span class="row-chevron">${icon('chevron', 13)}</span></div>`;
+      <div class="goal-measure" aria-label="Current: ${escape(current)}">${escape(current)}${baseline}</div><div class="goal-target" aria-label="Target: ${escape(target)}">${escape(target)}</div><div class="goal-status">${status(goal)}</div></div>`;
   }
 
   function referenceLink(item, goalId) {
