@@ -65,15 +65,6 @@
 @media (max-width: 1250px) { .prototype-sidebar { --workspace-sidebar-width: 190px; } }
 @media (max-width: 1000px) { .prototype-sidebar { --workspace-sidebar-width: 170px; } }
 @media (max-width: 700px) {
-  .prototype-sidebar .app-rail .rail-workspace-toggle { display: flex; }
-  .prototype-sidebar { width: 48px; }
-  .prototype-sidebar .workspace-sidebar { display: none; }
-  .sidebar-open .prototype-sidebar .workspace-sidebar,
-  .prototype-sidebar.sidebar-open .workspace-sidebar {
-    display: flex;
-    position: fixed;
-    inset: 0 auto 0 48px;
-    width: min(220px, calc(100vw - 48px));
-    box-shadow: 8px 0 24px #00000014;
-  }
+  .prototype-sidebar { display: none; }
+  .workspace { margin-left: 0; padding-inline: 16px; }
 }
