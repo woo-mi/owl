@@ -22,13 +22,30 @@
     deals: { id: 'deals', title: 'Close enterprise deals faster', subtitle: 'Legal review is the slowest stage', status: 'On track', statusClass: 'on-track', metric: '38 days', target: 'target 30 days', rowTarget: 'target 30 · from 45', baseline: 'From 45 days', change: '7 days faster', progress: 7 / 15 * 100, progressLabel: '7 of 15 days improved toward the target', pace: '2.5 days ahead of pace', expected: 'Expected 40.5 days by now · Day 27 of 91', read: 'Legal review is the slowest stage.', work: 'Chasing open redlines this week.', next: 'Review legal bottlenecks with Owl', updated: 'Updated 2 days ago', references: [...dealReferences] },
     apac: { id: 'apac', title: 'Build APAC sales coverage', subtitle: 'Not started', status: 'Paused', statusClass: 'paused', metric: '0 / 6 roles', target: 'target 6 roles', baseline: 'From 0 roles', change: 'Not started', progress: 0, progressLabel: '0 of 6 roles filled', pace: 'Goal is paused', expected: 'Sales roles filled · 0 of 6', read: 'APAC sales coverage has not started.', work: 'Progress will continue when this goal is resumed in Owl Chat.', next: 'Review APAC coverage with Owl', updated: 'Paused', references: [library.find(item => item.name === 'APAC hiring Q&A')] }
   };
-  const state = { selected: 'forecast', chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
+  const versionFromUrl = () => new URLSearchParams(window.location.search).get('v') === '2' ? '2' : '1';
+  const state = { version: versionFromUrl(), selected: versionFromUrl() === '2' ? 'deals' : 'forecast', chat: null, history: Object.fromEntries(Object.keys(goals).map(id => [id, []])) };
   const modalReturnFocus = new WeakMap();
   let toastTimer;
   const $ = selector => document.querySelector(selector);
   const validGoal = id => goals[id] || goals[state.selected];
   const status = goal => `<span class="status ${goal.statusClass}">${escape(goal.status)}</span>`;
   const referenceCount = goal => `${goal.references.length} reference${goal.references.length === 1 ? '' : 's'}`;
+  const activeRowSelector = () => state.version === '2' ? '.timeline-row' : '.goal-row';
+  const activeDetail = () => $(state.version === '2' ? '#timeline-detail' : '#goal-detail');
+
+  function setVersion(version, updateUrl = true) {
+    const nextVersion = String(version) === '2' ? '2' : '1';
+    const changed = state.version !== nextVersion;
+    state.version = nextVersion;
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', state.version);
+      window.history.replaceState(null, '', url);
+    }
+    render();
+    if (changed) window.scrollTo({ top: 0, behavior: 'auto' });
+    window.dispatchEvent(new CustomEvent('goal-version-change', { detail: { version: state.version } }));
+  }
 
   function renderRow(goal) {
     const selected = goal.id === state.selected;
@@ -43,6 +60,9 @@
   }
 
   function render() {
+    $('#compact-view').hidden = state.version !== '1';
+    $('#timeline-view').hidden = state.version !== '2';
+    $('.skip-link').href = state.version === '2' ? '#timeline-view' : '#goal-list';
     $('#goal-list').innerHTML = ['renewals', 'forecast', 'deals'].map(id => renderRow(goals[id])).join('');
     $('#paused-list').innerHTML = renderRow(goals.apac);
     const goal = goals[state.selected];
@@ -53,16 +73,17 @@
       <section class="owl-read"><h3>Owl’s latest read</h3><p>${escape(goal.read)}</p><p class="muted">${escape(goal.work)}</p></section>
       <section class="references-preview"><div class="section-heading"><button type="button" class="text-button" data-action="open-references" data-goal="${goal.id}">References ${goal.references.length}</button>${goal.references.length > 1 ? `<button class="text-button" type="button" data-action="open-references" data-goal="${goal.id}">View all ${goal.references.length}</button>` : ''}</div>${goal.references.slice(0, 3).map(item => referenceLink(item, goal.id)).join('')}<button class="text-button" type="button" data-action="add-reference" data-goal="${goal.id}">Add in Owl Chat ↗</button><p class="muted">References open in Owl Chat.</p></section>
       <div class="chat-handoff"><p>${escape(goal.next)}</p><button class="button primary" type="button" data-action="open-chat" data-goal="${goal.id}">Open in Owl Chat ${icon('external')}</button></div>`;
+    $('#timeline-view').innerHTML = window.goalTimeline.render({ goals, selected: state.selected, escape, icon });
   }
 
   function selectGoal(id) {
     if (!goals[id]) return;
-    const focusRow = document.activeElement?.matches('.goal-row');
+    const focusRow = document.activeElement?.matches('.goal-row, .timeline-row');
     state.selected = id;
     render();
-    if (focusRow) $(`.goal-row[data-goal="${id}"]`)?.focus({ preventScroll: true });
+    if (focusRow) $(`${activeRowSelector()}[data-goal="${id}"]`)?.focus({ preventScroll: true });
     if (window.matchMedia('(max-width: 1000px)').matches) {
-      $('#goal-detail').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      activeDetail()?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     }
   }
 
@@ -80,8 +101,8 @@
     modalReturnFocus.delete(dialog);
     if (dialog.open) dialog.close();
     if (restore) {
-      const replacement = previous?.dataset?.action && [...document.querySelectorAll('[data-action]')].find(node => node.dataset.action === previous.dataset.action && node.dataset.goal === previous.dataset.goal && node.dataset.ref === previous.dataset.ref);
-      const target = previous?.isConnected ? previous : replacement || $(`.goal-row[data-goal="${state.selected}"]`);
+      const replacement = previous?.dataset?.action && [...document.querySelectorAll('[data-action]')].find(node => node.getClientRects().length && node.dataset.action === previous.dataset.action && node.dataset.goal === previous.dataset.goal && node.dataset.ref === previous.dataset.ref);
+      const target = previous?.isConnected && previous.getClientRects().length ? previous : replacement || $(`${activeRowSelector()}[data-goal="${state.selected}"]`);
       target?.focus({ preventScroll: true });
     }
   }
@@ -177,7 +198,7 @@
     const destination = String(name || '').toLowerCase().trim();
     if (destination === 'goals') {
       for (const dialog of [$('#references-dialog'), $('#chat-dialog')]) closeDialog(dialog, false);
-      $('#goal-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      activeDetail()?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     } else if (['chat', 'owl chat', 'owl-chat'].includes(destination)) openChat();
     else notify(`${name} is outside this Goals prototype.`);
   }
@@ -227,10 +248,10 @@
       }
     });
     document.addEventListener('keydown', event => {
-      const row = event.target.closest('.goal-row');
+      const row = event.target.closest('.goal-row, .timeline-row');
       if (!row || event.target !== row) return;
       if (['Enter', ' '].includes(event.key)) { event.preventDefault(); selectGoal(row.dataset.goal); }
-      const ids = ['renewals', 'forecast', 'deals', 'apac'];
+      const ids = state.version === '2' ? ['deals', 'forecast', 'renewals', 'apac'] : ['renewals', 'forecast', 'deals', 'apac'];
       const index = ids.indexOf(row.dataset.goal);
       const next = event.key === 'ArrowDown' ? (index + 1) % ids.length : event.key === 'ArrowUp' ? (index + ids.length - 1) % ids.length : event.key === 'Home' ? 0 : event.key === 'End' ? ids.length - 1 : -1;
       if (next >= 0) { event.preventDefault(); selectGoal(ids[next]); }
@@ -239,9 +260,10 @@
       dialog.addEventListener('cancel', event => { event.preventDefault(); closeDialog(dialog); });
       dialog.addEventListener('click', event => { if (event.target === dialog) closeDialog(dialog); });
     }
+    window.addEventListener('popstate', () => setVersion(versionFromUrl(), false));
   }
 
-  window.goalPrototype = { selectGoal, openChat, openReferences, navigate };
+  window.goalPrototype = { selectGoal, openChat, openReferences, navigate, setVersion, getVersion: () => state.version };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
   else initialize();
 })();

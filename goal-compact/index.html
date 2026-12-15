@@ -8,10 +8,14 @@
   <meta name="description" content="Owl goals — a clear view of progress, supporting references, and your next conversation.">
   <link rel="icon" href="assets/owl-mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
   <link rel="stylesheet" href="sidebar.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="timeline.css">
+  <link rel="stylesheet" href="version-control.css">
+  <script src="timeline.js" defer></script>
+  <script src="app.js?v=2" defer></script>
   <script src="navigation.js" defer></script>
+  <script src="version-control.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#goal-list">Skip to goals</a>
@@ -189,7 +193,7 @@
       <button class="button" data-action="chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-4 3V11.5a10 10 0 0 1 20 0Z"/></svg>Open Owl Chat</button>
     </header>
     <div class="scope-bar"><strong>All goals</strong><span>3 active · 1 paused</span><span class="tracking-period">Oct 1 – Dec 31</span></div>
-    <div class="goals-body">
+    <div class="goals-body" id="compact-view">
       <section class="overview" aria-label="Goals overview">
         <div class="portfolio-summary"><h2>Quarter at a glance</h2><div class="status-summary"><span class="status on-track">1 on track</span><span class="status at-risk">1 at risk</span><span class="status blocked">1 blocked</span></div></div>
         <div class="list-head" aria-hidden="true"><span>Goal</span><span>Current / target</span><span>Status</span><span></span></div>
@@ -204,6 +208,7 @@
       </section>
       <aside class="goal-detail" id="goal-detail" aria-label="Selected goal overview" aria-live="polite"></aside>
     </div>
+    <section id="timeline-view" class="timeline-view" aria-label="Quarter timeline" tabindex="-1" hidden></section>
     <footer class="page-footer">Owl keeps this up to date. Manage goals and data in Owl Chat.</footer>
   </main>
   <dialog id="references-dialog" aria-label="Goal references"><div id="references-content"></div></dialog>
