@@ -14,6 +14,7 @@
   flex: 1;
 }
 .new-v1-content { width: min(880px, calc(100% - 64px)); margin: 0 auto; padding: 40px 0 80px; }
+#new-v1-view .new-v1-content { padding-top: 48px; }
 .new-v1-intro h1 { font-size: 24px; font-weight: 700; line-height: 34px; letter-spacing: -.3px; }
 .new-v1-intro p { margin-top: 8px; font-size: 16px; line-height: 22.4px; letter-spacing: -.3px; color: var(--new-v1-secondary); }
 .new-v1-list { display: grid; gap: 8px; margin-top: 24px; }
@@ -101,6 +102,7 @@ html[data-theme="dark"] :is(#new-v1-view, #new-v1-description-view, #new-v2-view
 }
 @media (max-width: 700px) {
   .new-v1-content { width: 100%; padding-top: 32px; }
+  #new-v1-view .new-v1-content { padding-top: 40px; }
   .new-v1-intro h1 { font-size: 24px; line-height: 30px; }
   .new-v1-list { margin-top: 24px; }
   .new-v1-row { grid-template-columns: minmax(0, 1fr) 14px; gap: 8px 12px; padding: 20px 8px; }
