@@ -9,6 +9,20 @@
     { id: 'apac', title: 'Build APAC sales coverage', status: 'Paused', tone: 'paused', current: '0', target: '6', baseline: '-', fill: 2 }
   ];
   const expanded = new Set();
+  const interfaceUpdate = 'Dec 15 early afternoon: no tracked interface change since midday. Nov 30 short-card release remains Phase 2, Nov 25 Released; neither has notes establishing production usability or rollback. ENG-24422 remains original scope, Triage/Needs Scoping, no due date, awaiting approval. Run-signals stays development true/staging false; gray-text PR39340 stays open draft and no direct open PR review requests were found. No newly validated usability improvement.';
+
+  function renderDetail(row, escape, icon) {
+    if (row.id !== 'interfaces') return `<div class="new-v1-detail"><dl><div><dt>Status</dt><dd>${escape(row.status)}</dd></div><div><dt>Current</dt><dd>${escape(row.current === '-' ? 'Not measured yet' : row.current)}</dd></div><div><dt>Target</dt><dd>${escape(row.target === '-' ? 'Not measured yet' : row.target)}</dd></div>${row.baseline !== '-' ? `<div><dt>Baseline</dt><dd>${escape(row.baseline.replace(/^from /, ''))}</dd></div>` : ''}</dl></div>`;
+    const actions = [
+      ['task', 'Product interface clarity check', 'Monday at 9:00 AM'],
+      ['references', 'References', 'Pipeline'],
+      ['ask', 'Ask Owl about this goal', 'Tommy']
+    ];
+    return `<div class="new-v1-expanded-content">
+      <section class="new-v1-change" aria-labelledby="new-v1-change-label"><h2 id="new-v1-change-label">What changed</h2><p>${escape(interfaceUpdate)}</p></section>
+      <section class="new-v1-owl-actions" aria-labelledby="new-v1-actions-label"><h2 id="new-v1-actions-label">What Owl is doing</h2><div class="new-v1-action-list">${actions.map(([action, title, subtitle]) => `<button class="new-v1-action-card" type="button" data-new-v1-action="${action}" data-new-v1-goal="${row.id}"><span><span class="new-v1-action-title">${escape(title)}</span><span class="new-v1-action-subtitle">${escape(subtitle)}</span></span>${icon('chevron', 14)}</button>`).join('')}</div></section>
+    </div>`;
+  }
 
   function render({ escape, icon }) {
     return `<div class="new-v1-content">
@@ -25,7 +39,7 @@
             </span>
             <span class="new-v1-chevron" aria-hidden="true">${icon('chevron', 14)}</span>
           </summary>
-          <div class="new-v1-detail"><dl><div><dt>Status</dt><dd>${escape(row.status)}</dd></div><div><dt>Current</dt><dd>${escape(row.current === '-' ? 'Not measured yet' : row.current)}</dd></div><div><dt>Target</dt><dd>${escape(row.target === '-' ? 'Not measured yet' : row.target)}</dd></div>${row.baseline !== '-' ? `<div><dt>Baseline</dt><dd>${escape(row.baseline.replace(/^from /, ''))}</dd></div>` : ''}</dl></div>
+          ${renderDetail(row, escape, icon)}
         </details>
       </div>`).join('')}</div>
     </div>`;
@@ -37,6 +51,38 @@
     if (row.open) expanded.add(row.dataset.newGoal);
     else expanded.delete(row.dataset.newGoal);
   }, true);
+
+  let returnFocus;
+  function showAction(action, trigger) {
+    let dialog = document.getElementById('new-v1-action-dialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'new-v1-action-dialog';
+      dialog.setAttribute('aria-labelledby', 'new-v1-dialog-title');
+      document.body.append(dialog);
+      dialog.addEventListener('click', event => {
+        if (event.target === dialog || event.target.closest('[data-new-v1-close]')) dialog.close();
+      });
+      dialog.addEventListener('close', () => { if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); });
+    }
+    const content = {
+      task: ['Product interface clarity check', '<p>Monday at 9:00 AM</p>'],
+      references: ['References', '<p>Pipeline</p>'],
+      ask: ['Ask Owl about this goal', '<label for="new-v1-question">Message Tommy</label><textarea id="new-v1-question" rows="4">What should we focus on next for clearer product interfaces?</textarea><p class="new-v1-dialog-note">Draft preview</p>']
+    }[action];
+    if (!content) return;
+    returnFocus = trigger;
+    dialog.innerHTML = `<header class="dialog-header"><div><p>Clearer product interfaces</p><h2 id="new-v1-dialog-title">${content[0]}</h2></div><button class="dialog-close" type="button" data-new-v1-close aria-label="Close">×</button></header><div class="new-v1-dialog-body">${content[1]}</div>`;
+    dialog.showModal();
+    dialog.querySelector(action === 'ask' ? 'textarea' : '.dialog-close').focus();
+  }
+  document.addEventListener('click', event => {
+    const action = event.target.closest('#new-v1-view [data-new-v1-action]');
+    if (action) showAction(action.dataset.newV1Action, action);
+  });
+  window.addEventListener('goal-version-change', event => {
+    if (event.detail?.version !== 'new-1') document.getElementById('new-v1-action-dialog')?.close();
+  });
 
   window.goalNewV1 = { render };
 })();
