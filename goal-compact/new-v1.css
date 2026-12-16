@@ -87,6 +87,9 @@ html[data-theme="dark"] :is(#new-v1-view, #new-v1-description-view, #new-v2-view
   --new-v1-amber: oklch(.6 .128234 72.350332);
   --new-v1-green: oklch(.6 .179421 146.774285);
 }
+@media (min-width: 901px) {
+  #new-v1-view .new-v1-list { width: calc(100% - 16px); }
+}
 @media (max-width: 1250px) {
   .new-v1-row { column-gap: 24px; }
 }
