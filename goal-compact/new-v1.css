@@ -39,6 +39,7 @@ html[data-theme="dark"] :is(#new-v1-view, #new-v1-description-view) { --wisdom-f
 .new-v1-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--new-v1-tone); }
 .new-v1-not-started .new-v1-dot { background: transparent; border: 1px solid var(--new-v1-primary); }
 .new-v1-status { color: var(--new-v1-secondary); font-size: 12px; font-weight: 400; line-height: 17px; letter-spacing: -.3px; }
+#new-v1-view .new-v1-status { font-size: 14px; line-height: 20px; white-space: nowrap; }
 .new-v1-progress { display: flex; flex-direction: column; width: 134px; height: 78px; padding: 17px 12px 0; }
 .new-v1-values { display: flex; justify-content: space-between; align-items: baseline; height: 21px; }
 .new-v1-current { font-size: 11px; font-weight: 500; line-height: 16.5px; }
