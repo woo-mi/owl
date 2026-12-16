@@ -1,4 +1,4 @@
-#new-v1-view {
+:is(#new-v1-view, #new-v2-view) {
   --new-v1-primary: #161616;
   --new-v1-secondary: #74757c;
   --new-v1-track: #dedee3;
@@ -26,9 +26,10 @@
 .new-v1-row { display: grid; grid-template-columns: minmax(0, 439fr) 61px 134px 14px; column-gap: clamp(20px, 5vw, 72px); align-items: center; min-height: 78px; padding: 0 7px; cursor: pointer; list-style: none; border-radius: 19px; }
 .new-v1-row::-webkit-details-marker { display: none; }
 .new-v1-row::marker { content: ''; }
-.new-v1-row:hover { background: var(--new-v1-hover); }
 .new-v1-row:focus-visible { outline: 2px solid #2687ed; outline-offset: 3px; }
 .new-v1-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 16px; font-weight: 600; line-height: 22.4px; }
+.new-v1-title-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.new-v1-description { font-size: 12px; font-weight: 400; line-height: 17px; letter-spacing: -.3px; color: var(--new-v1-secondary); }
 .new-v1-dot-box { display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 26px; }
 .new-v1-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--new-v1-tone); }
 .new-v1-not-started .new-v1-dot { background: transparent; border: 1px solid var(--new-v1-primary); }
@@ -64,7 +65,7 @@
 .new-v1-dialog-body label { display: block; margin-bottom: 8px; }
 .new-v1-dialog-body textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; resize: vertical; background: transparent; color: inherit; }
 .new-v1-dialog-note { margin-top: 8px; color: var(--muted); font-size: 12px; }
-html[data-theme="dark"] #new-v1-view {
+html[data-theme="dark"] :is(#new-v1-view, #new-v2-view) {
   --new-v1-primary: var(--theme-fg);
   --new-v1-secondary: var(--theme-muted);
   --new-v1-track: #3a3a43;

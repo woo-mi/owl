@@ -24,6 +24,7 @@
   };
   const layouts = {
     'new-1': { view: '#new-v1-view', defaultGoal: 'forecast', renderer: 'goalNewV1' },
+    'new-2': { view: '#new-v2-view', defaultGoal: 'forecast', renderer: 'goalNewV2' },
     '1': { view: '#compact-view', row: '.goal-row', detail: '#goal-detail', defaultGoal: 'forecast' },
     '1-fix': { view: '#goal-fix-view', row: '.goal-fix-row', detail: '.goal-fix-detail', defaultGoal: 'forecast', renderer: 'goalFix' },
     '2': { view: '#timeline-view', row: '.timeline-row', detail: '#timeline-detail', defaultGoal: 'deals', renderer: 'goalTimeline' },
@@ -78,7 +79,7 @@
 
   function render() {
     for (const [version, layout] of Object.entries(layouts)) $(layout.view).hidden = state.version !== version;
-    $('.page-footer').hidden = ['new-1', '1', '1-fix'].includes(state.version);
+    $('.page-footer').hidden = ['new-1', 'new-2', '1', '1-fix'].includes(state.version);
     const layout = layouts[state.version];
     $('.skip-link').href = state.version === '1' ? '#goal-list' : layout.view;
     if (layout.renderer) $(layout.view).innerHTML = window[layout.renderer].render({ goals, selected: state.selected, expandedGoals: state.fixExpandedGoals, escape, icon });
