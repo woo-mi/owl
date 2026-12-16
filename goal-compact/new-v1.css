@@ -36,6 +36,7 @@ html[data-theme="dark"] :is(#new-v1-view, #new-v1-description-view) { --wisdom-f
 .new-v1-row::marker { content: ''; }
 .new-v1-row:focus-visible { outline: 2px solid #2687ed; outline-offset: 3px; }
 .new-v1-title { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 16px; font-weight: 600; line-height: 22.4px; }
+#new-v1-view .new-v1-title { font-weight: 500; }
 .new-v1-title-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .new-v1-description { font-size: 12px; font-weight: 400; line-height: 17px; letter-spacing: -.3px; color: var(--new-v1-secondary); }
 .new-v1-dot-box { display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 26px; }
