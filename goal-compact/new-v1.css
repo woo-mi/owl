@@ -41,7 +41,7 @@
 .new-v1-track > span { display: block; height: 100%; border-radius: inherit; background: var(--new-v1-tone); }
 .new-v1-paused .new-v1-track > span { background: var(--new-v1-primary); }
 .new-v1-baseline { margin-top: 2px; }
-.new-v1-chevron { color: #a1a3a5; display: flex; align-items: center; }
+.new-v1-chevron { color: #a1a3a5; display: flex; align-items: center; transform: translateX(-4px); }
 .new-v1-chevron svg { width: 14px; height: 14px; transition: transform .15s; }
 .new-v1-item details[open] .new-v1-chevron svg { transform: rotate(90deg); }
 .new-v1-detail { padding: 12px 41px 24px; color: var(--new-v1-secondary); }
