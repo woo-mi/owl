@@ -23,7 +23,7 @@
 .new-v1-on-track { --new-v1-tone: var(--new-v1-green); }
 .new-v1-item details { border-radius: 20px; border: 1px solid transparent; }
 .new-v1-item details:hover, .new-v1-item details[open] { border-color: var(--new-v1-border); }
-#new-v1-view { --new-v1-hover: #f4f5f7; }
+#new-v1-view { --new-v1-hover: #f4f5f7; --new-v1-action-surface: #fff; }
 #new-v1-view .new-v1-item details:hover,
 #new-v1-view .new-v1-item details[open] { border-color: transparent; background: var(--new-v1-hover); }
 .new-v1-row { display: grid; grid-template-columns: minmax(0, 439fr) 61px 134px 14px; column-gap: clamp(20px, 5vw, 72px); align-items: center; min-height: 78px; padding: 0 7px; cursor: pointer; list-style: none; border-radius: 19px; }
