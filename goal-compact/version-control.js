@@ -2,6 +2,7 @@
   'use strict';
 
   const versions = [
+    { id: 'new-1', label: 'New v1' },
     { id: '1-fix', label: 'V1 fix', name: 'Progress review' },
     { id: '4', name: 'Owl briefing', separatorAfter: true },
     { id: '1', name: 'Compact list' },
@@ -32,7 +33,7 @@
         ${versions.map(version => `<li role="none"><button type="button"
           class="goal-version-option" role="menuitemradio" aria-checked="false"
           tabindex="-1" data-goal-version="${version.id}">
-          <span>${version.label || `V${version.id}`} · ${version.name}</span><span class="goal-version-check" aria-hidden="true"></span>
+          <span>${version.label || `V${version.id}`}${version.name ? ` · ${version.name}` : ''}</span><span class="goal-version-check" aria-hidden="true"></span>
         </button></li>${version.separatorAfter ? '<li class="goal-version-separator" role="separator"></li>' : ''}`).join('')}
       </ul>`;
     document.body.append(control);
@@ -48,7 +49,7 @@
       const version = versions.find(item => item.id === String(value)) || versions.find(item => item.id === '1-fix');
       currentVersion = version.id;
       label.textContent = version.label || `V${version.id}`;
-      trigger.setAttribute('aria-label', `Workspace layout version, ${version.label || `V${version.id}`} ${version.name}`);
+      trigger.setAttribute('aria-label', `Workspace layout version, ${version.label || `V${version.id}`}${version.name ? ` ${version.name}` : ''}`);
       options.forEach(option => {
         option.setAttribute('aria-checked', String(option.dataset.goalVersion === version.id));
       });
