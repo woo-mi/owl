@@ -15,14 +15,17 @@
 }
 .new-v1-content { width: min(880px, calc(100% - 64px)); margin: 0 auto; padding: 40px 0 80px; }
 .new-v1-intro h1 { font-size: 24px; font-weight: 700; line-height: 34px; letter-spacing: -.3px; }
-.new-v1-intro p { max-width: 515px; margin-top: 12px; font-size: 16px; line-height: 22.4px; letter-spacing: -.3px; color: var(--new-v1-secondary); }
-.new-v1-list { display: grid; gap: 8px; margin-top: 47px; }
+.new-v1-intro p { margin-top: 8px; font-size: 16px; line-height: 22.4px; letter-spacing: -.3px; color: var(--new-v1-secondary); }
+.new-v1-list { display: grid; gap: 8px; margin-top: 32px; }
 .new-v1-item { --new-v1-tone: var(--new-v1-gray); min-width: 0; }
 .new-v1-blocked { --new-v1-tone: var(--new-v1-red); }
 .new-v1-at-risk { --new-v1-tone: var(--new-v1-amber); }
 .new-v1-on-track { --new-v1-tone: var(--new-v1-green); }
 .new-v1-item details { border-radius: 20px; border: 1px solid transparent; }
 .new-v1-item details:hover, .new-v1-item details[open] { border-color: var(--new-v1-border); }
+#new-v1-view { --new-v1-hover: #f3f3f5; }
+#new-v1-view .new-v1-item details:hover,
+#new-v1-view .new-v1-item details[open] { border-color: transparent; background: var(--new-v1-hover); }
 .new-v1-row { display: grid; grid-template-columns: minmax(0, 439fr) 61px 134px 14px; column-gap: clamp(20px, 5vw, 72px); align-items: center; min-height: 78px; padding: 0 7px; cursor: pointer; list-style: none; border-radius: 19px; }
 .new-v1-row::-webkit-details-marker { display: none; }
 .new-v1-row::marker { content: ''; }
@@ -84,6 +87,14 @@ html[data-theme="dark"] :is(#new-v1-view, #new-v2-view) {
   .new-v1-row { grid-template-columns: minmax(0, 1fr) 61px 114px 14px; column-gap: 16px; }
   .new-v1-progress { width: 114px; }
   .new-v1-track { width: 90px; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  #new-v1-view .new-v1-row { grid-template-columns: minmax(0, 1fr) 134px 14px; gap: 12px; padding: 20px 15px; }
+  #new-v1-view .new-v1-title { grid-column: 1 / 3; grid-row: 1; }
+  #new-v1-view .new-v1-status { grid-column: 1; grid-row: 2; margin-left: 34px; }
+  #new-v1-view .new-v1-progress { grid-column: 2; grid-row: 2; width: 134px; height: 56px; padding-top: 4px; }
+  #new-v1-view .new-v1-track { width: 110px; }
+  #new-v1-view .new-v1-chevron { grid-column: 3; grid-row: 1 / 3; }
 }
 @media (max-width: 700px) {
   .new-v1-content { width: 100%; padding-top: 32px; }

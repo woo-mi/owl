@@ -9,6 +9,8 @@
     { id: 'apac', title: 'Build APAC sales coverage', status: 'Paused', tone: 'paused', current: '0', target: '6', baseline: '-', fill: 2 }
   ];
   const expandedByView = { 'new-v1': new Set(), 'new-v2': new Set() };
+  const disclosureAnimations = new Map();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const interfaceUpdate = 'Dec 15 early afternoon: no tracked interface change since midday. Nov 30 short-card release remains Phase 2, Nov 25 Released; neither has notes establishing production usability or rollback. ENG-24422 remains original scope, Triage/Needs Scoping, no due date, awaiting approval. Run-signals stays development true/staging false; gray-text PR39340 stays open draft and no direct open PR review requests were found. No newly validated usability improvement.';
 
   function renderDetail(row, escape, icon, variant) {
@@ -51,9 +53,94 @@
     if (!row.matches?.('[data-new-layout] details[data-new-goal]')) return;
     const expanded = expandedByView[row.closest('[data-new-layout]').dataset.newLayout];
     if (!expanded) return;
-    if (row.open) expanded.add(row.dataset.newGoal);
+    if (disclosureAnimations.get(row)?.target ?? row.open) expanded.add(row.dataset.newGoal);
     else expanded.delete(row.dataset.newGoal);
   }, true);
+
+  function finishDisclosure(row, state) {
+    if (disclosureAnimations.get(row) !== state) return;
+    disclosureAnimations.delete(row);
+    if (state.animation) {
+      state.animation.onfinish = null;
+      state.animation.oncancel = null;
+      state.animation.cancel();
+    }
+    row.open = state.target;
+    row.style.height = state.height;
+    row.style.overflow = state.overflow;
+    state.summary.removeAttribute('aria-expanded');
+    state.content.inert = false;
+    delete row.dataset.newV2Motion;
+  }
+
+  function animateDisclosure(row) {
+    const previous = disclosureAnimations.get(row);
+    const target = previous ? !previous.target : !row.open;
+    const startHeight = row.getBoundingClientRect().height;
+    const summary = row.querySelector(':scope > summary');
+    const content = summary.nextElementSibling;
+    const state = {
+      target, summary, content,
+      height: previous?.height ?? row.style.height,
+      overflow: previous?.overflow ?? row.style.overflow,
+      animation: null
+    };
+    disclosureAnimations.set(row, state);
+    if (previous?.animation) {
+      previous.animation.onfinish = null;
+      previous.animation.oncancel = null;
+      previous.animation.cancel();
+    }
+    const expanded = expandedByView['new-v2'];
+    if (target) expanded.add(row.dataset.newGoal);
+    else expanded.delete(row.dataset.newGoal);
+    if (target) delete row.dataset.justClosed;
+    else row.dataset.justClosed = '';
+    summary.setAttribute('aria-expanded', String(target));
+    content.inert = !target;
+    row.dataset.newV2Motion = target ? 'expanding' : 'collapsing';
+    // Keep the content rendered until collapse finishes, then restore native details.
+    row.open = true;
+    row.style.height = state.height;
+    const styles = getComputedStyle(row);
+    const endHeight = target ? row.getBoundingClientRect().height
+      : summary.getBoundingClientRect().height + parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth);
+    row.style.height = `${startHeight}px`;
+    row.style.overflow = 'hidden';
+    state.animation = row.animate(
+      [{ height: `${startHeight}px` }, { height: `${endHeight}px` }],
+      { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'both' }
+    );
+    state.animation.onfinish = () => finishDisclosure(row, state);
+    state.animation.oncancel = () => finishDisclosure(row, state);
+    state.animation.finished.then(
+      () => finishDisclosure(row, state),
+      () => finishDisclosure(row, state)
+    );
+  }
+
+  document.addEventListener('click', event => {
+    const summary = event.target.closest('[data-new-layout="new-v2"] details[data-new-goal] > summary');
+    if (!summary || event.defaultPrevented || event.button !== 0) return;
+    const row = summary.parentElement;
+    if (reducedMotion.matches || typeof row.animate !== 'function') {
+      if (row.open) row.dataset.justClosed = '';
+      else delete row.dataset.justClosed;
+      return;
+    }
+    event.preventDefault();
+    animateDisclosure(row);
+  });
+  document.addEventListener('pointerout', event => {
+    const row = event.target.closest?.('[data-new-layout="new-v2"] details[data-just-closed]');
+    if (row && !row.contains(event.relatedTarget)) delete row.dataset.justClosed;
+  });
+  const finishDisclosures = () => {
+    for (const [row, state] of disclosureAnimations) finishDisclosure(row, state);
+  };
+  window.addEventListener('resize', finishDisclosures);
+  window.addEventListener('goal-version-change', finishDisclosures);
+  reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) finishDisclosures(); });
 
   let returnFocus;
   function showAction(action, trigger) {

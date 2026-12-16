@@ -54,11 +54,11 @@
     function layout() {
       const mobile = device !== 'desktop';
       stage.dataset.device = mobile ? 'mobile' : 'desktop';
-      const bottom = toolbar.getBoundingClientRect().height + 32;
+      const bottom = mobile ? toolbar.getBoundingClientRect().height + 32 : 0;
       const availableHeight = Math.max(1, innerHeight - bottom - (mobile ? 24 : 0));
       const width = mobile ? Number(device) : innerWidth;
-      const scale = mobile ? Math.min(1, Math.max(1, innerWidth - 24) / width) : 1;
-      const height = mobile ? Math.min(Math.round(width * 844 / 390), availableHeight / scale) : availableHeight;
+      const height = mobile ? Math.round(width * 844 / 390) : innerHeight;
+      const scale = mobile ? Math.min(1, Math.max(1, innerWidth - 24) / width, availableHeight / height) : 1;
       stage.style.paddingBottom = `${bottom}px`;
       frameBox.style.width = `${width * scale}px`;
       frameBox.style.height = `${height * scale}px`;
