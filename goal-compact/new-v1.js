@@ -19,17 +19,41 @@
   const disclosureAnimations = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const interfaceUpdate = 'Dec 15 early afternoon: no tracked interface change since midday. Nov 30 short-card release remains Phase 2, Nov 25 Released; neither has notes establishing production usability or rollback. ENG-24422 remains original scope, Triage/Needs Scoping, no due date, awaiting approval. Run-signals stays development true/staging false; gray-text PR39340 stays open draft and no direct open PR review requests were found. No newly validated usability improvement.';
+  const rowDetails = {
+    adoption: {
+      change: 'This goal has not started. Agent usage across customers will be tracked consistently, with practical ideas to improve adoption.',
+      task: 'Review agent adoption', timing: 'Not started', category: 'Goal context', references: []
+    },
+    renewals: {
+      change: `${rowDescriptions.renewals} Account usage data is needed before this goal can be measured.`,
+      task: 'Unblock usage data', timing: 'Needs data access', category: 'Pipeline', references: ['Churn watch']
+    },
+    interfaces: {
+      change: interfaceUpdate,
+      task: 'Product interface clarity check', timing: 'Monday at 9:00 AM', category: 'Pipeline', references: []
+    },
+    reporting: {
+      change: rowDescriptions.reporting,
+      task: 'Review adoption reporting', timing: 'Latest activity', category: 'Goal context', references: []
+    },
+    apac: {
+      change: 'APAC sales coverage has not started, with 0 of 6 sales roles filled. Progress will continue when this goal is resumed in Owl Chat.',
+      task: 'Review APAC coverage', timing: 'Paused', category: 'Planning & follow-up', references: ['APAC hiring Q&A']
+    }
+  };
 
   function renderDetail(row, escape, icon, variant) {
-    if (row.id !== 'interfaces') return `<div class="new-v1-detail"><dl><div><dt>Status</dt><dd>${escape(row.status)}</dd></div><div><dt>Current</dt><dd>${escape(row.current === '-' ? 'Not measured yet' : row.current)}</dd></div><div><dt>Target</dt><dd>${escape(row.target === '-' ? 'Not measured yet' : row.target)}</dd></div>${row.baseline !== '-' ? `<div><dt>Baseline</dt><dd>${escape(row.baseline.replace(/^from /, ''))}</dd></div>` : ''}</dl></div>`;
+    if (variant !== 'new-v1' && row.id !== 'interfaces') return `<div class="new-v1-detail"><dl><div><dt>Status</dt><dd>${escape(row.status)}</dd></div><div><dt>Current</dt><dd>${escape(row.current === '-' ? 'Not measured yet' : row.current)}</dd></div><div><dt>Target</dt><dd>${escape(row.target === '-' ? 'Not measured yet' : row.target)}</dd></div>${row.baseline !== '-' ? `<div><dt>Baseline</dt><dd>${escape(row.baseline.replace(/^from /, ''))}</dd></div>` : ''}</dl></div>`;
+    const detail = rowDetails[row.id];
+    const labelPrefix = `${variant}-${row.id}`;
     const actions = [
-      ['task', 'Product interface clarity check', 'Monday at 9:00 AM'],
-      ['references', 'References', 'Pipeline'],
+      ['task', detail.task, detail.timing],
+      ['references', 'References', detail.category],
       ['ask', 'Ask Owl about this goal', 'Tommy']
     ];
     return `<div class="new-v1-expanded-content">
-      <section class="new-v1-change" aria-labelledby="${variant}-change-label"><h2 id="${variant}-change-label">What changed</h2><p>${escape(interfaceUpdate)}</p></section>
-      <section class="new-v1-owl-actions" aria-labelledby="${variant}-actions-label"><h2 id="${variant}-actions-label">What Owl is doing</h2><div class="new-v1-action-list">${actions.map(([action, title, subtitle]) => `<button class="new-v1-action-card" type="button" data-new-v1-action="${action}" data-new-v1-goal="${row.id}"><span><span class="new-v1-action-title">${escape(title)}</span><span class="new-v1-action-subtitle">${escape(subtitle)}</span></span>${icon('chevron', 14)}</button>`).join('')}</div></section>
+      <section class="new-v1-change" aria-labelledby="${labelPrefix}-change-label"><h2 id="${labelPrefix}-change-label">What changed</h2><p>${escape(detail.change)}</p></section>
+      <section class="new-v1-owl-actions" aria-labelledby="${labelPrefix}-actions-label"><h2 id="${labelPrefix}-actions-label">What Owl is doing</h2><div class="new-v1-action-list">${actions.map(([action, title, subtitle]) => `<button class="new-v1-action-card" type="button" data-new-v1-action="${action}" data-new-v1-goal="${row.id}"><span><span class="new-v1-action-title">${escape(title)}</span><span class="new-v1-action-subtitle">${escape(subtitle)}</span></span>${icon('chevron', 14)}</button>`).join('')}</div></section>
     </div>`;
   }
 
@@ -152,6 +176,10 @@
 
   let returnFocus;
   function showAction(action, trigger) {
+    const row = rows.find(item => item.id === trigger.dataset.newV1Goal);
+    if (!row) return;
+    const detail = rowDetails[row.id];
+    const escape = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
     let dialog = document.getElementById('new-v1-action-dialog');
     if (!dialog) {
       dialog = document.createElement('dialog');
@@ -164,13 +192,13 @@
       dialog.addEventListener('close', () => { if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); });
     }
     const content = {
-      task: ['Product interface clarity check', '<p>Monday at 9:00 AM</p>'],
-      references: ['References', '<p>Pipeline</p>'],
-      ask: ['Ask Owl about this goal', '<label for="new-v1-question">Message Tommy</label><textarea id="new-v1-question" rows="4">What should we focus on next for clearer product interfaces?</textarea><p class="new-v1-dialog-note">Draft preview</p>']
+      task: [detail.task, `<p>${escape(detail.timing)}</p>`],
+      references: ['References', `<p>${escape(detail.category)}</p>${detail.references.length ? `<ul>${detail.references.map(reference => `<li>${escape(reference)}</li>`).join('')}</ul>` : row.id === 'interfaces' ? '' : '<p class="new-v1-dialog-note">No references added yet.</p>'}`],
+      ask: ['Ask Owl about this goal', `<label for="new-v1-question">Message Tommy</label><textarea id="new-v1-question" rows="4">What should we focus on next for the goal “${escape(row.title)}”?</textarea><p class="new-v1-dialog-note">Draft preview</p>`]
     }[action];
     if (!content) return;
     returnFocus = trigger;
-    dialog.innerHTML = `<header class="dialog-header"><div><p>Clearer product interfaces</p><h2 id="new-v1-dialog-title">${content[0]}</h2></div><button class="dialog-close" type="button" data-new-v1-close aria-label="Close">×</button></header><div class="new-v1-dialog-body">${content[1]}</div>`;
+    dialog.innerHTML = `<header class="dialog-header"><div><p>${escape(row.title)}</p><h2 id="new-v1-dialog-title">${escape(content[0])}</h2></div><button class="dialog-close" type="button" data-new-v1-close aria-label="Close">×</button></header><div class="new-v1-dialog-body">${content[1]}</div>`;
     dialog.showModal();
     dialog.querySelector(action === 'ask' ? 'textarea' : '.dialog-close').focus();
   }
