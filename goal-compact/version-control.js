@@ -3,6 +3,7 @@
 
   const versions = [
     { id: 'new-1', label: 'New v1' },
+    { id: 'new-1-description', label: 'New v1 with description' },
     { id: 'new-2', label: 'New v2' },
     { id: '1-fix', label: 'V1 fix', name: 'Progress review' },
     { id: '4', name: 'Owl briefing', separatorAfter: true },

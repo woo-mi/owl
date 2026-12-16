@@ -8,7 +8,14 @@
     { id: 'reporting', title: 'Consistent customer adoption reporting', status: 'On track', tone: 'on-track', current: '38 days', target: '30', baseline: 'from 45 days', fill: 57 },
     { id: 'apac', title: 'Build APAC sales coverage', status: 'Paused', tone: 'paused', current: '0', target: '6', baseline: '-', fill: 2 }
   ];
-  const expandedByView = { 'new-v1': new Set(), 'new-v2': new Set() };
+  const rowDescriptions = {
+    adoption: 'Agent usage across customers is tracked consistently, with practical ideas to improve it.',
+    renewals: 'Dec 15 early afternoon: no new activity report or substantive app change since midday.',
+    interfaces: 'Dec 15 early afternoon: no tracked interface change since midday.',
+    reporting: 'Dec 15 early afternoon: no new activity report or substantive app change since midday.',
+    apac: 'Progress is paused. Review coverage and next steps in Owl Chat.'
+  };
+  const expandedByView = { 'new-v1': new Set(), 'new-v1-description': new Set(), 'new-v2': new Set() };
   const disclosureAnimations = new Map();
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const interfaceUpdate = 'Dec 15 early afternoon: no tracked interface change since midday. Nov 30 short-card release remains Phase 2, Nov 25 Released; neither has notes establishing production usability or rollback. ENG-24422 remains original scope, Triage/Needs Scoping, no due date, awaiting approval. Run-signals stays development true/staging false; gray-text PR39340 stays open draft and no direct open PR review requests were found. No newly validated usability improvement.';
@@ -26,8 +33,9 @@
     </div>`;
   }
 
-  function render({ escape, icon, variant = 'new-v1', descriptions = {} }) {
+  function render({ escape, icon, variant = 'new-v1', withDescriptions = false }) {
     const expanded = expandedByView[variant];
+    const descriptions = withDescriptions ? rowDescriptions : {};
     return `<div class="new-v1-content" data-new-layout="${variant}">
       <header class="new-v1-intro"><h1>What Tommy is working toward</h1><p>Growing and keeping customers through stronger adoption, protected renewals, and wider sales coverage.</p></header>
       <div class="new-v1-list" role="list" aria-label="Goals">${rows.map(row => `<div class="new-v1-item new-v1-${row.tone}" role="listitem">
@@ -175,4 +183,7 @@
   });
 
   window.goalNewV1 = { render };
+  window.goalNewV1Description = {
+    render: context => render({ ...context, variant: 'new-v1-description', withDescriptions: true })
+  };
 })();
