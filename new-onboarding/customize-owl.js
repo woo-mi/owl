@@ -50,7 +50,7 @@
       name:'Owls', color:'#B7B9B7',
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
     };
-    if (document.body.dataset.introVersion === 'interface') return {
+    if (['interface', 'claude-style'].includes(document.body.dataset.introVersion)) return {
       name:'Owls', color:'#2B63DC',
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
     };
