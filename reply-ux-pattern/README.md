@@ -11,8 +11,9 @@ New Chat restores the complete conversation. The composer, conversation index,
 Connections dialog, workspace, and Owl customization remain available.
 The prototype is a static design sample; no messages or account actions are sent.
 
-The bottom-right picker shows **one topic - time gap** and **timeline**, in that
-order. **two topics** and **more than three topics** are hidden from the picker
+The bottom-right picker shows **one topic - time gap**, **Slack style**,
+**iMessage style**, and **Unread**, in that order. **two topics** and
+**more than three topics** are hidden from the picker
 but remain available through their direct links. The selection is stored in the URL.
 The **timeline** option duplicates the
 one-topic time-gap shell with the conversation in Pen frame `ZyjHC` (timeline),
@@ -20,6 +21,12 @@ preserving its visible order, blue Ayush/Kapil bubbles, gray Owl bubbles,
 timestamps, and linked previews. Its date navigation uses one dark gray active tick
 and gray inactive ticks, with the original white preview cards.
 Direct link: https://woo-mi.github.io/owl/reply-ux-pattern/?version=timeline
+
+**iMessage style** restores the connecting-line user reply variant, previously
+named **Hybrid style**. It preserves the original blue user bubbles, gray Owl
+bubbles, quoted reply references with connecting lines, and focused reply popups.
+Its existing version URL remains unchanged:
+https://woo-mi.github.io/owl/reply-ux-pattern/?version=timeline-line-user
 
 In timeline, **Unread** and **1 Reply** beneath “What did you learn about me?”
 open the focused reply screen from Pen frame `s1WgPQ`. The popup fades and lifts

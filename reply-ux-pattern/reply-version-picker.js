@@ -16,12 +16,12 @@
     'links-4':'use case 4',
     'links-5':'use case 5',
     'timeline-bubble-user':'bubble, read/reply - user',
-    'timeline-line-user':'Hybrid style',
+    'timeline-line-user':'iMessage style',
     'timeline-line-both':'bubble, connecting line, read/reply both'
   };
   const versions = Object.keys(versionLabels);
   const linksVersions = ['links', 'links-2', 'links-3', 'links-4', 'links-5'];
-  const legacyVisibleVersions = ['one-topic-time-gap', 'timeline', 'timeline-unread'];
+  const legacyVisibleVersions = ['one-topic-time-gap', 'timeline', 'timeline-line-user', 'timeline-unread'];
   const visibleVersions = [...legacyVisibleVersions, ...linksVersions];
   const versionLabel = version => versionLabels[version] || version.toUpperCase();
   const readVersion = () => {
