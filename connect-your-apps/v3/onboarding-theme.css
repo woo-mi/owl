@@ -1,0 +1,51 @@
+/* Only explicit onboarding theme handoffs activate these destination styles. */
+body[data-theme="dark"] { --line: var(--intro-dark-border); --muted: var(--intro-dark-muted); --ink: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.owl-chat, #chat-title, #chat-message) { color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.owl-chat-avatar, .owl-chat-profile) { background: var(--intro-dark-surface); border-color: var(--intro-dark-surface); box-shadow: 0 2px 8px rgb(0 0 0 / 24%); }
+body[data-theme="dark"] .owl-chat[data-chat-version] .owl-chat-avatar { outline-color: var(--intro-dark-surface); }
+body[data-theme="dark"] .owl-chat[data-chat-version] #chat-profile-button { color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.owl-chat-profile > p, .owl-chat-date, .owl-chat-timestamp, .owl-chat-profile-chevron) { color: var(--intro-dark-faint); }
+body[data-theme="dark"] .owl-chat-bubble { background: var(--intro-dark-raised); color: var(--intro-dark-text); }
+body[data-theme="dark"] .owl-chat-message.is-user .owl-chat-bubble { background: #0069e0; color: #fff; }
+body[data-theme="dark"] .owl-chat-link { color: var(--intro-dark-link); }
+body[data-theme="dark"] .owl-chat-composer { background: var(--intro-dark-surface); outline-color: var(--intro-dark-border); box-shadow: 0 2px 8px rgb(0 0 0 / 24%); }
+body[data-theme="dark"] .owl-chat-composer:focus-within { outline-color: var(--intro-dark-link); box-shadow: 0 0 0 2px rgb(128 184 255 / 16%); }
+body[data-theme="dark"] #chat-message::placeholder { color: var(--intro-dark-faint); }
+body[data-theme="dark"] .owl-chat-icon-button { color: var(--intro-dark-text); }
+body[data-theme="dark"] .owl-chat-icon-button:enabled:hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] .owl-chat-send { background: var(--intro-dark-text); color: var(--intro-dark-bg); }
+body[data-theme="dark"] .owl-chat-send:disabled { background: var(--intro-dark-control); color: var(--intro-dark-faint); }
+body[data-theme="dark"] .owl-chat-send:enabled:hover { background: #d1d5dc; }
+body[data-theme="dark"] .owl-chat-draft-attachments { background: var(--intro-dark-surface); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-chat-attachment { background: var(--intro-dark-control); border-color: var(--intro-dark-border); color: var(--intro-dark-text); }
+
+body[data-theme="dark"] :is(dialog, .owl-chat-approval-card) { background: var(--intro-dark-surface); color: var(--intro-dark-text); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] dialog { box-shadow: 0 24px 80px rgb(0 0 0 / 40%); }
+body[data-theme="dark"] dialog::backdrop { background: rgb(0 0 0 / 55%); }
+body[data-theme="dark"] :is(dialog p, .dialog-close, .owl-chat-approval-card .request-field dt, .owl-chat-approval-card .selected-question, .owl-chat-approval-card .selected-context p) { color: var(--intro-dark-muted); }
+body[data-theme="dark"] .dialog-close:hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.dialog-button, .owl-chat-approval-card .action.secondary) { background: var(--intro-dark-control); color: var(--intro-dark-text); border-color: var(--intro-dark-border); box-shadow: none; }
+body[data-theme="dark"] :is(.dialog-button:hover, .owl-chat-approval-card .action.secondary:hover, .owl-chat-approval-card .action.secondary:active) { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.dialog-button.primary, .owl-chat-approval-card .action.primary) { background: var(--intro-dark-text); color: var(--intro-dark-bg); border-color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.dialog-button.primary:hover, .owl-chat-approval-card .action.primary:not(:disabled):hover, .owl-chat-approval-card .action.primary:not(:disabled):active) { background: #d1d5dc; }
+body[data-theme="dark"] .owl-chat-draft-field input { background: var(--intro-dark-control); color: var(--intro-dark-text); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-chat-approval-card .request-source { background: var(--intro-dark-raised); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-chat-approval-card[data-selected="true"] { border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-chat-approval-card .selected-answer { color: var(--intro-dark-text); }
+
+body[data-theme="dark"] .owl-chat-ready { --wisdom-fg-primary: var(--intro-dark-text); --wisdom-fg-secondary: var(--intro-dark-muted); --wisdom-fg-accent-gray: var(--intro-dark-muted); }
+body[data-theme="dark"] .owl-chat-ready .chat-ready-card { background: var(--intro-dark-surface); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-chat-ready .chat-ready-use { background: var(--intro-dark-control); border-color: var(--intro-dark-border); box-shadow: none; }
+body[data-theme="dark"] .owl-chat-ready :is(.chat-ready-edit:hover, .chat-ready-use:hover, .chat-ready-use:active, .chat-ready-use[aria-pressed="true"]) { background: var(--intro-dark-hover); }
+body[data-theme="dark"] .owl-chat-ready .chat-ready-edit-field :is(input, textarea) { background: var(--intro-dark-control); border-color: var(--intro-dark-border); }
+
+body[data-theme="dark"] :is(#pet-version-picker, #chat-version-picker, #ready-version-picker) { color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.pet-version-trigger, .connections-version-trigger, .skip-link) { background: var(--intro-dark-control); color: var(--intro-dark-text); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] :is(.pet-version-trigger:hover, .connections-version-trigger:hover) { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.pet-version-menu, .connections-version-menu) { background: var(--intro-dark-raised); color: var(--intro-dark-text); border-color: var(--intro-dark-border); }
+body[data-theme="dark"] :is(.pet-version-menu, .connections-version-menu) :is(a, button):is(:hover, :focus-visible) { background: var(--intro-dark-hover); }
+body[data-theme="dark"] .owl-home,
+body[data-theme="dark"][data-flow-step="00"] #main.connections-main { background: var(--intro-dark-bg); }
+body[data-theme="dark"] #home-title { color: var(--intro-dark-text); }
+body[data-theme="dark"] .owl-home-chat { background: var(--intro-dark-text); color: var(--intro-dark-bg); }
+body[data-theme="dark"] .owl-home-chat:hover { background: #d1d5dc; }

@@ -276,7 +276,10 @@
         slot.querySelector('article').focus({preventScroll:true});
         setStatus(useRoutine ? 'Morning brief added in this prototype.' : 'Morning brief skipped.');
       } else if (action?.dataset.chatAction === 'connections') {
-        window.location.href = '../../new-onboarding/?step=connections';
+        const destination = new URL('../../new-onboarding/?step=connections', location.href);
+        const theme = document.body.dataset.theme;
+        if (theme === 'dark' || theme === 'light') destination.searchParams.set('theme', theme);
+        window.location.href = destination.href;
       } else if (action) showInfo(action.dataset.chatAction);
       const draft = event.target.closest('[data-chat-draft]');
       if (draft) showDraft(draft.dataset.chatDraft);

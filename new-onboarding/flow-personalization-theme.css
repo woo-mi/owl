@@ -1,0 +1,119 @@
+/* Naming, appearance V1/V2, and personality V1/V2/V3. Artwork keeps its own palette. */
+body[data-theme="dark"] #customize-view .owl-name {
+  background: transparent;
+  border-bottom-color: var(--intro-dark-faint);
+  color: var(--intro-dark-text);
+  caret-color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #customize-view .owl-name::placeholder { color: var(--intro-dark-faint); }
+body[data-theme="dark"] #customize-view :is(.edit-owl-name, .shuffle-owl-name) {
+  background: transparent;
+  color: var(--intro-dark-muted);
+}
+body[data-theme="dark"] #customize-view :is(.edit-owl-name, .shuffle-owl-name):hover {
+  background: var(--intro-dark-hover);
+  color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #customize-view :is(.edit-owl-name, .shuffle-owl-name):active { background: var(--intro-dark-control); }
+body[data-theme="dark"] #customize-view :is(.owl-name, .edit-owl-name, .shuffle-owl-name):focus-visible { outline-color: var(--intro-dark-link); }
+
+/* Appearance cards and selection rings; never recolor their SVGs or swatch spans. */
+body[data-theme="dark"] #appearance-view .owl-appearance-name-pill,
+body[data-theme="dark"] #appearance-view #appearance-name {
+  background: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+  caret-color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #appearance-view .owl-appearance-name-pill:hover {
+  background: var(--intro-dark-hover);
+  border-color: var(--intro-dark-faint);
+}
+body[data-theme="dark"] #appearance-view #appearance-name::placeholder { color: var(--intro-dark-faint); }
+body[data-theme="dark"] #appearance-view #appearance-name[aria-invalid="true"] { border-color: var(--intro-dark-negative, #ff929f); }
+body[data-theme="dark"] #appearance-view #appearance-name-error { color: var(--intro-dark-negative, #ff929f); }
+body[data-theme="dark"] #appearance-view .owl-appearance-tabs button {
+  background: transparent;
+  color: var(--intro-dark-faint);
+}
+body[data-theme="dark"] #appearance-view .owl-appearance-tabs button:is(:hover, [aria-selected="true"]) { color: var(--intro-dark-text); }
+body[data-theme="dark"] #appearance-view .owl-appearance-option {
+  background: var(--intro-dark-surface);
+  color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #appearance-view .owl-appearance-option:hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] #appearance-view .owl-appearance-option:is([aria-pressed="true"], [aria-checked="true"], .is-selected) {
+  background: var(--intro-dark-raised);
+  border-color: var(--intro-dark-link);
+}
+body[data-theme="dark"] #appearance-view .owl-appearance-option-label { color: var(--intro-dark-muted); }
+body[data-theme="dark"] #appearance-view .owl-appearance-option:is([aria-pressed="true"], [aria-checked="true"], .is-selected) .owl-appearance-option-label { color: var(--intro-dark-text); }
+body[data-theme="dark"] #appearance-view .owl-appearance-color { background: transparent; }
+body[data-theme="dark"] #appearance-view .owl-appearance-color:hover { border-color: var(--intro-dark-faint); }
+body[data-theme="dark"] #appearance-view .owl-appearance-color:is([aria-pressed="true"], [aria-checked="true"], .is-selected) { border-color: var(--intro-dark-link); }
+body[data-theme="dark"] #appearance-view :is(.owl-appearance-name-pill, #appearance-name, .owl-appearance-tabs button, .owl-appearance-option, .owl-appearance-color):focus-visible {
+  outline: 2px solid var(--intro-dark-link);
+  outline-offset: 3px;
+}
+
+/* Override local light tokens so every reply and role variant uses the same dark ramp. */
+body[data-theme="dark"] #personality-view,
+body[data-theme="dark"] #personality-view :is(.owl-personality-settings, .owl-role-section) {
+  --wisdom-fg-primary: var(--intro-dark-text);
+  --wisdom-fg-secondary: var(--intro-dark-muted);
+  --wisdom-fg-tertiary: var(--intro-dark-faint);
+  --wisdom-fg-accent-gray: var(--intro-dark-muted);
+  --wisdom-border-strong: var(--intro-dark-faint);
+  --wisdom-border-default: var(--intro-dark-border);
+  --wisdom-border-selected: var(--intro-dark-link);
+  --wisdom-border-pressed: var(--intro-dark-text);
+  --wisdom-bg-input: var(--intro-dark-control);
+  --wisdom-bg-subtle: var(--intro-dark-surface);
+  --wisdom-bg-action-primary: var(--intro-dark-text);
+  --wisdom-fg-on-action-primary: var(--intro-dark-bg);
+  --wisdom-bg-interactive-hover: var(--intro-dark-hover);
+  --wisdom-bg-interactive-pressed: var(--intro-dark-control);
+  --wisdom-focus-ring: var(--intro-dark-link);
+}
+body[data-theme="dark"] #personality-view .owl-personality-name-pill {
+  background: var(--intro-dark-raised);
+  color: var(--intro-dark-text);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
+}
+body[data-theme="dark"] #personality-view :is(.personality-destination, .personality-role-title) {
+  background: transparent;
+  color: var(--intro-dark-text);
+  caret-color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #personality-view :is(.personality-destination, .personality-role-title)::placeholder { color: var(--intro-dark-faint); }
+body[data-theme="dark"] #personality-view .personality-destination-trigger {
+  background: transparent;
+  color: var(--intro-dark-faint);
+}
+body[data-theme="dark"] #personality-view .personality-destination-trigger:is(:hover, :focus-visible) { color: var(--intro-dark-text); }
+body[data-theme="dark"] #personality-view .personality-delivery-row:has(.personality-destination:focus) { box-shadow: inset 0 -1px 0 var(--intro-dark-link); }
+body[data-theme="dark"] #personality-view .personality-switch { background: transparent; }
+body[data-theme="dark"] #personality-view .personality-switch-track {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+}
+body[data-theme="dark"] #personality-view .personality-switch-track > span {
+  background: var(--intro-dark-muted);
+  border-color: var(--intro-dark-muted);
+}
+body[data-theme="dark"] #personality-view .personality-switch[aria-checked="true"] .personality-switch-track {
+  background: var(--intro-dark-text);
+  border-color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #personality-view .personality-switch[aria-checked="true"] .personality-switch-track > span {
+  background: var(--intro-dark-bg);
+  border-color: var(--intro-dark-bg);
+}
+body[data-theme="dark"] #personality-view .personality-switch:focus-visible { outline-color: var(--intro-dark-link); }
+body[data-theme="dark"] #personality-view .personality-example {
+  background: var(--intro-dark-surface);
+  color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #personality-view #personality-example-copy { color: var(--intro-dark-text); }
+body[data-theme="dark"] #personality-view .personality-role-editor { background: var(--intro-dark-surface); }
+body[data-theme="dark"] #personality-view .personality-role-chip[aria-pressed="true"] { color: var(--intro-dark-text); }

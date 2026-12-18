@@ -4,6 +4,7 @@
 
   function open({name, color, studio} = {}) {
     const destination = new URL(loadingPage);
+    destination.searchParams.set('theme', window.OwlIntroTheme?.read() || 'light');
     // Carry this visit's Owl even when browser storage is unavailable.
     destination.hash = new URLSearchParams({owl: JSON.stringify({
       name, color, studio: window.Owl3DArtwork.normalize(studio)

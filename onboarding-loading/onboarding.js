@@ -59,6 +59,8 @@
   applyCustomizedOwl();
 
   const chatUrl = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=v3', document.currentScript.src);
+  const theme = document.body.dataset.theme;
+  if (theme === 'dark' || theme === 'light') chatUrl.searchParams.set('theme', theme);
   const durationMs = 20000;
   let elapsedMs = 0;
   let lastFrameTime = null;

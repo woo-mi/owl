@@ -1,0 +1,446 @@
+/* Connection-specific dark surfaces; shared flow typography/buttons live elsewhere. */
+body[data-theme="dark"] #connections-view {
+  --line: var(--intro-dark-border);
+  --muted: var(--intro-dark-muted);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] #connections-view :is(.integration-section h2, .current-apps-table thead th, .account-copy p, .browse-copy span) {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] #connections-view :is(.account-copy strong, .app-name, .browse-copy strong),
+body[data-theme="dark"] #catalog-dialog .app-name {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card,
+body[data-theme="dark"] #connections-view .browse-all {
+  background: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] #connections-view .browse-all:hover {
+  background: var(--intro-dark-surface);
+}
+
+body[data-theme="dark"] #catalog-dialog .integration-card {
+  background: var(--intro-dark-raised);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action:hover {
+  background: var(--intro-dark-hover);
+  border-color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action:active {
+  background: var(--intro-dark-border);
+  border-color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action:disabled {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-faint);
+  box-shadow: none;
+}
+
+body[data-theme="dark"] :is(#connections-view, .connection-dialog) .card-action.is-connected {
+  color: var(--intro-dark-positive, #78d79a);
+  background: transparent;
+  border-color: transparent;
+}
+
+body[data-theme="dark"] #connections-view .permission-trigger {
+  color: var(--intro-dark-positive, #78d79a);
+  background: transparent;
+  border-color: transparent;
+}
+
+body[data-theme="dark"] #connections-view .permission-trigger:hover {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] :is(#connections-view, .connection-dialog) .permission-chevron,
+body[data-theme="dark"] #connections-view .browse-icon-button {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] #connections-view .browse-icon-button:hover {
+  background: var(--intro-dark-hover);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] #connections-view .browse-icon-button:active {
+  background: var(--intro-dark-border);
+}
+
+body[data-theme="dark"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action:focus-visible,
+body[data-theme="dark"] #connections-view :is(.browse-icon-button, .permission-trigger):focus-visible {
+  outline-color: var(--intro-dark-link);
+}
+
+/* Keep the original logo pixels. Light backing supports transparent dark marks. */
+body[data-theme="dark"] :is(.app-icon, .grok-row-icon, .grok-app-icon, .dialog-app-icon):is([src*="/linear."], [src*="/notion."], [src*="/github."], [src*="/brex."]) {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px #fff;
+  forced-color-adjust: none;
+}
+
+body[data-theme="dark"] #connections-view :is(.google-apps, .more-logos) {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px #fff;
+  forced-color-adjust: none;
+}
+
+/* Catalog and connection confirmation content beyond the shared dialog shell. */
+body[data-theme="dark"] .connection-dialog :is(#connect-description, .catalog-empty) {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] .connection-dialog .permission-note {
+  background: var(--intro-dark-raised);
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] #catalog-dialog .catalog-search {
+  background: var(--intro-dark-raised);
+  color: var(--intro-dark-text);
+  border-color: var(--intro-dark-border);
+  caret-color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] #catalog-dialog .catalog-search::placeholder {
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"] #catalog-dialog .catalog-search:focus-visible {
+  outline-color: var(--intro-dark-link);
+  border-color: var(--intro-dark-link);
+}
+
+/* Permission information, legacy permission menus, and connection settings. */
+body[data-theme="dark"] .permission-info-button {
+  color: var(--intro-dark-faint) !important;
+}
+
+body[data-theme="dark"] .permission-info-button:is(:hover, [aria-expanded="true"]) {
+  color: var(--intro-dark-text) !important;
+}
+
+body[data-theme="dark"] :is(.permission-info-panel, .permissions-popover) {
+  background: var(--intro-dark-raised);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-muted);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 24%);
+}
+
+body[data-theme="dark"] dialog.permissions-settings-dialog {
+  background: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+  box-shadow: 0 18px 60px rgb(0 0 0 / 32%);
+}
+
+body[data-theme="dark"] .permissions-settings-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+body[data-theme="dark"] .permissions-label,
+body[data-theme="dark"] .permissions-settings-dialog .permissions-settings-title {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .permissions-label-disabled {
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"] .permissions-copy .permissions-description,
+body[data-theme="dark"] .permissions-settings-dialog .permissions-settings-description {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] :is(.permissions-copy, .permission-info-panel) .permissions-manage {
+  color: var(--intro-dark-link);
+}
+
+body[data-theme="dark"] .permissions-row .permissions-switch {
+  background: var(--intro-dark-border);
+}
+
+body[data-theme="dark"] .permissions-switch-thumb {
+  background: var(--intro-dark-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+}
+
+body[data-theme="dark"] .permissions-row .permissions-switch[aria-checked="true"] {
+  background: #1E86FC;
+}
+
+body[data-theme="dark"] .permissions-switch[aria-checked="true"] .permissions-switch-thumb {
+  background: #fff;
+}
+
+body[data-theme="dark"] .permissions-row .permissions-switch:disabled {
+  background: var(--intro-dark-control);
+}
+
+body[data-theme="dark"] .permissions-switch:disabled .permissions-switch-thumb {
+  background: var(--intro-dark-faint);
+  box-shadow: none;
+}
+
+body[data-theme="dark"] .permissions-settings-actions button {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .permissions-settings-actions button:hover {
+  background: var(--intro-dark-hover);
+}
+
+body[data-theme="dark"] .permissions-settings-actions .permissions-disconnect {
+  color: var(--intro-dark-negative, #ff929f);
+}
+
+body[data-theme="dark"] .permissions-popover :is(button, a):focus-visible,
+body[data-theme="dark"] .connection-dialog .permissions-switch:focus-visible,
+body[data-theme="dark"] .permissions-settings-dialog :is(button, a):focus-visible {
+  outline-color: var(--intro-dark-link) !important;
+}
+
+/* Table version: checkbox, Read/Write switch, and sticky identity column. */
+body[data-theme="dark"][data-connections-version="claude-style"] :is(.app-access-choice, .app-access-legend) {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox {
+  border-color: var(--intro-dark-border);
+  background: var(--intro-dark-control);
+  color: #fff;
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:not(:checked) {
+  border-color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:checked {
+  background: #1E86FC;
+  border-color: #1E86FC;
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch {
+  background: var(--intro-dark-border);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch::after {
+  background: var(--intro-dark-text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 24%);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch:checked {
+  background: #1E86FC;
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch:checked::after {
+  background: #fff;
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:disabled {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:disabled {
+  border-color: var(--intro-dark-border);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:disabled::after {
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch:disabled::after {
+  background: var(--intro-dark-faint);
+  box-shadow: none;
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-choice:has(input:disabled) {
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
+  outline-color: var(--intro-dark-link);
+}
+
+@media (max-width: 700px) {
+  body[data-theme="dark"][data-connections-version="claude-style"] #connections-view .current-apps-table thead th:first-child,
+  body[data-theme="dark"][data-connections-version="claude-style"] #connections-view .current-apps-table tbody th {
+    background: var(--intro-dark-bg);
+    box-shadow: 1px 0 0 var(--intro-dark-border);
+  }
+}
+
+/* Grok app details and the top-layer policy selector. */
+body[data-theme="dark"] .grok-connection-row,
+body[data-theme="dark"] .grok-connected-chip {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .grok-connection-row:hover::before {
+  background: var(--intro-dark-hover);
+}
+
+body[data-theme="dark"] .grok-connected-dot {
+  background: var(--intro-dark-positive, #78d79a);
+}
+
+body[data-theme="dark"] .grok-app-dialog,
+body[data-theme="dark"] .grok-dialog-actions {
+  background: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .grok-app-dialog {
+  box-shadow: 0 24px 80px rgb(0 0 0 / 36%);
+}
+
+body[data-theme="dark"] .grok-app-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+body[data-theme="dark"] .grok-app-dialog .grok-icon-button {
+  background: transparent;
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] .grok-app-dialog .grok-icon-button:hover {
+  background: var(--intro-dark-hover);
+}
+
+body[data-theme="dark"] .grok-icon-button svg,
+body[data-theme="dark"] .grok-policy-expander > svg {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] .grok-app-summary .grok-app-name,
+body[data-theme="dark"] .grok-app-dialog .grok-policy-expander {
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .grok-app-dialog :is(.grok-app-description, .grok-section-label, .grok-always-allow-copy small, .grok-tool-count, .grok-tool-list, .grok-tool-name, .grok-information-list dd) {
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] :is(.grok-detail-card, .grok-always-allow-row, .grok-policy-group) {
+  background: var(--intro-dark-raised);
+  border-color: var(--intro-dark-border);
+}
+
+body[data-theme="dark"] .grok-always-allow-row:hover {
+  background: var(--intro-dark-hover);
+}
+
+body[data-theme="dark"] .grok-checkbox {
+  border-color: var(--intro-dark-border);
+  background: var(--intro-dark-control);
+  color: #fff;
+}
+
+body[data-theme="dark"] .grok-checkbox:checked {
+  border-color: #1E86FC;
+  background: #1E86FC;
+}
+
+body[data-theme="dark"] .grok-checkbox:disabled {
+  border-color: var(--intro-dark-border);
+  background: var(--intro-dark-control);
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"] .grok-app-dialog .grok-policy-trigger {
+  background: transparent;
+  color: var(--intro-dark-muted);
+}
+
+body[data-theme="dark"] .grok-app-dialog .grok-policy-trigger:not(:disabled):hover,
+body[data-theme="dark"] .grok-app-dialog .grok-policy-trigger[aria-expanded="true"] {
+  background: var(--intro-dark-hover);
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .grok-app-dialog .grok-policy-trigger:disabled {
+  color: var(--intro-dark-faint);
+}
+
+body[data-theme="dark"] .grok-policy-menu {
+  background: var(--intro-dark-raised);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+  box-shadow: 0 5px 20px rgb(0 0 0 / 30%), 0 1px 4px rgb(0 0 0 / 12%);
+}
+
+body[data-theme="dark"] .grok-policy-option {
+  background: transparent;
+  color: var(--intro-dark-text);
+}
+
+body[data-theme="dark"] .grok-policy-option:is([aria-checked="true"], :hover),
+body[data-theme="dark"] .grok-policy-menu .grok-policy-option:focus-visible {
+  background: var(--intro-dark-hover);
+}
+
+body[data-theme="dark"] .grok-policy-menu .grok-policy-option:focus-visible,
+body[data-theme="dark"] .grok-connection-row:focus-visible,
+body[data-theme="dark"] .grok-app-dialog :is(button, input, select):focus-visible {
+  outline-color: var(--intro-dark-link);
+}
+
+/* These custom checkbox controls already opt out of automatic forced colors. */
+@media (forced-colors: active) {
+  body[data-theme="dark"] .grok-checkbox,
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox {
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:not(:checked) {
+    border-color: ButtonText;
+  }
+  body[data-theme="dark"] .grok-checkbox:checked,
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:checked {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch::after {
+    background: ButtonText;
+  }
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch:checked::after {
+    background: HighlightText;
+  }
+  body[data-theme="dark"] .grok-checkbox:disabled,
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:disabled,
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:disabled {
+    border-color: GrayText;
+    background: Canvas;
+    color: GrayText;
+  }
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-checkbox:disabled::after {
+    color: GrayText;
+  }
+  body[data-theme="dark"][data-connections-version="claude-style"] .app-access-switch:disabled::after {
+    background: GrayText;
+  }
+}

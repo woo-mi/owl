@@ -5,6 +5,12 @@
     { id: 'v1', label: 'V1', href: new URL('connect-your-apps/v3/?version=connected&step=00', base).href },
     { id: 'v2', label: 'V2', href: new URL('onboarding-loading/', base).href },
   ];
+  const theme = document.body.dataset.theme;
+  if (theme === 'dark' || theme === 'light') versions.forEach(version => {
+    const destination = new URL(version.href);
+    destination.searchParams.set('theme', theme);
+    version.href = destination.href;
+  });
   const selectedVersion = versions.find(version => new URL(version.href).pathname === location.pathname) || versions[0];
   const selected = selectedVersion.id;
   const control = document.createElement('nav');
