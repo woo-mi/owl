@@ -50,9 +50,9 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   margin: 0;
   color: var(--claude-text-primary);
   font-family: 'Owl Claude Lora', Georgia, serif;
-  font-size: 56px;
+  font-size: 48px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1;
   letter-spacing: 0;
   text-align: left;
 }
@@ -354,10 +354,6 @@ body[data-intro-version="claude-style"] #intro-onboarding {
     gap: 24px;
   }
 
-  #intro-onboarding .owl-intro-claude-hero h1 {
-    font-size: 48px;
-  }
-
   .owl-intro-claude-feature summary {
     column-gap: 14px;
   }
@@ -423,10 +419,6 @@ body[data-intro-version="claude-style"] #intro-onboarding {
     padding: 64px 20px;
   }
 
-  #intro-onboarding .owl-intro-claude-hero h1 {
-    font-size: 40px;
-  }
-
   .owl-intro-claude-hero > p {
     font-size: 18px;
   }
@@ -464,5 +456,16 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 
   .owl-intro-claude-switch:checked::before {
     left: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .owl-intro-claude-hero {
+    min-height: 360px;
+  }
+
+  .owl-intro-claude-chat,
+  .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
+    min-height: 648px;
   }
 }
