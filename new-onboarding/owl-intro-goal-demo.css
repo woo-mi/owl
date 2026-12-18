@@ -4,7 +4,7 @@
   width: 577px;
   max-width: 100%;
   height: auto;
-  margin: 76px 0 0 auto;
+  margin: 0 auto;
   container: owl-goal-demo / inline-size;
   color: #242424;
   font-family: Inter, system-ui, sans-serif;
@@ -396,7 +396,8 @@
 
 @media (max-width: 1000px) {
   .owl-intro-claude-content[data-claude-screen="2"] .owl-goal-demo {
-    display: block;
+    display: flex;
+    align-items: center;
     height: auto;
     margin: 0 auto;
   }
