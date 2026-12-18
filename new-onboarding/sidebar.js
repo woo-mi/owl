@@ -13,7 +13,7 @@
     const mobile = window.matchMedia('(max-width: 900px)');
     const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     toggle?.setAttribute('aria-keyshortcuts', 'Meta+B Control+B');
-    let desktopCollapsed = false;
+    let desktopCollapsed = true;
     let mobileOpen = false;
     let returnFocus = null;
     let closeSearch = () => {};
