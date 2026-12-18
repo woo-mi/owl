@@ -29,8 +29,8 @@
   }
 
   function illustratedScreen(screen) {
-    const title = screen === 2 ? 'Let your owl work toward your goals' : 'Hand off work to your owl';
-    const description = screen === 2 ? 'Between reviews, it works across Wisdom and your connected tools.' : 'Reports, apps, and domains your owl built for you and your team.';
+    const title = screen === 2 ? 'Let your owl work toward your goals' : 'Hand off work to Owl';
+    const description = screen === 2 ? 'It learns what you\'re working toward, then makes progress across Wisdom and your connected tools. You review as it goes.' : 'Reports, apps, and domains your owl built for you and your team.';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
       : '<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow-blue.svg?v=workflow-motion-1" alt="Blue Owl working across reports, apps, and domains, with a task to Plan upcoming renewals — Put together the budget."></figure>';
