@@ -1,0 +1,178 @@
+/* Minimi identity and navigation, carried over from Lean-out UI V5. */
+/* Navigation matches the supplied expanded and compact references. */
+.sidebar{padding:2px 6px 108px;overflow:hidden;color:#333444;-webkit-font-smoothing:antialiased;transition:width 220ms ease}
+.brand{height:40px;padding:0;position:relative;flex-shrink:0}
+.brand-logo{display:block;flex-shrink:0;width:126px;height:40px;overflow:hidden;transition:opacity 120ms ease}
+.brand .icon-button{position:fixed;top:6px;left:219px;margin:0;width:32px;height:32px;padding:0;display:grid;place-items:center;color:#626268;z-index:35}
+.brand .icon-button .native-icon{display:block;width:20px;height:20px;transform:none}
+.brand .icon-button{transition:opacity 120ms ease,background-color 120ms ease}
+.brand .icon-button:hover{background:#e4e6ea}
+.sidebar nav{margin-top:11px;gap:0;flex-shrink:0}
+.nav-item{height:36px;border-radius:8px;gap:12px;padding:8px;width:248px;color:#333444;flex-shrink:0;transition:width 220ms ease}
+.sidebar .nav-item.is-active{background:transparent}
+.sidebar .nav-item:hover{background:#ebeced}
+.nav-icon{display:block;position:relative;width:20px;height:20px;flex-shrink:0}
+.nav-icon>svg{display:block;width:20px;height:20px}
+.nav-icon>img{display:block;width:20px;height:20px;object-fit:contain}
+.nav-label{display:block;flex-shrink:0;max-width:200px;overflow:hidden;white-space:nowrap;text-align:left;opacity:1;transition:max-width 220ms ease,opacity 140ms ease}
+.sidebar .recent{margin-top:32px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d9d9dd transparent;flex:1}
+.recent-heading{display:flex;align-items:center;justify-content:space-between;height:20px;padding:0 4px!important;font-size:13px!important;font-weight:500!important;line-height:20px;margin:0 0 6px!important;color:#63666d!important}
+#recent-search-button{display:grid;place-items:center;padding:0;width:24px;height:24px}
+.recent-list{max-height:none!important;overflow:visible}
+.recent-item{color:#0d0d0d;height:32px;padding:6px 4px;width:248px;text-overflow:clip}
+.recent-filter{margin:4px 4px 8px;width:calc(100% - 8px);padding:7px 9px;font-size:12px;border:1px solid #bfc1cf;border-radius:7px;background:#fff;color:#333444}
+.sidebar-footer{left:4px;right:6px;bottom:16px;gap:4px;background:transparent!important}
+.sidebar-footer .nav-item{padding:0;gap:2px;color:#1e1f25}
+.footer-icon{display:block;position:relative;width:40px;height:36px;flex-shrink:0}
+.sidebar-toggle{display:none!important}
+.sidebar.is-collapsed{transform:none}
+body.sidebar-collapsed{--sidebar-width:48px}
+body.sidebar-collapsed .main{margin-left:48px}
+body.sidebar-collapsed .toast{left:calc(50% + 24px)}
+.sidebar.is-compact{padding:2px 4px 108px}
+.sidebar.is-compact .brand{height:40px;align-items:center}
+.sidebar.is-compact .brand-logo{width:40px;margin-left:2px}
+.sidebar.is-compact .brand .icon-button{left:8px;top:6px;opacity:0}
+body:not(.workspace-page-open) .sidebar.is-compact .brand:hover .brand-logo,body:not(.workspace-page-open) .sidebar.is-compact .brand:has(.icon-button:focus-visible) .brand-logo{opacity:0}
+body:not(.workspace-page-open) .sidebar.is-compact .brand:hover .icon-button,body:not(.workspace-page-open) .sidebar.is-compact .brand .icon-button:focus-visible{opacity:1}
+.sidebar.is-compact .nav-label{display:block;max-width:0;opacity:0}
+.sidebar.is-compact .nav-item{width:40px;justify-content:flex-start;padding:8px 10px;gap:12px}
+.sidebar.is-compact .sidebar-footer .nav-item{padding:0;gap:2px}
+.sidebar.is-compact .recent{display:block;flex:none;margin:32px 0 0;width:40px;overflow:visible;border-top:0}
+.sidebar.is-compact .recent-heading{width:40px;height:20px;margin:0 0 6px!important;padding:0!important;justify-content:center}
+.sidebar.is-compact .recent-heading>span,.sidebar.is-compact .recent-list,.sidebar.is-compact .recent-filter{display:none}
+.sidebar.is-compact #recent-search-button{width:24px;height:24px}
+@media(max-width:900px){
+ body{--sidebar-width:48px}.main{margin-left:48px!important}
+ .sidebar{width:48px;transform:none;z-index:40}
+ .sidebar.is-open{width:min(260px,calc(100vw - 48px));box-shadow:8px 0 24px #00000014}
+ .sidebar-backdrop{z-index:35}
+ body.sidebar-open :is(.prototype-versions,#animation-version-picker){visibility:hidden}
+ .toast{left:calc(50% + 24px)}
+}
+
+.recent-label{display:block;width:231px;max-width:100%;height:20px;overflow:hidden;white-space:normal;line-height:20px;color:#15171b}
+
+
+/* Give the expanded owl a little breathing room inside its round avatar. */
+.agent-profile:not(.is-compact) .agent-profile-avatar {
+  position: relative;
+  z-index: 1;
+}
+.agent-profile:not(.is-compact) .agent-profile-mark {
+  width: 36px !important;
+  height: 36px !important;
+}
+
+/* Keep the online dot, name, and chevron in one stable, centered row. */
+.agent-profile:not(.is-compact) .agent-profile-label {
+  position: relative;
+  z-index: 0;
+  transform: translateY(-2px);
+  align-items: center !important;
+  padding: 6px 12px !important;
+}
+.agent-profile .agent-profile-label > div:first-child {
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: max-content !important;
+}
+.agent-profile .agent-profile-chevron {
+  position: relative !important;
+  width: 12px !important;
+  opacity: 1;
+}
+.agent-profile .agent-profile-chevron svg {
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%);
+}
+
+/* The online indicator stays visible in both header presentations. */
+.agent-profile-status {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.agent-profile-status[data-status-icon="active"]::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a06b;
+}
+
+/* Compact header: 32px high, 20px owl, 8px gap. */
+body[data-prototype-view="latest-oct-28"]:not(.replies-open) .agent-header.is-compact {
+  height: 64px;
+  background: linear-gradient(to bottom, #fffffff5 0, #ffffffad 32px, #ffffff00 64px);
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 2px 8px #14181f1f;
+}
+
+/* Override the exported inline styles only in the compact presentation. */
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-avatar {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-mark {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label {
+  position: relative;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-label > div:first-child {
+  align-items: center !important;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-name {
+  font-weight: 700 !important;
+  line-height: 20px !important;
+}
+
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-chevron {
+  display: block !important;
+}
+body[data-prototype-view="latest-oct-28"] .agent-profile.is-compact .agent-profile-status {
+  display: inline-flex !important;
+}
+.agent-profile.is-compact .agent-profile-mark {
+  transform: none !important;
+}
+.agent-profile-mark > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .brand-logo, .brand .icon-button, .nav-item, .nav-label {
+    transition: none !important;
+  }
+}

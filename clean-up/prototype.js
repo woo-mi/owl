@@ -13,6 +13,7 @@
     const sources = new Map();
     const timers = new Map();
     const mobile = window.matchMedia('(max-width: 900px)');
+    const sidebarShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bubblePlayback = window.MVPBubblePlayback?.create({ messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion });
     let attachmentNames = [];
@@ -23,6 +24,7 @@
     let sidebarOpen = false;
     let currentView = 'text-only';
     let currentStateKey = 'text-only';
+    let freshConversation = false;
     const viewStates = new Map();
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
@@ -35,15 +37,37 @@
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
     const agentProfile = byId('chief-profile');
     const agentHeader = agentProfile?.closest('.agent-header');
+    const HEADER_SCROLL_IDLE = 300;
+    let headerScrolling = false;
+    let headerScrollTimer = 0;
     function syncAgentHeader() {
       if (!agentProfile) return;
-      // Separate thresholds prevent flicker near the top of the conversation.
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const compact = !isReplyView() && replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
+      const working = [...timers.values()].includes(currentStateKey);
+      const compact = !working && headerScrolling && !isReplyView() &&
+        replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
       agentHeader?.classList.toggle('is-compact', compact);
     }
-    ui['chat-scroll'].addEventListener('scroll', syncAgentHeader, { passive: true });
+    function expandAgentHeader() {
+      clearTimeout(headerScrollTimer);
+      headerScrolling = false;
+      syncAgentHeader();
+    }
+    ui['chat-scroll'].addEventListener('scroll', () => {
+      clearTimeout(headerScrollTimer);
+      headerScrolling = true;
+      syncAgentHeader();
+      headerScrollTimer = window.setTimeout(() => {
+        if (ui.messages.dataset.playback === 'playing') return;
+        expandAgentHeader();
+      }, HEADER_SCROLL_IDLE);
+    }, { passive: true });
+    ui.messages.addEventListener('animation-playback-state', expandAgentHeader);
+    window.addEventListener('mvp-workspace-open', expandAgentHeader);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) expandAgentHeader();
+    });
     function viewPresentation(view) {
       const definition = window.MVPViews?.[view];
       if (replyBase(view) !== 'multiple-bubbles') return { key: view, html: definition?.html };
@@ -120,6 +144,10 @@
 
     function autosize(input) {
       if (!input) return;
+      if (input === ui['message-input'] && window.LeanOutComposer) {
+        window.LeanOutComposer.resize(input);
+        return;
+      }
       const minimum = 17;
       input.style.height = `${minimum}px`;
       const cssMaximum = Number.parseFloat(window.getComputedStyle(input).maxHeight);
@@ -135,8 +163,12 @@
       }
     }
 
-    function scrollToBottom(container) {
+    function scrollToBottom(container, { force = false } = {}) {
       if (!container) return;
+      if (container === ui['chat-scroll'] && bubblePlayback?.followLatest) {
+        bubblePlayback.followLatest({ force });
+        return;
+      }
       const requestedFromState = currentStateKey;
       requestAnimationFrame(() => {
         if (currentStateKey !== requestedFromState) return;
@@ -194,6 +226,7 @@
     }
 
     function responseFor(question) {
+      if (freshConversation) return 'I can help you work through that. Tell me a little more about what you would like to look up, draft, or keep an eye on.';
       const report = [...sources.values()].filter((entry) => !entry.node.dataset.demoMessage);
       const words = question.toLowerCase().match(/[a-z0-9]+/g) || [];
       const usefulWords = words.filter((word) => word.length > 3 || /sql|api|seo|mql/.test(word));
@@ -235,29 +268,29 @@
       if ((!value && !attachmentNames.length) || !ui.messages) return;
       bubblePlayback?.finish();
       const userMessage = makeMessage('user', value, attachmentNames);
-      ui.messages.append(userMessage);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback?.enter(userMessage);
+      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !reducedMotion.matches });
+      else ui.messages.append(userMessage);
       attachmentNames = [];
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
       updateSendButtons();
-      scrollToBottom(ui['chat-scroll']);
+      scrollToBottom(ui['chat-scroll'], { force: true });
       ui['message-input'].focus();
       const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const sentFromState = currentStateKey;
-      if (animateMessages && !reducedMotion.matches) bubblePlayback?.showTyping();
       const timer = window.setTimeout(() => {
         timers.delete(timer);
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
-          bubblePlayback?.hideTyping();
-          ui.messages.append(message);
-          if (animateMessages) bubblePlayback?.enter(message);
+          if (animateMessages) {
+            bubblePlayback.appendMessage(message, {
+              withTyping: !reducedMotion.matches && [...timers.values()].includes(currentStateKey)
+            });
+          } else ui.messages.append(message);
           registerSource(message);
-          if (animateMessages && !reducedMotion.matches && [...timers.values()].includes(currentStateKey)) bubblePlayback?.showTyping();
           scrollToBottom(ui['chat-scroll']);
         } else {
           viewStates.get(sentFromState)?.nodes.push(message);
@@ -277,8 +310,9 @@
       const button = ui['sidebar-close'];
       button?.setAttribute('aria-expanded', String(expanded));
       button?.setAttribute('aria-controls', 'sidebar');
+      button?.setAttribute('aria-keyshortcuts', 'Meta+B Control+B');
       button?.setAttribute('aria-label', expanded ? 'Collapse sidebar' : 'Expand sidebar');
-      if (button) button.title = expanded ? 'Collapse sidebar' : 'Expand sidebar';
+      if (button) button.title = `${expanded ? 'Collapse' : 'Expand'} sidebar (${sidebarShortcut})`;
     }
 
     function setSidebarOpen(open, focus = false) {
@@ -319,7 +353,11 @@
     }
 
     function renderView(view, label) {
-      const nextView = replyViews[view] && new URL(location.href).searchParams.get('thread') === 'revenue'
+      if (freshConversation) {
+        view = 'latest-oct-28';
+        document.body.dataset.prototypeView = view;
+      }
+      const nextView = !freshConversation && replyViews[view] && new URL(location.href).searchParams.get('thread') === 'revenue'
         ? replyViews[view] : view;
       const presentation = viewPresentation(nextView);
       if (presentation.key === currentStateKey) {
@@ -369,23 +407,44 @@
 
     function resetConversation() {
       bubblePlayback?.finish();
-      timers.forEach((origin, timer) => {
-        if (origin !== currentStateKey) return;
-        clearTimeout(timer);
-        timers.delete(timer);
-      });
-      ui.messages?.querySelectorAll('[data-demo-message]').forEach((message) => {
-        sources.delete(message.dataset.sourceId);
-        message.remove();
-      });
-      if (ui['message-input']) ui['message-input'].value = '';
+      timers.forEach((origin, timer) => clearTimeout(timer));
+      timers.clear();
+      viewStates.clear();
+      replyOpeners.clear();
+      sources.clear();
+      freshConversation = true;
+      window.MVPFullscreenWorkspace?.close({ restoreFocus: false, immediate: true });
+      window.MVPWorkspace?.close();
+      window.MVPVersions?.setView('latest-oct-28', { replace: true, dispatch: false });
+      currentView = 'latest-oct-28';
+      currentStateKey = 'latest-oct-28';
+      ui.messages.dataset.view = currentView;
+      document.body.classList.remove('replies-open');
+      closeRepliesButton.hidden = true;
+      closeMenu();
+      const welcome = makeMessage('assistant', "Hi, I'm your Owl. Ask me to look something up, draft something, or keep an eye on something for you.");
+      welcome.classList.add('fresh-chat-welcome');
+      ui.messages.replaceChildren(welcome);
+      ui['chat-scroll'].querySelectorAll('.conversation > .new-divider, .conversation > .date-stamp').forEach(node => { node.hidden = true; });
+      ui['message-input'].value = '';
+      ui['message-input'].setAttribute('aria-label', 'Message');
+      if (ui['attachment-input']) ui['attachment-input'].value = '';
       attachmentNames = [];
+      listening = false;
+      ui['mic-button']?.classList.remove('is-listening');
+      ui['mic-button']?.setAttribute('aria-pressed', 'false');
+      ui['mic-button']?.setAttribute('aria-label', 'Dictate a message');
       renderAttachments();
       autosize(ui['message-input']);
       updateSendButtons();
       setSidebarOpen(false);
-      ui['message-input']?.focus();
-      announce('New conversation started. The reference report is ready.');
+      ui['chat-scroll'].scrollTop = 0;
+      expandAgentHeader();
+      bubblePlayback?.enter(welcome);
+      scrollToBottom(ui['chat-scroll'], { force: true });
+      ui['message-input'].focus({ preventScroll: true });
+      document.title = 'clean up · New Chat';
+      announce('New conversation started.');
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);
@@ -486,7 +545,7 @@
         if (normalized === 'new' || normalized === 'newchat' || normalized === 'newconversation') resetConversation();
         else if (normalized === 'owls' || normalized === 'owl') {
           setSidebarOpen(false);
-          scrollToBottom(ui['chat-scroll']);
+          scrollToBottom(ui['chat-scroll'], { force: true });
           ui['message-input']?.focus();
         } else announce(`${item.textContent.trim() || name} is outside this preview.`);
       });
@@ -548,6 +607,16 @@
     });
     document.addEventListener('keydown', (event) => {
       if (window.MVPWorkspace?.isOpen()) return;
+      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
+          !event.target.closest('input, textarea, [contenteditable="true"]')) {
+        event.preventDefault();
+        if (mobile.matches) setSidebarOpen(!sidebarOpen, true);
+        else {
+          setDesktopCollapsed(!document.body.classList.contains('sidebar-collapsed'));
+          ui['sidebar-close']?.focus({ preventScroll: true });
+        }
+        return;
+      }
       if (event.key === 'Escape') {
         if (document.querySelector('.prototype-versions [aria-haspopup="menu"][aria-expanded="true"]')) return;
         if (ui['thinking-menu'] && !ui['thinking-menu'].hidden) {
@@ -560,7 +629,10 @@
         const focusable = [...ui.sidebar.querySelectorAll('button:not([disabled]), a[href], input, [tabindex="0"]')].filter((node) => node.getClientRects().length);
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        if (!focusable.includes(document.activeElement)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last?.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
