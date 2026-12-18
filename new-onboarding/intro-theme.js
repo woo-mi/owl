@@ -95,7 +95,7 @@
     document.querySelectorAll('[data-intro-workflow-image]').forEach(image => {
       const mobile = image.closest('.owl-intro-mobile-content');
       const file = theme === 'dark' ? 'task-workflow-dark.svg' : 'task-workflow-blue.svg';
-      const src = `assets/claude-style/${file}?v=playback-4${mobile ? '#mobile' : ''}`;
+      const src = `assets/claude-style/${file}?v=task-text-gap-5${mobile ? '#mobile' : ''}`;
       const attribute = image.tagName === 'OBJECT' ? 'data' : 'src';
       if (image.getAttribute(attribute) !== src) image.setAttribute(attribute, src);
     });
