@@ -31,15 +31,16 @@
   function illustratedScreen(screen) {
     const title = screen === 2 ? 'Give owl your goals' : 'Have your owl do work for you and your team';
     const description = screen === 2 ? 'Between reviews, it works across Wisdom and your connected tools.' : 'Work including Reports, Apps, and Domains.';
-    const asset = screen === 2 ? 'connected-apps' : 'task-workflow';
-    const alt = screen === 2 ? 'Connected apps: Blue links in UX design, Upturn, Claude Code, and Gmail, Calendar +5. The project, Upturn, and Google apps are marked Found.' : 'Reports, apps, and task panels with a spring launch task: Plan the spring launch — Put together the budget.';
+    const artwork = screen === 2
+      ? window.OwlIntroGoalDemo.render()
+      : '<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow.svg" alt="Reports, apps, and task panels with a spring launch task: Plan the spring launch — Put together the budget."></figure>';
     return `
       <div class="owl-intro-claude-layout owl-intro-claude-illustrated-layout">
         <header class="owl-intro-claude-hero">
           <h1 id="intro-title" tabindex="-1">${title}</h1>
           <p>${description}</p>
         </header>
-        <figure class="owl-intro-claude-artwork"><img src="assets/claude-style/${asset}.svg" alt="${alt}"></figure>
+        ${artwork}
       </div>`;
   }
 
