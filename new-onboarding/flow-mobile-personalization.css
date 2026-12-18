@@ -1,0 +1,190 @@
+/* Personalization inside the shared phone canvas, including desktop previews.
+   Keep paint in the existing light/dark theme stylesheets. */
+
+/* Naming: retain the egg's animation geometry and center the editable name. */
+body[data-intro-device="mobile"] #customize-view .egg-stage {
+  aspect-ratio: auto;
+  min-height: 320px;
+  margin-top: 24px;
+}
+body[data-intro-device="mobile"] #customize-view .owl-egg-scene { width: 241.5px; }
+body[data-intro-device="mobile"] #customize-view .hatched-owl-stage svg {
+  width: 192px;
+  max-width: 100%;
+}
+body[data-intro-device="mobile"] #customize-view .owl-personalization { margin-top: 0; }
+body[data-intro-device="mobile"] #customize-view #egg-stage:not([hidden]) ~ .owl-personalization {
+  margin-top: calc(32px - var(--owl-egg-bottom-space, 54.2px));
+}
+body[data-intro-device="mobile"] #customize-view .owl-name-field {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 340px;
+  min-height: 40px;
+  padding: 0;
+}
+body[data-intro-device="mobile"] #customize-view .owl-name {
+  grid-column: 2;
+  grid-row: 1;
+  field-sizing: fixed;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 40px;
+  font-size: 18px;
+  line-height: 40px;
+}
+body[data-intro-device="mobile"] #customize-view :is(.edit-owl-name, .shuffle-owl-name) {
+  position: static;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+}
+body[data-intro-device="mobile"] #customize-view .edit-owl-name { grid-column: 3; }
+body[data-intro-device="mobile"] #customize-view .shuffle-owl-name { grid-column: 1; }
+
+/* Appearance V1/V2: one preview, four touch tabs, and a compact asset grid. */
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-identity {
+  margin-top: 24px;
+  gap: 12px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-preview {
+  width: 160px;
+  height: 160px;
+  margin-top: 0;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-name-pill,
+body[data-intro-device="mobile"] #appearance-view #appearance-name {
+  min-height: 40px;
+  padding-block: 9px;
+  font-size: 16px;
+  line-height: 20px;
+}
+body[data-intro-device="mobile"] #appearance-view #appearance-name { width: min(260px, 100%); }
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls {
+  width: 100%;
+  margin-top: 24px;
+  padding-bottom: 0;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  min-height: 40px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-tabs button {
+  min-width: 0;
+  min-height: 40px;
+  padding: 10px 4px;
+  font-size: 14px;
+  line-height: 20px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 16px;
+}
+body[data-intro-device="mobile"] #appearance-view[data-appearance-tab="horns"] .owl-appearance-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 248px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-option {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 96px;
+  padding: 8px 4px;
+  gap: 8px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-option-art { width: 48px; height: 48px; }
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-option-label { font-size: 12px; line-height: 16px; }
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-palette {
+  --owl-color-size: 40px;
+  width: 100%;
+  max-width: 337px;
+  margin-top: 24px;
+  gap: 8px;
+}
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-color-row { gap: 6px; }
+
+/* Personality V1/V2: the delivery destination gets its own editable row. */
+body[data-intro-device="mobile"] #personality-view .owl-personality-identity { margin-top: 24px; gap: 4px; }
+body[data-intro-device="mobile"] #personality-view .owl-personality-preview { width: 80px; height: 80px; }
+body[data-intro-device="mobile"] #personality-view .owl-personality-settings { margin-top: 24px; min-width: 0; }
+body[data-intro-device="mobile"] #personality-view .personality-delivery-row { gap: 12px; padding: 8px 0; }
+body[data-intro-device="mobile"] #personality-view .personality-delivery-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 40px;
+  height: auto;
+}
+body[data-intro-device="mobile"] #personality-view .personality-delivery-heading .personality-field-label {
+  grid-column: 1;
+  grid-row: 1;
+}
+body[data-intro-device="mobile"] #personality-view .personality-switch {
+  grid-column: 2;
+  grid-row: 1;
+  width: 44px;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+}
+body[data-intro-device="mobile"] #personality-view :is(.personality-destination-trigger, .personality-destination) {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 24px;
+}
+body[data-intro-device="mobile"] #personality-view .personality-replies { margin-top: 24px; }
+body[data-intro-device="mobile"] #personality-view .personality-choice-group {
+  display: block;
+  padding: 12px 0 0;
+}
+body[data-intro-device="mobile"] #personality-view .personality-radio-options {
+  gap: 0 16px;
+  margin-top: 4px;
+}
+body[data-intro-device="mobile"] #personality-view .personality-radio { min-height: 40px; }
+body[data-intro-device="mobile"] #personality-view .personality-example { margin-top: 16px; padding: 16px; }
+body[data-intro-device="mobile"] #personality-view #personality-example-copy { font-size: 15px; line-height: 22px; }
+
+/* Personality V3: editable role and wrapping role chips. */
+body[data-intro-device="mobile"] #personality-view .owl-role-section {
+  gap: 24px;
+  padding-block: 32px 24px;
+}
+body[data-intro-device="mobile"] #personality-view .personality-role-editor {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 7px 12px;
+}
+body[data-intro-device="mobile"] #personality-view :is(.personality-role-title, .personality-role-mirror) {
+  font-size: 16px;
+  line-height: 24px;
+}
+body[data-intro-device="mobile"] #personality-view .personality-role-options { gap: 8px; }
+body[data-intro-device="mobile"] #personality-view .personality-role-chip {
+  min-height: 40px;
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}

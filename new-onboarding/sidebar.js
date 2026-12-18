@@ -19,7 +19,9 @@
     let closeSearch = () => {};
 
     function render() {
-      const expanded = mobile.matches ? mobileOpen : !desktopCollapsed;
+      const phoneCanvas = document.body.dataset.introDevice === 'mobile';
+      if (phoneCanvas) mobileOpen = false;
+      const expanded = !phoneCanvas && (mobile.matches ? mobileOpen : !desktopCollapsed);
       document.body.classList.toggle('sidebar-collapsed', !expanded || mobile.matches);
       document.body.classList.toggle('sidebar-expanded', expanded && !mobile.matches);
       document.body.classList.toggle('sidebar-open', mobile.matches && mobileOpen);
@@ -44,6 +46,7 @@
     }
 
     function setExpanded(expanded, restoreFocus = false) {
+      if (document.body.dataset.introDevice === 'mobile') { render(); return; }
       if (mobile.matches) {
         if (expanded && !mobileOpen) returnFocus = document.activeElement;
         mobileOpen = expanded;
@@ -152,6 +155,7 @@
     }
 
     document.addEventListener('keydown', event => {
+      if (document.body.dataset.introDevice === 'mobile') return;
       if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
           !event.target.closest('input, textarea, [contenteditable="true"]')) {
         event.preventDefault();
@@ -191,6 +195,7 @@
       render();
       if (wasOpen || (mobile.matches && hadSidebarFocus)) toggle?.focus();
     });
+    window.addEventListener('owl-device:change', render);
     window.OwlSidebar = {
       expand:() => setExpanded(true),
       collapse:() => setExpanded(false, mobile.matches),

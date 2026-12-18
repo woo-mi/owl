@@ -206,6 +206,7 @@
     if (currentStep !== undefined || !hasHandoff) saveChatSetup();
     const destination = new URL(productChat);
     destination.searchParams.set('theme', window.OwlIntroTheme?.read() || 'light');
+    destination.searchParams.set('introDevice', window.OwlOnboardingDevice?.read() || 'desktop');
     if (['live','no-work','v3','v4'].includes(chatVersion)) destination.searchParams.set('chatVersion', chatVersion);
     window.location.replace(destination.href);
   }

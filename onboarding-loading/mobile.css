@@ -1,0 +1,19 @@
+/* The device selection also applies these layouts in a desktop phone preview. */
+body[data-intro-device="mobile"] :is(#sidebar, #sidebar-backdrop) { display: none !important; }
+body[data-intro-device="mobile"] > [data-pencil-name="Owl affordance new"]:not(:has(#onboarding-main)) { display: none; }
+body[data-intro-device="mobile"] #onboarding-main { margin: 0 !important; padding: 0; }
+body[data-intro-device="mobile"] #onboarding-loading {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--onboarding-mobile-height, 935px) - 64px);
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding: 42px 24px 36px;
+}
+body[data-intro-device="mobile"] .onboarding-state { width: 100%; min-width: 0; }
+body[data-intro-device="mobile"] #onboarding-title { max-width: 100%; font-size: 24px; line-height: 32px; }
+body[data-intro-device="mobile"] .onboarding-status { margin-top: 4px; }
+body[data-intro-device="mobile"] .onboarding-pause { top: 76px; right: 20px; width: 32px; height: 32px; }
+body[data-intro-device="mobile"] .loading-detail-layout { display: flex; flex-direction: column; width: min(304px, 100%); max-width: 100%; min-width: 0; }
+body[data-intro-device="mobile"] .onboarding-actions { flex-direction: row; align-items: center; gap: 14px; }
+body[data-intro-device="mobile"] .loading-details { width: 100%; max-width: 100%; min-width: 0; margin-left: 0; }
+body[data-intro-device="mobile"] .loading-detail-label { font-size: 13px; line-height: 18px; }

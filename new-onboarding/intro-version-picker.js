@@ -6,17 +6,11 @@
     const version = new URL(location.href).searchParams.get('introVersion');
     return versions.includes(version) ? version : 'claude-style';
   };
-  const readDevice = () => new URL(location.href).searchParams.get('introDevice') === 'mobile' ? 'mobile' : 'desktop';
   let selected = readVersion();
-  document.body.dataset.introDevice = readDevice();
   const control = document.createElement('nav');
   control.id = 'intro-version-picker';
   control.setAttribute('aria-label', 'Owl introduction prototype versions');
-  control.innerHTML = `<div class="intro-device-picker" role="group" aria-label="Introduction device" hidden>
-    <button type="button" data-intro-device="desktop" aria-pressed="true">Desktop</button>
-    <button type="button" data-intro-device="mobile" aria-pressed="false">Mobile</button>
-  </div>
-  <button class="connections-version-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intro-version-menu">
+  control.innerHTML = `  <button class="connections-version-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="intro-version-menu">
     <span class="connections-version-label"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
   </button>
   <ul id="intro-version-menu" class="connections-version-menu" role="menu" aria-label="Owl introduction versions" hidden>
@@ -27,8 +21,6 @@
   const label = control.querySelector('.connections-version-label');
   const menu = control.querySelector('[role="menu"]');
   const options = [...menu.querySelectorAll('button')];
-  const deviceControl = control.querySelector('.intro-device-picker');
-  const deviceOptions = [...deviceControl.querySelectorAll('button')];
 
   function setOpen(open, restoreFocus = false) {
     menu.hidden = !open;
@@ -38,10 +30,6 @@
   }
   function sync() {
     selected = readVersion();
-    const device = readDevice();
-    document.body.dataset.introDevice = device;
-    deviceControl.hidden = selected !== 'claude-style';
-    deviceOptions.forEach(option => option.setAttribute('aria-pressed', String(option.dataset.introDevice === device)));
     label.textContent = labels[selected];
     trigger.setAttribute('aria-label', `Introduction version, ${labels[selected]}`);
     options.forEach(option => option.setAttribute('aria-checked', String(option.dataset.introVersion === selected)));
@@ -57,19 +45,6 @@
     setOpen(false, true);
     if (changed) window.dispatchEvent(new CustomEvent('owl-intro:version-change', {detail:{version}}));
   }
-  function selectDevice(device) {
-    const changed = readDevice() !== device;
-    if (changed) {
-      const url = new URL(location.href);
-      if (device === 'mobile') url.searchParams.set('introDevice', 'mobile');
-      else url.searchParams.delete('introDevice');
-      history.pushState(history.state, '', url.pathname + url.search + url.hash);
-    }
-    sync();
-    setOpen(false);
-    if (changed) window.dispatchEvent(new CustomEvent('owl-intro:version-change', {detail:{version:selected, device}}));
-  }
-  deviceOptions.forEach(option => option.addEventListener('click', () => selectDevice(option.dataset.introDevice)));
   trigger.addEventListener('click', () => setOpen(menu.hidden));
   trigger.addEventListener('keydown', event => {
     if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;

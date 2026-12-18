@@ -114,6 +114,7 @@
       destination.searchParams.set('theme', theme);
       link.href = destination.pathname + destination.search + destination.hash;
     });
+    window.dispatchEvent(new CustomEvent('owl-theme:change', {detail: {theme}}));
   }
   ['popstate', 'owl-intro:version-change', 'owl-intro:screen-change', 'owl-flow:change'].forEach(event => {
     window.addEventListener(event, () => queueMicrotask(sync));

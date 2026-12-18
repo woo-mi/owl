@@ -1,0 +1,80 @@
+/* Use the shared phone canvas for every chat version, at any browser width. */
+body[data-intro-device="mobile"] :is(#sidebar, #sidebar-backdrop) { display: none !important; }
+body[data-intro-device="mobile"][data-flow-step="chat"] #main.connections-main { margin: 0 !important; scroll-padding-top: 80px; }
+body[data-intro-device="mobile"] #chat-view {
+  --chat-composer-offset: 28px;
+  --chat-composer-gap: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(var(--onboarding-mobile-height, 935px) - 64px);
+  padding: 80px 16px calc(var(--chat-composer-height, 55px) + 72px);
+}
+body[data-intro-device="mobile"] #chat-view .owl-chat-header {
+  position: fixed;
+  z-index: 25;
+  top: 64px;
+  left: 0;
+  right: 0;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: none;
+  height: 64px;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--mobile-canvas-line, #e5e5e5);
+  background: var(--mobile-canvas-bg, #fff);
+  transform: none;
+}
+body[data-intro-device="mobile"] #chat-view .owl-chat-avatar { width: 40px; height: 40px; box-shadow: none; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-avatar > svg { width: 30px; height: 30px; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-profile {
+  min-width: 0;
+  max-width: calc(100% - 50px);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  transform: none;
+}
+body[data-intro-device="mobile"] #chat-view #chat-profile-button { min-height: 32px; padding: 4px 0; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-status { justify-content: flex-start; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-conversation { left: 0; width: 100%; min-width: 0; margin-top: auto; }
+body[data-intro-device="mobile"] #chat-view :is(.owl-chat-bubble, .owl-chat-routines) { max-width: 100%; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-bubble { padding: 10px 12px; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-composer-wrap {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: var(--chat-composer-offset);
+  width: auto;
+  max-width: none;
+  transform: none;
+}
+body[data-intro-device="mobile"] #chat-view .owl-chat-composer-wrap::before {
+  position: absolute;
+  z-index: -1;
+  inset: -12px -16px -28px;
+  background: var(--mobile-canvas-bg, #fff);
+  content: '';
+}
+body[data-intro-device="mobile"] #chat-view .owl-chat-composer { column-gap: 8px; padding: 12px; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-composer-actions { gap: 8px; }
+body[data-intro-device="mobile"] #chat-message { font-size: 16px; line-height: 20px; min-height: 20px; }
+body[data-intro-device="mobile"] #chat-view .owl-chat-message { scroll-margin-top: 16px; scroll-margin-bottom: calc(var(--chat-composer-height, 55px) + 72px); }
+body[data-intro-device="mobile"] .owl-chat-approval-card .request-field { flex-direction: column; gap: 4px; }
+body[data-intro-device="mobile"] .owl-chat-approval-card .request-field dd { flex: initial; width: 100%; }
+body[data-intro-device="mobile"] .owl-chat-approval-card .request-fields { gap: 16px; }
+body[data-intro-device="mobile"] .owl-chat-approval-card .action { min-height: 32px; }
+body[data-intro-device="mobile"] .owl-chat-ready .chat-ready-card-grid { grid-template-columns: minmax(0, 1fr); }
+body[data-intro-device="mobile"] .owl-chat-ready .chat-ready-identity-row { grid-template-columns: minmax(0, 1fr) max-content; }
+body[data-intro-device="mobile"] .owl-chat-ready .chat-ready-use { min-height: 28px; }
+body[data-intro-device="mobile"] :is(.owl-chat-dialog, .chat-ready-dialog) { padding: 24px 20px; }
+body[data-intro-device="mobile"] :is(.owl-chat-draft-field, .chat-ready-edit-field) :is(input, textarea) { font-size: 16px; }
+body[data-intro-device="mobile"] .owl-home { min-height: calc(var(--onboarding-mobile-height, 935px) - 64px); padding: 32px 20px 48px; justify-content: center; }
+body[data-intro-device="mobile"] .owl-home-image { width: 100%; max-width: 360px; }
+body[data-intro-device="mobile"] #home-title { margin-top: 16px; font-size: 42px; line-height: 1.15; }
+body[data-intro-device="mobile"] .owl-home-chat { margin-top: 24px; font-size: 18px; line-height: 24px; }

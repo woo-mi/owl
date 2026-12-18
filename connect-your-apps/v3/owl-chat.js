@@ -245,7 +245,8 @@
     const composerWrap = host.querySelector('.owl-chat-composer-wrap');
     composerObserver = new ResizeObserver(() => {
       if (host.hidden) return;
-      const height = composerWrap.getBoundingClientRect().height;
+      // Layout pixels stay correct when the mobile preview scales the canvas.
+      const height = composerWrap.offsetHeight;
       if (height > 0) host.style.setProperty('--chat-composer-height',`${Math.ceil(height)}px`);
     });
     composerObserver.observe(composerWrap);
@@ -279,6 +280,10 @@
         const destination = new URL('../../new-onboarding/?step=connections', location.href);
         const theme = document.body.dataset.theme;
         if (theme === 'dark' || theme === 'light') destination.searchParams.set('theme', theme);
+        const requestedDevice = new URL(location.href).searchParams.get('introDevice');
+        const device = window.OwlOnboardingDevice?.read() || (['mobile', 'desktop'].includes(requestedDevice)
+          ? requestedDevice : window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop');
+        destination.searchParams.set('introDevice', device);
         window.location.href = destination.href;
       } else if (action) showInfo(action.dataset.chatAction);
       const draft = event.target.closest('[data-chat-draft]');

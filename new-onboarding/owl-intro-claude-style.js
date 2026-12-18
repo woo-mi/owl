@@ -46,7 +46,7 @@
   }
 
   function renderScreen(screen) {
-    const mobile = new URL(location.href).searchParams.get('introDevice') === 'mobile';
+    const mobile = window.OwlOnboardingDevice?.read() === 'mobile';
     const actionLabel = screen < 3 ? 'Next' : 'Get started';
     const actionContent = mobile ? `<span class="owl-intro-button-label">${actionLabel}</span>` : actionLabel;
     const content = `<div class="owl-intro-claude-content${mobile ? ' owl-intro-mobile-content' : ''}" data-claude-screen="${screen}">

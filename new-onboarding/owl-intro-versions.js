@@ -15,7 +15,7 @@
     const markup = window.OwlIntroRenderers?.[version]?.() ?? screens[version];
     const params = new URL(location.href).searchParams;
     const screen = ['2', '3'].includes(params.get('introScreen')) ? params.get('introScreen') : '1';
-    const device = params.get('introDevice') === 'mobile' ? 'mobile' : 'desktop';
+    const device = window.OwlOnboardingDevice?.read() || 'desktop';
     // Themes update the current scene in place; navigation replaces it.
     const renderState = version === 'claude-style' ? `${screen}:${device}` : markup;
     const changed = version !== selected || renderState !== selectedRenderState;

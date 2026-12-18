@@ -59,8 +59,16 @@
   applyCustomizedOwl();
 
   const chatUrl = new URL('../connect-your-apps/v3/?version=connected&step=chat&chatVersion=v3', document.currentScript.src);
-  const theme = document.body.dataset.theme;
-  if (theme === 'dark' || theme === 'light') chatUrl.searchParams.set('theme', theme);
+  function chatDestination() {
+    const destination = new URL(chatUrl);
+    const theme = document.body.dataset.theme;
+    if (theme === 'dark' || theme === 'light') destination.searchParams.set('theme', theme);
+    const requestedDevice = new URL(location.href).searchParams.get('introDevice');
+    const device = window.OwlOnboardingDevice?.read() || (['mobile', 'desktop'].includes(requestedDevice)
+      ? requestedDevice : window.matchMedia('(max-width: 700px)').matches ? 'mobile' : 'desktop');
+    destination.searchParams.set('introDevice', device);
+    return destination;
+  }
   const durationMs = 20000;
   let elapsedMs = 0;
   let lastFrameTime = null;
@@ -137,13 +145,13 @@
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     document.removeEventListener('visibilitychange', updateAnimationVisibility);
-    window.location.replace(chatUrl.href);
+    window.location.replace(chatDestination().href);
   }
 
   skip.addEventListener('click', openProductChat);
   pause?.addEventListener('click', togglePause);
   document.querySelectorAll('#sidebar [data-nav="New"], #sidebar [data-nav="Chat"], #sidebar [data-nav="Owls"]').forEach(control => {
-    if (control.matches('a')) control.href = chatUrl.href;
+    if (control.matches('a')) control.href = chatDestination().href;
     control.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
