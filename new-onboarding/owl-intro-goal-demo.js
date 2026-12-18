@@ -1,17 +1,18 @@
 /* ─────────────────────────────────────────────────────────
  * ANIMATION STORYBOARD — repeating goal preview
  *
- *    0ms   hold the suggestions grid
- * 1600ms   cursor moves onto the blue launch card
- * 2020ms   automatically press the card, scale 1 → 0.975 → 1
- * 2140ms   suggestions fade out and lift 8px
- * 2320ms   goal heading and description fade in
- * 2580ms   rows appear in order (280ms apart)
+ *    0ms   hold the neutral suggestions grid
+ * 1600ms   cursor moves onto the launch card
+ * 2020ms   card and icon turn blue on hover
+ * 2320ms   automatically press the card, scale 1 → 0.975 → 1
+ * 2440ms   suggestions fade out and lift 8px
+ * 2620ms   goal heading and description fade in
+ * 2880ms   rows appear in order (280ms apart)
  *          each fill grows left → right, to its reference length
- * 3860ms   hold the completed goals and their original values
- * 6460ms   goals fade out
- * 6720ms   suggestions return
- * 6980ms   repeat the sequence
+ * 4160ms   hold the completed goals and their original values
+ * 6760ms   goals fade out
+ * 7020ms   suggestions return
+ * 7280ms   repeat the sequence
  * ───────────────────────────────────────────────────────── */
 (() => {
   'use strict';
@@ -19,6 +20,7 @@
   const TIMING = {
     tilesHold:      1600, // time to read the suggestions
     pointerDuration: 420, // visible automatic cursor approach
+    hoverHold:        300, // show the highlight before the automatic click
     pressDuration:   160, // selected tile feedback
     suggestionsExit: 120, // delay before the grid leaves
     exitDuration:    180, // grid fade, ending at 300ms
@@ -136,6 +138,7 @@
     scene.querySelector('[data-goal-tiles]').hidden = false;
     scene.querySelector('[data-goal-overview]').hidden = true;
     scene.querySelector('[data-goal-launch]').disabled = false;
+    scene.querySelector('[data-goal-launch]').classList.remove('is-hovered');
     scene.querySelector('[data-goal-status]').textContent = '';
     syncPlayback();
   }
@@ -204,6 +207,11 @@
           {opacity:1, transform:'translate(0, 0)'},
         ], {duration:TIMING.pointerDuration, fill:'forwards'});
         await pointer.finished;
+        if (!stillCurrent()) return;
+      }
+      launch.classList.add('is-hovered');
+      if (automatic) {
+        await hold(scene, TIMING.hoverHold);
         if (!stillCurrent()) return;
       }
       animate(launch, [

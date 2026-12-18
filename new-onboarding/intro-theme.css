@@ -57,9 +57,13 @@ body[data-theme="dark"][data-intro-version="claude-style"] #main #intro-onboardi
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-panel { background: var(--intro-dark-surface); border-color: var(--intro-dark-border); }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-tiles::before,
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-tiles::after { background: var(--intro-dark-border); }
-body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo .owl-goal-demo-launch { background: #17365b; }
+body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo .owl-goal-demo-launch:is(:focus-visible, .is-hovered) { background: #17365b; }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-icon { background: var(--intro-dark-raised); border-color: var(--intro-dark-border); color: var(--intro-dark-text); }
-body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-launch .owl-goal-demo-icon { background: #1e86fc; border-color: #1e86fc; color: #fff; }
+body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-launch:is(:focus-visible, .is-hovered) .owl-goal-demo-icon { background: #1e86fc; border-color: #1e86fc; color: #fff; }
+@media (hover: hover) {
+  body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo .owl-goal-demo-launch:hover { background: #17365b; }
+  body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-launch:hover .owl-goal-demo-icon { background: #1e86fc; border-color: #1e86fc; color: #fff; }
+}
 body[data-theme="dark"][data-intro-version="claude-style"] :is(.owl-goal-demo-tile h3, .owl-goal-demo-overview h2, .owl-goal-demo-name, .owl-goal-demo-current) { color: var(--intro-dark-text); }
 body[data-theme="dark"][data-intro-version="claude-style"] :is(.owl-goal-demo-tile p, .owl-goal-demo-heading > p, .owl-goal-demo-target, .owl-goal-demo-baseline) { color: var(--intro-dark-muted); }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-goal-demo-row { background: var(--intro-dark-raised); border-color: var(--intro-dark-border); }

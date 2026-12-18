@@ -81,8 +81,12 @@
 
 .owl-goal-demo .owl-goal-demo-launch {
   position: relative;
-  background: #e8f3ff;
   cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.owl-goal-demo .owl-goal-demo-launch:is(:focus-visible, .is-hovered) {
+  background: #e8f3ff;
 }
 
 .owl-goal-demo-pointer {
@@ -122,9 +126,22 @@
 }
 
 .owl-goal-demo-launch .owl-goal-demo-icon {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.owl-goal-demo-launch:is(:focus-visible, .is-hovered) .owl-goal-demo-icon {
   border-color: #1e86fc;
   background: #1e86fc;
   color: #fff;
+}
+
+@media (hover: hover) {
+  .owl-goal-demo .owl-goal-demo-launch:hover { background: #e8f3ff; }
+  .owl-goal-demo-launch:hover .owl-goal-demo-icon {
+    border-color: #1e86fc;
+    background: #1e86fc;
+    color: #fff;
+  }
 }
 
 .owl-goal-demo-tile h3 {
