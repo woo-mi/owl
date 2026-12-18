@@ -59,6 +59,7 @@ step is required.
   Published at https://woo-mi.github.io/owl/full-page-workspace-layout-including-goals/.
 - `mvp-new/` contains the current **MVP NEW** prototype, published at
   https://woo-mi.github.io/owl/mvp-new/.
+- `clean-up/` is **clean up**, an independent copy of `mvp-animated/` with the original animations and interactions. Published at https://woo-mi.github.io/owl/clean-up/.
 - `mvp-animated/` is the animated copy of For dev, published at
   https://woo-mi.github.io/owl/mvp-animated/. It opens Oct 28 V2.
   The former `mvp-next/` URL redirects to this prototype.
