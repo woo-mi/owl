@@ -188,7 +188,7 @@
     scene.dataset.stage = '1';
     scene.setAttribute('aria-busy', 'true');
     const panel = scene.querySelector('.owl-goal-demo-panel');
-    panel.style.minHeight = `${panel.getBoundingClientRect().height}px`;
+    panel.style.minHeight = `${panel.offsetHeight}px`;
     const launch = scene.querySelector('[data-goal-launch]');
     launch.disabled = true;
     if (reducedMotion.matches) {

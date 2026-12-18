@@ -45,14 +45,27 @@
   }
 
   function renderScreen(screen) {
-    return `<div class="owl-intro-claude-content" data-claude-screen="${screen}">
+    const mobile = new URL(location.href).searchParams.get('introDevice') === 'mobile';
+    const content = `<div class="owl-intro-claude-content${mobile ? ' owl-intro-mobile-content' : ''}" data-claude-screen="${screen}">
+      ${mobile ? '<div class="owl-intro-mobile-status" aria-hidden="true"><span>9:41</span><img src="assets/claude-style/mobile-status-icons.svg" alt=""></div>' : ''}
       ${progress(screen)}
       ${screen === 1 ? firstScreen() : illustratedScreen(screen)}
+      ${mobile ? '<footer class="owl-intro-mobile-footer">' : ''}
       ${screen < 3
         ? `<button class="owl-intro-continue owl-intro-claude-next" type="button" data-claude-next="${screen + 1}">Next</button>`
         : '<a class="owl-intro-continue owl-intro-claude-next" data-intro-continue href="?version=grok-style&amp;introVersion=claude-style&amp;introScreen=3&amp;step=connections">Get started</a>'}
+      ${mobile ? '<div class="owl-intro-mobile-home" aria-hidden="true"></div></footer>' : ''}
     </div>`;
+    return mobile ? `<div class="owl-intro-mobile-preview">${content}</div>` : content;
   }
+
+  // Fit the 430 × 935 Pen canvas on desktop; phones use their native width.
+  function fitMobilePreview() {
+    const scale = Math.min(1, Math.max(.45, (innerHeight - 96) / 935), (innerWidth - 48) / 430);
+    document.documentElement.style.setProperty('--intro-mobile-scale', String(scale));
+  }
+  window.addEventListener('resize', fitMobilePreview);
+  fitMobilePreview();
 
   window.OwlIntroScreens ||= {};
   window.OwlIntroScreens['claude-style'] = renderScreen(1);
