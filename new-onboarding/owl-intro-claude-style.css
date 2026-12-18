@@ -13,26 +13,22 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   --claude-focus: #817c72;
   position: relative;
   display: flex;
-  align-items: stretch;
+  align-items: center;
   min-height: 100dvh;
-  padding: 144px 36px 56px;
+  padding: 88px 36px 40px;
   color: var(--claude-text-primary);
 }
 
 .owl-intro-claude-content {
-  display: flex;
-  flex-direction: column;
-  min-height: calc(100dvh - 200px);
   width: 1220px;
   max-width: 100%;
   min-width: 0;
   margin-inline: auto;
+  padding-bottom: 16px;
   font-family: Inter, system-ui, sans-serif;
 }
 
 .owl-intro-claude-layout {
-  flex: 1;
-  min-height: 598px;
   display: grid;
   grid-template-columns: minmax(0, 500fr) minmax(0, 690fr);
   align-items: start;
@@ -351,12 +347,15 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 }
 
 @media (max-width: 1000px) {
+  .owl-intro-claude-progress {
+    top: 8px;
+  }
+
   body[data-intro-version="claude-style"] #intro-onboarding {
-    padding: 112px 28px 40px;
+    padding: 72px 28px 40px;
   }
 
   .owl-intro-claude-content {
-    min-height: calc(100dvh - 152px);
     width: 100%;
     max-width: 690px;
   }
@@ -386,15 +385,11 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 }
 
 @media (max-width: 600px) {
-  .owl-intro-claude-content {
-    min-height: calc(100dvh - 128px);
-  }
-
   .owl-intro-claude-content[data-claude-screen="3"] .owl-intro-claude-hero > p {
     font-size: 18px;
   }
   body[data-intro-version="claude-style"] #intro-onboarding {
-    padding: 96px 20px 32px;
+    padding: 64px 20px 32px;
   }
 
   #intro-onboarding .owl-intro-claude-hero h1 {
