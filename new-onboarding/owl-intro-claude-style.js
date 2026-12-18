@@ -35,7 +35,7 @@
     const theme = window.OwlIntroTheme?.read() || 'light';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
-      : `<figure class="owl-intro-claude-artwork"><object data-intro-workflow-image type="image/svg+xml" data="assets/claude-style/${theme === 'dark' ? 'task-workflow-dark.svg' : 'task-workflow-blue.svg'}?v=task-text-gap-5${mobile ? '#mobile' : ''}" role="img" aria-label="Blue Owl working across reports, apps, and domains, completing the budget task for upcoming renewals." tabindex="-1"></object></figure>`;
+      : `<figure class="owl-intro-claude-artwork"><object data-intro-workflow-image type="image/svg+xml" data="assets/claude-style/${theme === 'dark' ? 'task-workflow-dark.svg' : 'task-workflow-blue.svg'}?v=task-text-style-6${mobile ? '#mobile' : ''}" role="img" aria-label="Blue Owl working across reports, apps, and domains, completing the budget task for upcoming renewals." tabindex="-1"></object></figure>`;
     return `
       <div class="owl-intro-claude-layout owl-intro-claude-illustrated-layout">
         <header class="owl-intro-claude-hero">
