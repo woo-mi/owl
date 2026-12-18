@@ -29,7 +29,7 @@
   }
 
   function illustratedScreen(screen) {
-    const title = screen === 2 ? 'Give owl your goals' : 'Hand off work to your owl';
+    const title = screen === 2 ? 'Let your owl work toward your goals' : 'Hand off work to your owl';
     const description = screen === 2 ? 'Between reviews, it works across Wisdom and your connected tools.' : 'Reports, apps, and domains your owl built for you and your team.';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
