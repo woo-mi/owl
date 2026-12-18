@@ -60,7 +60,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 .owl-intro-claude-hero > p {
   width: 440px;
   max-width: 100%;
-  margin: 32px 0 0;
+  margin: 24px 0 0;
   color: var(--claude-text-secondary);
   font-size: 20px;
   font-weight: 400;
