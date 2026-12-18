@@ -327,14 +327,6 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   width: 578.24px;
 }
 
-.owl-intro-claude-content[data-claude-screen="2"] .owl-intro-claude-hero > p {
-  width: 500px;
-}
-
-.owl-intro-claude-content[data-claude-screen="3"] .owl-intro-claude-hero > p {
-  width: 525px;
-}
-
 @media (min-width: 1001px) and (max-height: 800px) {
   body[data-intro-version="claude-style"] #intro-onboarding {
     padding-block: 16px;
