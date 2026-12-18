@@ -32,6 +32,8 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 
 .owl-intro-claude-layout {
   display: grid;
+  /* Reserve one stage for every step so the action below it does not move. */
+  height: 598px;
   min-height: 598px;
   grid-template-columns: minmax(0, 500fr) minmax(0, 690fr);
   align-items: start;
@@ -380,6 +382,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
     display: flex;
     flex-direction: column;
     align-items: stretch;
+    height: auto;
     min-height: 0;
     gap: 40px;
   }
@@ -395,12 +398,15 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 
   .owl-intro-claude-chat {
     left: max(0px, calc((100% - 578.24px) / 2));
+    min-height: 598px;
   }
 
   .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
     display: flex;
     align-items: center;
     height: 598px;
+    /* Screen 2 uses height:auto while its animation changes content. */
+    min-height: 598px;
     margin: 0 auto;
   }
   .owl-intro-claude-artwork img {
@@ -410,12 +416,8 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 }
 
 @media (max-width: 600px) {
-  .owl-intro-claude-chat {
-    height: 500px;
-  }
-
-  .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
-    height: 500px;
+  .owl-intro-claude-hero {
+    min-height: 320px;
   }
 
   .owl-intro-claude-content[data-claude-screen="3"] .owl-intro-claude-hero > p {

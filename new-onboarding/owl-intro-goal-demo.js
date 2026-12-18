@@ -52,6 +52,9 @@
   ];
   const targetIcon = '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
 
+  // Exact cursor paths from the third-screen workflow artwork.
+  const cursorIcon = '<svg viewBox="0 0 36 38" aria-hidden="true"><path d="M3 2l28 11q4 2-1 6l-11 3-5 12q-2 4-5-2z" fill="#1E86FC"/><path d="M3.548 .604l28 11q.016 .006 .032 .012 .015 .007 .03 .014 .016 .007 .031 .014 .015 .007 .03 .014 1.34 .67 1.995 1.607 .388 .553 .531 1.184 .144 .631 .033 1.298-.188 1.128-1.113 2.305-.795 1.011-2.18 2.119-.06 .048-.124 .09-.065 .041-.133 .076-.068 .035-.14 .062-.071 .028-.145 .048l-11 3-.395-1.447 1.385 .577-5 12q-.005 .012-.011 .024-.005 .012-.01 .023-.005 .012-.011 .024-.006 .011-.011 .023-.679 1.356-1.572 1.952-.589 .393-1.254 .463-.666 .07-1.323-.193-.999-.4-1.935-1.591-.782-.995-1.6-2.631-.022-.045-.041-.091-.02-.046-.036-.093-.016-.047-.029-.096-.013-.048-.023-.097l-6-30q-.058-.292 0-.585 .057-.293 .223-.541 .165-.248 .413-.414 .248-.166 .541-.225 .105-.021 .212-.027 .108-.006 .215 .004 .106 .009 .211 .034 .105 .025 .204 .064zM2.452 3.396l.548-1.396 1.471-.294 6 30-1.471 .294 1.342-.671q.682 1.364 1.275 2.119 .253 .322 .469 .507 .139 .12 .221 .152l.001 .001q-.009-.003-.021-.005-.04-.006-.085-.001-.044 .005-.08 .019-.011 .004-.019 .007-.001 .001-.001 .001 .001-.001 .003-.002 .077-.051 .192-.2 .177-.229 .361-.598l1.342 .671-1.385-.577 5-12q.066-.158 .166-.297 .1-.139 .229-.253 .128-.113 .279-.194 .151-.081 .316-.126l11-3 .395 1.447-.937-1.171q1.115-.892 1.695-1.631 .25-.318 .385-.588 .102-.204 .127-.357 .014-.083 .002-.139-.013-.057-.063-.129-.091-.129-.274-.272-.241-.189-.606-.371l.671-1.342-.548 1.396z" fill="#fff"/></svg>';
+
   function render() {
     return `<figure class="owl-intro-claude-artwork owl-goal-demo" data-goal-demo data-stage="0" aria-label="Choose a starting goal and preview Tommy’s goals">
       <div class="owl-goal-demo-panel">
@@ -60,7 +63,7 @@
             <${tile.launch ? 'button' : 'article'} class="owl-goal-demo-tile${tile.launch ? ' owl-goal-demo-launch' : ''}"${tile.launch ? ' type="button" data-goal-launch aria-label="Get the launch review ready" aria-describedby="owl-goal-launch-description" aria-controls="owl-goal-overview"' : ''}>
               <span class="owl-goal-demo-icon">${targetIcon}</span>
               <div><h3>${tile.title}</h3><p${tile.launch ? ' id="owl-goal-launch-description"' : ''}>${tile.description}</p></div>
-              ${tile.launch ? '<span class="owl-goal-demo-pointer" data-goal-pointer aria-hidden="true"><svg viewBox="0 0 28 32" fill="white" stroke="#242424" stroke-width="1.5" stroke-linejoin="round"><path d="M4 2v22l6-6 5 11 5-2-5-11 9-1Z"/></svg></span>' : ''}
+              ${tile.launch ? `<span class="owl-goal-demo-pointer" data-goal-pointer aria-hidden="true">${cursorIcon}</span>` : ''}
             </${tile.launch ? 'button' : 'article'}>
           </div>`).join('')}
         </div>
@@ -82,11 +85,7 @@
           </ol>
         </section>
       </div>
-      <div class="owl-goal-demo-controls">
-        <button class="owl-goal-demo-playback" type="button" data-goal-playback aria-label="Pause goal animation"><span data-goal-playback-icon aria-hidden="true">Ⅱ</span><span data-goal-playback-label>Pause</span></button>
-        <button class="owl-goal-demo-back" type="button" data-goal-back hidden><span aria-hidden="true">←</span> Back to suggestions</button>
-        <span class="owl-goal-demo-status" role="status" data-goal-status></span>
-      </div>
+      <span class="owl-goal-demo-status" role="status" data-goal-status></span>
     </figure>`;
   }
 
@@ -120,10 +119,6 @@
 
   function syncPlayback() {
     if (activeScene) {
-      const button = activeScene.querySelector('[data-goal-playback]');
-      button.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} goal animation`);
-      button.querySelector('[data-goal-playback-label]').textContent = userPaused ? 'Play' : 'Pause';
-      button.querySelector('[data-goal-playback-icon]').textContent = userPaused ? '▶' : 'Ⅱ';
       activeScene.dataset.playback = userPaused ? 'paused' : 'playing';
     }
     animations.forEach(animation => {
@@ -132,7 +127,7 @@
     });
   }
 
-  function reset(scene, focus = false) {
+  function reset(scene) {
     cancelAnimations();
     activeScene = scene;
     scene.dataset.stage = '0';
@@ -140,10 +135,8 @@
     scene.querySelector('.owl-goal-demo-panel').style.removeProperty('min-height');
     scene.querySelector('[data-goal-tiles]').hidden = false;
     scene.querySelector('[data-goal-overview]').hidden = true;
-    scene.querySelector('[data-goal-back]').hidden = true;
     scene.querySelector('[data-goal-launch]').disabled = false;
     scene.querySelector('[data-goal-status]').textContent = '';
-    if (focus) scene.querySelector('[data-goal-launch]').focus({preventScroll:true});
     syncPlayback();
   }
 
@@ -155,6 +148,7 @@
     }
     if (scene !== activeScene) {
       cleanup();
+      userPaused = reducedMotion.matches;
       reset(scene);
       if (!userPaused) startLoop(scene);
     }
@@ -174,7 +168,6 @@
   function revealOverview(scene, automatic) {
     scene.querySelector('[data-goal-tiles]').hidden = true;
     scene.querySelector('[data-goal-overview]').hidden = false;
-    scene.querySelector('[data-goal-back]').hidden = false;
     if (!automatic) scene.querySelector('#owl-goal-demo-title').focus({preventScroll:true});
   }
 
@@ -290,36 +283,35 @@
     const currentGeneration = generation;
     await completion;
     if (activeScene === scene && generation === currentGeneration) {
-      userPaused = true;
+      userPaused = reducedMotion.matches || scene.contains(document.activeElement);
       syncPlayback();
+      if (!userPaused) startLoop(scene);
     }
   }
 
   view.addEventListener('click', event => {
     const launch = event.target.closest('[data-goal-launch]');
-    const back = event.target.closest('[data-goal-back]');
-    const playback = event.target.closest('[data-goal-playback]');
     if (launch && view.contains(launch)) {
       const scene = launch.closest('[data-goal-demo]');
       if (event.detail === 0 || userPaused || reducedMotion.matches) manualLaunch(scene);
       else startLoop(scene, true);
     }
-    if (back && view.contains(back)) {
-      stopLoop();
-      userPaused = true;
-      reset(back.closest('[data-goal-demo]'), true);
-    }
-    if (playback && activeScene?.contains(playback)) {
-      userPaused = !userPaused;
-      syncPlayback();
-      if (!userPaused && !loopActive && !['1', '2'].includes(activeScene.dataset.stage)) startLoop(activeScene);
-    }
   });
   view.addEventListener('focusin', event => {
-    if (loopActive && activeScene?.contains(event.target) && event.target.matches(':focus-visible') && event.target.closest('.owl-goal-demo-panel, [data-goal-back]')) {
+    if (loopActive && activeScene?.contains(event.target) && event.target.matches(':focus-visible') && event.target.closest('.owl-goal-demo-panel')) {
       userPaused = true;
       syncPlayback();
     }
+  });
+  view.addEventListener('focusout', event => {
+    const scene = event.target.closest('[data-goal-demo]');
+    if (!scene) return;
+    queueMicrotask(() => {
+      if (scene !== activeScene || reducedMotion.matches || scene.contains(document.activeElement)) return;
+      userPaused = false;
+      syncPlayback();
+      if (!loopActive && !['1', '2'].includes(scene.dataset.stage)) startLoop(scene);
+    });
   });
   window.addEventListener('owl-intro:before-render', cleanup);
   ['owl-intro:version-change', 'owl-intro:screen-change', 'popstate'].forEach(event => {
@@ -328,7 +320,11 @@
   new MutationObserver(mount).observe(view, {childList:true, attributes:true, attributeFilter:['hidden']});
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', () => {
-    if (!reducedMotion.matches) return;
+    if (!reducedMotion.matches) {
+      userPaused = false;
+      if (activeScene) startLoop(activeScene);
+      return;
+    }
     userPaused = true;
     stopLoop();
     if (activeScene && activeScene.dataset.stage !== '0') showImmediately(activeScene, true);
