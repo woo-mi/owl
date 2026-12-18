@@ -18,7 +18,7 @@ body[data-intro-device="mobile"] #customize-view #egg-stage:not([hidden]) ~ .owl
 }
 body[data-intro-device="mobile"] #customize-view .owl-name-field {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  grid-template-columns: 84px minmax(0, 1fr) 40px 40px;
   align-items: center;
   gap: 4px;
   width: 100%;
@@ -46,7 +46,7 @@ body[data-intro-device="mobile"] #customize-view :is(.edit-owl-name, .shuffle-ow
   margin: 0;
 }
 body[data-intro-device="mobile"] #customize-view .edit-owl-name { grid-column: 3; }
-body[data-intro-device="mobile"] #customize-view .shuffle-owl-name { grid-column: 1; }
+body[data-intro-device="mobile"] #customize-view .shuffle-owl-name { grid-column: 4; }
 
 /* Appearance V1/V2: one preview, four touch tabs, and a compact asset grid. */
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-identity {

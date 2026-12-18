@@ -54,13 +54,6 @@ body[data-intro-device="mobile"] #chat-view .owl-chat-composer-wrap {
   max-width: none;
   transform: none;
 }
-body[data-intro-device="mobile"] #chat-view .owl-chat-composer-wrap::before {
-  position: absolute;
-  z-index: -1;
-  inset: -12px -16px -28px;
-  background: var(--mobile-canvas-bg, #fff);
-  content: '';
-}
 body[data-intro-device="mobile"] #chat-view .owl-chat-composer { column-gap: 8px; padding: 12px; }
 body[data-intro-device="mobile"] #chat-view .owl-chat-composer-actions { gap: 8px; }
 body[data-intro-device="mobile"] #chat-message { font-size: 16px; line-height: 20px; min-height: 20px; }
