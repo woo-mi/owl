@@ -5,7 +5,7 @@
   const versions = Object.keys(screens);
   const readVersion = () => {
     const version = new URL(location.href).searchParams.get('introVersion');
-    return versions.includes(version) ? version : 'interface';
+    return versions.includes(version) ? version : 'claude-style';
   };
   let selected;
   let selectedMarkup;
