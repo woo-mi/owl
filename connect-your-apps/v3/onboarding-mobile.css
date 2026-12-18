@@ -1,6 +1,6 @@
 /* Use the shared phone canvas for every chat version, at any browser width. */
 body[data-intro-device="mobile"] :is(#sidebar, #sidebar-backdrop) { display: none !important; }
-body[data-intro-device="mobile"][data-flow-step="chat"] #main.connections-main { margin: 0 !important; scroll-padding-top: 80px; }
+body[data-intro-device="mobile"][data-flow-step="chat"] #main.connections-main { margin: 0 !important; scroll-padding-top: 116px; }
 body[data-intro-device="mobile"] #chat-view {
   --chat-composer-offset: 28px;
   --chat-composer-gap: 24px;
@@ -10,38 +10,23 @@ body[data-intro-device="mobile"] #chat-view {
   width: 100%;
   max-width: 100%;
   min-height: calc(var(--onboarding-mobile-height, 935px) - 64px);
-  padding: 80px 16px calc(var(--chat-composer-height, 55px) + 72px);
+  padding: 132px 16px calc(var(--chat-composer-height, 55px) + 72px);
 }
 body[data-intro-device="mobile"] #chat-view .owl-chat-header {
   position: fixed;
   z-index: 25;
-  top: 64px;
-  left: 0;
-  right: 0;
-  flex-direction: row;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  max-width: none;
-  height: 64px;
-  padding: 6px 16px;
-  border-bottom: 1px solid var(--mobile-canvas-line, #e5e5e5);
-  background: var(--mobile-canvas-bg, #fff);
-  transform: none;
-}
-body[data-intro-device="mobile"] #chat-view .owl-chat-avatar { width: 40px; height: 40px; box-shadow: none; }
-body[data-intro-device="mobile"] #chat-view .owl-chat-avatar > svg { width: 30px; height: 30px; }
-body[data-intro-device="mobile"] #chat-view .owl-chat-profile {
-  min-width: 0;
-  max-width: calc(100% - 50px);
+  top: 80px;
+  left: 50%;
+  right: auto;
+  flex-direction: column;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  height: auto;
   padding: 0;
+  border: 0;
   background: transparent;
-  box-shadow: none;
-  text-align: left;
-  transform: none;
+  transform: translateX(-50%);
 }
-body[data-intro-device="mobile"] #chat-view #chat-profile-button { min-height: 32px; padding: 4px 0; }
-body[data-intro-device="mobile"] #chat-view .owl-chat-status { justify-content: flex-start; }
 body[data-intro-device="mobile"] #chat-view .owl-chat-conversation { left: 0; width: 100%; min-width: 0; margin-top: auto; }
 body[data-intro-device="mobile"] #chat-view :is(.owl-chat-bubble, .owl-chat-routines) { max-width: 100%; }
 body[data-intro-device="mobile"] #chat-view .owl-chat-bubble { padding: 10px 12px; }
