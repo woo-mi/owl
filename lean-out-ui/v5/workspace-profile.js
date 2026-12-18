@@ -44,7 +44,7 @@
     try {
       return window.parent.Owl3DArtwork?.render(
         {head:'round', eyes:'solid', goggles:'classic', horns:'none'},
-        '#2B63DC', {preserveBodySize:true}
+        '#1E86FC', {preserveBodySize:true}
       ).replace(/href="assets\//g, 'href="../../new-onboarding/assets/');
     } catch { return null; }
   }

@@ -22,7 +22,7 @@
         </header>
         <figure class="owl-intro-claude-chat" aria-label="An animated Owl chat showing saved context, priorities, and a recommended routine.">
           <div class="owl-intro-interface-window">
-            <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=snug-user-bubbles-owl-18" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
+            <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=blue-accent-19" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
           </div>
         </figure>
       </div>`;

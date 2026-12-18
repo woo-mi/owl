@@ -68,8 +68,8 @@ html[data-intro-preview="1"] #messages .timeline-bubble {
 }
 
 html[data-intro-preview="1"] #messages .timeline-bubble.ftux-user-bubble {
-  /* Match the rendered Owl shell, including its artwork tint. */
-  background: #4D55E4;
+  /* Use the onboarding accent for every outgoing animation turn. */
+  background: #1E86FC;
 }
 
 /* No selector footer is needed inside the capture. Override its narrow-screen
