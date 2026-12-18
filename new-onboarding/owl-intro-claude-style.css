@@ -1,11 +1,3 @@
-@font-face {
-  font-family: 'Owl Claude Lora';
-  src: url('assets/Lora-Variable.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 body[data-intro-version="claude-style"] #intro-onboarding {
   --claude-text-primary: #292826;
   --claude-text-secondary: #625f58;
@@ -49,7 +41,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   min-height: 0;
   margin: 0;
   color: var(--claude-text-primary);
-  font-family: 'Owl Claude Lora', Georgia, serif;
+  font-family: Inter, system-ui, sans-serif;
   font-size: 48px;
   font-weight: 600;
   line-height: 1;
