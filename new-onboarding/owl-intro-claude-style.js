@@ -17,8 +17,8 @@
     return `
       <div class="owl-intro-claude-layout">
         <header class="owl-intro-claude-hero">
-          <h1 id="intro-title" tabindex="-1">Get started with Owls</h1>
-          <p>Proactively keep you informed about what matter most across the entire Wisdom</p>
+          <h1 id="intro-title" tabindex="-1">Get started with Owl</h1>
+          <p>Owl proactively keeps you informed about what matters most across Wisdom.</p>
         </header>
         <figure class="owl-intro-claude-chat" aria-label="An animated Owl chat showing saved context, priorities, and a recommended routine.">
           <div class="owl-intro-interface-window">
