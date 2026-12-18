@@ -99,6 +99,7 @@
     if (firstReady) syncPlayback();
   });
   window.addEventListener('owl-intro:version-change', afterRender);
+  window.addEventListener('owl-intro:screen-change', afterRender);
   window.addEventListener('owl-flow:change', afterRender);
   window.addEventListener('popstate', afterRender);
   document.addEventListener('visibilitychange', syncPlayback);
