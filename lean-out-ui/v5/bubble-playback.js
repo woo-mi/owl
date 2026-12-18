@@ -41,7 +41,14 @@
   const isAssistant = node => node.matches('.pen-bubble, .assistant-message') ||
     (node.matches('.timeline-message') && !node.matches(OUTGOING));
 
-  function create({ messages, scroll, reducedMotion, onComplete, onReplay, initiallyPaused = false }) {
+  function create({ messages, scroll, reducedMotion, onComplete, onReplay, initiallyPaused = false, allowMotionOverride = false }) {
+    // Only the onboarding embed can opt into motion after an explicit Play.
+    let motionAllowed = false;
+    const shouldReduceMotion = () => reducedMotion.matches && !motionAllowed;
+    const motionPreference = {
+      get matches() { return shouldReduceMotion(); },
+      addEventListener: (...args) => reducedMotion.addEventListener(...args)
+    };
     let sequence = null;
     let continuation = false;
     let timer = 0;
@@ -58,7 +65,7 @@
       paused: isPaused(),
       reducedMotion: reducedMotion.matches
     });
-    const scrollFollow = window.OwlScrollFollow.create({ scroll, reducedMotion });
+    const scrollFollow = window.OwlScrollFollow.create({ scroll, reducedMotion: motionPreference });
     const accentAnimations = new Set();
     const layoutAnimations = new Map();
     const typing = document.createElement('div');
@@ -84,7 +91,7 @@
     document.querySelector('.main').append(control);
 
     function syncControl() {
-      control.hidden = reducedMotion.matches || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
+      control.hidden = shouldReduceMotion() || !messages.querySelector('.reply-timeline, .pen-frame-transcript');
       const active = sequence || continuation;
       const label = active ? isPaused() ? 'Resume' : 'Pause' : 'Replay';
       const icon = active && !isPaused()
@@ -129,6 +136,14 @@
       syncControl();
     }
 
+    function setMotionAllowed(value) {
+      const next = allowMotionOverride && value === true;
+      if (motionAllowed === next) return;
+      motionAllowed = next;
+      // Changing policy must not finish or restart a paused frame.
+      syncControl();
+    }
+
     function schedule(step, delay) {
       clearTimeout(timer);
       pendingStep = step;
@@ -161,7 +176,7 @@
     const followLatest = (options) => isPaused() ? Promise.resolve(false) : scrollFollow.followLatest(options);
 
     function updateLayout(update) {
-      if (!sequence || reducedMotion.matches) { update(); return false; }
+      if (!sequence || shouldReduceMotion()) { update(); return false; }
       const positions = sequence.units
         .filter(node => !node.closest('[hidden]'))
         .map(node => [node, node.getBoundingClientRect().top + scroll.scrollTop]);
@@ -195,7 +210,7 @@
     }
 
     function enter(node, { delay = 0 } = {}) {
-      if (reducedMotion.matches) return;
+      if (shouldReduceMotion()) return;
       const outgoing = node.matches(OUTGOING);
       const animation = node.animate([
         { opacity: 0, transform: `translateY(${BUBBLE.offsetY}px) scale(${BUBBLE.initialScale})`, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
@@ -209,7 +224,7 @@
 
     function animateReaction(node, delay = 0) {
       node.hidden = false;
-      if (reducedMotion.matches) return;
+      if (shouldReduceMotion()) return;
       const animation = node.animate([
         { opacity: 0, transform: `translateY(${REACTION.offsetY}px) scale(${REACTION.initialScale}) rotate(${REACTION.initialTilt}deg)` },
         { opacity: 1, transform: `translateY(-2px) scale(${REACTION.overshoot}) rotate(${REACTION.overshootTilt}deg)`, offset: .46 },
@@ -286,7 +301,7 @@
       if (!sequence) return;
       updateLayout(() => connectors.forEach(node => node.removeAttribute('hidden')));
       connectors.forEach(node => {
-        if (reducedMotion.matches) return;
+        if (shouldReduceMotion()) return;
         node.querySelectorAll('path').forEach(path => {
           const length = path.getTotalLength();
           const dash = `${length} ${length}`;
@@ -359,7 +374,7 @@
 
     function play() {
       finish();
-      if (reducedMotion.matches) return;
+      if (shouldReduceMotion()) return;
       const transcript = messages.querySelector('.reply-timeline, .pen-frame-transcript');
       if (!transcript) return;
       const units = [...transcript.querySelectorAll(UNITS)].filter(node =>
@@ -390,9 +405,9 @@
     window.addEventListener('mvp-workspace-open', completeWelcome);
     window.addEventListener('animation-timeline-open', completeWelcome);
     reducedMotion.addEventListener('change', () => {
-      if (reducedMotion.matches && !continuation) completeWelcome();
+      if (shouldReduceMotion() && !continuation) completeWelcome();
       else {
-        if (reducedMotion.matches && paused) { paused = false; resumePending(); }
+        if (shouldReduceMotion() && paused) { paused = false; resumePending(); }
         syncControl();
       }
     });
@@ -402,7 +417,7 @@
     });
     window.addEventListener('mvp-view-change', () => queueMicrotask(syncControl));
 
-    return Object.freeze({ play, finish, hold, wait: schedule, enter, react, showTyping, hideTyping, setStatus, followLatest, setPaused, getState, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, hold, wait: schedule, enter, react, showTyping, hideTyping, setStatus, followLatest, setPaused, setMotionAllowed, getState, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

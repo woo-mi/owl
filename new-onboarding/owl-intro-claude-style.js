@@ -8,8 +8,9 @@
   };
 
   function progress(screen) {
+    const titles = ['Get started with Owl', 'Let Owl work toward your goals', 'Hand off work to Owl'];
     return `<ol class="owl-intro-claude-progress" aria-label="Introduction">
-      ${[1, 2, 3].map(number => `<li class="owl-intro-claude-progress-item${screen === number ? ' is-current' : ''}" aria-label="Step ${number} of 3"${screen === number ? ' aria-current="step"' : ''}><span aria-hidden="true"></span></li>`).join('')}
+      ${[1, 2, 3].map(number => `<li class="owl-intro-claude-progress-item${screen === number ? ' is-current' : ''}"><button type="button" data-claude-screen="${number}" aria-label="Go to screen ${number}: ${titles[number - 1]}"${screen === number ? ' aria-current="step"' : ''}><span aria-hidden="true"></span></button></li>`).join('')}
     </ol>`;
   }
 
@@ -22,7 +23,7 @@
         </header>
         <figure class="owl-intro-claude-chat" aria-label="An animated Owl chat showing saved context, priorities, and a recommended routine.">
           <div class="owl-intro-interface-window">
-            <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=intro-theme-20&amp;theme=${window.OwlIntroTheme?.read() || 'light'}" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
+            <iframe data-intro-interface-frame src="../lean-out-ui/v5/?introPreview=1&amp;previewVersion=shared-playback-21&amp;theme=${window.OwlIntroTheme?.read() || 'light'}" title="Owl chat animation preview" tabindex="-1" aria-hidden="true" inert></iframe>
           </div>
         </figure>
       </div>`;
@@ -34,7 +35,7 @@
     const theme = window.OwlIntroTheme?.read() || 'light';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
-      : `<figure class="owl-intro-claude-artwork"><img data-intro-workflow-image src="assets/claude-style/${theme === 'dark' ? 'task-workflow-dark.svg' : 'task-workflow-blue.svg'}?v=workflow-theme-3${mobile ? '#mobile' : ''}" alt="Blue Owl working across reports, apps, and domains, completing the budget task for upcoming renewals."></figure>`;
+      : `<figure class="owl-intro-claude-artwork"><object data-intro-workflow-image type="image/svg+xml" data="assets/claude-style/${theme === 'dark' ? 'task-workflow-dark.svg' : 'task-workflow-blue.svg'}?v=playback-4${mobile ? '#mobile' : ''}" role="img" aria-label="Blue Owl working across reports, apps, and domains, completing the budget task for upcoming renewals." tabindex="-1"></object></figure>`;
     return `
       <div class="owl-intro-claude-layout owl-intro-claude-illustrated-layout">
         <header class="owl-intro-claude-hero">
@@ -78,10 +79,10 @@
   };
 
   view.addEventListener('click', event => {
-    const button = event.target.closest('button[data-claude-next]');
+    const button = event.target.closest('button[data-claude-next], button[data-claude-screen]');
     if (!button || !view.contains(button)) return;
-    const screen = Number(button.dataset.claudeNext);
-    if (screen !== 2 && screen !== 3) return;
+    const screen = Number(button.dataset.claudeScreen ?? button.dataset.claudeNext);
+    if (![1, 2, 3].includes(screen) || screen === readScreen()) return;
     const url = new URL(location.href);
     url.searchParams.set('introVersion', 'claude-style');
     url.searchParams.set('introScreen', String(screen));

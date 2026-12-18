@@ -1,0 +1,36 @@
+#intro-version-picker > .intro-playback-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 72px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #dedee3;
+  border-radius: 10px;
+  background: #fff;
+  color: #292826;
+  font: inherit;
+  cursor: pointer;
+}
+#intro-version-picker > .intro-playback-toggle[hidden] { display: none; }
+#intro-version-picker > .intro-playback-toggle:hover { background: #f4f4f5; }
+#intro-version-picker > .intro-playback-toggle:focus-visible { outline: 2px solid #1e86fc; outline-offset: 3px; }
+.intro-playback-toggle svg { flex: none; width: 14px; height: 14px; }
+body[data-theme="dark"] #intro-version-picker > .intro-playback-toggle { background: #2e333a; border-color: #414750; color: #f0f1f3; }
+body[data-theme="dark"] #intro-version-picker > .intro-playback-toggle:hover { background: #363c45; }
+
+/* Keep all toolbar actions visible on narrow phones. */
+@media (max-width: 380px) {
+  body[data-intro-version="claude-style"] #intro-version-picker { gap: 4px; }
+  #intro-version-picker > .intro-playback-toggle { min-width: 62px; padding-inline: 5px; gap: 3px; }
+  #intro-version-picker .onboarding-device-picker { font-size: 11px; }
+  #intro-version-picker .onboarding-device-picker button { font: inherit; padding-inline: 4px; }
+  body[data-intro-version="claude-style"] #intro-version-picker > .connections-version-trigger {
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+  #intro-version-picker > .connections-version-trigger svg { width: 14px; height: 14px; }
+}

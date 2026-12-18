@@ -16,9 +16,11 @@
     const mobile = window.matchMedia('(max-width: 900px)');
     const sidebarShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let previewNeedsMotionReplay = introPreview && reducedMotion.matches;
     const bubblePlayback = window.MVPBubblePlayback.create({
       messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion,
       initiallyPaused: introPreview,
+      allowMotionOverride: introPreview,
       onComplete: schedulePrefill,
       onReplay: () => resetConversation({ replay: true })
     });
@@ -827,10 +829,22 @@
       window.addEventListener('message', (event) => {
         if (event.source !== window.parent || event.origin !== location.origin ||
             event.data?.type !== 'owl-intro-preview:command') return;
+        if (['pause', 'resume', 'replay'].includes(event.data.action)) {
+          bubblePlayback.setMotionAllowed(event.data.allowMotion === true);
+        }
         switch (event.data.action) {
           case 'pause': bubblePlayback.setPaused(true); break;
-          case 'resume': bubblePlayback.setPaused(false); break;
+          case 'resume':
+            // Reduced-motion startup shows the completed welcome. The first
+            // explicit Play should replay it before its automatic replies.
+            if (previewNeedsMotionReplay && event.data.allowMotion === true) {
+              previewNeedsMotionReplay = false;
+              resetConversation({ replay: true });
+            }
+            bubblePlayback.setPaused(false);
+            break;
           case 'replay':
+            if (event.data.allowMotion === true) previewNeedsMotionReplay = false;
             // Reset the complete prototype, including generated turns and draft.
             resetConversation({ replay: true });
             bubblePlayback.setPaused(false);

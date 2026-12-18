@@ -92,7 +92,7 @@ svg {
   48%, 100% { stroke-dashoffset: 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .workflow-bar, .workflow-cursor, .workflow-window, .workflow-ring, .workflow-success, .workflow-check {
+  svg:not([data-playback-allow-motion]) :is(.workflow-bar, .workflow-cursor, .workflow-window, .workflow-ring, .workflow-success, .workflow-check) {
     animation: none;
     transform: none;
   }

@@ -45,8 +45,10 @@ body[data-intro-version="claude-style"][data-intro-device="mobile"] #intro-onboa
 }
 .owl-intro-mobile-status img { width: 78px; height: 14px; margin-top: 3px; }
 .owl-intro-mobile-content .owl-intro-claude-progress { gap: 5px; margin-top: 24px; }
-.owl-intro-mobile-content .owl-intro-claude-progress-item { width: 4px; height: 4px; border-radius: 3px; }
-.owl-intro-mobile-content .owl-intro-claude-progress-item.is-current { width: 23px; }
+.owl-intro-mobile-content .owl-intro-claude-progress-item { width: 24px; height: 4px; }
+.owl-intro-mobile-content .owl-intro-claude-progress-item button > span { width: 4px; height: 4px; border-radius: 3px; }
+.owl-intro-mobile-content .owl-intro-claude-progress-item.is-current { width: 43px; }
+.owl-intro-mobile-content .owl-intro-claude-progress-item.is-current button > span { width: 23px; }
 .owl-intro-mobile-content .owl-intro-claude-layout {
   display: flex;
   flex: 1 1 auto;
@@ -130,6 +132,13 @@ body[data-intro-version="claude-style"][data-intro-device="mobile"] #intro-onboa
   height: 100%;
   max-height: none;
   object-fit: fill;
+}
+
+.owl-intro-mobile-content[data-claude-screen="3"] .owl-intro-claude-artwork object[data-intro-workflow-image] {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 548.7 / 478.7;
 }
 
 /* The same goal components, reflowed without scaling their text or tracks. */

@@ -101,6 +101,8 @@
   let loopGeneration = 0;
   let loopActive = false;
   let userPaused = reducedMotion.matches;
+  const playbackPaused = () => userPaused || Boolean(window.OwlIntroPlayback?.isPaused());
+  const reduceMotion = () => reducedMotion.matches && !window.OwlIntroPlayback?.allowsMotion();
 
   function cancelAnimations() {
     generation += 1;
@@ -121,11 +123,11 @@
 
   function syncPlayback() {
     if (activeScene) {
-      activeScene.dataset.playback = userPaused ? 'paused' : 'playing';
+      activeScene.dataset.playback = playbackPaused() ? 'paused' : 'playing';
     }
     animations.forEach(animation => {
-      if ((document.hidden || userPaused) && animation.playState === 'running') animation.pause();
-      else if (!document.hidden && !userPaused && animation.playState === 'paused') animation.play();
+      if ((document.hidden || playbackPaused()) && animation.playState === 'running') animation.pause();
+      else if (!document.hidden && !playbackPaused() && animation.playState === 'paused') animation.play();
     });
   }
 
@@ -151,9 +153,9 @@
     }
     if (scene !== activeScene) {
       cleanup();
-      userPaused = reducedMotion.matches;
+      userPaused = reduceMotion();
       reset(scene);
-      if (!userPaused) startLoop(scene);
+      if (!playbackPaused()) startLoop(scene);
     }
   }
 
@@ -161,7 +163,7 @@
     const animation = element.animate(keyframes, {...options, easing:MOTION.easing});
     animations.add(animation);
     animation.finished.catch(() => {});
-    if (document.hidden || userPaused) animation.pause();
+    if (document.hidden || playbackPaused()) animation.pause();
     return animation;
   }
 
@@ -194,7 +196,7 @@
     panel.style.minHeight = `${panel.offsetHeight}px`;
     const launch = scene.querySelector('[data-goal-launch]');
     launch.disabled = true;
-    if (reducedMotion.matches) {
+    if (reduceMotion()) {
       showImmediately(scene, automatic);
       return;
     }
@@ -266,12 +268,12 @@
         await hold(scene, TIMING.goalsHold);
         if (!stillCurrent()) return;
         scene.dataset.stage = '4';
-        if (!reducedMotion.matches) await animate(scene.querySelector('[data-goal-overview]'), [
+        if (!reduceMotion()) await animate(scene.querySelector('[data-goal-overview]'), [
           {opacity:1}, {opacity:0},
         ], {duration:TIMING.returnDuration, fill:'forwards'}).finished;
         if (!stillCurrent()) return;
         reset(scene);
-        if (!reducedMotion.matches) await animate(scene.querySelector('[data-goal-tiles]'), [
+        if (!reduceMotion()) await animate(scene.querySelector('[data-goal-tiles]'), [
           {opacity:0}, {opacity:1},
         ], {duration:TIMING.returnDuration, fill:'backwards'}).finished;
       }
@@ -291,7 +293,7 @@
     const currentGeneration = generation;
     await completion;
     if (activeScene === scene && generation === currentGeneration) {
-      userPaused = reducedMotion.matches || scene.contains(document.activeElement);
+      userPaused = reduceMotion() || scene.contains(document.activeElement);
       syncPlayback();
       if (!userPaused) startLoop(scene);
     }
@@ -301,7 +303,8 @@
     const launch = event.target.closest('[data-goal-launch]');
     if (launch && view.contains(launch)) {
       const scene = launch.closest('[data-goal-demo]');
-      if (event.detail === 0 || userPaused || reducedMotion.matches) manualLaunch(scene);
+      if (window.OwlIntroPlayback?.isPaused()) window.OwlIntroPlayback.setPaused(false);
+      if (event.detail === 0 || userPaused || reduceMotion()) manualLaunch(scene);
       else startLoop(scene, true);
     }
   });
@@ -315,7 +318,7 @@
     const scene = event.target.closest('[data-goal-demo]');
     if (!scene) return;
     queueMicrotask(() => {
-      if (scene !== activeScene || reducedMotion.matches || scene.contains(document.activeElement)) return;
+      if (scene !== activeScene || reduceMotion() || scene.contains(document.activeElement)) return;
       userPaused = false;
       syncPlayback();
       if (!loopActive && !['1', '2'].includes(scene.dataset.stage)) startLoop(scene);
@@ -327,6 +330,11 @@
   });
   new MutationObserver(mount).observe(view, {childList:true, attributes:true, attributeFilter:['hidden']});
   document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('owl-intro:playback-change', () => {
+    if (!window.OwlIntroPlayback.isPaused()) userPaused = false;
+    syncPlayback();
+    if (activeScene && !playbackPaused() && !loopActive && !['1', '2'].includes(activeScene.dataset.stage)) startLoop(activeScene);
+  });
   reducedMotion.addEventListener('change', () => {
     if (!reducedMotion.matches) {
       userPaused = false;

@@ -44,8 +44,8 @@ body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-mobile-con
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-mobile-status { color: var(--intro-dark-text); }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-mobile-status img { filter: invert(1); }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-mobile-home { background: var(--intro-dark-text); }
-body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-claude-progress-item { background: var(--intro-dark-border); }
-body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-claude-progress-item.is-current { background: var(--intro-dark-text); }
+body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-claude-progress-item button > span { background: var(--intro-dark-border); }
+body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-claude-progress-item.is-current button > span { background: var(--intro-dark-text); }
 body[data-theme="dark"][data-intro-version="claude-style"] .owl-intro-interface-window { background: var(--intro-dark-bg); border-color: var(--intro-dark-border); }
 body[data-theme="dark"][data-intro-version="claude-style"] #main #intro-onboarding .owl-intro-claude-next {
   background: var(--intro-dark-text);

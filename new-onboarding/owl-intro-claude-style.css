@@ -292,16 +292,46 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 }
 
 .owl-intro-claude-progress-item {
+  position: relative;
+  width: 24px;
+  height: 8px;
+}
+
+.owl-intro-claude-progress-item button {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.owl-intro-claude-progress-item button > span {
   width: 8px;
   height: 8px;
+  display: block;
   border-radius: 4px;
   background: #d9d6cf;
 }
 
 .owl-intro-claude-progress-item.is-current {
+  width: 56px;
+}
+
+.owl-intro-claude-progress-item.is-current button > span {
   width: 40px;
   background: var(--claude-text-primary);
 }
+
+.owl-intro-claude-progress-item button:hover > span { opacity: .7; }
+.owl-intro-claude-progress-item button:focus-visible { outline: 2px solid #1e86fc; outline-offset: 2px; }
 
 .owl-intro-claude-artwork {
   width: 600px;
@@ -313,6 +343,14 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 .owl-intro-claude-artwork img {
   width: 100%;
   height: auto;
+}
+
+.owl-intro-claude-artwork object[data-intro-workflow-image] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 560;
+  pointer-events: none;
 }
 
 .owl-intro-claude-content[data-claude-screen="2"] .owl-intro-claude-artwork {
