@@ -66,13 +66,13 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 }
 
 .owl-intro-claude-chat {
+  position: relative;
   display: flex;
   min-width: 0;
-  /* Match screen 2's right-aligned panel without changing the text column. */
-  width: 88.29777658%;
-  max-width: 578.24px;
+  /* Translate to screen 2's left edge; retain the original full grid-track width. */
+  left: max(11.70222342%, calc(100% - 578.24px));
   height: 598px;
-  margin: 0 0 0 auto;
+  margin: 0;
 }
 
 .owl-intro-claude-chat .owl-intro-interface-window {
@@ -344,7 +344,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
 
 @media (max-width: 1200px) {
   .owl-intro-claude-chat {
-    width: 85.32978409%;
+    left: max(14.67021591%, calc(100% - 578.24px));
   }
 
   .owl-intro-claude-layout {
@@ -394,8 +394,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   }
 
   .owl-intro-claude-chat {
-    width: 100%;
-    margin-inline: auto;
+    left: max(0px, calc((100% - 578.24px) / 2));
   }
 
   .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
