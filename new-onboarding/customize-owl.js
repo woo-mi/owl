@@ -51,7 +51,7 @@
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
     };
     if (['interface', 'claude-style'].includes(document.body.dataset.introVersion)) return {
-      name:'Owls', color:'#2B63DC',
+      name:'Owls', color:'#1E86FC',
       studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
     };
     if (['v5-text-only-yellow-small', 'v5-text-only-yellow-jump'].includes(document.body.dataset.introVersion)) return {
