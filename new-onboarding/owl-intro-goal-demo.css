@@ -191,7 +191,7 @@
 
 .owl-goal-demo-rows {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   margin: 35px 0 0;
   padding: 0;
   list-style: none;
