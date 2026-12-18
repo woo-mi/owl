@@ -28,12 +28,12 @@
       </div>`;
   }
 
-  function illustratedScreen(screen) {
+  function illustratedScreen(screen, mobile) {
     const title = screen === 2 ? 'Let Owl work toward your goals' : 'Hand off work to Owl';
     const description = screen === 2 ? 'It learns what you\'re working toward, then makes progress across Wisdom and your connected tools. You review as it goes.' : 'Reports, apps, and domains your owl built for you and your team.';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
-      : '<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow-blue.svg?v=workflow-motion-1" alt="Blue Owl working across reports, apps, and domains, with a task to Plan upcoming renewals — Put together the budget."></figure>';
+      : `<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow-blue.svg?v=workflow-success-2${mobile ? '#mobile' : ''}" alt="Blue Owl working across reports, apps, and domains, completing the budget task for upcoming renewals."></figure>`;
     return `
       <div class="owl-intro-claude-layout owl-intro-claude-illustrated-layout">
         <header class="owl-intro-claude-hero">
@@ -49,7 +49,7 @@
     const content = `<div class="owl-intro-claude-content${mobile ? ' owl-intro-mobile-content' : ''}" data-claude-screen="${screen}">
       ${mobile ? '<div class="owl-intro-mobile-status" aria-hidden="true"><span>9:41</span><img src="assets/claude-style/mobile-status-icons.svg" alt=""></div>' : ''}
       ${progress(screen)}
-      ${screen === 1 ? firstScreen() : illustratedScreen(screen)}
+      ${screen === 1 ? firstScreen() : illustratedScreen(screen, mobile)}
       ${mobile ? '<footer class="owl-intro-mobile-footer">' : ''}
       ${screen < 3
         ? `<button class="owl-intro-continue owl-intro-claude-next" type="button" data-claude-next="${screen + 1}">Next</button>`
