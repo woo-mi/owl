@@ -1,18 +1,24 @@
 /* ─────────────────────────────────────────────────────────
- * ANIMATION STORYBOARD — launch tile click
+ * ANIMATION STORYBOARD — repeating goal preview
  *
- *    0ms   selected tile gently presses, scale 1 → 0.975 → 1
- *  120ms   suggestions fade out and lift 8px
- *  300ms   goal heading and description fade in
- *  560ms   adoption row appears
- *  840ms   interfaces row appears
- * 1120ms   renewals row appears
- * 1500ms   all rows rest; progress values and fills stay fixed
+ *    0ms   hold the suggestions grid
+ * 1600ms   cursor moves onto the blue launch card
+ * 2020ms   automatically press the card, scale 1 → 0.975 → 1
+ * 2140ms   suggestions fade out and lift 8px
+ * 2320ms   goal heading and description fade in
+ * 2580ms   rows appear in order (280ms apart)
+ *          each fill grows left → right, to its reference length
+ * 3860ms   hold the completed goals and their original values
+ * 6460ms   goals fade out
+ * 6720ms   suggestions return
+ * 6980ms   repeat the sequence
  * ───────────────────────────────────────────────────────── */
 (() => {
   'use strict';
 
   const TIMING = {
+    tilesHold:      1600, // time to read the suggestions
+    pointerDuration: 420, // visible automatic cursor approach
     pressDuration:   160, // selected tile feedback
     suggestionsExit: 120, // delay before the grid leaves
     exitDuration:    180, // grid fade, ending at 300ms
@@ -20,12 +26,17 @@
     rowsEnter:       260, // first row, relative to overview arrival
     rowStagger:      280, // interval between successive rows
     rowDuration:     380, // each row settles into place
+    fillOffset:      120, // fill starts after its row begins entering
+    fillDuration:    600, // left-to-right fill to the reference width
+    goalsHold:      2600, // time to read the finished goals
+    returnDuration:  260, // crossfade back to suggestions
   };
   const MOTION = {
     pressedScale: 0.975,
     gridOffsetY: -8,
     headingOffsetY: 6,
     rowOffsetY: 12,
+    pointerOffset: 18,
     easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
   };
   const TILES = [
@@ -49,6 +60,7 @@
             <${tile.launch ? 'button' : 'article'} class="owl-goal-demo-tile${tile.launch ? ' owl-goal-demo-launch' : ''}"${tile.launch ? ' type="button" data-goal-launch aria-label="Get the launch review ready" aria-describedby="owl-goal-launch-description" aria-controls="owl-goal-overview"' : ''}>
               <span class="owl-goal-demo-icon">${targetIcon}</span>
               <div><h3>${tile.title}</h3><p${tile.launch ? ' id="owl-goal-launch-description"' : ''}>${tile.description}</p></div>
+              ${tile.launch ? '<span class="owl-goal-demo-pointer" data-goal-pointer aria-hidden="true"><svg viewBox="0 0 28 32" fill="white" stroke="#242424" stroke-width="1.5" stroke-linejoin="round"><path d="M4 2v22l6-6 5 11 5-2-5-11 9-1Z"/></svg></span>' : ''}
             </${tile.launch ? 'button' : 'article'}>
           </div>`).join('')}
         </div>
@@ -71,6 +83,7 @@
         </section>
       </div>
       <div class="owl-goal-demo-controls">
+        <button class="owl-goal-demo-playback" type="button" data-goal-playback aria-label="Pause goal animation"><span data-goal-playback-icon aria-hidden="true">Ⅱ</span><span data-goal-playback-label>Pause</span></button>
         <button class="owl-goal-demo-back" type="button" data-goal-back hidden><span aria-hidden="true">←</span> Back to suggestions</button>
         <span class="owl-goal-demo-status" role="status" data-goal-status></span>
       </div>
@@ -84,6 +97,9 @@
   const animations = new Set();
   let activeScene = null;
   let generation = 0;
+  let loopGeneration = 0;
+  let loopActive = false;
+  let userPaused = reducedMotion.matches;
 
   function cancelAnimations() {
     generation += 1;
@@ -91,9 +107,29 @@
     animations.clear();
   }
 
+  function stopLoop() {
+    loopGeneration += 1;
+    loopActive = false;
+  }
+
   function cleanup() {
+    stopLoop();
     cancelAnimations();
     activeScene = null;
+  }
+
+  function syncPlayback() {
+    if (activeScene) {
+      const button = activeScene.querySelector('[data-goal-playback]');
+      button.setAttribute('aria-label', `${userPaused ? 'Play' : 'Pause'} goal animation`);
+      button.querySelector('[data-goal-playback-label]').textContent = userPaused ? 'Play' : 'Pause';
+      button.querySelector('[data-goal-playback-icon]').textContent = userPaused ? '▶' : 'Ⅱ';
+      activeScene.dataset.playback = userPaused ? 'paused' : 'playing';
+    }
+    animations.forEach(animation => {
+      if ((document.hidden || userPaused) && animation.playState === 'running') animation.pause();
+      else if (!document.hidden && !userPaused && animation.playState === 'paused') animation.play();
+    });
   }
 
   function reset(scene, focus = false) {
@@ -108,6 +144,7 @@
     scene.querySelector('[data-goal-launch]').disabled = false;
     scene.querySelector('[data-goal-status]').textContent = '';
     if (focus) scene.querySelector('[data-goal-launch]').focus({preventScroll:true});
+    syncPlayback();
   }
 
   function mount() {
@@ -116,38 +153,44 @@
       cleanup();
       return;
     }
-    if (scene !== activeScene) reset(scene);
+    if (scene !== activeScene) {
+      cleanup();
+      reset(scene);
+      if (!userPaused) startLoop(scene);
+    }
   }
 
   function animate(element, keyframes, options) {
     const animation = element.animate(keyframes, {...options, easing:MOTION.easing});
     animations.add(animation);
-    // A route change or Back can cancel any stage of the sequence.
     animation.finished.catch(() => {});
-    if (document.hidden) animation.pause();
+    if (document.hidden || userPaused) animation.pause();
     return animation;
   }
 
-  function revealOverview(scene) {
+  // Empty keyframes are a pausable clock, without changing any element styles.
+  const hold = (scene, duration) => animate(scene, [], {duration}).finished;
+
+  function revealOverview(scene, automatic) {
     scene.querySelector('[data-goal-tiles]').hidden = true;
     scene.querySelector('[data-goal-overview]').hidden = false;
     scene.querySelector('[data-goal-back]').hidden = false;
-    scene.querySelector('#owl-goal-demo-title').focus({preventScroll:true});
+    if (!automatic) scene.querySelector('#owl-goal-demo-title').focus({preventScroll:true});
   }
 
-  function complete(scene) {
+  function complete(scene, automatic) {
     scene.dataset.stage = '3';
     scene.removeAttribute('aria-busy');
-    scene.querySelector('[data-goal-status]').textContent = 'Tommy’s three goals are ready.';
+    if (!automatic) scene.querySelector('[data-goal-status]').textContent = 'Tommy’s three goals are ready.';
   }
 
-  function showImmediately(scene) {
+  function showImmediately(scene, automatic) {
     cancelAnimations();
-    revealOverview(scene);
-    complete(scene);
+    revealOverview(scene, automatic);
+    complete(scene, automatic);
   }
 
-  async function showGoals(scene) {
+  async function showGoals(scene, automatic = false) {
     if (scene !== activeScene || scene.dataset.stage !== '0') return;
     scene.dataset.stage = '1';
     scene.setAttribute('aria-busy', 'true');
@@ -156,59 +199,141 @@
     const launch = scene.querySelector('[data-goal-launch]');
     launch.disabled = true;
     if (reducedMotion.matches) {
-      showImmediately(scene);
+      showImmediately(scene, automatic);
       return;
     }
     const currentGeneration = generation;
     const stillCurrent = () => activeScene === scene && scene.isConnected && generation === currentGeneration;
-    animate(launch, [
-      {transform:'scale(1)'},
-      {transform:`scale(${MOTION.pressedScale})`},
-      {transform:'scale(1)'},
-    ], {duration:TIMING.pressDuration});
-    const exit = animate(scene.querySelector('[data-goal-tiles]'), [
-      {opacity:1, transform:'translateY(0)'},
-      {opacity:0, transform:`translateY(${MOTION.gridOffsetY}px)`},
-    ], {delay:TIMING.suggestionsExit, duration:TIMING.exitDuration, fill:'forwards'});
     try {
+      if (automatic) {
+        const pointer = animate(scene.querySelector('[data-goal-pointer]'), [
+          {opacity:0, transform:`translate(${MOTION.pointerOffset}px, ${MOTION.pointerOffset}px)`},
+          {opacity:1, transform:'translate(0, 0)'},
+        ], {duration:TIMING.pointerDuration, fill:'forwards'});
+        await pointer.finished;
+        if (!stillCurrent()) return;
+      }
+      animate(launch, [
+        {transform:'scale(1)'},
+        {transform:`scale(${MOTION.pressedScale})`},
+        {transform:'scale(1)'},
+      ], {duration:TIMING.pressDuration});
+      const exit = animate(scene.querySelector('[data-goal-tiles]'), [
+        {opacity:1, transform:'translateY(0)'},
+        {opacity:0, transform:`translateY(${MOTION.gridOffsetY}px)`},
+      ], {delay:TIMING.suggestionsExit, duration:TIMING.exitDuration, fill:'forwards'});
       await exit.finished;
       if (!stillCurrent()) return;
       scene.dataset.stage = '2';
-      revealOverview(scene);
+      revealOverview(scene, automatic);
       const heading = animate(scene.querySelector('.owl-goal-demo-heading'), [
         {opacity:0, transform:`translateY(${MOTION.headingOffsetY}px)`},
         {opacity:1, transform:'translateY(0)'},
       ], {duration:TIMING.headingDuration, fill:'backwards'});
-      const rows = [...scene.querySelectorAll('[data-goal-row]')].map((row, index) => animate(row, [
-        {opacity:0, transform:`translateY(${MOTION.rowOffsetY}px)`},
-        {opacity:1, transform:'translateY(0)'},
-      ], {delay:TIMING.rowsEnter + index * TIMING.rowStagger, duration:TIMING.rowDuration, fill:'backwards'}));
-      await Promise.all([heading.finished, ...rows.map(animation => animation.finished)]);
-      if (stillCurrent()) complete(scene);
+      const arrivals = [...scene.querySelectorAll('[data-goal-row]')].flatMap((row, index) => {
+        const delay = TIMING.rowsEnter + index * TIMING.rowStagger;
+        const arrival = animate(row, [
+          {opacity:0, transform:`translateY(${MOTION.rowOffsetY}px)`},
+          {opacity:1, transform:'translateY(0)'},
+        ], {delay, duration:TIMING.rowDuration, fill:'backwards'});
+        const fill = animate(row.querySelector('.owl-goal-demo-fill'), [
+          {transform:'scaleX(0)'},
+          {transform:'scaleX(1)'},
+        ], {delay:delay + TIMING.fillOffset, duration:TIMING.fillDuration, fill:'backwards'});
+        return [arrival, fill];
+      });
+      await Promise.all([heading.finished, ...arrivals.map(animation => animation.finished)]);
+      if (stillCurrent()) complete(scene, automatic);
     } catch (error) {
-      if (stillCurrent()) showImmediately(scene);
+      if (stillCurrent()) showImmediately(scene, automatic);
+    }
+  }
+
+  async function startLoop(scene, skipFirstHold = false) {
+    stopLoop();
+    reset(scene);
+    const thisLoop = loopGeneration;
+    loopActive = true;
+    const stillCurrent = () => activeScene === scene && scene.isConnected && loopGeneration === thisLoop;
+    try {
+      while (stillCurrent()) {
+        if (!skipFirstHold) await hold(scene, TIMING.tilesHold);
+        skipFirstHold = false;
+        if (!stillCurrent()) return;
+        await showGoals(scene, true);
+        if (!stillCurrent()) return;
+        await hold(scene, TIMING.goalsHold);
+        if (!stillCurrent()) return;
+        scene.dataset.stage = '4';
+        if (!reducedMotion.matches) await animate(scene.querySelector('[data-goal-overview]'), [
+          {opacity:1}, {opacity:0},
+        ], {duration:TIMING.returnDuration, fill:'forwards'}).finished;
+        if (!stillCurrent()) return;
+        reset(scene);
+        if (!reducedMotion.matches) await animate(scene.querySelector('[data-goal-tiles]'), [
+          {opacity:0}, {opacity:1},
+        ], {duration:TIMING.returnDuration, fill:'backwards'}).finished;
+      }
+    } catch (error) {
+      // Navigation or a deliberate manual action canceled the current loop.
+    } finally {
+      if (loopGeneration === thisLoop) loopActive = false;
+    }
+  }
+
+  async function manualLaunch(scene) {
+    stopLoop();
+    reset(scene);
+    userPaused = false;
+    syncPlayback();
+    const completion = showGoals(scene, false);
+    const currentGeneration = generation;
+    await completion;
+    if (activeScene === scene && generation === currentGeneration) {
+      userPaused = true;
+      syncPlayback();
     }
   }
 
   view.addEventListener('click', event => {
     const launch = event.target.closest('[data-goal-launch]');
     const back = event.target.closest('[data-goal-back]');
-    if (launch && view.contains(launch)) showGoals(launch.closest('[data-goal-demo]'));
-    if (back && view.contains(back)) reset(back.closest('[data-goal-demo]'), true);
+    const playback = event.target.closest('[data-goal-playback]');
+    if (launch && view.contains(launch)) {
+      const scene = launch.closest('[data-goal-demo]');
+      if (event.detail === 0 || userPaused || reducedMotion.matches) manualLaunch(scene);
+      else startLoop(scene, true);
+    }
+    if (back && view.contains(back)) {
+      stopLoop();
+      userPaused = true;
+      reset(back.closest('[data-goal-demo]'), true);
+    }
+    if (playback && activeScene?.contains(playback)) {
+      userPaused = !userPaused;
+      syncPlayback();
+      if (!userPaused && !loopActive && !['1', '2'].includes(activeScene.dataset.stage)) startLoop(activeScene);
+    }
+  });
+  view.addEventListener('focusin', event => {
+    if (loopActive && activeScene?.contains(event.target) && event.target.matches(':focus-visible') && event.target.closest('.owl-goal-demo-panel, [data-goal-back]')) {
+      userPaused = true;
+      syncPlayback();
+    }
   });
   window.addEventListener('owl-intro:before-render', cleanup);
   ['owl-intro:version-change', 'owl-intro:screen-change', 'popstate'].forEach(event => {
     window.addEventListener(event, () => queueMicrotask(mount));
   });
   new MutationObserver(mount).observe(view, {childList:true, attributes:true, attributeFilter:['hidden']});
-  document.addEventListener('visibilitychange', () => {
-    animations.forEach(animation => {
-      if (document.hidden && animation.playState === 'running') animation.pause();
-      else if (!document.hidden && animation.playState === 'paused') animation.play();
-    });
-  });
+  document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches && activeScene && ['1', '2'].includes(activeScene.dataset.stage)) showImmediately(activeScene);
+    if (!reducedMotion.matches) return;
+    userPaused = true;
+    stopLoop();
+    if (activeScene && activeScene.dataset.stage !== '0') showImmediately(activeScene, true);
+    else cancelAnimations();
+    syncPlayback();
   });
   document.addEventListener('DOMContentLoaded', mount, {once:true});
   queueMicrotask(mount);

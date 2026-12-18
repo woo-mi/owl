@@ -419,7 +419,7 @@ body[data-intro-version="claude-style"] #intro-onboarding {
   }
 
   .owl-intro-claude-content[data-claude-screen="3"] .owl-intro-claude-hero > p {
-    font-size: 18px;
+    font-size: 22px;
   }
   body[data-intro-version="claude-style"] #intro-onboarding {
     padding: 64px 20px;

@@ -33,7 +33,7 @@
     const description = screen === 2 ? 'Between reviews, it works across Wisdom and your connected tools.' : 'Work including Reports, Apps, and Domains.';
     const artwork = screen === 2
       ? window.OwlIntroGoalDemo.render()
-      : '<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow.svg" alt="Reports, apps, and task panels with a spring launch task: Plan the spring launch — Put together the budget."></figure>';
+      : '<figure class="owl-intro-claude-artwork"><img src="assets/claude-style/task-workflow-blue.svg" alt="Blue Owl working across reports, apps, and domains, with a task to Plan upcoming renewals — Put together the budget."></figure>';
     return `
       <div class="owl-intro-claude-layout owl-intro-claude-illustrated-layout">
         <header class="owl-intro-claude-hero">
