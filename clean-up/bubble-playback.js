@@ -57,7 +57,6 @@
     if (!content) return false;
     if (typeof content === 'string') return /\d|https?:\/\/|www\./i.test(content);
     if (content.matches('.unfurl-user-turn, .user-message')) return false;
-    if (content.matches('.unfurl-block')) return true;
     const copy = content.cloneNode(true);
     copy.querySelectorAll('time, .message-meta, .owl-chunk-time, .message-time, .unfurl-read, .replies-date-stamp, .date-stamp, .clean-thread-reference, .clean-thread-footer').forEach(node => node.remove());
     return Boolean(copy.querySelector('a[href]')) || requiresSearch(copy.textContent);
@@ -186,9 +185,14 @@
 
     // One shared clock keeps all five stages visible for 1.5 seconds each,
     // pauses in a background tab, and clears when a conversation is finished.
-    function runWork({before, steps = WORK_STEPS.research, onComplete, completeOnFinish = true, attached = false} = {}) {
+    function runWork({before, content = before, steps = WORK_STEPS.research, onComplete, completeOnFinish = true, attached = false} = {}) {
       if (reducedMotion.matches) { onComplete?.(); return; }
-      const current = {steps, onComplete, completeOnFinish, step:0};
+      const fullProgress = requiresSearch(content);
+      const current = {
+        steps: fullProgress ? steps : [WORK_STEPS.research[0]],
+        duration: fullProgress ? WORK_STEP_DURATION : TIMING.reply,
+        onComplete, completeOnFinish, step:0
+      };
       work = current;
       if (!attached) {
         const shifted = updateLayout(() => showTyping(before));
@@ -201,7 +205,7 @@
         if (current.step < current.steps.length) {
           const status = current.steps[current.step++];
           setStatus(status.label, status.icon);
-          schedule(advance, WORK_STEP_DURATION);
+          schedule(advance, current.duration);
           return;
         }
         work = null;
@@ -375,11 +379,13 @@
         stamp.hidden = true;
       });
       // Split paragraphs/cards belong to one response chunk. Run the full
-      // work sequence once before that chunk, not again before each paragraph.
+      // work sequence before its first numeric/link message. Plain opening
+      // messages keep typing dots, even when later messages contain numbers.
       const workStarts = new Set();
       let chunk = [];
       const addWorkStart = () => {
-        if (chunk.some(requiresSearch)) workStarts.add(chunk[0]);
+        const firstRelevantMessage = chunk.find(requiresSearch);
+        if (firstRelevantMessage) workStarts.add(firstRelevantMessage);
         chunk = [];
       };
       units.forEach(node => {

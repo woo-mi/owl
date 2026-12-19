@@ -35,7 +35,7 @@
       <section class="conversation-index-menu-section" aria-labelledby="conversation-index-artifacts-heading">
         <h2 id="conversation-index-artifacts-heading">Artifacts</h2>
         <ul class="conversation-index-menu-artifact-list">
-          <li><a class="conversation-index-menu-artifact" href="https://ayush.gowisdom.ai/apps/app_af105ef5a93d4b77a5e9922cd6ffa91f/view" target="_blank" rel="noopener noreferrer">${linkIcon}<span class="conversation-index-menu-artifact-label">September Revenue Drivers</span><span class="conversation-index-menu-artifact-type">App</span></a></li>
+          <li><a class="conversation-index-menu-artifact" href="https://ayush.gowisdom.ai/chat/33ac3dce-6d77-47cd-8e6b-1c049379ee6b" target="_blank" rel="noopener noreferrer">${linkIcon}<span class="conversation-index-menu-artifact-label">September Revenue Drivers</span><span class="conversation-index-menu-artifact-type">Chat</span></a></li>
           <li><a class="conversation-index-menu-artifact" href="https://ayush.gowisdom.ai/chat/33ac3dce-6d77-47cd-8e6b-1c049379ee6b" target="_blank" rel="noopener noreferrer">${linkIcon}<span class="conversation-index-menu-artifact-label">September 2024 Revenue Analysis</span><span class="conversation-index-menu-artifact-type">Chat</span></a></li>
         </ul>
       </section>`;

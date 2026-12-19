@@ -493,7 +493,7 @@
       if (animateMessages && !reducedMotion.matches) {
         const steps = value === 'Thanks. Anything left to do on that pull request?'
           ? bubblePlayback.workSteps.pullRequest : bubblePlayback.workSteps.research;
-        bubblePlayback.runWork({steps, onComplete:completeResponse});
+        bubblePlayback.runWork({content:response, steps, onComplete:completeResponse});
       } else completeResponse();
     }
 
