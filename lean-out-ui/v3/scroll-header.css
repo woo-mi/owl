@@ -8,7 +8,7 @@
   height: 36px !important;
 }
 
-/* Keep the name and chevron in one stable, centered row. */
+/* Keep the name centered without reserving space for the hover chevron. */
 .agent-profile:not(.is-compact) .agent-profile-label {
   position: relative;
   z-index: 0;
@@ -17,13 +17,17 @@
   padding: 6px 12px !important;
 }
 .agent-profile .agent-profile-label > div:first-child {
+  position: relative;
   align-items: center !important;
   justify-content: center !important;
   gap: 2px !important;
   width: max-content !important;
 }
 .agent-profile .agent-profile-chevron {
-  position: relative !important;
+  position: absolute !important;
+  left: calc(100% + 2px);
+  top: 50%;
+  transform: translateY(-50%);
   width: 12px !important;
   opacity: 0;
 }
