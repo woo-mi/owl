@@ -1,4 +1,6 @@
 /* Relationship labels replace connecting lines; existing bubbles stay intact. */
+.unfurl-user-turn > .unfurl-read { display: none; }
+
 .clean-thread-footer {
   display: flex;
   align-items: center;
@@ -13,15 +15,24 @@
 .clean-thread-footer a:hover { text-decoration: underline; }
 .clean-thread-footer a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .clean-thread-reference {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
   align-self: flex-start;
   width: 100%;
+  min-width: 0;
   color: #8e8e8e;
   font-size: 14px;
   line-height: 20px;
-  overflow-wrap: anywhere;
 }
+.clean-thread-reference > span { flex: none; white-space: nowrap; }
 .clean-thread-reference .unfurl-quoted-question {
-  display: inline;
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   border: 0;
   border-radius: 0;
   padding: 0;

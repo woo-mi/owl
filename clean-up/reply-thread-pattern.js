@@ -39,6 +39,7 @@
     link.dataset.replyThread = key;
     link.href = key === 'revenue' ? '#tf-user-revenue' : '#tf-user-app';
     link.textContent = question;
+    link.title = question;
     reference.append(label, link);
     group.prepend(reference);
   }
