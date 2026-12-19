@@ -4,6 +4,7 @@
  *  900ms   first bubble rises from the bottom, 24px above the composer
  *  560ms   existing messages glide upward to make room for the next bubble
  * +700ms   pause after each arrival, then type for 1300–1700ms
+ *          numerical or linked replies show “Searching examples” instead
  *          normal bubbles arrive about two seconds apart
  * +850ms   after a reacted-to message, its emoji pops in separately
  * +650ms   emoji bounces and tilts into place, then stays for another 1500ms
@@ -34,6 +35,17 @@
   const BUBBLE = Object.freeze({ offsetY: 14, initialScale: .96, settleY: -1, settleScale: 1.005 });
   const REACTION = Object.freeze({ initialScale: .22, offsetY: 8, initialTilt: -14, overshoot: 1.22, overshootTilt: 8, settleScale: .94, settleTilt: -4 });
   const UNITS = '.pen-bubble, .unfurl-user-turn, .unfurl-block, .unfurl-thread-cue';
+  const CHUNK_TIME = '.owl-chunk-time';
+
+  function requiresSearch(content) {
+    if (!content) return false;
+    if (typeof content === 'string') return /\d|https?:\/\/|www\./i.test(content);
+    if (content.matches('.unfurl-user-turn, .user-message')) return false;
+    if (content.matches('.unfurl-block')) return true;
+    const copy = content.cloneNode(true);
+    copy.querySelectorAll('time, .message-meta, .owl-chunk-time, .message-time, .unfurl-read, .replies-date-stamp, .date-stamp, .clean-thread-reference, .clean-thread-footer').forEach(node => node.remove());
+    return Boolean(copy.querySelector('a[href]')) || requiresSearch(copy.textContent);
+  }
 
   function create({ messages, scroll, reducedMotion }) {
     let sequence = null;
@@ -49,6 +61,11 @@
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-label', 'Owl is typing');
     typing.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+    const workStatus = document.createElement('div');
+    workStatus.className = 'bubble-work-status';
+    workStatus.setAttribute('role', 'status');
+    workStatus.setAttribute('aria-live', 'polite');
+    workStatus.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Searching examples</span>';
 
     function schedule(step, delay) {
       clearTimeout(timer);
@@ -68,7 +85,7 @@
 
     function updateLayout(update) {
       if (reducedMotion.matches) { update(); return false; }
-      const units = sequence?.units || [...messages.children].filter(node => node !== typing);
+      const units = sequence?.units || [...messages.children].filter(node => node !== typing && node !== workStatus);
       const positions = units
         .filter(node => !node.closest('[hidden]'))
         .map(node => [node, node.getBoundingClientRect().top + scroll.scrollTop]);
@@ -101,8 +118,8 @@
       return shifted;
     }
 
-    function enter(node, { delay = 0 } = {}) {
-      if (reducedMotion.matches) return;
+    function enter(node, { delay = 0, onComplete } = {}) {
+      if (reducedMotion.matches) { onComplete?.(); return; }
       const outgoing = node.matches('.unfurl-user-turn, .user-message');
       const animation = node.animate([
         { opacity: 0, transform: `translateY(${BUBBLE.offsetY}px) scale(${BUBBLE.initialScale})`, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
@@ -110,31 +127,44 @@
         { opacity: 1, transform: 'translateY(0) scale(1)', transformOrigin: outgoing ? 'bottom right' : 'bottom left' }
       ], { duration: TIMING.entrance, delay, fill: 'backwards', easing: 'cubic-bezier(.22, 1, .36, 1)' });
       accentAnimations.add(animation);
-      animation.onfinish = () => accentAnimations.delete(animation);
+      animation.onfinish = () => {
+        accentAnimations.delete(animation);
+        onComplete?.();
+      };
       if (document.hidden) animation.pause();
     }
 
-    function hideTyping() { typing.remove(); }
-    function showTyping(before) {
+    function completeChunkTimes(nodes) {
+      nodes = nodes.filter(node => messages.contains(node));
+      if (!nodes.length) return;
+      updateLayout(() => nodes.forEach(node => window.CleanUpReplyPattern?.completeChunk(node)));
+      followLatest();
+    }
+
+    function hideTyping() { typing.remove(); workStatus.remove(); }
+    function showTyping(before, { search = false } = {}) {
       hideTyping();
-      if (before) before.before(typing);
-      else messages.append(typing);
+      const indicator = search ? workStatus : typing;
+      if (before) before.before(indicator);
+      else messages.append(indicator);
+      return indicator;
     }
 
     // User turns and local replies use the same upward layout movement as
     // the initial report, including replacing typing dots with the reply.
-    function appendMessage(node, { withTyping = false } = {}) {
+    function appendMessage(node, { withTyping = false, pendingResponse = null } = {}) {
+      let indicator;
       const shifted = updateLayout(() => {
         hideTyping();
         messages.append(node);
-        if (withTyping) showTyping();
+        if (withTyping) indicator = showTyping(undefined, { search: requiresSearch(pendingResponse) });
       });
       const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
-      enter(node, { delay });
-      if (withTyping) enter(typing, { delay: delay + 120 });
+      enter(node, { delay, onComplete: () => completeChunkTimes([...node.querySelectorAll(CHUNK_TIME)]) });
+      if (indicator) enter(indicator, { delay: delay + 120 });
     }
 
-    function finish() {
+    function finish({ complete = true } = {}) {
       scrollFollow.cancel();
       clearTimeout(timer);
       timer = 0;
@@ -143,6 +173,7 @@
       accentAnimations.forEach(animation => animation.cancel());
       accentAnimations.clear();
       layoutAnimations.clear();
+      if (complete) window.CleanUpReplyPattern?.completeChunks(messages);
       if (!sequence) return;
       sequence.units.forEach(node => { node.hidden = false; });
       sequence.wrappers.forEach(node => { node.hidden = false; });
@@ -204,15 +235,19 @@
       if (!sequence) return;
       const node = sequence.units[sequence.stage];
       const replyGroup = node.closest('[data-thread-reply-group]');
-      const reference = replyGroup?.querySelector(UNITS) === node
-        ? replyGroup.querySelector(':scope > .clean-thread-reference') : null;
+      const contextNodes = replyGroup?.querySelector(UNITS) === node
+        ? [...replyGroup.querySelectorAll(':scope > .clean-new-divider, :scope > .clean-thread-reference')] : [];
       const shifted = updateLayout(() => {
         hideTyping();
         node.hidden = false;
-        if (reference) reference.hidden = false;
+        contextNodes.forEach(context => { context.hidden = false; });
       });
-      enter(node, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 });
-      if (reference) enter(reference, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 });
+      const chunkTimes = sequence.chunkTimes.get(node) || [];
+      enter(node, {
+        delay: shifted ? TIMING.spaceBeforeEntrance : 0,
+        onComplete: () => completeChunkTimes(chunkTimes)
+      });
+      contextNodes.forEach(context => enter(context, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 }));
       sequence.stage += 1;
       followLatest();
       const reactions = [...node.querySelectorAll('.unfurl-reaction')];
@@ -225,15 +260,17 @@
     function prepareNext() {
       if (!sequence) return;
       const node = sequence.units[sequence.stage];
-      const assistant = node.matches('.pen-bubble');
+      const assistantBubble = node.matches('.pen-bubble');
+      const assistant = assistantBubble || node.matches('.unfurl-block');
+      let indicator;
       const shifted = updateLayout(() => {
         sequence.wrappers.forEach(wrapper => {
           if (wrapper.contains(node)) wrapper.hidden = false;
         });
-        if (assistant) showTyping(node);
+        if (assistant) indicator = showTyping(node, { search: requiresSearch(node) });
       });
-      if (assistant && shifted) enter(typing, { delay: TIMING.spaceBeforeEntrance });
-      const delay = sequence.stage === 0 ? TIMING.firstArrival : assistant
+      if (indicator && shifted) enter(indicator, { delay: TIMING.spaceBeforeEntrance });
+      const delay = sequence.stage === 0 ? TIMING.firstArrival : assistantBubble
         ? Math.min(TIMING.typingMaximum, TIMING.typingMinimum + node.textContent.trim().length * TIMING.characterDelay)
         : node.matches('.unfurl-user-turn') ? TIMING.userArrival : TIMING.previewArrival;
       followLatest();
@@ -241,18 +278,35 @@
     }
 
     function play() {
-      finish();
-      if (reducedMotion.matches) return;
+      // Reset animation state without stamping chunks that have not arrived.
+      finish({ complete: false });
       const transcript = messages.querySelector('.pen-frame-transcript');
-      if (!transcript) return;
+      if (reducedMotion.matches || !transcript) {
+        window.CleanUpReplyPattern?.completeChunks(messages);
+        return;
+      }
       const units = [...transcript.querySelectorAll(UNITS)].filter(node =>
         !node.closest('[hidden]') && !node.parentElement.closest(UNITS));
-      if (!units.length) return;
+      if (!units.length) {
+        window.CleanUpReplyPattern?.completeChunks(messages);
+        return;
+      }
       const wrappers = [...transcript.querySelectorAll('.pen-bubble-group, .unfurl-thread-detail')].filter(node => !node.hidden);
       const reactions = units.flatMap(node => [...node.querySelectorAll('.unfurl-reaction')]).filter(node => !node.hidden);
       const connectors = units.flatMap(node => [...node.querySelectorAll('.unfurl-thread-connector')]).filter(node => !node.hasAttribute('hidden'));
-      const references = [...transcript.querySelectorAll('.clean-thread-reference')];
-      sequence = { units, wrappers, reactions, connectors, references, stage: 0 };
+      const references = [...transcript.querySelectorAll('.clean-thread-reference, .clean-new-divider')];
+      const chunkTimes = new Map();
+      transcript.querySelectorAll(CHUNK_TIME).forEach(stamp => {
+        // A stamp follows the final bubble/card, either within that unit or
+        // as the last child of its chunk wrapper.
+        const finalUnit = [...units].reverse().find(node => node.contains(stamp) ||
+          Boolean(node.compareDocumentPosition(stamp) & Node.DOCUMENT_POSITION_FOLLOWING));
+        if (!finalUnit) return;
+        if (!chunkTimes.has(finalUnit)) chunkTimes.set(finalUnit, []);
+        chunkTimes.get(finalUnit).push(stamp);
+        stamp.hidden = true;
+      });
+      sequence = { units, wrappers, reactions, connectors, references, chunkTimes, stage: 0 };
       units.forEach(node => { node.hidden = true; });
       wrappers.forEach(node => { node.hidden = true; });
       reactions.forEach(node => { node.hidden = true; });

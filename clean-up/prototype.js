@@ -19,6 +19,7 @@
     let attachmentNames = [];
     let attachmentFiles = [];
     let sourceSequence = 0;
+    let localChunkSequence = 0;
     let toastTimer;
     let mode = 'Thinking';
     let listening = false;
@@ -31,6 +32,7 @@
     let activeThread = null;
     let activeThreadMode = 'replies';
     const threadActivity = new Map();
+    const threadTitles = new Map();
     const viewStates = new Map();
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
@@ -122,6 +124,23 @@
       return threadActivity.get(stateKey);
     }
 
+    function threadSnapshot() {
+      if (freshConversation || !replyBase()) return [];
+      const base = replyBase();
+      let template;
+      return Object.entries(replyThreads).map(([key, thread]) => {
+        if (!threadTitles.has(key)) {
+          template ||= document.createElement('template');
+          if (!template.content.childNodes.length) template.innerHTML = viewPresentation(base).html;
+          const origin = template.content.querySelector(thread.origin);
+          threadTitles.set(key, origin ? sourceText(origin) : key);
+        }
+        const activity = activityFor(key, base);
+        return {key, title: threadTitles.get(key), replyCount: activity.replies, unreadCount: activity.unread};
+      });
+    }
+    window.CleanUpThreads = Object.freeze({getState: threadSnapshot});
+
     function announceThreadState(key) {
       const activity = activityFor(key);
       window.dispatchEvent(new CustomEvent('clean-up-thread-state', {
@@ -195,6 +214,7 @@
         link.dataset.replyThread = key;
         link.setAttribute('aria-label', 'Go to the original question');
       });
+      window.dispatchEvent(new Event('clean-up-thread-state'));
     }
 
     function closeReplies({ replace = false, restoreFocus = true } = {}) {
@@ -211,10 +231,8 @@
     }
     closeRepliesButton.addEventListener('click', () => closeReplies());
 
-    function jumpToOrigin(key) {
-      const selector = replyThreads[key]?.origin;
-      const origin = selector && ui.messages.querySelector(selector);
-      if (!origin) return;
+    function jumpToMessage(origin) {
+      if (!origin || !ui.messages.contains(origin) || isReplyView()) return;
       bubblePlayback?.finish();
       const scroll = ui['chat-scroll'];
       const padding = parseFloat(getComputedStyle(scroll).scrollPaddingTop) || 130;
@@ -224,20 +242,36 @@
       origin.focus({ preventScroll: true });
     }
 
+    function jumpToOrigin(key) {
+      const selector = replyThreads[key]?.origin;
+      jumpToMessage(selector && ui.messages.querySelector(selector));
+    }
+    window.addEventListener('clean-up-index-jump', event => jumpToMessage(event.detail?.target));
+
+    function openThread(key, mode = 'unread', opener) {
+      if (closingHistory || freshConversation || !replyThreads[key] || !replyBase()) return;
+      window.MVPFullscreenWorkspace?.close({restoreFocus:false, immediate:true});
+      const baseView = replyBase();
+      const threadStateKey = `${viewPresentation(baseView).key}::thread:${key}`;
+      if (opener) replyOpeners.set(threadStateKey, opener);
+      const nextMode = mode === 'unread' ? 'unread' : 'replies';
+      const historyMethod = isReplyView() ? 'replaceState' : 'pushState';
+      const nextHistory = { ...history.state };
+      if (historyMethod === 'pushState') nextHistory.mvpRepliesEntry = replyEntryToken;
+      history[historyMethod](nextHistory, '', replyURL(key, nextMode));
+      renderView(baseView, window.MVPViews[baseView].label);
+      setSidebarOpen(false);
+    }
+    window.addEventListener('clean-up-thread-open', event => {
+      openThread(event.detail?.key, event.detail?.mode, event.detail?.opener);
+    });
     ui.messages.addEventListener('click', event => {
       const link = event.target.closest('.unfurl-reply-count, .unfurl-quoted-question, .unfurl-thread-unread, [data-reply-mode="unread"]');
       if (!link || !replyViews[currentView] || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      if (closingHistory || freshConversation) return;
       const key = link.dataset.replyThread || 'revenue';
-      if (!replyThreads[key]) return;
       if (link.classList.contains('unfurl-quoted-question')) { jumpToOrigin(key); return; }
-      const baseView = replyBase();
-      const threadStateKey = `${viewPresentation(baseView).key}::thread:${key}`;
-      replyOpeners.set(threadStateKey, link);
-      const mode = link.dataset.replyMode === 'unread' ? 'unread' : 'replies';
-      history.pushState({ ...history.state, mvpRepliesEntry: replyEntryToken }, '', replyURL(key, mode));
-      renderView(baseView, window.MVPViews[baseView].label);
+      openThread(key, link.dataset.replyMode === 'unread' ? 'unread' : 'replies', link);
     });
 
     function blankThreadMargin(event) {
@@ -323,7 +357,7 @@
       const copy = node.querySelector('.message-copy');
       if (copy) return copy.textContent.trim();
       const clone = node.cloneNode(true);
-      clone.querySelectorAll('button, .message-meta, .sr-only').forEach((element) => element.remove());
+      clone.querySelectorAll('button, .message-meta, .owl-chunk-time, .sr-only').forEach((element) => element.remove());
       return clone.textContent.trim();
     }
 
@@ -342,12 +376,7 @@
       const author = document.createElement('span');
       author.className = 'message-author';
       author.textContent = role === 'user' ? 'You' : 'Owl';
-      const time = document.createElement('time');
-      time.className = 'message-time';
-      const now = new Date();
-      time.dateTime = now.toISOString();
-      time.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      meta.append(author, time);
+      meta.append(author);
       const copy = document.createElement('div');
       copy.className = 'message-copy';
       copy.textContent = value;
@@ -361,6 +390,13 @@
           list.append(item);
         });
         article.append(list);
+      }
+      if (role === 'assistant') {
+        const time = document.createElement('time');
+        time.className = 'owl-chunk-time';
+        time.dataset.owlChunk = `local-${conversationGeneration}-${++localChunkSequence}`;
+        time.hidden = true;
+        article.append(time);
       }
       return article;
     }
@@ -408,9 +444,10 @@
       const value = ui['message-input']?.value.trim() || '';
       if ((!value && !attachmentNames.length) || !ui.messages) return;
       bubblePlayback?.finish();
+      const response = isReplyView() ? '' : value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const userMessage = makeMessage('user', value, attachmentNames);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !isReplyView() && !reducedMotion.matches });
+      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !isReplyView() && !reducedMotion.matches, pendingResponse: response });
       else ui.messages.append(userMessage);
       attachmentNames = [];
       attachmentFiles = [];
@@ -429,7 +466,6 @@
         return;
       }
       const generation = conversationGeneration;
-      const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const sentFromState = currentStateKey;
       const timer = window.setTimeout(() => {
         timers.delete(timer);
@@ -441,10 +477,14 @@
             bubblePlayback.appendMessage(message, {
               withTyping: !reducedMotion.matches && [...timers.values()].includes(currentStateKey)
             });
-          } else ui.messages.append(message);
+          } else {
+            window.CleanUpReplyPattern?.completeChunks(message);
+            ui.messages.append(message);
+          }
           registerSource(message);
           scrollToBottom(ui['chat-scroll']);
         } else {
+          window.CleanUpReplyPattern?.completeChunks(message);
           viewStates.get(sentFromState)?.nodes.push(message);
         }
       }, reducedMotion.matches ? 0 : animateMessages ? bubblePlayback?.replyDelay || 320 : 320);
@@ -577,6 +617,7 @@
         });
       }
       const previous = viewStates.get(presentation.key);
+      const playInitialReport = !previous && nextView === 'latest-oct-28' && !location.hash;
       if (previous) ui.messages.replaceChildren(...previous.nodes);
       else ui.messages.innerHTML = presentation.html;
       currentView = nextView;
@@ -592,6 +633,7 @@
       syncReplyLinks();
       sources.clear();
       ui.messages.querySelectorAll('.message-source').forEach(registerSource);
+      if (!playInitialReport) window.CleanUpReplyPattern?.completeChunks(ui.messages);
       ui['message-input'].value = previous?.draft || '';
       attachmentNames = previous?.attachments ? [...previous.attachments] : [];
       attachmentFiles = previous?.files ? [...previous.files] : [];
@@ -611,7 +653,7 @@
       }
       expandAgentHeader();
       document.title = `clean up · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
-      if (!previous && nextView === 'latest-oct-28' && !location.hash) bubblePlayback?.play();
+      if (playInitialReport) bubblePlayback?.play();
       if (repliesOpen && restoreFocus) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && restoreFocus) {
         const replyOpener = replyOpeners.get(leavingThreadKey);
@@ -651,6 +693,7 @@
       closeMenu();
       const welcome = makeMessage('assistant', "Hi, I'm your Owl. Ask me to look something up, draft something, or keep an eye on something for you.");
       welcome.classList.add('fresh-chat-welcome');
+      window.CleanUpReplyPattern?.completeChunks(welcome);
       ui.messages.replaceChildren(welcome);
       ui['chat-scroll'].querySelectorAll('.conversation > .new-divider, .conversation > .date-stamp').forEach(node => { node.hidden = true; });
       ui['message-input'].value = '';
@@ -674,6 +717,7 @@
       ui['message-input'].focus({ preventScroll: true });
       document.title = 'clean up · New Chat';
       announce('New conversation started.');
+      window.dispatchEvent(new Event('clean-up-thread-state'));
     }
 
     ui['message-form']?.addEventListener('submit', sendMain);

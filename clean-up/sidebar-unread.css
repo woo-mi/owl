@@ -1,0 +1,19 @@
+/* Sidebar unread badge and thread popover from the Reply UX Pattern. */
+.sidebar-unread-row { display:block;position:relative;flex-shrink:0;width:248px;height:36px; }
+.sidebar-unread-row.has-unread > .nav-item { padding-right:36px; }
+.sidebar-unread-trigger { position:absolute;top:8px;right:8px;z-index:1;display:grid;place-items:center;min-width:18px;height:20px;margin:0;padding:0 4px;border:0;border-radius:16px;background:#ffebeb;color:#f00;font:600 10px/1.45 Inter,system-ui,sans-serif;cursor:pointer; }
+.sidebar-unread-trigger::before { content:'';position:absolute;inset:-8px; }
+.sidebar-unread-trigger:is(:hover,[aria-expanded="true"]) { background:#ffe2e2; }
+.sidebar-unread-trigger:focus-visible { outline:2px solid #f00;outline-offset:3px; }
+.sidebar-unread-trigger[hidden],.sidebar-unread-menu[hidden] { display:none!important; }
+.sidebar.is-compact .sidebar-unread-row { width:40px; }
+.sidebar.is-compact .sidebar-unread-row > .nav-item { padding-right:10px; }
+.sidebar.is-compact .sidebar-unread-trigger { top:1px;right:1px;min-width:14px;height:14px;padding:0 2px;font-size:8px;line-height:14px; }
+.sidebar.is-compact .sidebar-unread-trigger::before { inset:-1px -3px -9px -7px; }
+.sidebar-unread-menu { position:fixed;z-index:151;width:352px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px;border:1px solid #e8e7e5;border-radius:14px;background:#fff;box-shadow:0 8px 24px #00000014;color:#15171b;font:400 14px/1.35 Inter,system-ui,sans-serif; }
+.sidebar-unread-menu ul { display:flex;flex-direction:column;gap:8px;list-style:none;margin:0;padding:0; }
+.sidebar-unread-menu li button { display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer; }
+.sidebar-unread-menu li button:hover .sidebar-unread-title { color:#626268; }
+.sidebar-unread-menu li button:focus-visible { outline:2px solid #0085ff;outline-offset:3px; }
+.sidebar-unread-title { min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+.sidebar-unread-count { display:grid;place-items:center;flex:0 0 auto;min-width:18px;height:20px;padding:0 4px;border-radius:16px;background:#ff000014;color:#f00;font-size:10px;font-weight:600;line-height:1.45; }

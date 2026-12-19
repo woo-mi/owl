@@ -1,0 +1,19 @@
+/* Centered workspace shell; content and tab styling use fullscreen-workspace.css. */
+body.workspace-page-open { overflow:hidden; }
+.workspace-modal {
+  inset:0;
+  margin:auto;
+  width:min(1280px,calc(100vw - 160px));
+  height:min(830px,calc(100dvh - 128px));
+  border-radius:12px;
+}
+.workspace-modal[open] { grid-template-columns:220px minmax(0,1fr); }
+.workspace-modal::backdrop { background:#00000047; }
+@media(max-width:1100px) {
+  .workspace-modal { width:calc(100vw - 48px); height:calc(100dvh - 48px); }
+  .workspace-modal[open] { grid-template-columns:190px minmax(0,1fr); }
+}
+@media(max-width:700px) {
+  .workspace-modal { width:calc(100vw - 24px); height:calc(100dvh - 24px); }
+  .workspace-modal[open] { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+}

@@ -1,9 +1,10 @@
-/* Timeline workspace content, shared by all four animation comparisons. */
+/* Centered workspace modal, preserving the conversation and workspace state. */
 (() => {
   'use strict';
   const SECTIONS = ['profile', 'goals', 'connections', 'schedules', 'artifacts', 'memory', 'settings', 'history'];
   const LABELS = { profile: 'Profile', goals: 'Goals', connections: 'Connections', schedules: 'Schedules', artifacts: 'Artifacts', memory: 'Memory', settings: 'Settings', history: 'History' };
   const icon = paths => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+  const closeIcon = icon('<path d="m6 6 12 12M6 18 18 6"/>');
   const backIcon = icon('<path d="m14 6-6 6 6 6"/>');
   const arrowIcon = icon('<path d="m5 12 7-7 7 7M12 5v15"/>');
   // Original Central Icon System target artwork from the Goals Pen frame.
@@ -19,7 +20,7 @@
     const isOct28 = () => document.body.dataset.prototypeView === 'latest-oct-28';
     const isLatest = () => ['latest-oct-27', 'latest-oct-28'].includes(document.body.dataset.prototypeView);
     const presentationKey = () => isOct28() ? `latest-oct-28:${window.MVPVersions.getVariant()}` : isLatest() ? document.body.dataset.prototypeView : 'legacy';
-    const defaultSection = () => isOct28() ? 'goals' : isLatest() ? 'schedules' : 'connections';
+    const defaultSection = () => isOct28() ? 'profile' : isLatest() ? 'schedules' : 'connections';
     const initialSection = defaultSection();
     const sectionEnabled = id => ['profile', 'goals'].includes(id) ? isOct28() : !(isLatest() && ['connections', 'history'].includes(id));
     const sectionLabel = id => isLatest() && id === 'schedules' ? 'Tasks' : LABELS[id];
@@ -27,10 +28,9 @@
     const trigger = document.getElementById('chief-profile');
     const dialog = document.createElement('dialog');
     dialog.id = 'fullscreen-workspace';
-    dialog.className = 'fsw-dialog workspace-page';
-    dialog.setAttribute('role', 'region');
+    dialog.className = 'fsw-dialog workspace-modal';
     dialog.setAttribute('aria-labelledby', 'fsw-title');
-    dialog.innerHTML = `<aside class="fsw-sidebar"><button type="button" class="fsw-close workspace-chat-back" aria-label="Back to Owl Chat">${icon('<path d="M19 12H5m6-6-6 6 6 6"/>')}<span>Owl Chat</span></button><div class="fsw-identity"><div class="fsw-avatar" aria-hidden="true"></div><div><strong>Chief of staff</strong><span>Active now</span></div></div><div class="fsw-navigation" role="tablist" aria-label="Workspace sections" aria-orientation="vertical">${SECTIONS.map(id => `<button type="button" id="fsw-nav-${id}" class="fsw-nav" role="tab" aria-controls="fsw-section-${id}" aria-selected="${id === 'connections'}" tabindex="${id === 'connections' ? 0 : -1}" data-fsw-section="${id}">${id === 'goals' ? goalsIcon : id === 'history' ? history.icon : content.icons[id === 'profile' ? 'schedules' : id] || ''}<span>${LABELS[id]}</span></button>`).join('')}</div></aside><div class="fsw-main"><header class="fsw-header"><button type="button" class="fsw-back" aria-label="Back to Memory" hidden>${backIcon}</button><h2 id="fsw-title">Connections</h2><button type="button" class="fsw-new-goal" hidden>New goal</button></header><div class="fsw-scroll">${SECTIONS.map(id => `<section id="fsw-section-${id}" class="fsw-panel-content" role="tabpanel" aria-labelledby="fsw-nav-${id}" tabindex="0" ${id === 'connections' ? '' : 'hidden'}></section>`).join('')}<section class="fsw-detail" tabindex="-1" hidden></section></div><form class="fsw-composer"><textarea rows="1" aria-label="Message Chief of staff in workspace" placeholder="Get quick answers and dig in with follow-ups"></textarea><button type="submit" aria-label="Send workspace message" disabled>${arrowIcon}</button></form><div class="fsw-notice" role="status" aria-live="polite"></div></div>`;
+    dialog.innerHTML = `<aside class="fsw-sidebar"><div class="fsw-identity"><div class="fsw-avatar" aria-hidden="true"></div><div><strong>Chief of staff</strong><span>Active now</span></div></div><div class="fsw-navigation" role="tablist" aria-label="Workspace sections" aria-orientation="vertical">${SECTIONS.map(id => `<button type="button" id="fsw-nav-${id}" class="fsw-nav" role="tab" aria-controls="fsw-section-${id}" aria-selected="${id === 'connections'}" tabindex="${id === 'connections' ? 0 : -1}" data-fsw-section="${id}">${id === 'goals' ? goalsIcon : id === 'history' ? history.icon : content.icons[id === 'profile' ? 'schedules' : id] || ''}<span>${LABELS[id]}</span></button>`).join('')}</div></aside><div class="fsw-main"><header class="fsw-header"><button type="button" class="fsw-back" aria-label="Back to Memory" hidden>${backIcon}</button><h2 id="fsw-title">Connections</h2><button type="button" class="fsw-new-goal" hidden>New goal</button></header><div class="fsw-scroll">${SECTIONS.map(id => `<section id="fsw-section-${id}" class="fsw-panel-content" role="tabpanel" aria-labelledby="fsw-nav-${id}" tabindex="0" ${id === 'connections' ? '' : 'hidden'}></section>`).join('')}<section class="fsw-detail" tabindex="-1" hidden></section></div><form class="fsw-composer"><textarea rows="1" aria-label="Message Chief of staff in workspace" placeholder="Get quick answers and dig in with follow-ups"></textarea><button type="submit" aria-label="Send workspace message" disabled>${arrowIcon}</button></form><div class="fsw-notice" role="status" aria-live="polite"></div></div><button type="button" class="fsw-close" aria-label="Close workspace">${closeIcon}</button>`;
     document.body.append(dialog);
     const avatar = trigger.querySelector('[data-pencil-name="ii"]') || trigger.querySelector('.agent-avatar > *');
     if (avatar) {
@@ -68,7 +68,7 @@
     let detailOpener;
     let detailScroll = 0;
     let mainReading = 0;
-    const main = document.getElementById('main');
+    let backdropPointer = false;
     const mainScroll = document.getElementById('chat-scroll');
 
     const isActive = () => ['full-screen-workspace', 'latest-oct-27', 'latest-oct-28'].includes(document.body.dataset.prototypeView) ||
@@ -89,11 +89,6 @@
     function restoreReading(id) {
       scroll.scrollTop = (id === 'goals' ? goalScroll.get(goalKey(selectedGoal())) : undefined)
         ?? sectionScroll.get(scrollKey(id)) ?? 0;
-    }
-    function fitSteadyWorkspace() {
-      if (!steady || !dialog.open) return;
-      const rect = main.getBoundingClientRect();
-      Object.assign(dialog.style, {left:`${rect.left}px`, top:`${rect.top}px`, width:`${rect.width}px`, height:`${rect.height}px`});
     }
     function announce(message) {
       clearTimeout(noticeTimer);
@@ -205,10 +200,8 @@
       window.dispatchEvent(new Event('mvp-workspace-open'));
       mainScroll.scrollTop = mainReading;
       dialog.classList.remove('is-closing');
-      document.body.classList.add('fullscreen-workspace-open', steady ? 'workspace-page-steady-open' : 'workspace-page-open');
-      main.inert = true;
-      dialog.show();
-      fitSteadyWorkspace();
+      document.body.classList.add('fullscreen-workspace-open', 'workspace-page-open');
+      dialog.showModal();
       restoreReading(section);
       fadeContent(host(section));
       syncLayoutControl();
@@ -233,13 +226,12 @@
         closing = false;
         dialog.classList.remove('is-closing');
         document.body.classList.remove('fullscreen-workspace-open', 'workspace-page-open', 'workspace-page-steady-open');
-        main.inert = false;
         mainScroll.scrollTop = mainReading;
         syncTrigger();
         if (restoreFocus) trigger.focus({preventScroll:true});
         window.dispatchEvent(new Event('mvp-workspace-close'));
       };
-      if (immediate || reduced.matches || dialog.classList.contains('workspace-page')) finish();
+      if (immediate || reduced.matches) finish();
       else closeTimer = setTimeout(finish, 180);
     }
     function ask(prompt) {
@@ -256,16 +248,25 @@
       }
     }
     const api = { showDetail, ask, announce, refreshSchedules, rerender: render, back: goBack };
+    function onBackdrop(event) {
+      if (event.target !== dialog) return false;
+      const rect = dialog.getBoundingClientRect();
+      return event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom;
+    }
+    dialog.addEventListener('pointerdown', event => {
+      backdropPointer = event.button === 0 && onBackdrop(event);
+    });
+    dialog.addEventListener('pointercancel', () => { backdropPointer = false; });
     dialog.addEventListener('click', event => {
+      const dismissBackdrop = backdropPointer && onBackdrop(event);
+      backdropPointer = false;
+      if (dismissBackdrop) return close();
       const nav = event.target.closest('[data-fsw-section]');
       if (nav) return setSection(nav.dataset.fswSection);
       if (event.target.closest('.fsw-close')) return close();
       if (event.target.closest('.fsw-new-goal')) return window.WorkspaceGoals.openNew(newGoalButton, api);
       if (event.target.closest('.fsw-back')) return goBack();
-      if (event.target === dialog) {
-        const rect = dialog.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
-      }
       if (section === 'profile') profile.handleClick(event, api);
       else if (section === 'goals') window.WorkspaceGoals.handleClick(event, api);
       else if (section === 'schedules') taskController().handleClick(event, api);
@@ -335,7 +336,6 @@
       render('goals');
       if (section === 'goals') restoreReading('goals');
     });
-    window.addEventListener('resize', fitSteadyWorkspace);
     reduced.addEventListener('change', () => { if (reduced.matches) contentFade?.cancel(); });
     window.MVPFullscreenWorkspace = Object.freeze({open,close,toggle:()=>dialog.open?close():open(),isOpen:()=>dialog.open,isActive,setTab:setSection});
     memory.setPrototype(document.body.dataset.prototypeView);

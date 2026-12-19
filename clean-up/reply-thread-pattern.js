@@ -2,6 +2,55 @@
 (() => {
   'use strict';
 
+  const chunkTimes = new Map();
+  const timeFormat = new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles'
+  });
+
+  function completeChunk(node) {
+    const key = node.dataset.owlChunk;
+    if (!chunkTimes.has(key)) chunkTimes.set(key, new Date());
+    const completed = chunkTimes.get(key);
+    node.dateTime = completed.toISOString();
+    node.textContent = timeFormat.format(completed);
+    node.hidden = false;
+  }
+
+  function completeChunks(root) {
+    if (root.matches?.('.owl-chunk-time')) completeChunk(root);
+    root.querySelectorAll('.owl-chunk-time').forEach(completeChunk);
+    root.querySelectorAll('.clean-new-divider').forEach(divider => { divider.hidden = false; });
+  }
+
+  function appendChunkTime(endpoint, key) {
+    if (!endpoint || endpoint.querySelector(`.owl-chunk-time[data-owl-chunk="${key}"]`)) return;
+    const stamp = document.createElement('time');
+    stamp.className = 'owl-chunk-time';
+    stamp.dataset.owlChunk = key;
+    stamp.hidden = true;
+    if (endpoint.matches('article')) endpoint.after(stamp);
+    else endpoint.append(stamp);
+  }
+
+  function addChunkTimes(root) {
+    const morning = root.querySelector('[data-pen-section="morning"]') ||
+      root.querySelector('[data-source-id="tf-morning"]')?.closest('article');
+    appendChunkTime(morning, 'morning');
+    const revenue = responseGroup(root, 'revenue');
+    const revenuePreview = revenue?.nextElementSibling;
+    appendChunkTime(revenuePreview?.matches('.unfurl-block') ? revenuePreview : revenue, 'revenue');
+    appendChunkTime(responseGroup(root, 'delivery'), 'delivery');
+    const detail = root.querySelector('.unfurl-thread-detail');
+    appendChunkTime(detail?.querySelector(':scope > .unfurl-block') || detail, 'drivers');
+  }
+
+  function shortReference(question) {
+    const limit = 56;
+    if (question.length <= limit) return question;
+    const clipped = question.slice(0, limit - 3);
+    return clipped.slice(0, clipped.lastIndexOf(' ')) + '...';
+  }
+
   const threads = Object.freeze({
     revenue: Object.freeze({
       origin: '[data-source-id="tf-user-revenue"]',
@@ -38,7 +87,7 @@
     link.className = 'unfurl-quoted-question';
     link.dataset.replyThread = key;
     link.href = key === 'revenue' ? '#tf-user-revenue' : '#tf-user-app';
-    link.textContent = question;
+    link.textContent = shortReference(question);
     link.title = question;
     reference.append(label, link);
     group.prepend(reference);
@@ -77,9 +126,19 @@
       if (key === 'revenue') {
         const delayed = root.querySelector('.unfurl-thread-detail');
         addReference(delayed, key, question);
-        if (delayed) delayed.dataset.threadUnread = key;
+        if (delayed) {
+          delayed.dataset.threadUnread = key;
+          const divider = document.createElement('div');
+          divider.className = 'new-divider clean-new-divider';
+          divider.setAttribute('role', 'separator');
+          divider.setAttribute('aria-label', 'New messages');
+          divider.hidden = true;
+          divider.innerHTML = '<span></span><span>NEW</span><span></span>';
+          delayed.prepend(divider);
+        }
       }
     }
+    addChunkTimes(root);
     return template.innerHTML;
   }
 
@@ -105,6 +164,7 @@
     }
     // Parent/response relationships are implicit inside the isolated thread.
     template.content.querySelectorAll('.clean-thread-footer, .clean-thread-reference, .unfurl-thread-connector').forEach(node => node.remove());
+    addChunkTimes(template.content);
     return template.innerHTML;
   }
 
@@ -114,5 +174,5 @@
   window.MVPBubbleViews = Object.freeze(Object.fromEntries(Object.entries(window.MVPBubbleViews || {}).map(([key, value]) =>
     [key, Object.freeze({ ...value, html: decorateMain(value.html) })]
   )));
-  window.CleanUpReplyPattern = Object.freeze({ threads, getThreadHTML });
+  window.CleanUpReplyPattern = Object.freeze({ threads, getThreadHTML, completeChunk, completeChunks });
 })();

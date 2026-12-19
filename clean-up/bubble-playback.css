@@ -4,6 +4,20 @@
 /* The reaction grows from its small thought-bubble tail. */
 .unfurl-reaction { transform-origin: 20% 90%; }
 
+.bubble-work-status {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  flex: none;
+  gap: 6px;
+  min-height: 32px;
+  max-width: 100%;
+  color: #8e8e93;
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  text-align: left;
+}
+.bubble-work-status svg { width: 16px; height: 16px; flex: none; }
+
 .bubble-typing {
   display: flex;
   align-items: center;
