@@ -58,10 +58,6 @@
 .agent-profile-status[data-status-icon]:not([data-status-icon=""])::before {
   content: '';
 }
-/* Center the Online text, excluding the 8px dot and its 6px gap. */
-.agent-profile-status[data-status-icon="active"] {
-  transform: translateX(-7px);
-}
 .agent-profile-status[data-status-icon="active"]::before {
   width: 8px;
   height: 8px;
