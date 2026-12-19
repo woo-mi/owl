@@ -1,0 +1,94 @@
+/* Focused replies sit above a frozen, frosted view of the main conversation. */
+.reply-context-backdrop,
+.reply-context-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reply-context-backdrop {
+  z-index: 0;
+  overflow: hidden;
+}
+.reply-context-veil {
+  z-index: 1;
+  background: rgb(255 255 255 / 60%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+body:not(.replies-open) :is(.reply-context-backdrop, .reply-context-veil),
+.reply-context-backdrop[hidden],
+.reply-context-veil[hidden] {
+  display: none;
+}
+.reply-context-content {
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+/* The snapshot no longer has conversation/ID selectors; retain its main gap. */
+.reply-context-content > .messages { margin-top: 16px; }
+
+.replies-open .main { isolation: isolate; }
+.replies-open #chat-scroll {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: transparent;
+  scroll-padding-top: 126px;
+  scroll-padding-bottom: calc(var(--lean-out-composer-clearance, 80px) + 24px);
+}
+.replies-open #chat-scroll > .conversation {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 100%;
+  width: min(var(--chat-width), calc(100% - 48px));
+  margin: 0 auto;
+  padding-top: 126px;
+  padding-bottom: calc(var(--lean-out-composer-clearance, 80px) + 24px);
+}
+.replies-open #chat-scroll > .conversation > :is(.new-divider, .date-stamp) {
+  display: none;
+}
+.reply-new-divider[hidden] { display: none; }
+.replies-open #messages {
+  flex: 0 0 auto;
+  width: 100%;
+  margin-top: 0;
+}
+.replies-open .main > .agent-header {
+  z-index: 10;
+  height: 128px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 72%), rgb(255 255 255 / 36%) 64px, transparent 126px);
+}
+.replies-open .main > .composer-dock { z-index: 12; }
+.replies-open .replies-close {
+  z-index: 15;
+  top: 32px;
+  right: 28px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f8f8f8;
+  color: #000;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.replies-open .replies-close svg { display: block; width: 28px; height: 28px; }
+.replies-open .replies-close:hover { background: #f0f0f0; }
+.replies-open .replies-close:focus-visible {
+  outline: 2px solid #1c67c4;
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .replies-open #chat-scroll > .conversation { width: calc(100% - 32px); }
+  .replies-open .replies-close { top: 24px; right: 16px; width: 48px; height: 48px; }
+}

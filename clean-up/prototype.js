@@ -43,7 +43,7 @@
     });
     const replyThreads = Object.freeze({
       revenue: Object.freeze({
-        origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'end',
+        origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'start',
         initialReplies: 2, initialUnread: 1, unreadSelector: '[data-thread-unread="revenue"]'
       }),
       ...(window.CleanUpReplyPattern?.threads || {})
@@ -107,6 +107,60 @@
     const replyOpeners = new Map();
     let replyEntryToken = `replies-${Date.now()}-${Math.random()}`;
     let outsidePointer = null;
+    const mainPane = document.querySelector('.main');
+    const mainLabel = mainPane.getAttribute('aria-label');
+    const replyBackdrop = document.createElement('div');
+    replyBackdrop.className = 'reply-context-backdrop';
+    replyBackdrop.setAttribute('aria-hidden', 'true');
+    replyBackdrop.inert = true;
+    const replyVeil = document.createElement('div');
+    replyVeil.className = 'reply-context-veil';
+    replyVeil.setAttribute('aria-hidden', 'true');
+    replyBackdrop.hidden = replyVeil.hidden = true;
+    mainPane.prepend(replyBackdrop, replyVeil);
+
+    function captureReplyContext(parentHTML) {
+      const conversation = ui['chat-scroll'].querySelector('.conversation');
+      const bounds = conversation.getBoundingClientRect();
+      const paneBounds = mainPane.getBoundingClientRect();
+      const computed = getComputedStyle(conversation);
+      const snapshot = conversation.cloneNode(true);
+      snapshot.className = 'reply-context-content';
+      snapshot.style.cssText = `position:absolute;left:${bounds.left - paneBounds.left}px;top:0;width:${bounds.width}px;height:${bounds.height}px;display:${computed.display};flex-direction:${computed.flexDirection};justify-content:${computed.justifyContent};padding-top:${computed.paddingTop};padding-bottom:${computed.paddingBottom};transform:translateY(${-ui['chat-scroll'].scrollTop}px)`;
+      snapshot.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+      snapshot.querySelectorAll('[autofocus]').forEach(node => node.removeAttribute('autofocus'));
+      const snapshotMessages = snapshot.querySelector('.messages');
+      if (snapshotMessages) {
+        snapshotMessages.style.gap = getComputedStyle(ui.messages).gap;
+        if (parentHTML) {
+          snapshotMessages.innerHTML = parentHTML;
+          snapshot.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+        }
+      }
+      replyBackdrop.replaceChildren(snapshot);
+    }
+
+    function syncReplyPopup(open) {
+      replyBackdrop.hidden = replyVeil.hidden = !open;
+      ui.sidebar.inert = open;
+      ui['sidebar-toggle'].inert = open;
+      agentProfile.inert = open;
+      if (open) {
+        mainPane.setAttribute('role', 'dialog');
+        mainPane.setAttribute('aria-modal', 'true');
+        mainPane.setAttribute('aria-label', `Reply thread: ${threadSnapshot().find(thread => thread.key === activeThread)?.title || activeThread}`);
+      } else {
+        mainPane.removeAttribute('role');
+        mainPane.removeAttribute('aria-modal');
+        if (mainLabel) mainPane.setAttribute('aria-label', mainLabel);
+        else mainPane.removeAttribute('aria-label');
+        replyBackdrop.replaceChildren();
+      }
+    }
+
+    function syncUnreadDivider(mode) {
+      ui.messages.querySelectorAll('.reply-new-divider').forEach(node => { node.hidden = mode !== 'unread'; });
+    }
 
     function requestedThread() {
       if (freshConversation || closingHistory) return null;
@@ -232,9 +286,10 @@
     }
     closeRepliesButton.addEventListener('click', () => closeReplies());
 
-    function jumpToMessage(origin) {
+    function jumpToMessage(origin, { finishPlayback = true } = {}) {
       if (!origin || !ui.messages.contains(origin) || isReplyView()) return;
-      bubblePlayback?.finish();
+      if (finishPlayback) bubblePlayback?.finish();
+      else if (origin.closest('[hidden]') || !origin.getClientRects().length) return;
       const scroll = ui['chat-scroll'];
       const padding = parseFloat(getComputedStyle(scroll).scrollPaddingTop) || 130;
       const top = scroll.scrollTop + origin.getBoundingClientRect().top - scroll.getBoundingClientRect().top - padding;
@@ -247,7 +302,7 @@
       const selector = replyThreads[key]?.origin;
       jumpToMessage(selector && ui.messages.querySelector(selector));
     }
-    window.addEventListener('clean-up-index-jump', event => jumpToMessage(event.detail?.target));
+    window.addEventListener('clean-up-index-jump', event => jumpToMessage(event.detail?.target, { finishPlayback: false }));
 
     function openThread(key, mode = 'unread', opener) {
       if (closingHistory || freshConversation || !replyThreads[key] || !replyBase()) return;
@@ -464,6 +519,7 @@
       autosize(ui['message-input']);
       updateSendButtons();
       scrollToBottom(ui['chat-scroll'], { force: true });
+      window.dispatchEvent(new Event('clean-up-follow-latest'));
       ui['message-input'].focus();
       if (isReplyView()) {
         if (activeThread) {
@@ -524,7 +580,7 @@
       ui.sidebar?.classList.toggle('is-open', sidebarOpen);
       if (ui['sidebar-backdrop']) ui['sidebar-backdrop'].hidden = !sidebarOpen;
       if (ui.sidebar) {
-        ui.sidebar.inert = false;
+        ui.sidebar.inert = isReplyView();
         ui.sidebar.removeAttribute('aria-hidden');
         if (sidebarOpen) {
           ui.sidebar.setAttribute('role', 'dialog');
@@ -544,7 +600,7 @@
     function setDesktopCollapsed(collapsed) {
       document.body.classList.toggle('sidebar-collapsed', collapsed);
       ui.sidebar?.classList.toggle('is-collapsed', collapsed);
-      ui.sidebar.inert = false;
+      ui.sidebar.inert = isReplyView();
       ui.sidebar.removeAttribute('aria-hidden');
       syncSidebarButton();
     }
@@ -594,6 +650,10 @@
         activeThreadMode = nextThread ? threadMode : 'replies';
         syncReplyLinks();
         syncAgentHeader();
+        syncUnreadDivider(threadMode);
+        if (nextThread && changedMode && threadMode === 'replies') {
+          bubblePlayback?.restoreScrollState({ top: 0, following: false });
+        }
         if (nextThread && threadMode === 'unread' && (changedMode || activityFor(nextThread, baseView).unread)) {
           positionAtFirstUnread(nextThread);
           markThreadRead(nextThread);
@@ -606,6 +666,7 @@
       const definition = window.MVPViews?.[nextView];
       if (view !== 'text-only' && !definition) return;
       const reading = bubblePlayback?.getScrollState() || { top: ui['chat-scroll'].scrollTop, following: false };
+      if (nextThread && !leavingReplies) captureReplyContext(currentStateKey === mainPresentation.key ? null : mainPresentation.html);
       bubblePlayback?.finish();
       closeMenu();
       viewStates.set(currentStateKey, {
@@ -616,7 +677,8 @@
         attachments: [...attachmentNames],
         files: [...attachmentFiles],
         listening,
-        mode
+        mode,
+        threadMode: activeThreadMode
       });
       // A direct thread URL still needs an untouched parent to return to.
       if (nextThread && !viewStates.has(mainPresentation.key)) {
@@ -638,6 +700,7 @@
       ui.messages.dataset.view = nextView;
       const repliesOpen = Boolean(nextThread);
       document.body.classList.toggle('replies-open', repliesOpen);
+      syncReplyPopup(repliesOpen);
       closeRepliesButton.hidden = !repliesOpen;
       ui['message-input'].setAttribute('aria-label', repliesOpen ? `Reply in ${nextThread} thread` : 'Message');
       ui['message-send'].setAttribute('aria-label', repliesOpen ? 'Send reply' : 'Send message');
@@ -645,6 +708,7 @@
       sources.clear();
       ui.messages.querySelectorAll('.message-source').forEach(registerSource);
       if (!playInitialReport) window.CleanUpReplyPattern?.completeChunks(ui.messages);
+      syncUnreadDivider(threadMode);
       ui['message-input'].value = previous?.draft || '';
       attachmentNames = previous?.attachments ? [...previous.attachments] : [];
       attachmentFiles = previous?.files ? [...previous.files] : [];
@@ -657,7 +721,8 @@
       updateSendButtons();
       const initialTop = repliesOpen && replyThreads[nextThread].initialScroll === 'end'
         ? Math.max(0, ui['chat-scroll'].scrollHeight - ui['chat-scroll'].clientHeight) : 0;
-      bubblePlayback?.restoreScrollState(previous?.scrollState || { top: initialTop, following: repliesOpen });
+      const restoreReading = previous && (!repliesOpen || previous.threadMode === threadMode);
+      bubblePlayback?.restoreScrollState(restoreReading ? previous.scrollState : { top: initialTop, following: repliesOpen });
       if (repliesOpen && threadMode === 'unread') {
         positionAtFirstUnread(nextThread);
         markThreadRead(nextThread);
@@ -665,6 +730,13 @@
       expandAgentHeader();
       document.title = `clean up · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
       if (playInitialReport) bubblePlayback?.play();
+      if (repliesOpen && !leavingReplies && !reducedMotion.matches) {
+        replyVeil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+        ui['chat-scroll'].querySelector('.conversation').animate([
+          { opacity: 0, transform: 'translateY(16px) scale(.985)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 260, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      }
       if (repliesOpen && restoreFocus) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && restoreFocus) {
         const replyOpener = replyOpeners.get(leavingThreadKey);
@@ -699,6 +771,7 @@
       currentStateKey = 'latest-oct-28';
       ui.messages.dataset.view = currentView;
       document.body.classList.remove('replies-open');
+      syncReplyPopup(false);
       closeRepliesButton.hidden = true;
       closeMenu();
       const welcome = makeMessage('assistant', "Hi, I'm your Owl. Ask me to look something up, draft something, or keep an eye on something for you.");
@@ -892,7 +965,7 @@
     });
     document.addEventListener('keydown', (event) => {
       if (window.MVPWorkspace?.isOpen()) return;
-      if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
+      if (!isReplyView() && (event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'b' &&
           !event.target.closest('input, textarea, [contenteditable="true"]')) {
         event.preventDefault();
         if (mobile.matches) setSidebarOpen(!sidebarOpen, true);
@@ -920,6 +993,19 @@
         } else if (event.shiftKey && document.activeElement === first) {
           event.preventDefault();
           last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+      if (event.key === 'Tab' && isReplyView()) {
+        const focusable = [...mainPane.querySelectorAll('button:not([disabled]), a[href], input, textarea, [tabindex="0"]')]
+          .filter(node => !node.closest('[inert], [hidden]') && node.getClientRects().length);
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!focusable.includes(document.activeElement) || (event.shiftKey && document.activeElement === first)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first)?.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
           event.preventDefault();
           first?.focus();

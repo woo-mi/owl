@@ -54,7 +54,7 @@
   const threads = Object.freeze({
     revenue: Object.freeze({
       origin: '[data-source-id="tf-user-revenue"]',
-      initialReplies: 2, initialUnread: 1, initialScroll: 'end',
+      initialReplies: 2, initialUnread: 1, initialScroll: 'start',
       unreadSelector: '[data-thread-unread="revenue"]'
     }),
     delivery: Object.freeze({
@@ -164,6 +164,16 @@
     }
     // Parent/response relationships are implicit inside the isolated thread.
     template.content.querySelectorAll('.clean-thread-footer, .clean-thread-reference, .unfurl-thread-connector').forEach(node => node.remove());
+    const unread = template.content.querySelector(`[data-thread-unread="${key}"]`);
+    if (unread) {
+      const divider = document.createElement('div');
+      divider.className = 'new-divider reply-new-divider';
+      divider.setAttribute('role', 'separator');
+      divider.setAttribute('aria-label', 'New messages');
+      divider.hidden = true;
+      divider.innerHTML = '<span></span><span>NEW</span><span></span>';
+      unread.prepend(divider);
+    }
     addChunkTimes(template.content);
     return template.innerHTML;
   }

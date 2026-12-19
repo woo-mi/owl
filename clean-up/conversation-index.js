@@ -1,4 +1,4 @@
-/* Four topic landmarks for this conversation; jumps use the playback controller. */
+/* A chronological index of messages that have arrived in this conversation. */
 (() => {
   'use strict';
   function start() {
@@ -6,12 +6,6 @@
     const messages = document.getElementById('messages');
     const scroller = document.getElementById('chat-scroll');
     if (!main || !messages || !scroller || document.getElementById('conversation-index-toggle')) return;
-    const topics = [
-      {id:'morning', selector:'[data-pen-section="morning"], [data-source-id="tf-morning"]', title:'Morning report', excerpt:'Pipeline health, deal exceptions, app readiness, and adoption.'},
-      {id:'revenue', selector:'[data-source-id="tf-user-revenue"]', title:'Revenue analysis', excerpt:'September revenue, the change from August, and the regions and accounts driving it.'},
-      {id:'deliverables', selector:'[data-source-id="tf-user-app"]', title:'App, HTML, and PPT request', excerpt:'A shareable leadership app, an HTML report, and a presentation with the revenue analysis.'},
-      {id:'drivers', selector:'#tf-drivers-detail', title:'Revenue drivers update', excerpt:'The revenue decline, its root causes and business impact, and the next actions.'}
-    ];
     const toggle = document.createElement('button');
     toggle.id = 'conversation-index-toggle'; toggle.className = 'conversation-index-toggle'; toggle.type = 'button';
     toggle.setAttribute('aria-controls', 'conversation-index-menu');
@@ -40,7 +34,7 @@
         </ul>
       </section>`;
     const list = menu.querySelector('.conversation-index-menu-topic-list');
-    const menuControls = () => [...menu.querySelectorAll('button, a[href]')];
+    const menuControls = () => [...menu.querySelectorAll('button, a[href]')].filter(node => !node.closest('[hidden]'));
     const connectionStatus = menu.querySelector('.conversation-index-menu-connection-status');
     const connectionCount = menu.querySelector('.conversation-index-menu-connection-count');
     const connectionDetail = menu.querySelector('.conversation-index-menu-connection-pending');
@@ -77,18 +71,64 @@
     });
     window.addEventListener('indexing-connection-change', updateConnections);
     const rail = document.createElement('nav');
-    rail.className = 'conversation-index-rail'; rail.setAttribute('aria-label', 'Conversation topics');
+    rail.className = 'conversation-index-rail'; rail.setAttribute('aria-label', 'Conversation timeline');
     const preview = document.createElement('aside');
     preview.id = 'conversation-index-preview'; preview.className = 'conversation-index-preview'; preview.hidden = true;
-    preview.setAttribute('aria-label', 'Topic preview');
+    preview.setAttribute('aria-label', 'Message preview');
     preview.innerHTML = '<button type="button"><strong></strong><span></span></button>';
     const previewButton = preview.querySelector('button');
     main.append(toggle, menu, rail, preview);
     let entries = [], buttons = [], menuButtons = [], active = 0, previewIndex = -1;
     let refreshFrame = 0, scrollFrame = 0, closeTimer = 0;
+    let localSequence = 0, pinnedId = null, pinnedScrollTop = 0, scrollIntent = false;
+    const stops = new Map();
+    const recentRows = new Map();
     const unavailable = () => document.body.matches('.replies-open, .workspace-open, .fullscreen-workspace-open, .workspace-page-open, .workspace-page-steady-open') || document.body.dataset.prototypeView?.endsWith('replies');
-    const visible = node => !node.closest('[hidden]') && node.getClientRects().length > 0;
+    const visible = node => Boolean(node?.isConnected && messages.contains(node) && !node.closest('[hidden]') && node.getClientRects().length);
     const inNavigator = node => node && (rail.contains(node) || preview.contains(node));
+    const ignoredCopy = 'button, time, .message-meta, .sr-only, .owl-chunk-time, .clean-thread-reference, .clean-thread-footer, .new-divider, .date-stamp, .replies-date-stamp, .unfurl-reaction, .unfurl-read, .unfurl-show-more, .unfurl-card-art, .unfurl-card-domain';
+    const clip = (text, length) => text.length > length ? `${text.slice(0, length - 1).trimEnd()}…` : text;
+    function visibleCopy(root) {
+      if (!visible(root)) return '';
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const parts = [];
+      while (walker.nextNode()) {
+        const owner = walker.currentNode.parentElement;
+        if (!owner.closest(ignoredCopy) && visible(owner)) parts.push(walker.currentNode.textContent);
+      }
+      return parts.join(' ').replace(/\s+/g, ' ').trim();
+    }
+    function collectEntries() {
+      const next = [];
+      const bubbleSelector = '.pen-bubble, article.assistant-message, article.user-message';
+      function add(id, group, topic, extra) {
+        if (!group) return;
+        const node = group.matches(bubbleSelector) ? (visible(group) ? group : null)
+          : [...group.querySelectorAll(bubbleSelector)].find(visible);
+        if (!node) return;
+        const firstCopy = [...node.querySelectorAll('.message-copy, h1, h2, h3')].find(visible);
+        const text = [visibleCopy(group), visibleCopy(extra)].filter(Boolean).join(' ');
+        const headline = visibleCopy(firstCopy || node);
+        if (!headline) return;
+        next.push({id, topic, node, title:clip(headline, 76), excerpt:clip(text, 240)});
+      }
+      for (const key of ['morning', 'revenue', 'delivery']) {
+        const source = key === 'morning' ? 'tf-morning' : key === 'revenue' ? 'tf-revenue-summary' : 'tf-delivery';
+        const group = messages.querySelector(`[data-pen-section="${key}"]`) || messages.querySelector(`[data-source-id="${source}"]`)?.closest('article');
+        const extra = key === 'revenue' && group?.nextElementSibling?.matches('.unfurl-block') ? group.nextElementSibling : null;
+        add(`assistant-${key}`, group, key === 'morning' ? 'morning' : 'revenue', extra);
+      }
+      add('assistant-drivers', messages.querySelector('#tf-drivers-detail, .unfurl-thread-detail'), 'revenue');
+      for (const turn of messages.querySelectorAll('.unfurl-user-turn')) {
+        const source = turn.querySelector('[data-source-id]');
+        if (source) add(`user-${source.dataset.sourceId}`, turn, 'revenue');
+      }
+      for (const message of messages.querySelectorAll('article[data-demo-message]')) {
+        if (!message.dataset.conversationIndexId) message.dataset.conversationIndexId = `local-message-${++localSequence}`;
+        add(message.dataset.conversationIndexId, message);
+      }
+      return next.sort((a, b) => a.node === b.node ? 0 : a.node.compareDocumentPosition(b.node) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    }
     function paint() {
       buttons.forEach((button, i) => {
         const current = i === active;
@@ -99,7 +139,7 @@
         button.tabIndex = current ? 0 : -1;
 
       });
-      const recentId = entries[active]?.id === 'morning' ? 'morning' : 'revenue';
+      const recentId = entries[active]?.topic;
       menuButtons.forEach(button => {
         if (button.dataset.indexTopic === recentId) button.setAttribute('aria-current', 'location');
         else button.removeAttribute('aria-current');
@@ -126,21 +166,31 @@
       const top = Math.max(64, Math.min(tick.top + tick.height / 2 - preview.offsetHeight / 2, composerTop - preview.offsetHeight - 12));
       preview.style.top = `${top}px`;
     }
+    function ensureTickVisible(index) {
+      const button = buttons[index];
+      if (!button) return;
+      if (button.offsetTop < rail.scrollTop) rail.scrollTop = button.offsetTop;
+      else if (button.offsetTop + button.offsetHeight > rail.scrollTop + rail.clientHeight) {
+        rail.scrollTop = button.offsetTop + button.offsetHeight - rail.clientHeight;
+      }
+    }
     function showPreview(index) {
       const entry = entries[index];
-      if (!entry || unavailable()) return;
+      if (!entry || !visible(entry.node) || unavailable()) return;
       clearTimeout(closeTimer); setMenu(false);
       previewIndex = index;
       preview.querySelector('strong').textContent = entry.title;
       preview.querySelector('span').textContent = entry.excerpt;
       previewButton.setAttribute('aria-label', `Jump to ${entry.title}`);
-      preview.hidden = false; paint(); positionPreview();
+      preview.hidden = false; ensureTickVisible(index); paint(); positionPreview();
     }
     function jump(index) {
       const entry = entries[index];
-      if (!entry?.node.isConnected || unavailable()) return;
+      if (!entry || !visible(entry.node) || unavailable()) return;
       setMenu(false); hidePreview();
+      pinnedId = entry.id; scrollIntent = false;
       window.dispatchEvent(new CustomEvent('clean-up-index-jump', {detail:{target:entry.node}}));
+      pinnedScrollTop = scroller.scrollTop;
       active = index; paint(); queueScroll();
     }
     function syncActive() {
@@ -148,44 +198,79 @@
       if (!entries.length || unavailable()) return;
       const shown = entries.map((entry, i) => ({...entry, i})).filter(entry => visible(entry.node));
       if (!shown.length) return;
-      const atBottom = scroller.scrollHeight > scroller.clientHeight + 2 && scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
-      const line = scroller.getBoundingClientRect().top + 144;
+      const pinned = shown.find(entry => entry.id === pinnedId);
+      if (pinned) { active = pinned.i; paint(); positionPreview(); return; }
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 3;
+      const line = scroller.getBoundingClientRect().top + (parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 144);
       const reached = shown.filter(entry => entry.node.getBoundingClientRect().top <= line);
       active = (atBottom ? shown.at(-1) : reached.at(-1) || shown[0]).i;
+      if (!inNavigator(document.activeElement) && !rail.matches(':hover') && !preview.matches(':hover')) ensureTickVisible(active);
       paint(); positionPreview();
     }
     function queueScroll() { if (!scrollFrame) scrollFrame = requestAnimationFrame(syncActive); }
+    function updateMenuEntries() {
+      menuButtons = [];
+      for (const recent of [{id:'revenue', title:'September revenue drivers'}, {id:'morning', title:'Pipeline health and app adoption'}]) {
+        const entry = entries.find(item => item.topic === recent.id);
+        let row = recentRows.get(recent.id);
+        if (!row) {
+          row = document.createElement('li');
+          const link = document.createElement('button'); link.type = 'button';
+          link.className = 'conversation-index-menu-topic'; link.dataset.indexTopic = recent.id; link.textContent = recent.title;
+          link.addEventListener('click', () => jump(entries.findIndex(item => item.topic === recent.id)));
+          row.append(link); list.append(row); recentRows.set(recent.id, row);
+        }
+        row.hidden = !entry;
+        if (entry) menuButtons.push(row.firstElementChild);
+      }
+      list.closest('section').hidden = menuButtons.length === 0;
+      const arrivedCards = [...messages.querySelectorAll('.unfurl-card')].filter(visible);
+      const artifacts = [...menu.querySelectorAll('.conversation-index-menu-artifact')];
+      for (const link of artifacts) {
+        const title = link.querySelector('.conversation-index-menu-artifact-label').textContent;
+        link.parentElement.hidden = !arrivedCards.some(card => card.href === link.href && card.querySelector('.unfurl-card-title')?.textContent.trim() === title);
+      }
+      menu.querySelector('.conversation-index-menu-artifact-list').closest('section').hidden = artifacts.every(link => link.parentElement.hidden);
+    }
     function refresh() {
       refreshFrame = 0;
-      // Hidden playback units are intentional landmarks: jumping reveals them synchronously.
-      const next = topics.map(topic => ({...topic, node:messages.querySelector(topic.selector)})).filter(topic => topic.node);
+      const next = collectEntries();
       const available = next.length > 0 && !unavailable();
       toggle.hidden = rail.hidden = !available;
       if (document.body.classList.contains('clean-up-index-ready') !== available) document.body.classList.toggle('clean-up-index-ready', available);
       if (!available) { setMenu(false); hidePreview(); }
-      const changed = next.length !== entries.length || next.some((entry, i) => entry.node !== entries[i]?.node);
-      if (changed) {
-        const activeId = entries[active]?.id;
-        entries = next; active = Math.max(0, entries.findIndex(entry => entry.id === activeId));
-        hidePreview(); list.replaceChildren(); rail.replaceChildren(); menuButtons = []; buttons = [];
-        entries.forEach((entry, i) => {
-          const stop = document.createElement('button'); stop.type = 'button'; stop.className = 'conversation-index-stop';
-          stop.setAttribute('aria-label', `Topic ${i + 1} of ${entries.length}: ${entry.title}`);
-          stop.setAttribute('aria-controls', preview.id); stop.innerHTML = '<span aria-hidden="true"></span>';
-          stop.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') showPreview(i); });
-          stop.addEventListener('focus', () => showPreview(i));
-          stop.addEventListener('click', () => jump(i)); rail.append(stop); buttons.push(stop);
-        });
-        for (const recent of [{id:'revenue', title:'September revenue drivers'}, {id:'morning', title:'Pipeline health and app adoption'}]) {
-          const index = entries.findIndex(entry => entry.id === recent.id);
-          if (index < 0) continue;
-          const item = document.createElement('li');
-          const link = document.createElement('button'); link.type = 'button';
-          link.className = 'conversation-index-menu-topic'; link.dataset.indexTopic = recent.id; link.textContent = recent.title;
-          link.addEventListener('click', () => jump(index)); item.append(link); list.append(item); menuButtons.push(link);
-        }
+      const activeId = entries[active]?.id;
+      const previewId = entries[previewIndex]?.id;
+      entries = next;
+      active = Math.max(0, entries.findIndex(entry => entry.id === activeId));
+      if (!entries.some(entry => entry.id === pinnedId)) pinnedId = null;
+      for (const [id, stop] of stops) {
+        if (!entries.some(entry => entry.id === id)) { stop.remove(); stops.delete(id); }
       }
-      updateConnections(); setMenu(!menu.hidden); paint(); queueScroll();
+      buttons = entries.map((entry, i) => {
+        let stop = stops.get(entry.id);
+        if (!stop) {
+          stop = document.createElement('button'); stop.type = 'button'; stop.className = 'conversation-index-stop';
+          stop.dataset.indexMessage = entry.id;
+          stop.setAttribute('aria-controls', preview.id); stop.innerHTML = '<span aria-hidden="true"></span>';
+          const index = () => entries.findIndex(item => item.id === entry.id);
+          stop.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') showPreview(index()); });
+          stop.addEventListener('focus', () => showPreview(index()));
+          stop.addEventListener('click', () => jump(index()));
+          stops.set(entry.id, stop);
+        }
+        stop.setAttribute('aria-label', `Message ${i + 1} of ${entries.length}: ${entry.title}`);
+        // Leave existing buttons in place so an arrival cannot remove keyboard focus.
+        if (rail.children[i] !== stop) rail.insertBefore(stop, rail.children[i] || null);
+        return stop;
+      });
+      previewIndex = entries.findIndex(entry => entry.id === previewId);
+      if (previewIndex < 0) hidePreview();
+      else if (!preview.hidden) {
+        preview.querySelector('strong').textContent = entries[previewIndex].title;
+        preview.querySelector('span').textContent = entries[previewIndex].excerpt;
+      }
+      updateMenuEntries(); updateConnections(); setMenu(!menu.hidden); paint(); queueScroll();
     }
     function queueRefresh() { if (!refreshFrame) refreshFrame = requestAnimationFrame(refresh); }
     function delayHide(event) {
@@ -233,10 +318,23 @@
       setMenu(false); hidePreview();
       if (fromMenu) toggle.focus({preventScroll:true});
     });
-    scroller.addEventListener('scroll', queueScroll, {passive:true});
+    scroller.addEventListener('scroll', () => {
+      if (pinnedId && scrollIntent && Math.abs(scroller.scrollTop - pinnedScrollTop) > 1) pinnedId = null;
+      queueScroll();
+    }, {passive:true});
+    for (const name of ['wheel', 'touchstart', 'pointerdown']) scroller.addEventListener(name, () => { scrollIntent = true; }, {passive:true});
+    scroller.addEventListener('keydown', event => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) scrollIntent = true;
+    });
+    rail.addEventListener('scroll', positionPreview, {passive:true});
+    window.addEventListener('clean-up-follow-latest', () => {
+      pinnedId = null; scrollIntent = false;
+      queueScroll();
+    });
     window.addEventListener('resize', () => { queueScroll(); positionPreview(); });
     for (const name of ['mvp-view-change','mvp-variant-change','animation-playback-state','mvp-workspace-open','mvp-workspace-close']) window.addEventListener(name, queueRefresh);
-    new MutationObserver(queueRefresh).observe(messages, {childList:true, subtree:true, attributes:true, attributeFilter:['hidden']});
+    messages.addEventListener('animation-playback-state', queueRefresh);
+    new MutationObserver(queueRefresh).observe(messages, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['hidden']});
     new MutationObserver(queueRefresh).observe(document.body, {attributes:true, attributeFilter:['class','data-prototype-view']});
     new ResizeObserver(queueScroll).observe(messages);
     refresh();
