@@ -148,6 +148,7 @@
       sequence.wrappers.forEach(node => { node.hidden = false; });
       sequence.reactions.forEach(node => { node.hidden = false; });
       sequence.connectors.forEach(node => node.removeAttribute('hidden'));
+      sequence.references.forEach(node => { node.hidden = false; });
       sequence = null;
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
@@ -202,11 +203,16 @@
     function reveal() {
       if (!sequence) return;
       const node = sequence.units[sequence.stage];
+      const replyGroup = node.closest('[data-thread-reply-group]');
+      const reference = replyGroup?.querySelector(UNITS) === node
+        ? replyGroup.querySelector(':scope > .clean-thread-reference') : null;
       const shifted = updateLayout(() => {
         hideTyping();
         node.hidden = false;
+        if (reference) reference.hidden = false;
       });
       enter(node, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 });
+      if (reference) enter(reference, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 });
       sequence.stage += 1;
       followLatest();
       const reactions = [...node.querySelectorAll('.unfurl-reaction')];
@@ -245,11 +251,13 @@
       const wrappers = [...transcript.querySelectorAll('.pen-bubble-group, .unfurl-thread-detail')].filter(node => !node.hidden);
       const reactions = units.flatMap(node => [...node.querySelectorAll('.unfurl-reaction')]).filter(node => !node.hidden);
       const connectors = units.flatMap(node => [...node.querySelectorAll('.unfurl-thread-connector')]).filter(node => !node.hasAttribute('hidden'));
-      sequence = { units, wrappers, reactions, connectors, stage: 0 };
+      const references = [...transcript.querySelectorAll('.clean-thread-reference')];
+      sequence = { units, wrappers, reactions, connectors, references, stage: 0 };
       units.forEach(node => { node.hidden = true; });
       wrappers.forEach(node => { node.hidden = true; });
       reactions.forEach(node => { node.hidden = true; });
       connectors.forEach(node => node.setAttribute('hidden', ''));
+      references.forEach(node => { node.hidden = true; });
       messages.dataset.playback = 'playing';
       scroll.classList.add('is-bubble-playback');
       messages.dispatchEvent(new Event('animation-playback-state'));

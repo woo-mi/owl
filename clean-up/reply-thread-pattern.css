@@ -1,0 +1,33 @@
+/* Relationship labels replace connecting lines; existing bubbles stay intact. */
+.clean-thread-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 17px;
+}
+.clean-thread-footer a { padding: 0; text-decoration: none; }
+.clean-thread-footer .unfurl-thread-unread { color: #f00; }
+.clean-thread-footer a:hover { text-decoration: underline; }
+.clean-thread-footer a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.clean-thread-reference {
+  align-self: flex-start;
+  width: 100%;
+  color: #8e8e8e;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.clean-thread-reference .unfurl-quoted-question {
+  display: inline;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  max-width: none;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 600;
+}
+.clean-thread-reference[hidden], .clean-thread-footer [hidden] { display: none; }

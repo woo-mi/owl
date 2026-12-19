@@ -28,6 +28,9 @@
     let freshConversation = false;
     let conversationGeneration = 0;
     let closingHistory = false;
+    let activeThread = null;
+    let activeThreadMode = 'replies';
+    const threadActivity = new Map();
     const viewStates = new Map();
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
@@ -37,7 +40,11 @@
       'latest-oct-28': 'latest-oct-28-replies'
     });
     const replyThreads = Object.freeze({
-      revenue: Object.freeze({ origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'end' })
+      revenue: Object.freeze({
+        origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'end',
+        initialReplies: 2, initialUnread: 1, unreadSelector: '[data-thread-unread="revenue"]'
+      }),
+      ...(window.CleanUpReplyPattern?.threads || {})
     });
     const replyBase = (view = currentView) => Object.keys(replyViews).find(base => base === view || replyViews[base] === view);
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
@@ -104,33 +111,88 @@
       return Object.prototype.hasOwnProperty.call(replyThreads, key) ? key : null;
     }
 
+    const requestedThreadMode = () => new URL(location.href).searchParams.get('thread-mode') === 'unread' ? 'unread' : 'replies';
+
+    function activityFor(key, baseView = replyBase() || currentView) {
+      const stateKey = `${viewPresentation(baseView).key}::thread:${key}`;
+      if (!threadActivity.has(stateKey)) threadActivity.set(stateKey, {
+        replies: replyThreads[key]?.initialReplies || 0,
+        unread: replyThreads[key]?.initialUnread || 0
+      });
+      return threadActivity.get(stateKey);
+    }
+
+    function announceThreadState(key) {
+      const activity = activityFor(key);
+      window.dispatchEvent(new CustomEvent('clean-up-thread-state', {
+        detail: { key, replyCount: activity.replies, unreadCount: activity.unread }
+      }));
+    }
+
+    function markThreadRead(key) {
+      const activity = activityFor(key);
+      if (!activity.unread) return;
+      activity.unread = 0;
+      syncReplyLinks();
+      announceThreadState(key);
+    }
+
+    function positionAtFirstUnread(key) {
+      const selector = replyThreads[key]?.unreadSelector;
+      const firstUnread = selector && ui.messages.querySelector(selector);
+      if (!firstUnread) return;
+      const scroll = ui['chat-scroll'];
+      const padding = parseFloat(getComputedStyle(scroll).scrollPaddingTop) || 16;
+      const top = scroll.scrollTop + firstUnread.getBoundingClientRect().top - scroll.getBoundingClientRect().top - padding;
+      bubblePlayback?.restoreScrollState({ top: Math.max(0, top), following: false });
+    }
+
     function clearThreadLocation() {
       const url = new URL(location.href);
       url.searchParams.delete('thread');
+      url.searchParams.delete('thread-mode');
       const state = { ...history.state };
       delete state.mvpRepliesEntry;
       history.replaceState(state, '', url);
     }
 
-    function replyURL(key = 'revenue') {
+    function replyURL(key = 'revenue', mode = 'replies') {
       const url = new URL(location.href);
       url.searchParams.set('view', replyBase() || 'latest-oct-28');
       url.searchParams.set('thread', key);
+      if (mode === 'unread') url.searchParams.set('thread-mode', 'unread');
+      else url.searchParams.delete('thread-mode');
       url.hash = '';
       return url;
     }
 
     function syncReplyLinks() {
-      ui.messages.querySelectorAll('.unfurl-reply-count').forEach(link => {
-        link.href = replyURL().href;
-        link.dataset.replyThread = 'revenue';
-        link.setAttribute('aria-label', `Open ${link.textContent.trim().toLowerCase()}`);
+      ui.messages.querySelectorAll('.unfurl-reply-count, .unfurl-thread-unread, [data-reply-mode="unread"]').forEach(link => {
+        const key = link.dataset.replyThread || 'revenue';
+        if (!replyThreads[key]) return;
+        const unread = link.dataset.replyMode === 'unread' || link.classList.contains('unfurl-thread-unread');
+        const activity = activityFor(key);
+        link.dataset.replyThread = key;
+        link.href = replyURL(key, unread ? 'unread' : 'replies').href;
+        if (unread) {
+          link.dataset.replyMode = 'unread';
+          link.hidden = activity.unread === 0;
+          link.setAttribute('aria-label', `Open ${activity.unread} unread ${activity.unread === 1 ? 'reply' : 'replies'}`);
+        } else {
+          link.textContent = `${activity.replies} ${activity.replies === 1 ? 'Reply' : 'Replies'}`;
+          link.setAttribute('aria-label', `Open ${activity.replies} ${activity.replies === 1 ? 'reply' : 'replies'}`);
+        }
       });
-      const origin = ui.messages.querySelector(replyThreads.revenue.origin);
-      if (origin && !origin.id) origin.id = 'tf-user-revenue';
+      Object.entries(replyThreads).forEach(([key, thread]) => {
+        const origin = ui.messages.querySelector(thread.origin);
+        if (origin && !origin.id) origin.id = key === 'revenue' ? 'tf-user-revenue' : `clean-up-origin-${key}`;
+      });
       ui.messages.querySelectorAll('.unfurl-quoted-question').forEach(link => {
-        link.href = '#tf-user-revenue';
-        link.dataset.replyThread = 'revenue';
+        const key = link.dataset.replyThread || 'revenue';
+        if (!replyThreads[key]) return;
+        const origin = ui.messages.querySelector(replyThreads[key].origin);
+        link.href = `#${origin?.id || (key === 'revenue' ? 'tf-user-revenue' : `clean-up-origin-${key}`)}`;
+        link.dataset.replyThread = key;
         link.setAttribute('aria-label', 'Go to the original question');
       });
     }
@@ -150,7 +212,8 @@
     closeRepliesButton.addEventListener('click', () => closeReplies());
 
     function jumpToOrigin(key) {
-      const origin = ui.messages.querySelector(replyThreads[key]?.origin || '');
+      const selector = replyThreads[key]?.origin;
+      const origin = selector && ui.messages.querySelector(selector);
       if (!origin) return;
       bubblePlayback?.finish();
       const scroll = ui['chat-scroll'];
@@ -162,16 +225,18 @@
     }
 
     ui.messages.addEventListener('click', event => {
-      const link = event.target.closest('.unfurl-reply-count, .unfurl-quoted-question');
+      const link = event.target.closest('.unfurl-reply-count, .unfurl-quoted-question, .unfurl-thread-unread, [data-reply-mode="unread"]');
       if (!link || !replyViews[currentView] || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (closingHistory || freshConversation) return;
       const key = link.dataset.replyThread || 'revenue';
+      if (!replyThreads[key]) return;
       if (link.classList.contains('unfurl-quoted-question')) { jumpToOrigin(key); return; }
       const baseView = replyBase();
       const threadStateKey = `${viewPresentation(baseView).key}::thread:${key}`;
       replyOpeners.set(threadStateKey, link);
-      history.pushState({ ...history.state, mvpRepliesEntry: replyEntryToken }, '', replyURL(key));
+      const mode = link.dataset.replyMode === 'unread' ? 'unread' : 'replies';
+      history.pushState({ ...history.state, mvpRepliesEntry: replyEntryToken }, '', replyURL(key, mode));
       renderView(baseView, window.MVPViews[baseView].label);
     });
 
@@ -355,7 +420,14 @@
       updateSendButtons();
       scrollToBottom(ui['chat-scroll'], { force: true });
       ui['message-input'].focus();
-      if (isReplyView()) return;
+      if (isReplyView()) {
+        if (activeThread) {
+          activityFor(activeThread).replies += 1;
+          syncReplyLinks();
+          announceThreadState(activeThread);
+        }
+        return;
+      }
       const generation = conversationGeneration;
       const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const sentFromState = currentStateKey;
@@ -451,26 +523,35 @@
         ? node.style.setProperty('transition', value, priority) : node.style.removeProperty('transition'));
     }
 
-    function renderView(view, label, { threadKey = requestedThread(), restoreFocus = true } = {}) {
+    function renderView(view, label, { threadKey = requestedThread(), threadMode = requestedThreadMode(), restoreFocus = true } = {}) {
       if (freshConversation) {
         view = 'latest-oct-28';
         threadKey = null;
         document.body.dataset.prototypeView = view;
-        if (new URL(location.href).searchParams.has('thread') || history.state?.mvpRepliesEntry) clearThreadLocation();
+        if (new URL(location.href).searchParams.has('thread') || new URL(location.href).searchParams.has('thread-mode') || history.state?.mvpRepliesEntry) clearThreadLocation();
       }
       const baseView = replyBase(view) || view;
       const nextThread = replyViews[baseView] && replyThreads[threadKey] ? threadKey : null;
       const nextView = nextThread ? replyViews[baseView] : baseView;
       const mainPresentation = viewPresentation(baseView);
       const template = viewPresentation(nextView);
-      const presentation = { ...template, key: nextThread ? `${mainPresentation.key}::thread:${nextThread}` : mainPresentation.key };
+      const html = nextThread && window.CleanUpReplyPattern?.getThreadHTML
+        ? window.CleanUpReplyPattern.getThreadHTML(nextThread, mainPresentation.html, template.html) : template.html;
+      const presentation = { ...template, html, key: nextThread ? `${mainPresentation.key}::thread:${nextThread}` : mainPresentation.key };
       if (presentation.key === currentStateKey) {
+        const changedMode = activeThreadMode !== threadMode;
+        activeThreadMode = nextThread ? threadMode : 'replies';
         syncReplyLinks();
         syncAgentHeader();
+        if (nextThread && threadMode === 'unread' && (changedMode || activityFor(nextThread, baseView).unread)) {
+          positionAtFirstUnread(nextThread);
+          markThreadRead(nextThread);
+        }
         return;
       }
       const leavingReplies = isReplyView();
       const leavingThreadKey = currentStateKey;
+      const leavingThread = activeThread;
       const definition = window.MVPViews?.[nextView];
       if (view !== 'text-only' && !definition) return;
       const reading = bubblePlayback?.getScrollState() || { top: ui['chat-scroll'].scrollTop, following: false };
@@ -500,6 +581,8 @@
       else ui.messages.innerHTML = presentation.html;
       currentView = nextView;
       currentStateKey = presentation.key;
+      activeThread = nextThread;
+      activeThreadMode = nextThread ? threadMode : 'replies';
       ui.messages.dataset.view = nextView;
       const repliesOpen = Boolean(nextThread);
       document.body.classList.toggle('replies-open', repliesOpen);
@@ -522,13 +605,20 @@
       const initialTop = repliesOpen && replyThreads[nextThread].initialScroll === 'end'
         ? Math.max(0, ui['chat-scroll'].scrollHeight - ui['chat-scroll'].clientHeight) : 0;
       bubblePlayback?.restoreScrollState(previous?.scrollState || { top: initialTop, following: repliesOpen });
+      if (repliesOpen && threadMode === 'unread') {
+        positionAtFirstUnread(nextThread);
+        markThreadRead(nextThread);
+      }
       expandAgentHeader();
       document.title = `clean up · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
       if (!previous && nextView === 'latest-oct-28' && !location.hash) bubblePlayback?.play();
       if (repliesOpen && restoreFocus) closeRepliesButton.focus({ preventScroll: true });
       else if (leavingReplies && restoreFocus) {
         const replyOpener = replyOpeners.get(leavingThreadKey);
-        (replyOpener?.isConnected ? replyOpener : ui.messages.querySelector('.unfurl-reply-count'))?.focus({ preventScroll: true });
+        const visibleOpener = replyOpener?.isConnected && !replyOpener.hidden && replyOpener.getClientRects().length
+          ? replyOpener : [...ui.messages.querySelectorAll('.unfurl-reply-count')].find(link =>
+            link.dataset.replyThread === leavingThread && !link.hidden && link.getClientRects().length);
+        visibleOpener?.focus({ preventScroll: true });
       }
     }
 
@@ -536,6 +626,9 @@
       conversationGeneration += 1;
       replyEntryToken = `replies-${Date.now()}-${Math.random()}`;
       closingHistory = false;
+      activeThread = null;
+      activeThreadMode = 'replies';
+      threadActivity.clear();
       outsidePointer = null;
       clearThreadLocation();
       bubblePlayback?.finish();

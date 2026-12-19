@@ -13,3 +13,5 @@ The Minimi header opens the workspace. The sidebar Minimi item and the workspace
 All runtime assets are local. Static HTML, CSS, and JavaScript; no build step. Serve this directory over HTTP.
 
 Reply-thread behavior follows the Reply UX Pattern while retaining this prototype’s UI and original content. The quoted question jumps to its parent message; Replies opens the existing revenue thread with independent draft, attachment, and reply state. Thread replies stay local to that thread. Close, Escape, outside clicks, and browser Back return to the main chat’s saved reading position and draft. Direct thread links and browser Forward are supported. New Chat clears thread state.
+
+Thread references replace the curved connector lines. Each original question has Unread and Replies controls; related response groups show a plain “replied to a thread:” link back to that question. Revenue and app-delivery replies have separate state. Unread opens the first unread response and clears only that thread’s unread indicator; Replies keeps unread status. Local sends update the corresponding reply count.
