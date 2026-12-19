@@ -4,7 +4,7 @@
  *  900ms   first bubble rises from the bottom, 24px above the composer
  *  560ms   existing messages glide upward to make room for the next bubble
  * +700ms   pause after each arrival, then type for 1300–1700ms
- *          numerical or linked replies show “Searching examples” instead
+ *          numeric/link response chunks run the complete V5 work sequence
  *          normal bubbles arrive about two seconds apart
  * +850ms   after a reacted-to message, its emoji pops in separately
  * +650ms   emoji bounces and tilts into place, then stays for another 1500ms
@@ -36,6 +36,22 @@
   const REACTION = Object.freeze({ initialScale: .22, offsetY: 8, initialTilt: -14, overshoot: 1.22, overshootTilt: 8, settleScale: .94, settleTilt: -4 });
   const UNITS = '.pen-bubble, .unfurl-user-turn, .unfurl-block, .unfurl-thread-cue';
   const CHUNK_TIME = '.owl-chunk-time';
+  const WORK_STEP_DURATION = 1500;
+  const WORK_STEPS = Object.freeze({
+    research: Object.freeze([
+      {label:'Working', icon:'working'},
+      {label:'Searching examples', icon:'globe'},
+      {label:'Reviewing Notion', icon:'notion'},
+      {label:'Searching official ...', icon:'globe'},
+      {label:'Gathering Github ...', icon:'github'}
+    ]),
+    pullRequest: Object.freeze([
+      {label:'Working', icon:'working'},
+      {label:'Checking pull request', icon:'github'},
+      {label:'Checking CI results', icon:'github'},
+      {label:'Reviewing approvals', icon:'github'}
+    ])
+  });
 
   function requiresSearch(content) {
     if (!content) return false;
@@ -49,6 +65,7 @@
 
   function create({ messages, scroll, reducedMotion }) {
     let sequence = null;
+    let work = null;
     let timer = 0;
     let pendingStep = null;
     let pendingDelay = 0;
@@ -57,15 +74,19 @@
     const accentAnimations = new Set();
     const layoutAnimations = new Map();
     const typing = document.createElement('div');
-    typing.className = 'bubble-typing';
+    typing.className = 'bubble-typing-group';
     typing.setAttribute('role', 'status');
-    typing.setAttribute('aria-label', 'Owl is typing');
-    typing.innerHTML = '<span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>';
+    typing.setAttribute('aria-live', 'polite');
+    typing.setAttribute('aria-atomic', 'true');
+    const typingDots = document.createElement('div');
+    typingDots.className = 'bubble-typing';
+    typingDots.hidden = true;
+    typingDots.setAttribute('aria-hidden', 'true');
+    typingDots.innerHTML = '<span></span><span></span><span></span>';
     const workStatus = document.createElement('div');
     workStatus.className = 'bubble-work-status';
-    workStatus.setAttribute('role', 'status');
-    workStatus.setAttribute('aria-live', 'polite');
-    workStatus.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span>Searching examples</span>';
+    workStatus.hidden = true;
+    typing.append(typingDots, workStatus);
 
     function schedule(step, delay) {
       clearTimeout(timer);
@@ -85,7 +106,7 @@
 
     function updateLayout(update) {
       if (reducedMotion.matches) { update(); return false; }
-      const units = sequence?.units || [...messages.children].filter(node => node !== typing && node !== workStatus);
+      const units = sequence?.units || [...messages.children].filter(node => node !== typing);
       const positions = units
         .filter(node => !node.closest('[hidden]'))
         .map(node => [node, node.getBoundingClientRect().top + scroll.scrollTop]);
@@ -141,23 +162,64 @@
       followLatest();
     }
 
-    function hideTyping() { typing.remove(); workStatus.remove(); }
-    function showTyping(before, { search = false } = {}) {
+    function setStatus(label = '', icon = '') {
+      const showDots = Boolean(label) && icon === 'working';
+      typingDots.hidden = !showDots;
+      workStatus.textContent = showDots ? '' : label;
+      workStatus.dataset.statusIcon = icon;
+      workStatus.hidden = showDots || !label;
+      if (showDots) typing.setAttribute('aria-label', 'Owl is typing');
+      else typing.removeAttribute('aria-label');
+    }
+    function hideTyping() { typing.remove(); setStatus(); }
+    function showTyping(before) {
       hideTyping();
-      const indicator = search ? workStatus : typing;
-      if (before) before.before(indicator);
-      else messages.append(indicator);
-      return indicator;
+      setStatus('Working', 'working');
+      if (before) before.before(typing);
+      else messages.append(typing);
+      return typing;
+    }
+    function announceWork() {
+      document.body.dataset.owlWorking = String(Boolean(work));
+      messages.dispatchEvent(new Event('owl-work-state'));
+    }
+
+    // One shared clock keeps all five stages visible for 1.5 seconds each,
+    // pauses in a background tab, and clears when a conversation is finished.
+    function runWork({before, steps = WORK_STEPS.research, onComplete, completeOnFinish = true, attached = false} = {}) {
+      if (reducedMotion.matches) { onComplete?.(); return; }
+      const current = {steps, onComplete, completeOnFinish, step:0};
+      work = current;
+      if (!attached) {
+        const shifted = updateLayout(() => showTyping(before));
+        if (shifted) enter(typing, {delay:TIMING.spaceBeforeEntrance});
+      }
+      announceWork();
+      followLatest();
+      function advance() {
+        if (work !== current) return;
+        if (current.step < current.steps.length) {
+          const status = current.steps[current.step++];
+          setStatus(status.label, status.icon);
+          schedule(advance, WORK_STEP_DURATION);
+          return;
+        }
+        work = null;
+        hideTyping();
+        announceWork();
+        onComplete?.();
+      }
+      advance();
     }
 
     // User turns and local replies use the same upward layout movement as
-    // the initial report, including replacing typing dots with the reply.
-    function appendMessage(node, { withTyping = false, pendingResponse = null } = {}) {
+    // the initial report, including replacing the progress row with the reply.
+    function appendMessage(node, { withTyping = false } = {}) {
       let indicator;
       const shifted = updateLayout(() => {
         hideTyping();
         messages.append(node);
-        if (withTyping) indicator = showTyping(undefined, { search: requiresSearch(pendingResponse) });
+        if (withTyping) indicator = showTyping();
       });
       const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
       enter(node, { delay, onComplete: () => completeChunkTimes([...node.querySelectorAll(CHUNK_TIME)]) });
@@ -165,6 +227,9 @@
     }
 
     function finish({ complete = true } = {}) {
+      const completeWork = complete && work?.completeOnFinish ? work.onComplete : null;
+      work = null;
+      announceWork();
       scrollFollow.cancel();
       clearTimeout(timer);
       timer = 0;
@@ -174,7 +239,7 @@
       accentAnimations.clear();
       layoutAnimations.clear();
       if (complete) window.CleanUpReplyPattern?.completeChunks(messages);
-      if (!sequence) return;
+      if (!sequence) { completeWork?.(); return; }
       sequence.units.forEach(node => { node.hidden = false; });
       sequence.wrappers.forEach(node => { node.hidden = false; });
       sequence.reactions.forEach(node => { node.hidden = false; });
@@ -184,6 +249,7 @@
       delete messages.dataset.playback;
       scroll.classList.remove('is-bubble-playback');
       messages.dispatchEvent(new Event('animation-playback-state'));
+      completeWork?.();
     }
 
     function continueSequence(delay) {
@@ -267,14 +333,16 @@
         sequence.wrappers.forEach(wrapper => {
           if (wrapper.contains(node)) wrapper.hidden = false;
         });
-        if (assistant) indicator = showTyping(node, { search: requiresSearch(node) });
+        if (assistant) indicator = showTyping(node);
       });
       if (indicator && shifted) enter(indicator, { delay: TIMING.spaceBeforeEntrance });
       const delay = sequence.stage === 0 ? TIMING.firstArrival : assistantBubble
         ? Math.min(TIMING.typingMaximum, TIMING.typingMinimum + node.textContent.trim().length * TIMING.characterDelay)
         : node.matches('.unfurl-user-turn') ? TIMING.userArrival : TIMING.previewArrival;
       followLatest();
-      schedule(reveal, delay);
+      if (sequence.workStarts.has(node)) {
+        runWork({before:node, onComplete:reveal, completeOnFinish:false, attached:true});
+      } else schedule(reveal, delay);
     }
 
     function play() {
@@ -306,7 +374,20 @@
         chunkTimes.get(finalUnit).push(stamp);
         stamp.hidden = true;
       });
-      sequence = { units, wrappers, reactions, connectors, references, chunkTimes, stage: 0 };
+      // Split paragraphs/cards belong to one response chunk. Run the full
+      // work sequence once before that chunk, not again before each paragraph.
+      const workStarts = new Set();
+      let chunk = [];
+      const addWorkStart = () => {
+        if (chunk.some(requiresSearch)) workStarts.add(chunk[0]);
+        chunk = [];
+      };
+      units.forEach(node => {
+        if (node.matches('.pen-bubble, .unfurl-block')) chunk.push(node);
+        if (chunkTimes.has(node)) addWorkStart();
+      });
+      addWorkStart();
+      sequence = { units, wrappers, reactions, connectors, references, chunkTimes, workStarts, stage: 0 };
       units.forEach(node => { node.hidden = true; });
       wrappers.forEach(node => { node.hidden = true; });
       reactions.forEach(node => { node.hidden = true; });
@@ -338,7 +419,7 @@
       }
     });
 
-    return Object.freeze({ play, finish, enter, appendMessage, showTyping, hideTyping, followLatest, getScrollState: scrollFollow.getState, restoreScrollState: scrollFollow.restoreState, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, enter, appendMessage, runWork, setStatus, workSteps:WORK_STEPS, isWorking:() => Boolean(work), showTyping, hideTyping, followLatest, getScrollState: scrollFollow.getState, restoreScrollState: scrollFollow.restoreState, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

@@ -4,19 +4,43 @@
 /* The reaction grows from its small thought-bubble tail. */
 .unfurl-reaction { transform-origin: 20% 90%; }
 
-.bubble-work-status {
+/* Keep the dots and progress labels on one stable center line. */
+.bubble-typing-group {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
   align-self: flex-start;
   flex: none;
+  height: 32px;
+  max-width: 100%;
+}
+
+.bubble-work-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 32px;
   max-width: 100%;
   color: #8e8e93;
   font: 400 14px/20px Inter, system-ui, sans-serif;
   text-align: left;
 }
-.bubble-work-status svg { width: 16px; height: 16px; flex: none; }
+.bubble-work-status::before {
+  content: none;
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.bubble-work-status[data-status-icon]:not([data-status-icon=""])::before { content: ''; }
+.bubble-work-status[data-status-icon="globe"]::before { background-image: url('assets/status-globe.svg'); }
+.bubble-work-status[data-status-icon="notion"]::before { background-image: url('assets/status-notion.svg'); }
+.bubble-work-status[data-status-icon="github"]::before { background-image: url('assets/status-github.svg'); }
+.bubble-typing-group[hidden], .bubble-typing[hidden], .bubble-work-status[hidden] { display: none; }
 
 .bubble-typing {
   display: flex;

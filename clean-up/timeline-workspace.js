@@ -22,7 +22,7 @@
     const presentationKey = () => isOct28() ? `latest-oct-28:${window.MVPVersions.getVariant()}` : isLatest() ? document.body.dataset.prototypeView : 'legacy';
     const defaultSection = () => isOct28() ? 'profile' : isLatest() ? 'schedules' : 'connections';
     const initialSection = defaultSection();
-    const sectionEnabled = id => ['profile', 'goals'].includes(id) ? isOct28() : !(isLatest() && ['connections', 'history'].includes(id));
+    const sectionEnabled = id => ['profile', 'goals'].includes(id) ? isOct28() : !(isLatest() && (id === 'history' || (id === 'connections' && !isOct28())));
     const sectionLabel = id => isLatest() && id === 'schedules' ? 'Tasks' : LABELS[id];
     const taskController = () => isLatest() ? window.LatestTasks : schedules;
     const trigger = document.getElementById('chief-profile');

@@ -11,7 +11,7 @@
       'sidebar', 'sidebar-close', 'toast',
     ].map((id) => [id, byId(id)]));
     const sources = new Map();
-    const timers = new Map();
+    let pendingReply = false;
     const mobile = window.matchMedia('(max-width: 900px)');
     const sidebarShortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,7 +58,7 @@
     function syncAgentHeader() {
       if (!agentProfile) return;
       const threshold = agentProfile.classList.contains('is-compact') ? 8 : 48;
-      const working = [...timers.values()].includes(currentStateKey);
+      const working = pendingReply || bubblePlayback?.isWorking();
       const compact = !working && headerScrolling && !isReplyView() &&
         replyBase() === 'latest-oct-28' && ui['chat-scroll'].scrollTop > threshold;
       agentProfile.classList.toggle('is-compact', compact);
@@ -79,6 +79,7 @@
       }, HEADER_SCROLL_IDLE);
     }, { passive: true });
     ui.messages.addEventListener('animation-playback-state', expandAgentHeader);
+    ui.messages.addEventListener('owl-work-state', expandAgentHeader);
     window.addEventListener('mvp-workspace-open', expandAgentHeader);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) expandAgentHeader();
@@ -333,7 +334,7 @@
 
     function updateSendButtons() {
       if (ui['message-send']) {
-        ui['message-send'].disabled = !ui['message-input']?.value.trim() && !attachmentNames.length;
+        ui['message-send'].disabled = pendingReply || (!ui['message-input']?.value.trim() && !attachmentNames.length);
       }
     }
 
@@ -442,12 +443,12 @@
     function sendMain(event) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
-      if ((!value && !attachmentNames.length) || !ui.messages) return;
+      if (pendingReply || (!value && !attachmentNames.length) || !ui.messages) return;
       bubblePlayback?.finish();
       const response = isReplyView() ? '' : value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const userMessage = makeMessage('user', value, attachmentNames);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !isReplyView() && !reducedMotion.matches, pendingResponse: response });
+      if (animateMessages) bubblePlayback.appendMessage(userMessage);
       else ui.messages.append(userMessage);
       attachmentNames = [];
       attachmentFiles = [];
@@ -467,17 +468,17 @@
       }
       const generation = conversationGeneration;
       const sentFromState = currentStateKey;
-      const timer = window.setTimeout(() => {
-        timers.delete(timer);
+      pendingReply = true;
+      updateSendButtons();
+      function completeResponse() {
+        pendingReply = false;
+        updateSendButtons();
         if (generation !== conversationGeneration) return;
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
-          if (animateMessages) {
-            bubblePlayback.appendMessage(message, {
-              withTyping: !reducedMotion.matches && [...timers.values()].includes(currentStateKey)
-            });
-          } else {
+          if (animateMessages) bubblePlayback.appendMessage(message);
+          else {
             window.CleanUpReplyPattern?.completeChunks(message);
             ui.messages.append(message);
           }
@@ -487,8 +488,13 @@
           window.CleanUpReplyPattern?.completeChunks(message);
           viewStates.get(sentFromState)?.nodes.push(message);
         }
-      }, reducedMotion.matches ? 0 : animateMessages ? bubblePlayback?.replyDelay || 320 : 320);
-      timers.set(timer, sentFromState);
+        expandAgentHeader();
+      }
+      if (animateMessages && !reducedMotion.matches) {
+        const steps = value === 'Thanks. Anything left to do on that pull request?'
+          ? bubblePlayback.workSteps.pullRequest : bubblePlayback.workSteps.research;
+        bubblePlayback.runWork({steps, onComplete:completeResponse});
+      } else completeResponse();
     }
 
     function closeMenu() {
@@ -674,8 +680,7 @@
       outsidePointer = null;
       clearThreadLocation();
       bubblePlayback?.finish();
-      timers.forEach((origin, timer) => clearTimeout(timer));
-      timers.clear();
+      pendingReply = false;
       viewStates.clear();
       replyOpeners.clear();
       sources.clear();
