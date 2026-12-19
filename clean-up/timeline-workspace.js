@@ -199,6 +199,7 @@
       clearTimeout(closeTimer);
       closing = false;
       if (dialog.open) { dialog.classList.remove('is-closing'); return; }
+      window.dispatchEvent(new Event('mvp-workspace-before-open'));
       mainReading = mainScroll.scrollTop;
       setSection(section, false, false);
       window.dispatchEvent(new Event('mvp-workspace-open'));

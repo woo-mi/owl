@@ -11,3 +11,5 @@ Messages begin above the composer and move upward as new messages arrive. Scroll
 The Minimi header opens the workspace. The sidebar Minimi item and the workspace back button return to chat; New Chat resets the conversation. Goals and settings have independent browser-storage keys for this copy.
 
 All runtime assets are local. Static HTML, CSS, and JavaScript; no build step. Serve this directory over HTTP.
+
+Reply-thread behavior follows the Reply UX Pattern while retaining this prototype’s UI and original content. The quoted question jumps to its parent message; Replies opens the existing revenue thread with independent draft, attachment, and reply state. Thread replies stay local to that thread. Close, Escape, outside clicks, and browser Back return to the main chat’s saved reading position and draft. Direct thread links and browser Forward are supported. New Chat clears thread state.

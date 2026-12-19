@@ -121,6 +121,14 @@
       following = Boolean(value);
     }
 
+    function getState() { return { top: scroll.scrollTop, following: following && !touching }; }
+
+    function restoreState({ top = 0, following: resume = false } = {}) {
+      cancel();
+      following = Boolean(resume);
+      writeScroll(top);
+    }
+
     function interrupt() {
       following = false;
       cancel();
@@ -159,7 +167,7 @@
     window.addEventListener('pagehide', cancel);
     window.addEventListener('resize', cancel);
 
-    return Object.freeze({ followLatest, resetFollowing, cancel, settle });
+    return Object.freeze({ followLatest, resetFollowing, getState, restoreState, cancel, settle });
   }
 
   window.OwlScrollFollow = Object.freeze({ create, TIMING, SCROLL });

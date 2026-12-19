@@ -17,6 +17,7 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const bubblePlayback = window.MVPBubblePlayback?.create({ messages: ui.messages, scroll: ui['chat-scroll'], reducedMotion });
     let attachmentNames = [];
+    let attachmentFiles = [];
     let sourceSequence = 0;
     let toastTimer;
     let mode = 'Thinking';
@@ -25,6 +26,8 @@
     let currentView = 'text-only';
     let currentStateKey = 'text-only';
     let freshConversation = false;
+    let conversationGeneration = 0;
+    let closingHistory = false;
     const viewStates = new Map();
     const replyViews = Object.freeze({
       'text-furling': 'clicked-replies',
@@ -32,6 +35,9 @@
       'full-screen-workspace': 'full-screen-workspace-replies',
       'latest-oct-27': 'latest-oct-27-replies',
       'latest-oct-28': 'latest-oct-28-replies'
+    });
+    const replyThreads = Object.freeze({
+      revenue: Object.freeze({ origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'end' })
     });
     const replyBase = (view = currentView) => Object.keys(replyViews).find(base => base === view || replyViews[base] === view);
     const isReplyView = (view = currentView) => Object.values(replyViews).includes(view);
@@ -89,46 +95,115 @@
     closeRepliesButton.innerHTML = '<svg viewBox="0 0 29.767 29.767" fill="none" aria-hidden="true"><path d="M23.876 23.876 5.891 5.891m0 17.985L23.876 5.891" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     document.querySelector('.main').append(closeRepliesButton);
     const replyOpeners = new Map();
-    const replyEntryToken = `replies-${Date.now()}-${Math.random()}`;
+    let replyEntryToken = `replies-${Date.now()}-${Math.random()}`;
+    let outsidePointer = null;
 
-    function replyURL() {
+    function requestedThread() {
+      if (freshConversation || closingHistory) return null;
+      const key = new URL(location.href).searchParams.get('thread');
+      return Object.prototype.hasOwnProperty.call(replyThreads, key) ? key : null;
+    }
+
+    function clearThreadLocation() {
       const url = new URL(location.href);
-      url.searchParams.set('view', replyBase() || 'text-furling');
-      url.searchParams.set('thread', 'revenue');
+      url.searchParams.delete('thread');
+      const state = { ...history.state };
+      delete state.mvpRepliesEntry;
+      history.replaceState(state, '', url);
+    }
+
+    function replyURL(key = 'revenue') {
+      const url = new URL(location.href);
+      url.searchParams.set('view', replyBase() || 'latest-oct-28');
+      url.searchParams.set('thread', key);
       url.hash = '';
       return url;
     }
 
     function syncReplyLinks() {
-      ui.messages.querySelectorAll('.unfurl-reply-count, .unfurl-quoted-question').forEach(link => {
+      ui.messages.querySelectorAll('.unfurl-reply-count').forEach(link => {
         link.href = replyURL().href;
-        link.setAttribute('aria-label', link.classList.contains('unfurl-reply-count') ? 'View 2 replies' : 'Open revenue conversation and replies');
+        link.dataset.replyThread = 'revenue';
+        link.setAttribute('aria-label', `Open ${link.textContent.trim().toLowerCase()}`);
+      });
+      const origin = ui.messages.querySelector(replyThreads.revenue.origin);
+      if (origin && !origin.id) origin.id = 'tf-user-revenue';
+      ui.messages.querySelectorAll('.unfurl-quoted-question').forEach(link => {
+        link.href = '#tf-user-revenue';
+        link.dataset.replyThread = 'revenue';
+        link.setAttribute('aria-label', 'Go to the original question');
       });
     }
 
-    function closeReplies({ replace = false } = {}) {
+    function closeReplies({ replace = false, restoreFocus = true } = {}) {
       if (!isReplyView()) return;
-      if (!replace && history.state?.mvpRepliesEntry === replyEntryToken) {
-        history.back();
-        return;
-      }
-      const url = new URL(location.href);
-      url.searchParams.delete('thread');
-      url.hash = '';
-      history.replaceState(null, '', url);
       const baseView = replyBase();
-      renderView(baseView, window.MVPViews[baseView].label);
+      const ownsEntry = !replace && history.state?.mvpRepliesEntry === replyEntryToken;
+      closingHistory = ownsEntry;
+      if (!ownsEntry) clearThreadLocation();
+      // Restore synchronously so a workspace opened by this same click captures
+      // the main conversation's reading position, not the thread's position.
+      renderView(baseView, window.MVPViews[baseView].label, { threadKey: null, restoreFocus });
+      outsidePointer = null;
+      if (ownsEntry) history.back();
     }
     closeRepliesButton.addEventListener('click', () => closeReplies());
+
+    function jumpToOrigin(key) {
+      const origin = ui.messages.querySelector(replyThreads[key]?.origin || '');
+      if (!origin) return;
+      bubblePlayback?.finish();
+      const scroll = ui['chat-scroll'];
+      const padding = parseFloat(getComputedStyle(scroll).scrollPaddingTop) || 130;
+      const top = scroll.scrollTop + origin.getBoundingClientRect().top - scroll.getBoundingClientRect().top - padding;
+      bubblePlayback?.restoreScrollState({ top: Math.max(0, top), following: false });
+      origin.tabIndex = -1;
+      origin.focus({ preventScroll: true });
+    }
+
     ui.messages.addEventListener('click', event => {
       const link = event.target.closest('.unfurl-reply-count, .unfurl-quoted-question');
       if (!link || !replyViews[currentView] || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      replyOpeners.set(currentStateKey, link);
-      history.pushState({ mvpRepliesEntry: replyEntryToken }, '', replyURL());
+      if (closingHistory || freshConversation) return;
+      const key = link.dataset.replyThread || 'revenue';
+      if (link.classList.contains('unfurl-quoted-question')) { jumpToOrigin(key); return; }
       const baseView = replyBase();
+      const threadStateKey = `${viewPresentation(baseView).key}::thread:${key}`;
+      replyOpeners.set(threadStateKey, link);
+      history.pushState({ ...history.state, mvpRepliesEntry: replyEntryToken }, '', replyURL(key));
       renderView(baseView, window.MVPViews[baseView].label);
     });
+
+    function blankThreadMargin(event) {
+      if (!isReplyView()) return false;
+      const target = event.target;
+      const main = document.querySelector('.main');
+      if (!main.contains(target)) return false;
+      for (const protectedArea of [agentHeader, document.querySelector('.composer-dock')]) {
+        const rect = protectedArea?.getBoundingClientRect();
+        if (rect && event.clientX >= rect.left && event.clientX <= rect.right &&
+            event.clientY >= rect.top && event.clientY <= rect.bottom) return false;
+      }
+      return target === main || target === ui['chat-scroll'] || target === ui['chat-scroll'].querySelector('.conversation');
+    }
+    document.addEventListener('pointerdown', event => {
+      outsidePointer = event.button === 0 && blankThreadMargin(event)
+        ? { x: event.clientX, y: event.clientY, key: currentStateKey } : null;
+    }, true);
+    document.addEventListener('pointercancel', () => { outsidePointer = null; }, true);
+    document.addEventListener('click', event => {
+      const start = outsidePointer;
+      outsidePointer = null;
+      if (!start || start.key !== currentStateKey || !blankThreadMargin(event)) return;
+      if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6 || !window.getSelection()?.isCollapsed) return;
+      closeReplies();
+    });
+    const leaveRepliesForWorkspace = () => closeReplies({ replace: true, restoreFocus: false });
+    window.addEventListener('mvp-workspace-before-open', leaveRepliesForWorkspace);
+    document.addEventListener('click', event => {
+      if (event.target.closest('#chief-profile')) leaveRepliesForWorkspace();
+    }, true);
 
     function announce(message) {
       if (!ui.toast) return;
@@ -252,6 +327,7 @@
         remove.setAttribute('aria-label', `Remove ${name}`);
         remove.addEventListener('click', () => {
           attachmentNames.splice(index, 1);
+          attachmentFiles.splice(index, 1);
           renderAttachments();
           updateSendButtons();
           ui['message-input']?.focus();
@@ -269,19 +345,23 @@
       bubblePlayback?.finish();
       const userMessage = makeMessage('user', value, attachmentNames);
       const animateMessages = replyBase() === 'latest-oct-28';
-      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !reducedMotion.matches });
+      if (animateMessages) bubblePlayback.appendMessage(userMessage, { withTyping: !isReplyView() && !reducedMotion.matches });
       else ui.messages.append(userMessage);
       attachmentNames = [];
+      attachmentFiles = [];
       renderAttachments();
       ui['message-input'].value = '';
       autosize(ui['message-input']);
       updateSendButtons();
       scrollToBottom(ui['chat-scroll'], { force: true });
       ui['message-input'].focus();
+      if (isReplyView()) return;
+      const generation = conversationGeneration;
       const response = value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
       const sentFromState = currentStateKey;
       const timer = window.setTimeout(() => {
         timers.delete(timer);
+        if (generation !== conversationGeneration) return;
         const message = makeMessage('assistant', response);
         message.classList.add('message-source');
         if (currentStateKey === sentFromState) {
@@ -352,60 +432,112 @@
       syncSidebarButton();
     }
 
-    function renderView(view, label) {
+    function syncListening() {
+      ui['mic-button']?.classList.toggle('is-listening', listening);
+      ui['mic-button']?.setAttribute('aria-pressed', String(listening));
+      ui['mic-button']?.setAttribute('aria-label', listening ? 'Stop microphone preview' : 'Start microphone preview');
+    }
+
+    function settleComposerLayout() {
+      const elements = [ui['message-form'], ui['message-input']];
+      const transitions = elements.map(node => [node, node.style.getPropertyValue('transition'), node.style.getPropertyPriority('transition')]);
+      elements.forEach(node => node.style.setProperty('transition', 'none', 'important'));
+      autosize(ui['message-input']);
+      const scrollRect = ui['chat-scroll'].getBoundingClientRect();
+      const dockRect = document.querySelector('.main > .composer-dock').getBoundingClientRect();
+      ui['chat-scroll'].style.setProperty('--lean-out-composer-clearance', `${Math.max(0, scrollRect.bottom - dockRect.top)}px`);
+      ui['chat-scroll'].getBoundingClientRect();
+      transitions.forEach(([node, value, priority]) => value
+        ? node.style.setProperty('transition', value, priority) : node.style.removeProperty('transition'));
+    }
+
+    function renderView(view, label, { threadKey = requestedThread(), restoreFocus = true } = {}) {
       if (freshConversation) {
         view = 'latest-oct-28';
+        threadKey = null;
         document.body.dataset.prototypeView = view;
+        if (new URL(location.href).searchParams.has('thread') || history.state?.mvpRepliesEntry) clearThreadLocation();
       }
-      const nextView = !freshConversation && replyViews[view] && new URL(location.href).searchParams.get('thread') === 'revenue'
-        ? replyViews[view] : view;
-      const presentation = viewPresentation(nextView);
+      const baseView = replyBase(view) || view;
+      const nextThread = replyViews[baseView] && replyThreads[threadKey] ? threadKey : null;
+      const nextView = nextThread ? replyViews[baseView] : baseView;
+      const mainPresentation = viewPresentation(baseView);
+      const template = viewPresentation(nextView);
+      const presentation = { ...template, key: nextThread ? `${mainPresentation.key}::thread:${nextThread}` : mainPresentation.key };
       if (presentation.key === currentStateKey) {
         syncReplyLinks();
         syncAgentHeader();
         return;
       }
       const leavingReplies = isReplyView();
+      const leavingThreadKey = currentStateKey;
       const definition = window.MVPViews?.[nextView];
       if (view !== 'text-only' && !definition) return;
+      const reading = bubblePlayback?.getScrollState() || { top: ui['chat-scroll'].scrollTop, following: false };
       bubblePlayback?.finish();
       closeMenu();
       viewStates.set(currentStateKey, {
         nodes: [...ui.messages.childNodes],
-        scrollTop: ui['chat-scroll'].scrollTop,
+        scrollTop: reading.top,
+        scrollState: reading,
         draft: ui['message-input'].value,
-        attachments: [...attachmentNames]
+        attachments: [...attachmentNames],
+        files: [...attachmentFiles],
+        listening,
+        mode
       });
+      // A direct thread URL still needs an untouched parent to return to.
+      if (nextThread && !viewStates.has(mainPresentation.key)) {
+        const parent = document.createElement('template');
+        parent.innerHTML = mainPresentation.html;
+        viewStates.set(mainPresentation.key, {
+          nodes: [...parent.content.childNodes], draft: '', attachments: [], files: [],
+          scrollTop: 0, scrollState: { top: 0, following: false }, listening: false, mode: 'Thinking'
+        });
+      }
       const previous = viewStates.get(presentation.key);
       if (previous) ui.messages.replaceChildren(...previous.nodes);
       else ui.messages.innerHTML = presentation.html;
       currentView = nextView;
       currentStateKey = presentation.key;
       ui.messages.dataset.view = nextView;
-      const repliesOpen = isReplyView(nextView);
+      const repliesOpen = Boolean(nextThread);
       document.body.classList.toggle('replies-open', repliesOpen);
       closeRepliesButton.hidden = !repliesOpen;
-      ui['message-input'].setAttribute('aria-label', repliesOpen ? 'Message in revenue replies' : 'Message');
+      ui['message-input'].setAttribute('aria-label', repliesOpen ? `Reply in ${nextThread} thread` : 'Message');
+      ui['message-send'].setAttribute('aria-label', repliesOpen ? 'Send reply' : 'Send message');
       syncReplyLinks();
       sources.clear();
       ui.messages.querySelectorAll('.message-source').forEach(registerSource);
       ui['message-input'].value = previous?.draft || '';
-      attachmentNames = previous?.attachments || [];
+      attachmentNames = previous?.attachments ? [...previous.attachments] : [];
+      attachmentFiles = previous?.files ? [...previous.files] : [];
+      if (ui['attachment-input']) ui['attachment-input'].value = '';
+      listening = previous?.listening || false;
+      mode = previous?.mode || 'Thinking';
+      syncListening();
       renderAttachments();
-      autosize(ui['message-input']);
+      settleComposerLayout();
       updateSendButtons();
-      ui['chat-scroll'].scrollTop = previous?.scrollTop || 0;
-      syncAgentHeader();
+      const initialTop = repliesOpen && replyThreads[nextThread].initialScroll === 'end'
+        ? Math.max(0, ui['chat-scroll'].scrollHeight - ui['chat-scroll'].clientHeight) : 0;
+      bubblePlayback?.restoreScrollState(previous?.scrollState || { top: initialTop, following: repliesOpen });
+      expandAgentHeader();
       document.title = `clean up · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
       if (!previous && nextView === 'latest-oct-28' && !location.hash) bubblePlayback?.play();
-      if (repliesOpen) closeRepliesButton.focus({ preventScroll: true });
-      else if (leavingReplies && replyViews[view]) {
-        const replyOpener = replyOpeners.get(currentStateKey);
+      if (repliesOpen && restoreFocus) closeRepliesButton.focus({ preventScroll: true });
+      else if (leavingReplies && restoreFocus) {
+        const replyOpener = replyOpeners.get(leavingThreadKey);
         (replyOpener?.isConnected ? replyOpener : ui.messages.querySelector('.unfurl-reply-count'))?.focus({ preventScroll: true });
       }
     }
 
     function resetConversation() {
+      conversationGeneration += 1;
+      replyEntryToken = `replies-${Date.now()}-${Math.random()}`;
+      closingHistory = false;
+      outsidePointer = null;
+      clearThreadLocation();
       bubblePlayback?.finish();
       timers.forEach((origin, timer) => clearTimeout(timer));
       timers.clear();
@@ -415,7 +547,9 @@
       freshConversation = true;
       window.MVPFullscreenWorkspace?.close({ restoreFocus: false, immediate: true });
       window.MVPWorkspace?.close();
+      const preservedHistoryState = { ...history.state };
       window.MVPVersions?.setView('latest-oct-28', { replace: true, dispatch: false });
+      history.replaceState(preservedHistoryState, '', location.href);
       currentView = 'latest-oct-28';
       currentStateKey = 'latest-oct-28';
       ui.messages.dataset.view = currentView;
@@ -428,8 +562,10 @@
       ui['chat-scroll'].querySelectorAll('.conversation > .new-divider, .conversation > .date-stamp').forEach(node => { node.hidden = true; });
       ui['message-input'].value = '';
       ui['message-input'].setAttribute('aria-label', 'Message');
+      ui['message-send'].setAttribute('aria-label', 'Send message');
       if (ui['attachment-input']) ui['attachment-input'].value = '';
       attachmentNames = [];
+      attachmentFiles = [];
       listening = false;
       ui['mic-button']?.classList.remove('is-listening');
       ui['mic-button']?.setAttribute('aria-pressed', 'false');
@@ -461,7 +597,9 @@
 
     ui['attach-button']?.addEventListener('click', () => ui['attachment-input']?.click());
     ui['attachment-input']?.addEventListener('change', (event) => {
-      attachmentNames.push(...Array.from(event.target.files || [], (file) => file.name));
+      const selectedFiles = Array.from(event.target.files || []);
+      attachmentFiles.push(...selectedFiles);
+      attachmentNames.push(...selectedFiles.map(file => file.name));
       event.target.value = '';
       renderAttachments();
       updateSendButtons();
@@ -519,9 +657,7 @@
     ui['mic-button']?.setAttribute('aria-pressed', 'false');
     ui['mic-button']?.addEventListener('click', () => {
       listening = !listening;
-      ui['mic-button'].classList.toggle('is-listening', listening);
-      ui['mic-button'].setAttribute('aria-pressed', String(listening));
-      ui['mic-button'].setAttribute('aria-label', listening ? 'Stop microphone preview' : 'Start microphone preview');
+      syncListening();
       announce(listening ? 'Listening preview — no audio is being recorded.' : 'Microphone preview stopped.');
     });
 
@@ -544,8 +680,10 @@
         const normalized = name.toLowerCase().replace(/[^a-z]/g, '');
         if (normalized === 'new' || normalized === 'newchat' || normalized === 'newconversation') resetConversation();
         else if (normalized === 'owls' || normalized === 'owl') {
+          const returningFromThread = isReplyView();
+          if (returningFromThread) closeReplies({ replace: true, restoreFocus: false });
           setSidebarOpen(false);
-          scrollToBottom(ui['chat-scroll'], { force: true });
+          if (!returningFromThread) scrollToBottom(ui['chat-scroll'], { force: true });
           ui['message-input']?.focus();
         } else announce(`${item.textContent.trim() || name} is outside this preview.`);
       });
@@ -623,7 +761,7 @@
           closeMenu();
           ui['thinking-button']?.focus();
         } else if (sidebarOpen) setSidebarOpen(false, true);
-        else if (isReplyView()) closeReplies();
+        else if (isReplyView()) { event.preventDefault(); closeReplies(); }
       }
       if (event.key === 'Tab' && mobile.matches && sidebarOpen && ui.sidebar) {
         const focusable = [...ui.sidebar.querySelectorAll('button:not([disabled]), a[href], input, [tabindex="0"]')].filter((node) => node.getClientRects().length);
@@ -657,6 +795,7 @@
       } else syncReplyLinks();
     });
     window.addEventListener('popstate', () => {
+      closingHistory = false;
       const requested = new URL(location.href).searchParams.get('view')?.trim().replace(/[\s,]+$/, '');
       const options = window.MVPVersions?.views || [];
       const view = options.find(option => option.view === requested) || options[0];

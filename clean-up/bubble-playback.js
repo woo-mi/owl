@@ -276,7 +276,7 @@
       }
     });
 
-    return Object.freeze({ play, finish, enter, appendMessage, showTyping, hideTyping, followLatest, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, enter, appendMessage, showTyping, hideTyping, followLatest, getScrollState: scrollFollow.getState, restoreScrollState: scrollFollow.restoreState, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();
