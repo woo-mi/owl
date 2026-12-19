@@ -37,9 +37,14 @@
   background-repeat: no-repeat;
 }
 .bubble-work-status[data-status-icon]:not([data-status-icon=""])::before { content: ''; }
-.bubble-work-status[data-status-icon="globe"]::before { background-image: url('assets/status-globe.svg'); }
-.bubble-work-status[data-status-icon="notion"]::before { background-image: url('assets/status-notion.svg'); }
-.bubble-work-status[data-status-icon="github"]::before { background-image: url('assets/status-github.svg'); }
+.bubble-work-status[data-status-icon="data"]::before { background-image: url('assets/status-data.svg'); }
+.bubble-work-status[data-status-icon="chart"]::before { background-image: url('assets/status-chart.svg'); }
+.bubble-work-status[data-status-icon="search"]::before { background-image: url('assets/status-search.svg'); }
+.bubble-work-status[data-status-icon="document"]::before { background-image: url('assets/status-document.svg'); }
+.bubble-work-status[data-status-icon="app"]::before { background-image: url('assets/status-app.svg'); }
+.bubble-work-status[data-status-icon="slides"]::before { background-image: url('assets/status-slides.svg'); }
+.bubble-work-status[data-status-icon="checklist"]::before { background-image: url('assets/status-checklist.svg'); }
+.bubble-work-status[data-status-icon="link"]::before { background-image: url('assets/status-link.svg'); }
 .bubble-typing-group[hidden], .bubble-typing[hidden], .bubble-work-status[hidden] { display: none; }
 
 .bubble-typing {

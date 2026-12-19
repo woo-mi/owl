@@ -37,25 +37,56 @@
   const UNITS = '.pen-bubble, .unfurl-user-turn, .unfurl-block, .unfurl-thread-cue';
   const CHUNK_TIME = '.owl-chunk-time';
   const WORK_STEP_DURATION = 1500;
+  const WORKING = Object.freeze({label:'Working', icon:'working'});
+  const progressSteps = entries => Object.freeze([WORKING, ...entries.map(([label, icon]) => Object.freeze({label, icon}))]);
   const WORK_STEPS = Object.freeze({
-    research: Object.freeze([
-      {label:'Working', icon:'working'},
-      {label:'Searching examples', icon:'globe'},
-      {label:'Reviewing Notion', icon:'notion'},
-      {label:'Searching official ...', icon:'globe'},
-      {label:'Gathering Github ...', icon:'github'}
+    morning: progressSteps([
+      ['Reviewing pipeline health', 'data'],
+      ['Checking deal exceptions', 'search'],
+      ['Reviewing app adoption', 'chart'],
+      ['Summarizing the morning report', 'document']
     ]),
-    pullRequest: Object.freeze([
-      {label:'Working', icon:'working'},
-      {label:'Checking pull request', icon:'github'},
-      {label:'Checking CI results', icon:'github'},
-      {label:'Reviewing approvals', icon:'github'}
+    revenue: progressSteps([
+      ['Reviewing monthly revenue', 'chart'],
+      ['Comparing regional changes', 'chart'],
+      ['Checking account drivers', 'search'],
+      ['Preparing the revenue summary', 'document']
+    ]),
+    delivery: progressSteps([
+      ['Organizing the leadership app', 'app'],
+      ['Outlining the HTML report', 'document'],
+      ['Outlining the slide deck', 'slides'],
+      ['Checking sharing requirements', 'checklist']
+    ]),
+    drivers: progressSteps([
+      ['Reviewing large-deal changes', 'data'],
+      ['Checking product mix', 'chart'],
+      ['Assessing revenue impact', 'chart'],
+      ['Prioritizing next actions', 'checklist']
+    ]),
+    values: progressSteps([
+      ['Reviewing the data', 'data'],
+      ['Checking the figures', 'chart'],
+      ['Organizing the findings', 'checklist'],
+      ['Preparing the response', 'document']
+    ]),
+    linked: progressSteps([
+      ['Reviewing linked details', 'link'],
+      ['Checking the context', 'search'],
+      ['Summarizing key points', 'checklist'],
+      ['Preparing the response', 'document']
     ])
   });
 
+  function workStepsFor(content, context) {
+    if (Object.prototype.hasOwnProperty.call(WORK_STEPS, context)) return WORK_STEPS[context];
+    const hasLink = typeof content === 'string' ? /https?:\/\/|www\./i.test(content) : Boolean(content?.querySelector('a[href]'));
+    return hasLink ? WORK_STEPS.linked : WORK_STEPS.values;
+  }
+
   function requiresSearch(content) {
     if (!content) return false;
-    if (typeof content === 'string') return /\d|https?:\/\/|www\./i.test(content);
+    if (typeof content === 'string') return /(?:^|[^a-z0-9_])\d|https?:\/\/|www\./i.test(content);
     if (content.matches('.unfurl-user-turn, .user-message')) return false;
     const copy = content.cloneNode(true);
     copy.querySelectorAll('time, .message-meta, .owl-chunk-time, .message-time, .unfurl-read, .replies-date-stamp, .date-stamp, .clean-thread-reference, .clean-thread-footer').forEach(node => node.remove());
@@ -183,13 +214,13 @@
       messages.dispatchEvent(new Event('owl-work-state'));
     }
 
-    // One shared clock keeps all five stages visible for 1.5 seconds each,
+    // One shared clock keeps context-specific stages visible for 1.5 seconds each,
     // pauses in a background tab, and clears when a conversation is finished.
-    function runWork({before, content = before, steps = WORK_STEPS.research, onComplete, completeOnFinish = true, attached = false} = {}) {
+    function runWork({before, content = before, context, onComplete, completeOnFinish = true, attached = false} = {}) {
       if (reducedMotion.matches) { onComplete?.(); return; }
       const fullProgress = requiresSearch(content);
       const current = {
-        steps: fullProgress ? steps : [WORK_STEPS.research[0]],
+        steps: fullProgress ? workStepsFor(content, context) : [WORKING],
         duration: fullProgress ? WORK_STEP_DURATION : TIMING.reply,
         onComplete, completeOnFinish, step:0
       };
@@ -345,7 +376,7 @@
         : node.matches('.unfurl-user-turn') ? TIMING.userArrival : TIMING.previewArrival;
       followLatest();
       if (sequence.workStarts.has(node)) {
-        runWork({before:node, onComplete:reveal, completeOnFinish:false, attached:true});
+        runWork({before:node, context:sequence.workStarts.get(node), onComplete:reveal, completeOnFinish:false, attached:true});
       } else schedule(reveal, delay);
     }
 
@@ -381,16 +412,16 @@
       // Split paragraphs/cards belong to one response chunk. Run the full
       // work sequence before its first numeric/link message. Plain opening
       // messages keep typing dots, even when later messages contain numbers.
-      const workStarts = new Set();
+      const workStarts = new Map();
       let chunk = [];
-      const addWorkStart = () => {
+      const addWorkStart = context => {
         const firstRelevantMessage = chunk.find(requiresSearch);
-        if (firstRelevantMessage) workStarts.add(firstRelevantMessage);
+        if (firstRelevantMessage) workStarts.set(firstRelevantMessage, context);
         chunk = [];
       };
       units.forEach(node => {
         if (node.matches('.pen-bubble, .unfurl-block')) chunk.push(node);
-        if (chunkTimes.has(node)) addWorkStart();
+        if (chunkTimes.has(node)) addWorkStart(chunkTimes.get(node)[0].dataset.owlChunk);
       });
       addWorkStart();
       sequence = { units, wrappers, reactions, connectors, references, chunkTimes, workStarts, stage: 0 };
@@ -425,7 +456,7 @@
       }
     });
 
-    return Object.freeze({ play, finish, enter, appendMessage, runWork, setStatus, workSteps:WORK_STEPS, isWorking:() => Boolean(work), showTyping, hideTyping, followLatest, getScrollState: scrollFollow.getState, restoreScrollState: scrollFollow.restoreState, replyDelay: TIMING.reply });
+    return Object.freeze({ play, finish, enter, appendMessage, runWork, setStatus, isWorking:() => Boolean(work), showTyping, hideTyping, followLatest, getScrollState: scrollFollow.getState, restoreScrollState: scrollFollow.restoreState, replyDelay: TIMING.reply });
   }
   window.MVPBubblePlayback = Object.freeze({ create });
 })();

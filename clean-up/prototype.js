@@ -403,7 +403,7 @@
     }
 
     function responseFor(question) {
-      if (freshConversation) return 'I can help you work through that. Tell me a little more about what you would like to look up, draft, or keep an eye on.';
+      if (freshConversation) return {text:'I can help you work through that. Tell me a little more about what you would like to look up, draft, or keep an eye on.'};
       const report = [...sources.values()].filter((entry) => !entry.node.dataset.demoMessage);
       const words = question.toLowerCase().match(/[a-z0-9]+/g) || [];
       const usefulWords = words.filter((word) => word.length > 3 || /sql|api|seo|mql/.test(word));
@@ -411,8 +411,14 @@
         ...entry,
         score: usefulWords.reduce((score, word) => score + (entry.text.toLowerCase().includes(word) ? 1 : 0), 0)
       })).sort((a, b) => b.score - a.score)[0];
-      if (match?.score) return `From the displayed report: ${match.text}`;
-      return 'I can help you review the findings shown above. Ask about a metric in the report to explore it further. This preview uses the displayed report only.';
+      if (match?.score) {
+        // The first completion marker following the matched source identifies
+        // its authored response context, without guessing from the question.
+        const stamp = [...ui.messages.querySelectorAll('.owl-chunk-time')].find(node =>
+          match.node.contains(node) || Boolean(match.node.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING));
+        return {text:`From the displayed report: ${match.text}`, context:stamp?.dataset.owlChunk};
+      }
+      return {text:'I can help you review the findings shown above. Ask about a metric in the report to explore it further. This preview uses the displayed report only.'};
     }
 
     function renderAttachments() {
@@ -445,7 +451,8 @@
       const value = ui['message-input']?.value.trim() || '';
       if (pendingReply || (!value && !attachmentNames.length) || !ui.messages) return;
       bubblePlayback?.finish();
-      const response = isReplyView() ? '' : value ? responseFor(value) : 'The filenames are attached to this conversation. This local preview does not read or upload file contents.';
+      const answer = isReplyView() ? {text:''} : value ? responseFor(value) : {text:'The filenames are attached to this conversation. This local preview does not read or upload file contents.'};
+      const response = answer.text;
       const userMessage = makeMessage('user', value, attachmentNames);
       const animateMessages = replyBase() === 'latest-oct-28';
       if (animateMessages) bubblePlayback.appendMessage(userMessage);
@@ -491,9 +498,7 @@
         expandAgentHeader();
       }
       if (animateMessages && !reducedMotion.matches) {
-        const steps = value === 'Thanks. Anything left to do on that pull request?'
-          ? bubblePlayback.workSteps.pullRequest : bubblePlayback.workSteps.research;
-        bubblePlayback.runWork({content:response, steps, onComplete:completeResponse});
+        bubblePlayback.runWork({content:response, context:answer.context, onComplete:completeResponse});
       } else completeResponse();
     }
 
