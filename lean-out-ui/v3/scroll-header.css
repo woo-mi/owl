@@ -8,7 +8,7 @@
   height: 36px !important;
 }
 
-/* Balance the always-visible chevron so the expanded name stays centered. */
+/* Center the name and visible chevron together with equal side padding. */
 .agent-profile:not(.is-compact) .agent-profile-label {
   position: relative;
   z-index: 0;
@@ -21,11 +21,6 @@
   justify-content: center !important;
   gap: 2px !important;
   width: max-content !important;
-}
-.agent-profile:not(.is-compact) .agent-profile-label > div:first-child::before {
-  content: '';
-  flex: none;
-  width: 12px;
 }
 .agent-profile .agent-profile-chevron {
   position: relative !important;
