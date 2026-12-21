@@ -396,8 +396,7 @@
     function scrollToBottom(container, { force = false } = {}) {
       if (!container) return;
       if (container === ui['chat-scroll'] && bubblePlayback?.followLatest) {
-        bubblePlayback.followLatest({ force });
-        return;
+        return bubblePlayback.followLatest({ force });
       }
       const requestedFromState = currentStateKey;
       requestAnimationFrame(() => {
@@ -408,6 +407,11 @@
         });
       });
     }
+
+    window.addEventListener('clean-up-follow-latest', async () => {
+      await scrollToBottom(ui['chat-scroll'], { force: true });
+      window.dispatchEvent(new Event('clean-up-follow-settled'));
+    });
 
     function sourceText(node) {
       const copy = node.querySelector('.message-copy');
@@ -518,7 +522,6 @@
       ui['message-input'].value = '';
       autosize(ui['message-input']);
       updateSendButtons();
-      scrollToBottom(ui['chat-scroll'], { force: true });
       window.dispatchEvent(new Event('clean-up-follow-latest'));
       ui['message-input'].focus();
       if (isReplyView()) {

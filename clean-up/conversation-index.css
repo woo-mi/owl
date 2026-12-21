@@ -179,7 +179,7 @@ body:is(.replies-open,.workspace-open,.fullscreen-workspace-open,.workspace-page
   border-radius: 999px;
   background: #b7dafc;
   color: #171718;
-  font: 600 11px/16px Inter, system-ui, sans-serif;
+  font: 600 12px/16px Inter, system-ui, sans-serif;
   letter-spacing: .1px;
   white-space: nowrap;
   box-shadow: 0 3px 12px #0002;

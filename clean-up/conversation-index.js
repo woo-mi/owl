@@ -88,6 +88,7 @@
     latest.innerHTML = '<span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg>';
     dock.prepend(latest);
     let messageItems = [];
+    let returningToLatest = false;
     let entries = [], buttons = [], menuButtons = [], active = 0, previewIndex = -1;
     let refreshFrame = 0, scrollFrame = 0, closeTimer = 0;
     let localSequence = 0, pinnedId = null, pinnedScrollTop = 0, scrollIntent = false;
@@ -205,7 +206,7 @@
     }
     function syncLatest() {
       let count = 0;
-      if (messageItems.length && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
+      if (!returningToLatest && messageItems.length && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
         const edge = dock.getBoundingClientRect().top;
         // Count only messages completely below the reading area.
         for (let i = messageItems.length - 1; i >= 0; i--) {
@@ -222,7 +223,6 @@
       }
     }
     latest.addEventListener('click', event => {
-      scroller.scrollTop = scroller.scrollHeight;
       window.dispatchEvent(new Event('clean-up-follow-latest'));
       if (event.detail === 0) document.getElementById('message-input').focus({ preventScroll: true });
     });
@@ -367,6 +367,12 @@
     rail.addEventListener('scroll', positionPreview, {passive:true});
     window.addEventListener('clean-up-follow-latest', () => {
       pinnedId = null; scrollIntent = false;
+      // Fade the chip once instead of cycling through counts during the glide.
+      returningToLatest = true;
+      queueScroll();
+    });
+    window.addEventListener('clean-up-follow-settled', () => {
+      returningToLatest = false;
       queueScroll();
     });
     window.addEventListener('resize', () => { queueScroll(); positionPreview(); });
