@@ -2,7 +2,7 @@
  * ANIMATION STORYBOARD — automatic, once per fresh conversation
  *    0ms   hide upcoming bubbles; show the three-dot typing indicator
  *  900ms   first bubble rises from the bottom, 24px above the composer
- *  560ms   existing messages glide upward to make room for the next bubble
+ *  780ms   the whole conversation glides as each bubble enters immediately
  * +700ms   pause after each arrival, then type for 1300–1700ms
  *          numeric/link response chunks run the complete V5 work sequence
  *          normal bubbles arrive about two seconds apart
@@ -23,8 +23,6 @@
     userArrival: 1300,     // Blue outgoing bubbles follow the same two-second pace.
     previewArrival: 1000,  // Links and cards follow their message.
     entrance: 360,         // Soft iMessage-style rise and settle.
-    layoutShift: 560,      // Make room while a short conversation grows upward.
-    spaceBeforeEntrance: 320, // Let existing bubbles clear the arriving message.
     reactionDelay: 850,    // Let the message arrive before its reaction.
     reactionEntrance: 650, // A separate tapback-style bounce and tilt.
     reactionHold: 1500,    // Keep the settled emoji in view before continuing.
@@ -102,7 +100,6 @@
     let deadline = 0;
     const scrollFollow = window.OwlScrollFollow.create({ scroll, reducedMotion });
     const accentAnimations = new Set();
-    const layoutAnimations = new Map();
     const typing = document.createElement('div');
     typing.className = 'bubble-typing-group';
     typing.setAttribute('role', 'status');
@@ -135,48 +132,22 @@
     const followLatest = options => scrollFollow.followLatest(options);
 
     function updateLayout(update) {
-      if (reducedMotion.matches) { update(); return false; }
-      const units = sequence?.units || [...messages.children].filter(node => node !== typing);
-      const positions = units
-        .filter(node => !node.closest('[hidden]'))
-        .map(node => [node, node.getBoundingClientRect().top + scroll.scrollTop]);
+      // Before the chat fills the viewport, flex-end moves the whole stack.
+      // Include that distance in the same glide as any real scrolling.
+      const top = messages.offsetTop;
       update();
-      let shifted = false;
-      positions.forEach(([node, previousTop]) => {
-        if (!node.isConnected || node.closest('[hidden]')) return;
-        const previous = layoutAnimations.get(node);
-        if (previous) {
-          previous.cancel();
-          accentAnimations.delete(previous);
-          layoutAnimations.delete(node);
-        }
-        // Document coordinates isolate layout movement from the scroll spring.
-        const offset = previousTop - (node.getBoundingClientRect().top + scroll.scrollTop);
-        if (Math.abs(offset) < .5) return;
-        shifted = true;
-        const animation = node.animate([
-          { translate: `0 ${offset}px` },
-          { translate: '0 0' }
-        ], { duration: TIMING.layoutShift, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-        layoutAnimations.set(node, animation);
-        accentAnimations.add(animation);
-        animation.onfinish = () => {
-          accentAnimations.delete(animation);
-          if (layoutAnimations.get(node) === animation) layoutAnimations.delete(node);
-        };
-        if (document.hidden) animation.pause();
-      });
-      return shifted;
+      const shift = top - messages.offsetTop;
+      if (shift > 0) followLatest({ shift });
     }
 
-    function enter(node, { delay = 0, onComplete } = {}) {
+    function enter(node, { onComplete } = {}) {
       if (reducedMotion.matches) { onComplete?.(); return; }
       const outgoing = node.matches('.unfurl-user-turn, .user-message');
       const animation = node.animate([
         { opacity: 0, transform: `translateY(${BUBBLE.offsetY}px) scale(${BUBBLE.initialScale})`, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: `translateY(${BUBBLE.settleY}px) scale(${BUBBLE.settleScale})`, offset: .8, transformOrigin: outgoing ? 'bottom right' : 'bottom left' },
         { opacity: 1, transform: 'translateY(0) scale(1)', transformOrigin: outgoing ? 'bottom right' : 'bottom left' }
-      ], { duration: TIMING.entrance, delay, fill: 'backwards', easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      ], { duration: TIMING.entrance, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       accentAnimations.add(animation);
       animation.onfinish = () => {
         accentAnimations.delete(animation);
@@ -225,10 +196,7 @@
         onComplete, completeOnFinish, step:0
       };
       work = current;
-      if (!attached) {
-        const shifted = updateLayout(() => showTyping(before));
-        if (shifted) enter(typing, {delay:TIMING.spaceBeforeEntrance});
-      }
+      if (!attached) updateLayout(() => showTyping(before));
       announceWork();
       followLatest();
       function advance() {
@@ -240,9 +208,10 @@
           return;
         }
         work = null;
-        hideTyping();
         announceWork();
+        // The reveal replaces the typing row in the same layout measurement.
         onComplete?.();
+        if (!work && typing.isConnected) hideTyping();
       }
       advance();
     }
@@ -250,15 +219,12 @@
     // User turns and local replies use the same upward layout movement as
     // the initial report, including replacing the progress row with the reply.
     function appendMessage(node, { withTyping = false } = {}) {
-      let indicator;
-      const shifted = updateLayout(() => {
+      updateLayout(() => {
         hideTyping();
         messages.append(node);
-        if (withTyping) indicator = showTyping();
+        if (withTyping) showTyping();
       });
-      const delay = shifted ? TIMING.spaceBeforeEntrance : 0;
-      enter(node, { delay, onComplete: () => completeChunkTimes([...node.querySelectorAll(CHUNK_TIME)]) });
-      if (indicator) enter(indicator, { delay: delay + 120 });
+      enter(node, { onComplete: () => completeChunkTimes([...node.querySelectorAll(CHUNK_TIME)]) });
     }
 
     function finish({ complete = true } = {}) {
@@ -272,7 +238,6 @@
       hideTyping();
       accentAnimations.forEach(animation => animation.cancel());
       accentAnimations.clear();
-      layoutAnimations.clear();
       if (complete) window.CleanUpReplyPattern?.completeChunks(messages);
       if (!sequence) { completeWork?.(); return; }
       sequence.units.forEach(node => { node.hidden = false; });
@@ -338,17 +303,14 @@
       const replyGroup = node.closest('[data-thread-reply-group]');
       const contextNodes = replyGroup?.querySelector(UNITS) === node
         ? [...replyGroup.querySelectorAll(':scope > .clean-new-divider, :scope > .clean-thread-reference')] : [];
-      const shifted = updateLayout(() => {
+      updateLayout(() => {
         hideTyping();
         node.hidden = false;
         contextNodes.forEach(context => { context.hidden = false; });
       });
       const chunkTimes = sequence.chunkTimes.get(node) || [];
-      enter(node, {
-        delay: shifted ? TIMING.spaceBeforeEntrance : 0,
-        onComplete: () => completeChunkTimes(chunkTimes)
-      });
-      contextNodes.forEach(context => enter(context, { delay: shifted ? TIMING.spaceBeforeEntrance : 0 }));
+      enter(node, { onComplete: () => completeChunkTimes(chunkTimes) });
+      contextNodes.forEach(context => enter(context));
       sequence.stage += 1;
       followLatest();
       const reactions = [...node.querySelectorAll('.unfurl-reaction')];
@@ -363,14 +325,12 @@
       const node = sequence.units[sequence.stage];
       const assistantBubble = node.matches('.pen-bubble');
       const assistant = assistantBubble || node.matches('.unfurl-block');
-      let indicator;
-      const shifted = updateLayout(() => {
+      updateLayout(() => {
         sequence.wrappers.forEach(wrapper => {
           if (wrapper.contains(node)) wrapper.hidden = false;
         });
-        if (assistant) indicator = showTyping(node);
+        if (assistant) showTyping(node);
       });
-      if (indicator && shifted) enter(indicator, { delay: TIMING.spaceBeforeEntrance });
       const delay = sequence.stage === 0 ? TIMING.firstArrival : assistantBubble
         ? Math.min(TIMING.typingMaximum, TIMING.typingMinimum + node.textContent.trim().length * TIMING.characterDelay)
         : node.matches('.unfurl-user-turn') ? TIMING.userArrival : TIMING.previewArrival;

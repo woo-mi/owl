@@ -4,9 +4,9 @@ GitHub Pages: https://woo-mi.github.io/owl/clean-up/
 
 Independent copy of https://woo-mi.github.io/owl/mvp-animated/, created December 18, 2026.
 
-The conversation content and original reply interactions are preserved. The chat input, bottom-origin message animation and smooth scroll following, Minimi identity, and sidebar behavior match https://woo-mi.github.io/owl/lean-out-ui/v5/.
+The conversation content and original reply interactions are preserved. The chat input, bottom alignment, Minimi identity, and sidebar behavior match https://woo-mi.github.io/owl/lean-out-ui/v5/.
 
-Messages begin above the composer and move upward as new messages arrive. Scrolling up pauses automatic following; returning to the bottom resumes it. Reduced-motion preferences skip entrance and scroll animation. The input grows for multiline drafts while its attach, microphone, and send controls stay anchored.
+Messages use the [After 3](../animation-optimization/after-3/) motion. Each bubble rises immediately over 360 ms. A single 780 ms glide moves the date and messages up from the composer and continues into scrolling as the conversation fills the screen. Scrolling up pauses automatic following and returning to the bottom resumes it. Reduced-motion preferences skip entrance and scroll animation. The input grows for multiline drafts while its attach, microphone, and send controls stay anchored.
 
 The Minimi header opens a centered workspace modal matching the for-dev layout, with Profile selected, left-side tabs, a dimmed chat backdrop, and X/Escape/outside-click dismissal. The sidebar Minimi item returns to chat; New Chat resets the conversation. Goals and settings have independent browser-storage keys for this copy.
 

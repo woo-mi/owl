@@ -24,17 +24,31 @@
     let expectedTop = scroll.scrollTop;
     let frame = 0;
     let glide = null;
+    let stackOffset = 0;
     const maxScroll = () => Math.max(0, scroll.scrollHeight - scroll.clientHeight);
     const nearBottom = () => maxScroll() - scroll.scrollTop <= SCROLL.bottomThreshold;
     scroll.classList.add('has-smooth-follow');
 
+    // A short, bottom-aligned chat has no scroll range yet. Represent that
+    // part of the glide as negative scroll, then hand off to native scrollTop.
+    const currentTop = () => scroll.scrollTop - stackOffset;
+    function setStackOffset(offset) {
+      if (offset === stackOffset) return;
+      stackOffset = offset;
+      if (offset) scroll.style.setProperty('--stack-offset', `${offset}px`);
+      else scroll.style.removeProperty('--stack-offset');
+    }
+
     function writeScroll(top) {
+      setStackOffset(Math.max(0, -top));
       scroll.scrollTop = Math.max(0, Math.min(top, maxScroll()));
       expectedTop = scroll.scrollTop;
     }
 
     function stop(completed = false) {
       cancelAnimationFrame(frame);
+      setStackOffset(0);
+      scroll.classList.remove('is-shifting-stack');
       frame = 0;
       const previous = glide;
       glide = null;
@@ -64,7 +78,7 @@
       if (!following || touching || document.hidden) { cancel(); return; }
       if (reducedMotion.matches) { settle(); return; }
       const target = retarget(now);
-      const current = scroll.scrollTop;
+      const current = currentTop();
       const distance = target - current;
       if (distance <= SCROLL.positionEpsilon || now >= glide.deadline) {
         writeScroll(target);
@@ -83,7 +97,7 @@
       glide.velocity = (glide.velocity - omega * combined * elapsed) * decay;
       glide.lastTime = now;
       writeScroll(Math.max(current, Math.min(target, next)));
-      if (target - scroll.scrollTop <= SCROLL.positionEpsilon && Math.abs(glide.velocity) <= SCROLL.velocityEpsilon) {
+      if (target - currentTop() <= SCROLL.positionEpsilon && Math.abs(glide.velocity) <= SCROLL.velocityEpsilon) {
         writeScroll(target);
         stop(true);
         return;
@@ -91,7 +105,7 @@
       frame = requestAnimationFrame(tick);
     }
 
-    function followLatest({ force = false } = {}) {
+    function followLatest({ force = false, shift = 0 } = {}) {
       if (force) following = true;
       if (!following || touching || document.hidden) return Promise.resolve(false);
       if (reducedMotion.matches) {
@@ -100,12 +114,17 @@
         return Promise.resolve(true);
       }
       const now = performance.now();
+      if (shift > 0) {
+        scroll.classList.add('is-shifting-stack');
+        setStackOffset(stackOffset + shift);
+        if (glide) glide.deadline = now + TIMING.settle;
+      }
       if (glide) {
         retarget(now);
         return glide.finished;
       }
       const target = maxScroll();
-      if (target - scroll.scrollTop <= SCROLL.positionEpsilon) {
+      if (target - currentTop() <= SCROLL.positionEpsilon) {
         writeScroll(target);
         return Promise.resolve(true);
       }

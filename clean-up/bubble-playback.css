@@ -1,6 +1,16 @@
 .chat-scroll.has-smooth-follow { overflow-anchor: none; scroll-behavior: auto; }
 .chat-scroll.is-bubble-playback { overflow-anchor: none; }
 
+/* Move the date and messages together without extending the scroll range
+   or painting the incoming bubble over the pinned composer. */
+.chat-scroll.is-shifting-stack {
+  clip-path: inset(0 0 var(--lean-out-composer-clearance, 80px));
+}
+.chat-scroll.is-shifting-stack > .conversation { overflow-y: clip; }
+.chat-scroll.is-shifting-stack > .conversation > * {
+  translate: 0 var(--stack-offset, 0px);
+}
+
 /* The reaction grows from its small thought-bubble tail. */
 .unfurl-reaction { transform-origin: 20% 90%; }
 
