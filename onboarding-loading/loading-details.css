@@ -26,9 +26,10 @@
 }
 
 @media (max-width: 380px) {
-  .loading-detail-layout { grid-template-columns: minmax(0, 1fr); }
-  .loading-detail-layout > .onboarding-actions { grid-column: 1; justify-self: start; }
-  .loading-details { grid-column: 1; }
+  /* Only the desktop layout stacks the actions at this width. */
+  body:not([data-intro-device="mobile"]) .loading-detail-layout { grid-template-columns: minmax(0, 1fr); }
+  body:not([data-intro-device="mobile"]) .loading-detail-layout > .onboarding-actions { grid-column: 1; justify-self: start; }
+  body:not([data-intro-device="mobile"]) .loading-details { grid-column: 1; }
 }
 
 .loading-detail-list {
