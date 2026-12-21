@@ -47,7 +47,7 @@
 
 .conversation-index-menu-connection-status {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   line-height: 19px;
 }
@@ -56,6 +56,7 @@
   flex: 0 0 8px;
   width: 8px;
   height: 8px;
+  margin-top: calc((1lh - 8px) / 2);
   border-radius: 50%;
   background: #209855;
 }
