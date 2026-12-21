@@ -5,7 +5,8 @@
     const main = document.getElementById('main');
     const messages = document.getElementById('messages');
     const scroller = document.getElementById('chat-scroll');
-    if (!main || !messages || !scroller || document.getElementById('conversation-index-toggle')) return;
+    const dock = main?.querySelector('.composer-dock');
+    if (!main || !messages || !scroller || !dock || document.getElementById('conversation-index-toggle')) return;
     const toggle = document.createElement('button');
     toggle.id = 'conversation-index-toggle'; toggle.className = 'conversation-index-toggle'; toggle.type = 'button';
     toggle.setAttribute('aria-controls', 'conversation-index-menu');
@@ -78,6 +79,15 @@
     preview.innerHTML = '<button type="button"><strong></strong><span></span></button>';
     const previewButton = preview.querySelector('button');
     main.append(toggle, menu, rail, preview);
+    const latest = document.createElement('button');
+    latest.type = 'button';
+    latest.className = 'jump-to-latest';
+    latest.hidden = true;
+    latest.setAttribute('aria-controls', scroller.id);
+    latest.title = 'Jump to latest message';
+    latest.innerHTML = '<span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg>';
+    dock.prepend(latest);
+    let messageItems = [];
     let entries = [], buttons = [], menuButtons = [], active = 0, previewIndex = -1;
     let refreshFrame = 0, scrollFrame = 0, closeTimer = 0;
     let localSequence = 0, pinnedId = null, pinnedScrollTop = 0, scrollIntent = false;
@@ -162,7 +172,7 @@
     function positionPreview() {
       if (preview.hidden || !buttons[previewIndex]) return;
       const tick = buttons[previewIndex].getBoundingClientRect();
-      const composerTop = main.querySelector('.composer-dock')?.getBoundingClientRect().top || innerHeight;
+      const composerTop = dock.getBoundingClientRect().top || innerHeight;
       const top = Math.max(64, Math.min(tick.top + tick.height / 2 - preview.offsetHeight / 2, composerTop - preview.offsetHeight - 12));
       preview.style.top = `${top}px`;
     }
@@ -193,8 +203,32 @@
       pinnedScrollTop = scroller.scrollTop;
       active = index; paint(); queueScroll();
     }
+    function syncLatest() {
+      let count = 0;
+      if (messageItems.length && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
+        const edge = dock.getBoundingClientRect().top;
+        // Count only messages completely below the reading area.
+        for (let i = messageItems.length - 1; i >= 0; i--) {
+          if (messageItems[i].getBoundingClientRect().top < edge) break;
+          count++;
+        }
+      }
+      latest.hidden = count === 0;
+      if (!count) return;
+      const label = count === 1 ? 'See more' : `${count} messages`;
+      if (latest.firstElementChild.textContent !== label) {
+        latest.firstElementChild.textContent = label;
+        latest.setAttribute('aria-label', `${label} below. Jump to latest message`);
+      }
+    }
+    latest.addEventListener('click', event => {
+      scroller.scrollTop = scroller.scrollHeight;
+      window.dispatchEvent(new Event('clean-up-follow-latest'));
+      if (event.detail === 0) document.getElementById('message-input').focus({ preventScroll: true });
+    });
     function syncActive() {
       scrollFrame = 0;
+      syncLatest();
       if (!entries.length || unavailable()) return;
       const shown = entries.map((entry, i) => ({...entry, i})).filter(entry => visible(entry.node));
       if (!shown.length) return;
@@ -236,6 +270,10 @@
       refreshFrame = 0;
       const next = collectEntries();
       const available = next.length > 0 && !unavailable();
+      // Each visible bubble and preview card counts as one message.
+      const complete = !messages.dataset.playback && document.body.dataset.owlWorking !== 'true';
+      messageItems = available && complete
+        ? [...messages.querySelectorAll('article.message, .unfurl-card')].filter(visible) : [];
       toggle.hidden = rail.hidden = !available;
       if (document.body.classList.contains('clean-up-index-ready') !== available) document.body.classList.toggle('clean-up-index-ready', available);
       if (!available) { setMenu(false); hidePreview(); }
@@ -334,9 +372,12 @@
     window.addEventListener('resize', () => { queueScroll(); positionPreview(); });
     for (const name of ['mvp-view-change','mvp-variant-change','animation-playback-state','mvp-workspace-open','mvp-workspace-close']) window.addEventListener(name, queueRefresh);
     messages.addEventListener('animation-playback-state', queueRefresh);
+    messages.addEventListener('owl-work-state', queueRefresh);
     new MutationObserver(queueRefresh).observe(messages, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['hidden']});
     new MutationObserver(queueRefresh).observe(document.body, {attributes:true, attributeFilter:['class','data-prototype-view']});
-    new ResizeObserver(queueScroll).observe(messages);
+    const sizeObserver = new ResizeObserver(queueScroll);
+    sizeObserver.observe(messages);
+    sizeObserver.observe(dock);
     refresh();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true}); else start();

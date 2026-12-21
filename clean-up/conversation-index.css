@@ -163,8 +163,40 @@
 .conversation-index-preview button { display:block;width:100%;padding:16px;border:0;border-radius:14px;background:transparent;color:inherit;text-align:left;font:400 14px/1.5 Inter,system-ui,sans-serif; }
 .conversation-index-preview strong { display:block;margin-bottom:8px;font-size:14px;font-weight:600;line-height:1.4; }
 .conversation-index-preview span { display:block;color:#8b8e92;font-size:14px;line-height:1.6; }
-:is(.conversation-index-toggle,.conversation-index-menu button,.conversation-index-preview button):focus-visible { outline:2px solid #0085ff;outline-offset:3px; }
+:is(.conversation-index-toggle,.conversation-index-menu button,.conversation-index-preview button,.jump-to-latest):focus-visible { outline:2px solid #0085ff;outline-offset:3px; }
 body:is(.replies-open,.workspace-open,.fullscreen-workspace-open,.workspace-page-open,.workspace-page-steady-open) :is(.conversation-index-toggle,.conversation-index-menu,.conversation-index-rail,.conversation-index-preview) { display:none!important; }
+/* Float above the composer without taking space from the conversation. */
+.jump-to-latest {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #b7dafc;
+  color: #171718;
+  font: 600 11px/16px Inter, system-ui, sans-serif;
+  letter-spacing: .1px;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px #0002;
+}
+.jump-to-latest svg { width: 14px; height: 14px; }
+.jump-to-latest:hover { background: #a9d3fc; }
+.jump-to-latest:active { background: #99caff; }
+@media (prefers-reduced-motion: no-preference) {
+  .jump-to-latest {
+    transition: opacity 120ms, translate 120ms ease-out, display 120ms allow-discrete;
+  }
+  .jump-to-latest[hidden] { opacity: 0; pointer-events: none; }
+  @starting-style {
+    .jump-to-latest { opacity: 0; translate: 0 6px; }
+  }
+}
+
 /* Reserve room for ticks when chat fills the screen; keep the composer unchanged. */
 body.clean-up-index-ready .conversation { width:min(var(--chat-width),calc(100% - 72px));margin-left:max(16px,min(calc((100% - var(--chat-width)) / 2),calc(100% - var(--chat-width) - 56px)));margin-right:0; }
 @media(max-width:760px) {

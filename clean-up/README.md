@@ -8,6 +8,8 @@ The conversation content and original reply interactions are preserved. The chat
 
 Messages use the [After 3](../animation-optimization/after-3/) motion. Each bubble rises immediately over 360 ms. A single 780 ms glide moves the date and messages up from the composer and continues into scrolling as the conversation fills the screen. Scrolling up pauses automatic following and returning to the bottom resumes it. Reduced-motion preferences skip entrance and scroll animation. The input grows for multiline drafts while its attach, microphone, and send controls stay anchored.
 
+Once the conversation finishes, scrolling up shows a blue chip above the composer. It reads “See more” for one message below the viewport and shows the count for two or more. Selecting it returns to the latest message.
+
 The Minimi header opens a centered workspace modal matching the for-dev layout, with Profile selected, left-side tabs, a dimmed chat backdrop, and X/Escape/outside-click dismissal. The sidebar Minimi item returns to chat; New Chat resets the conversation. Goals and settings have independent browser-storage keys for this copy.
 
 All runtime assets are local. Static HTML, CSS, and JavaScript; no build step. Serve this directory over HTTP.
