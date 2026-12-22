@@ -102,7 +102,7 @@
 }
 .summary-heading[aria-expanded="true"] .summary-chevron { transform: rotate(90deg); }
 @media (hover: hover) {
-  .summary-heading:not(:hover, :focus-visible) .summary-chevron { opacity: 0; }
+  .summary-heading[aria-expanded="true"]:not(:hover, :focus-visible) .summary-chevron { opacity: 0; }
 }
 .summary-more:hover { color: #17191c; }
 .summary-fold {
