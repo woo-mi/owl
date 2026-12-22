@@ -79,7 +79,7 @@
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
         ${artifactSection('chat', 'Chat', artifacts)}
         ${artifactSection('agent-reports', 'Agents', artifacts.filter(([, type]) => type === 'Report'))}
-        ${artifactSection('live-apps', 'Live Apps', artifacts.filter(([, type]) => type === 'Live App'))}
+        ${artifactSection('live-apps', 'Apps', artifacts.filter(([, type]) => type === 'Live App'))}
       </div>`;
     panel.addEventListener('click', event => {
       const control = event.target.closest('button[aria-controls]');
