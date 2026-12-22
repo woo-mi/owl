@@ -64,6 +64,7 @@
 }
 .summary-scroll {
   --summary-row-gap: 8px;
+  --summary-icon-gap: 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -87,7 +88,7 @@
 .conversation-summary .summary-heading, .conversation-summary .summary-more {
   color: #636466;
   position: relative;
-  gap: 8px;
+  gap: var(--summary-icon-gap);
 }
 .conversation-summary .summary-heading { width: 100%; }
 .summary-heading::after, .summary-more::after { content: ""; position: absolute; inset: -6px 0; }
@@ -115,18 +116,18 @@
 }
 .summary-fold > div { min-height: 0; overflow: hidden; }
 .summary-fold button:focus-visible { outline-offset: -1px; }
-#summary-tasks { --summary-row-gap: 10px; }
+#summary-tasks, #summary-threads { --summary-row-gap: 10px; }
 .summary-tools, .conversation-summary .summary-list {
   display: grid;
   gap: var(--summary-row-gap);
   padding-top: var(--summary-row-gap);
 }
-.summary-tools { padding-left: 22px; color: #828386; }
+.summary-tools { padding-left: calc(14px + var(--summary-icon-gap)); color: #828386; }
 .summary-tools > div { display: flex; position: relative; justify-content: space-between; color: #17191c; }
 .summary-tools > div::before {
   content: "";
   position: absolute;
-  left: -18px;
+  right: calc(100% + var(--summary-icon-gap));
   top: 7px;
   width: 6px;
   height: 6px;
@@ -135,7 +136,7 @@
 }
 .summary-tools button, .summary-list [data-tab] { color: #1b66c4; }
 .summary-tools button:hover, .summary-list button:enabled:hover { text-decoration: underline; text-underline-offset: 2px; }
-.summary-list li, .summary-list button { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.summary-list li, .summary-list button { display: flex; align-items: center; gap: var(--summary-icon-gap); min-width: 0; }
 .summary-list button { width: 100%; }
 .summary-list button:disabled { cursor: default; }
 .summary-list strong { font-weight: 600; }
@@ -143,7 +144,7 @@
 .summary-list [data-thread] > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-icon { flex: none; display: grid; place-items: center; width: 14px; height: 14px; }
 .summary-icon img { display: block; max-width: 100%; max-height: 100%; }
-.conversation-summary .summary-more { margin-top: var(--summary-row-gap); gap: 4px; }
+.conversation-summary .summary-more { margin-top: var(--summary-row-gap); }
 .summary-more .summary-chevron { transform: rotate(90deg); }
 .summary-more[aria-expanded="true"] .summary-chevron { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) {
