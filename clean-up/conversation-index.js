@@ -34,12 +34,12 @@
       ['Weekly Deal Progression', 'Live App']
     ];
 
-    function section(id, title, count, content, collapsedTitle = title) {
+    function section(id, title, count, content) {
       return `<section>
         <div class="summary-section-header">
           <h3><button type="button" class="summary-heading" aria-expanded="true" aria-controls="summary-${id}">
             <span class="summary-expanded-title">${title}</span>
-            <span class="summary-collapsed-title">${collapsedTitle} · ${count}</span>${arrow}
+            <span class="summary-collapsed-title">${title} · ${count}</span>${arrow}
           </button></h3>
           ${id === 'connections' ? '<button type="button" data-tab="connections">Manage</button>' : ''}
         </div>
@@ -74,7 +74,7 @@
             ${connections.map(name => `<li>${name}</li>`).join('')}
           </ul>`)}
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
-        ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
+        ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
         ${artifactSection('chat', 'Chat', artifacts)}
         ${artifactSection('agent-reports', 'Agents', artifacts.filter(([, type]) => type === 'Report'))}
         ${artifactSection('live-apps', 'Live Apps', artifacts.filter(([, type]) => type === 'Live App'))}
