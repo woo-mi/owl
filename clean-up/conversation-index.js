@@ -61,6 +61,9 @@
       : `<li>${icon('thread.svg')}${title}</li>`);
     const moreThreads = ['revenue', 'delivery'].map(key =>
       `<li><button type="button" data-thread="${key}">${icon('thread.svg')}<span></span></button></li>`);
+    const artifactList = `<ul class="summary-list">${artifacts.map(([name, type]) => `<li>
+      <button type="button" data-tab="artifacts">${icon('bubble-3.svg')}${name}<span>${type}</span></button>
+    </li>`).join('')}</ul>`;
     panel.innerHTML = `
       <h2 id="summary-title">Summary</h2>
       <div class="summary-scroll">
@@ -70,10 +73,9 @@
           </ul>`)}
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
-        ${section('artifacts', 'Artifacts', artifacts.length, `
-          <ul class="summary-list">${artifacts.map(([name, type]) => `<li>
-            <button type="button" data-tab="artifacts">${icon('bubble-3.svg')}${name}<span>${type}</span></button>
-          </li>`).join('')}</ul>`)}
+        ${section('chat', 'Chat', artifacts.length, artifactList)}
+        ${section('agent-reports', 'Agent Reports', artifacts.length, artifactList)}
+        ${section('live-apps', 'Live Apps', artifacts.length, artifactList)}
       </div>`;
     panel.addEventListener('click', event => {
       const control = event.target.closest('button[aria-controls]');
@@ -403,7 +405,7 @@
       event.preventDefault();
       const current = Math.max(0, controls.indexOf(document.activeElement));
       const index = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : Math.max(0, Math.min(controls.length - 1, current + (event.key === 'ArrowDown' ? 1 : -1)));
-      controls[index]?.focus({preventScroll:true});
+      controls[index]?.focus({preventScroll: event.currentTarget === rail});
     }
     rail.addEventListener('keydown', event => moveFocus(event, buttons));
     previewButton.addEventListener('click', () => jump(previewIndex));
