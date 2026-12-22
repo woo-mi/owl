@@ -1,7 +1,7 @@
 /* Conversation summary, message timeline and jump to latest. */
 (() => {
   'use strict';
-  function buildSummary(panel) {
+  function setupSummary(panel) {
     const icon = file => `<span class="summary-icon" aria-hidden="true"><img alt="" src="assets/summary/${file}"></span>`;
     const arrow = '<svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
     const connections = ['Google Calendar', 'Gmail', 'Slack'];
@@ -35,15 +35,16 @@
     ];
 
     function section(id, title, count, content) {
+      const expanded = id === 'tasks' || id === 'threads';
       return `<section>
         <div class="summary-section-header">
-          <h3><button type="button" class="summary-heading" aria-expanded="true" aria-controls="summary-${id}">
+          <h3><button type="button" class="summary-heading" aria-expanded="${expanded}" aria-controls="summary-${id}">
             <span class="summary-expanded-title">${title}</span>
             <span class="summary-collapsed-title">${title} · ${count}</span>${arrow}
           </button></h3>
           ${id === 'connections' ? '<button type="button" data-tab="connections">Manage</button>' : ''}
         </div>
-        <div class="summary-fold" id="summary-${id}"><div>${content}</div></div>
+        <div class="summary-fold" id="summary-${id}"${expanded ? '' : ' inert'}><div>${content}</div></div>
       </section>`;
     }
     function list(id, rows, more) {
@@ -66,7 +67,8 @@
         <button type="button" data-tab="artifacts">${icon('link.svg?v=2')}${name}</button>
       </li>`).join('')}</ul>`);
     }
-    panel.innerHTML = `
+    const template = document.createElement('template');
+    template.innerHTML = `
       <h2 id="summary-title">Summary</h2>
       <div class="summary-scroll">
         ${section('connections', 'Tools', connections.length, `
@@ -90,6 +92,8 @@
         control.querySelector('span').textContent = expand ? 'Show less' : 'Show more';
       }
     });
+    // Restore the initial folds, Show more buttons and scroll position before each opening.
+    return () => panel.replaceChildren(template.content.cloneNode(true));
   }
 
   function start() {
@@ -110,7 +114,7 @@
     panel.className = 'conversation-summary';
     panel.setAttribute('aria-labelledby', 'summary-title');
     panel.inert = true;
-    buildSummary(panel);
+    const resetSummary = setupSummary(panel);
     const rail = document.createElement('nav');
     rail.className = 'conversation-index-rail'; rail.setAttribute('aria-label', 'Conversation timeline');
     const preview = document.createElement('aside');
@@ -346,6 +350,7 @@
       toggle.setAttribute('aria-label', open ? 'Close Summary' : 'Open Summary');
       main.classList.toggle('is-summary-open', open);
       if (open) {
+        resetSummary();
         const threads = window.CleanUpThreads?.getState() || [];
         panel.querySelectorAll('[data-thread]').forEach(button => {
           const thread = threads.find(item => item.key === button.dataset.thread);
