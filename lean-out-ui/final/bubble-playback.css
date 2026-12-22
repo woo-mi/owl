@@ -85,10 +85,3 @@
 
 .bubble-typing[hidden] { display: none; }
 .is-animation-paused .bubble-typing span { animation-play-state: paused; }
-
-.bubble-work-status[data-status-icon="working"] {
-  padding: 6px 12px;
-  border-radius: 18px;
-  background: #f1f1f1;
-  color: #686870;
-}

@@ -243,7 +243,7 @@
     }
 
     function setStatus(label = '', icon = '') {
-      const showDots = label === 'Working' && icon === 'working';
+      const showDots = Boolean(label) && icon === 'working';
       typingDots.hidden = !showDots;
       workStatus.textContent = showDots ? '' : label;
       workStatus.dataset.statusIcon = icon;
