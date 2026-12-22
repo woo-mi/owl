@@ -1,6 +1,91 @@
-/* A chronological index of messages that have arrived in this conversation. */
+/* Conversation summary, message timeline and jump to latest. */
 (() => {
   'use strict';
+  function buildSummary(panel) {
+    const icon = file => `<span class="summary-icon" aria-hidden="true"><img alt="" src="assets/summary/${file}"></span>`;
+    const arrow = '<svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+    const connections = ['Google Calendar', 'Gmail', 'Slack'];
+    const tasks = [
+      ['traffic.png', 'The "ga new" connection h...'],
+      ['refresh.png', 'Should the next refresh re...'],
+      ['revenue.png', 'Approve publishing the dra...'],
+      ['linear.svg', 'Sign in to Linear'],
+      ['hubspot.svg', 'Sign in to Hubspot and ...'],
+      ['revenue.png', 'Deal follow-ups (6)'],
+      ['traffic.png', 'Territory confirmations'],
+      ['refresh.png', 'Churn risk'],
+      ['revenue.png', 'Forecast brief'],
+      ['traffic.png', 'Discount review'],
+      ['refresh.png', 'Pipeline health and app adoption'],
+      ['revenue.png', 'September revenue drivers'],
+      ['traffic.png', 'Weekly deal progression']
+    ];
+    const threads = [
+      'The "ga new" connection have new...',
+      'Should the next refresh returning user',
+      'Approve publishing the dramatic issues',
+      'Sign in to Linear',
+      'Sign in to Hubspot and ...'
+    ];
+    const artifacts = [
+      ['Growth − 2026-12-10: 2 actions', 'Report'],
+      ['Sign in to Linear', 'Report'],
+      ['Weekly Deal Progression', 'Live App'],
+      ['Weekly Deal Progression', 'Live App']
+    ];
+
+    function section(id, title, count, content, collapsedTitle = title) {
+      return `<section>
+        <h3><button type="button" class="summary-heading" aria-expanded="true" aria-controls="summary-${id}">
+          <span class="summary-expanded-title">${title}</span>
+          <span class="summary-collapsed-title">${collapsedTitle} · ${count}</span>${arrow}
+        </button></h3>
+        <div class="summary-fold" id="summary-${id}"><div>${content}</div></div>
+      </section>`;
+    }
+    function list(id, rows, more) {
+      return `<ul class="summary-list">${rows.join('')}</ul>
+        <div class="summary-fold" id="summary-${id}-more" inert><div>
+          <ul class="summary-list">${more.join('')}</ul>
+        </div></div>
+        <button class="summary-more" type="button" aria-controls="summary-${id}-more" aria-expanded="false">
+          <span>Show more</span>${arrow}
+        </button>`;
+    }
+    const taskRows = tasks.map(([file, title]) => `<li>${icon(file)}${title}</li>`);
+    const threadRows = threads.map((title, i) => i < 2
+      ? `<li>${icon('thread-unread.svg')}<strong>${title}</strong></li>`
+      : `<li>${icon('thread.svg')}${title}</li>`);
+    const moreThreads = ['revenue', 'delivery'].map(key =>
+      `<li><button type="button" data-thread="${key}">${icon('thread.svg')}<span></span></button></li>`);
+    panel.innerHTML = `
+      <h2 id="summary-title">Summary</h2>
+      <div class="summary-scroll">
+        ${section('connections', 'Connections', connections.length, `
+          <div class="summary-tools">
+            <div>${connections.length} tools connected<button type="button" data-tab="connections">Manage</button></div>
+            ${connections.map(name => `<span>${name}</span>`).join('')}
+          </div>`)}
+        ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
+        ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
+        ${section('artifacts', 'Artifacts', artifacts.length, `
+          <ul class="summary-list">${artifacts.map(([name, type]) => `<li>
+            <button type="button" data-tab="artifacts">${icon('link.svg')}${name}<span>${type}</span></button>
+          </li>`).join('')}</ul>`)}
+      </div>`;
+    panel.addEventListener('click', event => {
+      const control = event.target.closest('button[aria-controls]');
+      if (!control) return;
+      const expand = control.getAttribute('aria-expanded') !== 'true';
+      const fold = document.getElementById(control.getAttribute('aria-controls'));
+      fold.inert = !expand;
+      control.setAttribute('aria-expanded', String(expand));
+      if (control.matches('.summary-more')) {
+        control.querySelector('span').textContent = expand ? 'Show less' : 'Show more';
+      }
+    });
+  }
+
   function start() {
     const main = document.getElementById('main');
     const messages = document.getElementById('messages');
@@ -9,68 +94,17 @@
     if (!main || !messages || !scroller || !dock || document.getElementById('conversation-index-toggle')) return;
     const toggle = document.createElement('button');
     toggle.id = 'conversation-index-toggle'; toggle.className = 'conversation-index-toggle'; toggle.type = 'button';
-    toggle.setAttribute('aria-controls', 'conversation-index-menu');
+    toggle.setAttribute('aria-controls', 'conversation-summary');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open Summary');
+    toggle.title = 'Summary';
     toggle.innerHTML = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="4.5" cy="5.5" r="2"/><circle cx="4.5" cy="12.5" r="2"/><path d="M9.5 5.5h6M9.5 12.5h6"/></svg>';
-    const menu = document.createElement('nav');
-    menu.id = 'conversation-index-menu'; menu.className = 'conversation-index-menu'; menu.hidden = true;
-    menu.setAttribute('aria-label', 'Conversation index');
-    const linkIcon = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6.25 9.75 3.5-3.5m-4.5 1-1 1a2.475 2.475 0 0 0 3.5 3.5l1-1m-1.5-5.5 1-1a2.475 2.475 0 0 1 3.5 3.5l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    menu.innerHTML = `
-      <section class="conversation-index-menu-section" aria-labelledby="conversation-index-connections-heading">
-        <h2 id="conversation-index-connections-heading">Connections</h2>
-        <div class="conversation-index-menu-connection-row">
-          <span class="conversation-index-menu-connection-status"><span class="conversation-index-menu-status-dot" aria-hidden="true"></span><span><span class="conversation-index-menu-connection-count" aria-live="polite"></span><span class="conversation-index-menu-connection-pending" hidden></span></span></span>
-          <button type="button" class="conversation-index-menu-manage">Manage</button>
-        </div>
-      </section>
-      <section class="conversation-index-menu-section" aria-labelledby="conversation-index-topics-heading">
-        <h2 id="conversation-index-topics-heading">Recent</h2>
-        <ul class="conversation-index-menu-topic-list"></ul>
-      </section>
-      <section class="conversation-index-menu-section" aria-labelledby="conversation-index-artifacts-heading">
-        <h2 id="conversation-index-artifacts-heading">Artifacts</h2>
-        <ul class="conversation-index-menu-artifact-list">
-          <li><a class="conversation-index-menu-artifact" href="https://ayush.gowisdom.ai/chat/33ac3dce-6d77-47cd-8e6b-1c049379ee6b" target="_blank" rel="noopener noreferrer">${linkIcon}<span class="conversation-index-menu-artifact-label">September Revenue Drivers</span><span class="conversation-index-menu-artifact-type">Chat</span></a></li>
-          <li><a class="conversation-index-menu-artifact" href="https://ayush.gowisdom.ai/chat/33ac3dce-6d77-47cd-8e6b-1c049379ee6b" target="_blank" rel="noopener noreferrer">${linkIcon}<span class="conversation-index-menu-artifact-label">September 2024 Revenue Analysis</span><span class="conversation-index-menu-artifact-type">Chat</span></a></li>
-        </ul>
-      </section>`;
-    const list = menu.querySelector('.conversation-index-menu-topic-list');
-    const menuControls = () => [...menu.querySelectorAll('button, a[href]')].filter(node => !node.closest('[hidden]'));
-    const connectionStatus = menu.querySelector('.conversation-index-menu-connection-status');
-    const connectionCount = menu.querySelector('.conversation-index-menu-connection-count');
-    const connectionDetail = menu.querySelector('.conversation-index-menu-connection-pending');
-    const manage = menu.querySelector('.conversation-index-menu-manage');
-    function updateConnections() {
-      const tools = window.FullscreenWorkspaceContent?.data?.tools || [];
-      const disabled = tools.filter(tool => tool.changed && !tool.enabled);
-      const enabled = tools.filter(tool => !disabled.includes(tool));
-      const connected = enabled.filter(tool => /^Connected(?:$|\s|[·])/i.test(tool.status));
-      const connecting = enabled.filter(tool => /^Connecting/i.test(tool.status));
-      const failed = enabled.filter(tool => /failed|couldn.t connect|error/i.test(tool.status));
-      const attention = enabled.filter(tool => !connected.includes(tool) && !connecting.includes(tool) && !failed.includes(tool));
-      const headline = [`${connected.length} connected`];
-      if (failed.length) headline.push(`${failed.length} failed`);
-      if (attention.length) headline.push(`${attention.length} need attention`);
-      if (!failed.length && !attention.length && connecting.length) headline.push(`${connecting.length} connecting`);
-      if (disabled.length) headline.push(`${disabled.length} disabled`);
-      connectionCount.textContent = headline.join(' · ');
-      const names = items => items.map(tool => tool.title).join(' and ');
-      connectionDetail.textContent = failed.length ? `${names(failed)} couldn’t connect`
-        : attention.length ? `${names(attention)} ${attention.length === 1 ? 'needs' : 'need'} attention`
-        : connecting.length ? `${names(connecting)} connecting…` : '';
-      connectionDetail.hidden = !connectionDetail.textContent;
-      connectionStatus.classList.toggle('has-failure', failed.length + attention.length > 0);
-      connectionStatus.title = tools.map(tool => `${tool.title}: ${tool.changed && !tool.enabled ? 'Disabled' : tool.status}`).join('\n');
-    }
-    manage.addEventListener('click', () => {
-      setMenu(false);
-      window.MVPFullscreenWorkspace?.setTab('connections');
-      window.MVPFullscreenWorkspace?.open();
-    });
-    document.addEventListener('click', event => {
-      if (event.target.closest('[data-fsw-switch="tool"]')) queueMicrotask(updateConnections);
-    });
-    window.addEventListener('indexing-connection-change', updateConnections);
+    const panel = document.createElement('aside');
+    panel.id = 'conversation-summary';
+    panel.className = 'conversation-summary';
+    panel.setAttribute('aria-labelledby', 'summary-title');
+    panel.inert = true;
+    buildSummary(panel);
     const rail = document.createElement('nav');
     rail.className = 'conversation-index-rail'; rail.setAttribute('aria-label', 'Conversation timeline');
     const preview = document.createElement('aside');
@@ -78,7 +112,7 @@
     preview.setAttribute('aria-label', 'Message preview');
     preview.innerHTML = '<button type="button"><strong></strong><span></span></button>';
     const previewButton = preview.querySelector('button');
-    main.append(toggle, menu, rail, preview);
+    main.append(toggle, panel, rail, preview);
     const latest = document.createElement('button');
     latest.type = 'button';
     latest.className = 'jump-to-latest';
@@ -89,11 +123,10 @@
     dock.prepend(latest);
     let messageItems = [];
     let returningToLatest = false;
-    let entries = [], buttons = [], menuButtons = [], active = 0, previewIndex = -1;
+    let entries = [], buttons = [], active = 0, previewIndex = -1;
     let refreshFrame = 0, scrollFrame = 0, closeTimer = 0;
     let localSequence = 0, pinnedId = null, pinnedScrollTop = 0, scrollIntent = false;
     const stops = new Map();
-    const recentRows = new Map();
     const unavailable = () => document.body.matches('.replies-open, .workspace-open, .fullscreen-workspace-open, .workspace-page-open, .workspace-page-steady-open') || document.body.dataset.prototypeView?.endsWith('replies');
     const visible = node => Boolean(node?.isConnected && messages.contains(node) && !node.closest('[hidden]') && node.getClientRects().length);
     const inNavigator = node => node && (rail.contains(node) || preview.contains(node));
@@ -112,7 +145,7 @@
     function collectEntries() {
       const next = [];
       const bubbleSelector = '.pen-bubble, article.assistant-message, article.user-message';
-      function add(id, group, topic, extra) {
+      function add(id, group, extra) {
         if (!group) return;
         const node = group.matches(bubbleSelector) ? (visible(group) ? group : null)
           : [...group.querySelectorAll(bubbleSelector)].find(visible);
@@ -121,18 +154,18 @@
         const text = [visibleCopy(group), visibleCopy(extra)].filter(Boolean).join(' ');
         const headline = visibleCopy(firstCopy || node);
         if (!headline) return;
-        next.push({id, topic, node, title:clip(headline, 76), excerpt:clip(text, 240)});
+        next.push({id, node, title:clip(headline, 76), excerpt:clip(text, 240)});
       }
       for (const key of ['morning', 'revenue', 'delivery']) {
         const source = key === 'morning' ? 'tf-morning' : key === 'revenue' ? 'tf-revenue-summary' : 'tf-delivery';
         const group = messages.querySelector(`[data-pen-section="${key}"]`) || messages.querySelector(`[data-source-id="${source}"]`)?.closest('article');
         const extra = key === 'revenue' && group?.nextElementSibling?.matches('.unfurl-block') ? group.nextElementSibling : null;
-        add(`assistant-${key}`, group, key === 'morning' ? 'morning' : 'revenue', extra);
+        add(`assistant-${key}`, group, extra);
       }
-      add('assistant-drivers', messages.querySelector('#tf-drivers-detail, .unfurl-thread-detail'), 'revenue');
+      add('assistant-drivers', messages.querySelector('#tf-drivers-detail, .unfurl-thread-detail'));
       for (const turn of messages.querySelectorAll('.unfurl-user-turn')) {
         const source = turn.querySelector('[data-source-id]');
-        if (source) add(`user-${source.dataset.sourceId}`, turn, 'revenue');
+        if (source) add(`user-${source.dataset.sourceId}`, turn);
       }
       for (const message of messages.querySelectorAll('article[data-demo-message]')) {
         if (!message.dataset.conversationIndexId) message.dataset.conversationIndexId = `local-message-${++localSequence}`;
@@ -148,23 +181,7 @@
         button.setAttribute('aria-expanded', String(!preview.hidden && i === previewIndex));
         if (current) button.setAttribute('aria-current', 'location'); else button.removeAttribute('aria-current');
         button.tabIndex = current ? 0 : -1;
-
       });
-      const recentId = entries[active]?.topic;
-      menuButtons.forEach(button => {
-        if (button.dataset.indexTopic === recentId) button.setAttribute('aria-current', 'location');
-        else button.removeAttribute('aria-current');
-      });
-    }
-    function setMenu(open, focusFirst = false) {
-      menu.hidden = !open || unavailable() || !entries.length;
-      toggle.setAttribute('aria-expanded', String(!menu.hidden));
-      toggle.setAttribute('aria-label', `${menu.hidden ? 'Open' : 'Close'} conversation index`);
-      if (!menu.hidden) {
-        hidePreview();
-        updateConnections();
-        if (focusFirst) menuControls()[0]?.focus({preventScroll:true});
-      }
     }
     function hidePreview() {
       clearTimeout(closeTimer);
@@ -188,7 +205,7 @@
     function showPreview(index) {
       const entry = entries[index];
       if (!entry || !visible(entry.node) || unavailable()) return;
-      clearTimeout(closeTimer); setMenu(false);
+      clearTimeout(closeTimer);
       previewIndex = index;
       preview.querySelector('strong').textContent = entry.title;
       preview.querySelector('span').textContent = entry.excerpt;
@@ -198,7 +215,7 @@
     function jump(index) {
       const entry = entries[index];
       if (!entry || !visible(entry.node) || unavailable()) return;
-      setMenu(false); hidePreview();
+      releaseAnchor(); hidePreview();
       pinnedId = entry.id; scrollIntent = false;
       window.dispatchEvent(new CustomEvent('clean-up-index-jump', {detail:{target:entry.node}}));
       pinnedScrollTop = scroller.scrollTop;
@@ -242,30 +259,6 @@
       paint(); positionPreview();
     }
     function queueScroll() { if (!scrollFrame) scrollFrame = requestAnimationFrame(syncActive); }
-    function updateMenuEntries() {
-      menuButtons = [];
-      for (const recent of [{id:'revenue', title:'September revenue drivers'}, {id:'morning', title:'Pipeline health and app adoption'}]) {
-        const entry = entries.find(item => item.topic === recent.id);
-        let row = recentRows.get(recent.id);
-        if (!row) {
-          row = document.createElement('li');
-          const link = document.createElement('button'); link.type = 'button';
-          link.className = 'conversation-index-menu-topic'; link.dataset.indexTopic = recent.id; link.textContent = recent.title;
-          link.addEventListener('click', () => jump(entries.findIndex(item => item.topic === recent.id)));
-          row.append(link); list.append(row); recentRows.set(recent.id, row);
-        }
-        row.hidden = !entry;
-        if (entry) menuButtons.push(row.firstElementChild);
-      }
-      list.closest('section').hidden = menuButtons.length === 0;
-      const arrivedCards = [...messages.querySelectorAll('.unfurl-card')].filter(visible);
-      const artifacts = [...menu.querySelectorAll('.conversation-index-menu-artifact')];
-      for (const link of artifacts) {
-        const title = link.querySelector('.conversation-index-menu-artifact-label').textContent;
-        link.parentElement.hidden = !arrivedCards.some(card => card.href === link.href && card.querySelector('.unfurl-card-title')?.textContent.trim() === title);
-      }
-      menu.querySelector('.conversation-index-menu-artifact-list').closest('section').hidden = artifacts.every(link => link.parentElement.hidden);
-    }
     function refresh() {
       refreshFrame = 0;
       const next = collectEntries();
@@ -274,9 +267,11 @@
       const complete = !messages.dataset.playback && document.body.dataset.owlWorking !== 'true';
       messageItems = available && complete
         ? [...messages.querySelectorAll('article.message, .unfurl-card')].filter(visible) : [];
-      toggle.hidden = rail.hidden = !available;
+      toggle.hidden = unavailable();
+      rail.hidden = !available;
       if (document.body.classList.contains('clean-up-index-ready') !== available) document.body.classList.toggle('clean-up-index-ready', available);
-      if (!available) { setMenu(false); hidePreview(); }
+      if (toggle.hidden) setSummary(false);
+      if (!available) hidePreview();
       const activeId = entries[active]?.id;
       const previewId = entries[previewIndex]?.id;
       entries = next;
@@ -308,7 +303,7 @@
         preview.querySelector('strong').textContent = entries[previewIndex].title;
         preview.querySelector('span').textContent = entries[previewIndex].excerpt;
       }
-      updateMenuEntries(); updateConnections(); setMenu(!menu.hidden); paint(); queueScroll();
+      paint(); queueScroll();
     }
     function queueRefresh() { if (!refreshFrame) refreshFrame = requestAnimationFrame(refresh); }
     function delayHide(event) {
@@ -318,11 +313,88 @@
         if (!inNavigator(document.activeElement) && !rail.matches(':hover') && !preview.matches(':hover')) hidePreview();
       }, 120);
     }
-    toggle.addEventListener('click', event => setMenu(menu.hidden, event.detail === 0));
+    const overlay = matchMedia('(max-width: 900px)');
+    const controls = () => [...panel.querySelectorAll('button')].filter(node => !node.closest('[inert]') && !node.disabled);
+    let anchor;
+    function releaseAnchor() { anchor = null; }
+    function preserveReadingPosition() {
+      if (!anchor || unavailable() || !anchor.node.isConnected) return;
+      if (anchor.bottom) scroller.scrollTop = scroller.scrollHeight;
+      else scroller.scrollTop += anchor.node.getBoundingClientRect().top - anchor.top;
+    }
+    function setSummary(open) {
+      if (open === !panel.inert) return;
+      hidePreview();
+      releaseAnchor();
+      // Keep the same message in view while text reflows beside the panel.
+      if (!overlay.matches && !unavailable() && !returningToLatest && !messages.dataset.playback) {
+        const line = scroller.getBoundingClientRect().top + 128;
+        const node = messageItems.find(item => item.getBoundingClientRect().bottom > line);
+        if (node) anchor = {
+          node, top: node.getBoundingClientRect().top,
+          bottom: scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop < 2
+        };
+      }
+      panel.inert = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close Summary' : 'Open Summary');
+      main.classList.toggle('is-summary-open', open);
+      if (open) {
+        const threads = window.CleanUpThreads?.getState() || [];
+        panel.querySelectorAll('[data-thread]').forEach(button => {
+          const thread = threads.find(item => item.key === button.dataset.thread);
+          button.disabled = !thread;
+          button.querySelector('span:last-child').textContent = thread?.title ||
+            (button.dataset.thread === 'revenue' ? 'September revenue drivers' : 'Share a leadership app');
+        });
+      }
+      if (anchor) {
+        const transition = main.getAnimations().find(animation => animation.transitionProperty === 'margin-right');
+        if (transition) transition.finished.then(releaseAnchor, () => {});
+        else { preserveReadingPosition(); releaseAnchor(); }
+      }
+    }
+    new ResizeObserver(preserveReadingPosition).observe(main);
+    toggle.addEventListener('click', () => setSummary(panel.inert));
     toggle.addEventListener('keydown', event => {
-      if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
-      event.preventDefault(); setMenu(true);
-      (event.key === 'ArrowUp' ? menuControls().at(-1) : menuControls()[0])?.focus({preventScroll:true});
+      if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+      event.preventDefault();
+      setSummary(true);
+      controls().at(event.key === 'ArrowUp' ? -1 : 0)?.focus();
+    });
+    panel.addEventListener('keydown', event => moveFocus(event, controls()));
+    panel.addEventListener('click', event => {
+      const button = event.target.closest('[data-tab], [data-thread]');
+      if (!button) return;
+      toggle.focus({preventScroll:true});
+      setSummary(false);
+      releaseAnchor();
+      if (button.dataset.tab) {
+        window.MVPFullscreenWorkspace?.setTab(button.dataset.tab);
+        window.MVPFullscreenWorkspace?.open();
+      } else {
+        window.dispatchEvent(new CustomEvent('clean-up-thread-open', {
+          detail:{key:button.dataset.thread, mode:'replies', opener:toggle}
+        }));
+      }
+    });
+    function dismissOverlay(event) {
+      if (!panel.inert && overlay.matches && !panel.contains(event.target) && !toggle.contains(event.target)) setSummary(false);
+      if (!inNavigator(event.target)) hidePreview();
+    }
+    document.addEventListener('pointerdown', dismissOverlay);
+    document.addEventListener('focusin', dismissOverlay);
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || (panel.inert && preview.hidden)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!preview.hidden) {
+        if (preview.contains(document.activeElement)) buttons[previewIndex]?.focus({preventScroll:true});
+        hidePreview();
+      } else {
+        if (panel.contains(document.activeElement)) toggle.focus({preventScroll:true});
+        setSummary(false);
+      }
     });
     function moveFocus(event, controls) {
       if (!['ArrowDown','ArrowUp','Home','End'].includes(event.key)) return;
@@ -331,42 +403,22 @@
       const index = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : Math.max(0, Math.min(controls.length - 1, current + (event.key === 'ArrowDown' ? 1 : -1)));
       controls[index]?.focus({preventScroll:true});
     }
-    menu.addEventListener('keydown', event => moveFocus(event, menuControls()));
-    menu.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
     rail.addEventListener('keydown', event => moveFocus(event, buttons));
     previewButton.addEventListener('click', () => jump(previewIndex));
     rail.addEventListener('pointerleave', delayHide); rail.addEventListener('focusout', delayHide);
     preview.addEventListener('pointerleave', delayHide); preview.addEventListener('focusout', delayHide);
     preview.addEventListener('pointerenter', () => clearTimeout(closeTimer));
-    document.addEventListener('pointerdown', event => {
-      if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
-      if (!inNavigator(event.target)) hidePreview();
-    });
-    document.addEventListener('focusin', event => {
-      if (!menu.contains(event.target) && event.target !== toggle) setMenu(false);
-      if (!inNavigator(event.target)) hidePreview();
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || (menu.hidden && preview.hidden)) return;
-      event.preventDefault(); event.stopPropagation();
-      const fromMenu = menu.contains(document.activeElement);
-      const previewFocus = preview.contains(document.activeElement);
-      const returnTo = buttons[previewIndex];
-      if (previewFocus) returnTo?.focus({preventScroll:true});
-      setMenu(false); hidePreview();
-      if (fromMenu) toggle.focus({preventScroll:true});
-    });
     scroller.addEventListener('scroll', () => {
       if (pinnedId && scrollIntent && Math.abs(scroller.scrollTop - pinnedScrollTop) > 1) pinnedId = null;
       queueScroll();
     }, {passive:true});
-    for (const name of ['wheel', 'touchstart', 'pointerdown']) scroller.addEventListener(name, () => { scrollIntent = true; }, {passive:true});
+    for (const name of ['wheel', 'touchstart', 'pointerdown']) scroller.addEventListener(name, () => { releaseAnchor(); scrollIntent = true; }, {passive:true});
     scroller.addEventListener('keydown', event => {
-      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) scrollIntent = true;
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) { releaseAnchor(); scrollIntent = true; }
     });
     rail.addEventListener('scroll', positionPreview, {passive:true});
     window.addEventListener('clean-up-follow-latest', () => {
-      pinnedId = null; scrollIntent = false;
+      releaseAnchor(); pinnedId = null; scrollIntent = false;
       // Fade the chip once instead of cycling through counts during the glide.
       returningToLatest = true;
       queueScroll();
