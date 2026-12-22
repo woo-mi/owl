@@ -90,6 +90,7 @@
   gap: var(--summary-icon-gap);
 }
 .conversation-summary .summary-heading { width: 100%; }
+.summary-collapsed-title { margin-left: 2px; }
 .summary-heading::after, .summary-more::after { content: ""; position: absolute; inset: -6px 0; }
 .summary-heading[aria-expanded="true"] .summary-collapsed-title,
 .summary-heading[aria-expanded="false"] .summary-expanded-title { display: none; }
@@ -139,7 +140,6 @@
 .summary-list button { width: 100%; }
 .summary-list button:disabled { cursor: default; }
 .summary-list strong { font-weight: 600; }
-.summary-list [data-tab] > span:last-child { color: #828386; margin-left: auto; white-space: nowrap; }
 .summary-list [data-thread] > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-icon { flex: none; display: grid; place-items: center; width: 14px; height: 14px; }
 .summary-icon img { display: block; max-width: 100%; max-height: 100%; }

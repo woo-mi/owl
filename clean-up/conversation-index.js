@@ -62,8 +62,8 @@
     const moreThreads = ['revenue', 'delivery'].map(key =>
       `<li><button type="button" data-thread="${key}">${icon('thread.svg')}<span></span></button></li>`);
     function artifactSection(id, title, items) {
-      return section(id, title, items.length, `<ul class="summary-list">${items.map(([name, type]) => `<li>
-        <button type="button" data-tab="artifacts">${icon('link.svg')}${name}<span>${type}</span></button>
+      return section(id, title, items.length, `<ul class="summary-list">${items.map(([name]) => `<li>
+        <button type="button" data-tab="artifacts">${icon('link.svg')}${name}</button>
       </li>`).join('')}</ul>`);
     }
     panel.innerHTML = `
