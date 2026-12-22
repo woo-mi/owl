@@ -63,6 +63,7 @@
   font-weight: 500;
 }
 .summary-scroll {
+  --summary-row-gap: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -114,7 +115,12 @@
 }
 .summary-fold > div { min-height: 0; overflow: hidden; }
 .summary-fold button:focus-visible { outline-offset: -1px; }
-.summary-tools, .conversation-summary .summary-list { display: grid; gap: 8px; padding-top: 8px; }
+#summary-tasks { --summary-row-gap: 10px; }
+.summary-tools, .conversation-summary .summary-list {
+  display: grid;
+  gap: var(--summary-row-gap);
+  padding-top: var(--summary-row-gap);
+}
 .summary-tools { padding-left: 22px; color: #828386; }
 .summary-tools > div { display: flex; position: relative; justify-content: space-between; color: #17191c; }
 .summary-tools > div::before {
@@ -137,7 +143,7 @@
 .summary-list [data-thread] > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .summary-icon { flex: none; display: grid; place-items: center; width: 14px; height: 14px; }
 .summary-icon img { display: block; max-width: 100%; max-height: 100%; }
-.conversation-summary .summary-more { margin-top: 8px; gap: 4px; }
+.conversation-summary .summary-more { margin-top: var(--summary-row-gap); gap: 4px; }
 .summary-more .summary-chevron { transform: rotate(90deg); }
 .summary-more[aria-expanded="true"] .summary-chevron { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) {
