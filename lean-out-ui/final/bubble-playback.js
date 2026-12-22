@@ -1,6 +1,6 @@
 /*
  * ANIMATION STORYBOARD — automatic, once per fresh conversation
- *    0ms   hide upcoming bubbles; show the three-dot typing indicator
+ *    0ms   hide upcoming bubbles; show the Thinking bubble
  *  900ms   first bubble and its date rise together and settle from scale .96 → 1
  *  560ms   existing messages glide upward when the next bubble needs space
  * +700ms   pause after each arrival, then type for 1300–1700ms
@@ -73,15 +73,10 @@
     typing.setAttribute('role', 'status');
     typing.setAttribute('aria-live', 'polite');
     typing.setAttribute('aria-atomic', 'true');
-    const typingDots = document.createElement('div');
-    typingDots.className = 'bubble-typing';
-    typingDots.hidden = true;
-    typingDots.setAttribute('aria-hidden', 'true');
-    typingDots.innerHTML = '<span></span><span></span><span></span>';
     const workStatus = document.createElement('div');
     workStatus.className = 'bubble-work-status';
     workStatus.hidden = true;
-    typing.append(typingDots, workStatus);
+    typing.append(workStatus);
     const control = document.createElement('button');
     control.id = 'animation-playback-toggle';
     control.className = 'animation-playback-toggle';
@@ -243,13 +238,9 @@
     }
 
     function setStatus(label = '', icon = '') {
-      const showDots = Boolean(label) && icon === 'working';
-      typingDots.hidden = !showDots;
-      workStatus.textContent = showDots ? '' : label;
+      workStatus.textContent = icon === 'working' ? 'Thinking' : label;
       workStatus.dataset.statusIcon = icon;
-      workStatus.hidden = showDots || !label;
-      if (showDots) typing.setAttribute('aria-label', 'Owl is typing');
-      else typing.removeAttribute('aria-label');
+      workStatus.hidden = !label;
     }
 
     function hideTyping() {

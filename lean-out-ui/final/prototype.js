@@ -433,7 +433,13 @@
           if (automaticConversation && nextTurn) queueDraft(nextTurn.question, 1600);
           else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
         } else if (automatic && automaticConversation && !isFollowUp) queueDraft(followUp, 1600);
-        else bubblePlayback.wait(() => bubblePlayback.finish(), 700);
+        else bubblePlayback.wait(() => {
+          bubblePlayback.finish();
+          if (automatic && isFollowUp && currentStateKey === sentFromState) {
+            bubblePlayback.showTyping();
+            scrollToBottom(ui['chat-scroll']);
+          }
+        }, 700);
       }
       function startWork() {
         if (generation !== workGeneration) return;
