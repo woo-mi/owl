@@ -70,7 +70,7 @@
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
         ${section('artifacts', 'Artifacts', artifacts.length, `
           <ul class="summary-list">${artifacts.map(([name, type]) => `<li>
-            <button type="button" data-tab="artifacts">${icon('link.svg')}${name}<span>${type}</span></button>
+            <button type="button" data-tab="artifacts">${icon('bubble-3.svg')}${name}<span>${type}</span></button>
           </li>`).join('')}</ul>`)}
       </div>`;
     panel.addEventListener('click', event => {
