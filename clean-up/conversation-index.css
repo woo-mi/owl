@@ -70,6 +70,8 @@
   .summary-scroll section + section { transition: margin-top 220ms var(--ws-motion-ease); }
 }
 .conversation-summary h3, .conversation-summary ul { font: inherit; margin: 0; padding: 0; list-style: none; }
+.summary-section-header { display: flex; align-items: center; gap: 10px; }
+.summary-section-header h3 { flex: 1; }
 .conversation-summary button {
   cursor: pointer;
   display: flex;
@@ -116,25 +118,23 @@
 .summary-fold > div { min-height: 0; overflow: hidden; }
 .summary-fold button:focus-visible { outline-offset: -1px; }
 #summary-tasks, #summary-threads { --summary-row-gap: 10px; }
-.summary-tools, .conversation-summary .summary-list {
+.conversation-summary .summary-list {
   display: grid;
   gap: var(--summary-row-gap);
   padding-top: var(--summary-row-gap);
 }
-.summary-tools { padding-left: calc(14px + var(--summary-icon-gap)); color: #828386; }
-.summary-tools > div { display: flex; position: relative; justify-content: space-between; color: #17191c; }
-.summary-tools > div::before {
+.summary-tools { color: #828386; }
+.summary-tools li::before {
   content: "";
-  position: absolute;
-  right: calc(100% + var(--summary-icon-gap));
-  top: 7px;
+  flex: none;
+  margin-left: 8px;
   width: 6px;
   height: 6px;
   background: #219855;
   border-radius: 50%;
 }
-.summary-tools button, .summary-list [data-tab] { color: #1b66c4; }
-.summary-tools button:hover, .summary-list button:enabled:hover { text-decoration: underline; text-underline-offset: 2px; }
+.conversation-summary [data-tab] { color: #1b66c4; }
+.summary-section-header [data-tab]:hover, .summary-list button:enabled:hover { text-decoration: underline; text-underline-offset: 2px; }
 .summary-list li, .summary-list button { display: flex; align-items: center; gap: var(--summary-icon-gap); min-width: 0; }
 .summary-list button { width: 100%; }
 .summary-list button:disabled { cursor: default; }

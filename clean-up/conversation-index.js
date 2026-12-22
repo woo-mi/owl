@@ -36,10 +36,13 @@
 
     function section(id, title, count, content, collapsedTitle = title) {
       return `<section>
-        <h3><button type="button" class="summary-heading" aria-expanded="true" aria-controls="summary-${id}">
-          <span class="summary-expanded-title">${title}</span>
-          <span class="summary-collapsed-title">${collapsedTitle} · ${count}</span>${arrow}
-        </button></h3>
+        <div class="summary-section-header">
+          <h3><button type="button" class="summary-heading" aria-expanded="true" aria-controls="summary-${id}">
+            <span class="summary-expanded-title">${title}</span>
+            <span class="summary-collapsed-title">${collapsedTitle} · ${count}</span>${arrow}
+          </button></h3>
+          ${id === 'connections' ? '<button type="button" data-tab="connections">Manage</button>' : ''}
+        </div>
         <div class="summary-fold" id="summary-${id}"><div>${content}</div></div>
       </section>`;
     }
@@ -62,10 +65,9 @@
       <h2 id="summary-title">Summary</h2>
       <div class="summary-scroll">
         ${section('connections', 'Tools', connections.length, `
-          <div class="summary-tools">
-            <div>${connections.length} tools connected<button type="button" data-tab="connections">Manage</button></div>
-            ${connections.map(name => `<span>${name}</span>`).join('')}
-          </div>`)}
+          <ul class="summary-list summary-tools" aria-label="Connected tools">
+            ${connections.map(name => `<li>${name}</li>`).join('')}
+          </ul>`)}
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
         ${section('artifacts', 'Artifacts', artifacts.length, `
