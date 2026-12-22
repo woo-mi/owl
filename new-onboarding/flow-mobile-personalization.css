@@ -1,7 +1,23 @@
 /* Personalization inside the shared phone canvas, including desktop previews.
    Keep paint in the existing light/dark theme stylesheets. */
 
-/* Naming: retain the egg's animation geometry and center the editable name. */
+/* Center the visible egg and name between the heading and fixed actions. */
+body[data-intro-device="mobile"] #customize-view:has(#egg-stage:not([hidden])) > .heading,
+body[data-intro-device="mobile"] #customize-view #egg-stage:not([hidden]) ~ .owl-personalization {
+  margin-bottom: auto;
+}
+/* The 320px stage includes 72px of clear space above the shell. Balance
+   the visible top inset with the clearance above the 40px footer. */
+body[data-intro-device="mobile"] #customize-view #egg-stage {
+  margin-top: calc(var(--egg-clearance, 36px) - 72px);
+}
+@media (max-width: 480px) and (max-height: 620px) {
+  body[data-intro-device="mobile"] #main > #customize-view:has(#egg-stage:not([hidden])) {
+    --egg-clearance: 18px;
+    padding-top: 16px;
+    padding-bottom: calc(var(--onboarding-footer-bottom) + 40px + var(--egg-clearance));
+  }
+}
 body[data-intro-device="mobile"] #customize-view .egg-stage {
   aspect-ratio: auto;
   min-height: 320px;
@@ -49,8 +65,16 @@ body[data-intro-device="mobile"] #customize-view .edit-owl-name { grid-column: 3
 body[data-intro-device="mobile"] #customize-view .shuffle-owl-name { grid-column: 4; }
 
 /* Appearance V1/V2: one preview, four touch tabs, and a compact asset grid. */
+body[data-intro-device="mobile"] #main > #appearance-view {
+  --appearance-inset: 24px;
+  padding-bottom: calc(var(--onboarding-footer-bottom) + 40px + var(--appearance-inset));
+}
+body[data-intro-device="mobile"] #main > #appearance-view > .heading,
+body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls {
+  margin-bottom: auto;
+}
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-identity {
-  margin-top: 24px;
+  margin-top: var(--appearance-inset);
   gap: 12px;
 }
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-preview {
@@ -68,6 +92,8 @@ body[data-intro-device="mobile"] #appearance-view #appearance-name {
 body[data-intro-device="mobile"] #appearance-view #appearance-name { width: min(260px, 100%); }
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls {
   width: 100%;
+  /* Reserve the height of Heads so the preview and tabs stay put on Eyes. */
+  min-height: 264px;
   margin-top: 24px;
   padding-bottom: 0;
 }
@@ -115,6 +141,25 @@ body[data-intro-device="mobile"] #appearance-view .owl-appearance-palette {
   gap: 8px;
 }
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-color-row { gap: 6px; }
+
+/* Keep the touch targets intact on short phones. Very short screens can scroll. */
+@media (max-width: 480px) and (max-height: 790px) {
+  body[data-intro-device="mobile"] #main > #appearance-view {
+    --appearance-inset: 16px;
+    padding-top: 16px;
+  }
+  body[data-intro-device="mobile"] #appearance-view .owl-appearance-preview {
+    width: clamp(108px, 100dvh - 559px, 160px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls {
+    margin-top: 8px;
+    min-height: 232px;
+  }
+  body[data-intro-device="mobile"] #appearance-view :is(.owl-appearance-options, .owl-appearance-palette) { margin-top: 8px; }
+  body[data-intro-device="mobile"] #appearance-view .owl-appearance-option { min-height: 88px; padding-block: 6px; }
+}
 
 /* Personality V1/V2: the delivery destination gets its own editable row. */
 body[data-intro-device="mobile"] #personality-view .owl-personality-identity { margin-top: 24px; gap: 4px; }

@@ -297,7 +297,7 @@
     eggStage.hidden = hasCustomizedThisVisit;
     hatchedStage.hidden = !hasCustomizedThisVisit;
     if (hasCustomizedThisVisit && savedOwl) hatchedStage.innerHTML = window.OwlStudioArtwork.render(savedOwl.studio,savedOwl.color);
-    hatchButton.textContent = hasCustomizedThisVisit ? 'Customize your Owl' : 'Hatch your Owl';
+    hatchButton.textContent = hasCustomizedThisVisit ? 'Customize your Owl' : 'Hatch';
     currentStep = step;
     window.dispatchEvent(new CustomEvent('owl-flow:change', {detail:{step}}));
     if (focusHeading) {
