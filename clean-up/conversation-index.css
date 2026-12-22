@@ -51,6 +51,7 @@
   padding-left: 16px;
   margin: 10px 0;
   font: inherit;
+  font-size: 15px;
   font-weight: 500;
 }
 .summary-scroll {
