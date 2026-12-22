@@ -437,6 +437,7 @@
           bubblePlayback.finish();
           if (automatic && isFollowUp && currentStateKey === sentFromState) {
             bubblePlayback.showTyping();
+            bubblePlayback.setStatus('Thinking', 'working');
             scrollToBottom(ui['chat-scroll']);
           }
         }, 700);
