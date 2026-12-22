@@ -76,7 +76,7 @@
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
         ${artifactSection('chat', 'Chat', artifacts)}
-        ${artifactSection('agent-reports', 'Agent Reports', artifacts.filter(([, type]) => type === 'Report'))}
+        ${artifactSection('agent-reports', 'Agents', artifacts.filter(([, type]) => type === 'Report'))}
         ${artifactSection('live-apps', 'Live Apps', artifacts)}
       </div>`;
     panel.addEventListener('click', event => {
