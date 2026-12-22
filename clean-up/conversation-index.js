@@ -61,7 +61,7 @@
     panel.innerHTML = `
       <h2 id="summary-title">Summary</h2>
       <div class="summary-scroll">
-        ${section('connections', 'Connections', connections.length, `
+        ${section('connections', 'Tools', connections.length, `
           <div class="summary-tools">
             <div>${connections.length} tools connected<button type="button" data-tab="connections">Manage</button></div>
             ${connections.map(name => `<span>${name}</span>`).join('')}
