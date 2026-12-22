@@ -1,6 +1,6 @@
 /* Summary docks beside the chat using the same transition as the workspace. */
 :is(.conversation-index-toggle,.conversation-index-rail,.conversation-index-preview)[hidden] { display:none!important; }
-.main { --summary-width: 288px; }
+.main { --summary-width: 320px; }
 .conversation-index-toggle {
   position: fixed;
   z-index: 35;
@@ -21,7 +21,7 @@
 .conversation-index-toggle:hover { background: #f5f5f5; }
 .conversation-index-toggle svg { width: 18px; height: 18px; }
 .conversation-index-toggle[aria-expanded="true"] {
-  translate: 8.5px -15.5px;
+  translate: 8px -14px;
   border-radius: 50%;
   background: #f2f3f3 url("assets/summary/list.svg") center no-repeat;
   box-shadow: inset 0 0 0 2.5px white;
@@ -38,7 +38,7 @@
   background: white;
   box-shadow: inset 1px 0 #ecedee;
   color: #17191c;
-  font: 400 12px/15px Inter, system-ui, sans-serif;
+  font: 400 14px/20px Inter, system-ui, sans-serif;
   letter-spacing: normal;
   transform: translateX(100%);
   visibility: hidden;
@@ -56,20 +56,20 @@
   display: flex;
   align-items: center;
   flex: none;
-  height: 37px;
+  height: 40px;
   padding-left: 16px;
   margin: 0;
-  font: 500 14px/17px Inter, system-ui, sans-serif;
+  font: inherit;
+  font-weight: 500;
 }
-.conversation-summary:not(:has(.summary-heading[aria-expanded="true"])) h2 { font-size: 11.5px; line-height: 14px; }
 .summary-scroll {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   overflow-anchor: none;
-  padding: 14px 18px 24px 16px;
+  padding: 12px 16px 24px;
 }
-.summary-scroll section + section { margin-top: 32px; }
+.summary-scroll section + section { margin-top: 24px; }
 .conversation-summary h3, .conversation-summary ul { font: inherit; margin: 0; padding: 0; list-style: none; }
 .conversation-summary button {
   cursor: pointer;
@@ -92,10 +92,9 @@
 .summary-heading::after, .summary-more::after { content: ""; position: absolute; inset: -6px 0; }
 .summary-heading[aria-expanded="true"] .summary-collapsed-title,
 .summary-heading[aria-expanded="false"] .summary-expanded-title { display: none; }
-.summary-heading[aria-expanded="false"] .summary-collapsed-title { font: 400 11px/13px Inter, system-ui, sans-serif; }
 .summary-chevron {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   color: #828386;
   transition: opacity 120ms, transform 180ms ease;
 }
@@ -115,14 +114,14 @@
 }
 .summary-fold > div { min-height: 0; overflow: hidden; }
 .summary-fold button:focus-visible { outline-offset: -1px; }
-.summary-tools, .conversation-summary .summary-list { display: grid; gap: 8px; padding-top: 10px; }
-.summary-tools { padding-left: 18px; color: #828386; gap: 6px; }
+.summary-tools, .conversation-summary .summary-list { display: grid; gap: 8px; padding-top: 8px; }
+.summary-tools { padding-left: 22px; color: #828386; }
 .summary-tools > div { display: flex; position: relative; justify-content: space-between; color: #17191c; }
 .summary-tools > div::before {
   content: "";
   position: absolute;
-  left: -15px;
-  top: 4.5px;
+  left: -18px;
+  top: 7px;
   width: 6px;
   height: 6px;
   background: #219855;
@@ -134,14 +133,12 @@
 .summary-list button { width: 100%; }
 .summary-list button:disabled { cursor: default; }
 .summary-list strong { font-weight: 600; }
-.summary-list [data-tab] > span:last-child { color: #828386; margin-left: auto; }
+.summary-list [data-tab] > span:last-child { color: #828386; margin-left: auto; white-space: nowrap; }
 .summary-list [data-thread] > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.summary-icon { flex: none; display: grid; place-items: center; width: 12px; height: 12px; }
+.summary-icon { flex: none; display: grid; place-items: center; width: 14px; height: 14px; }
 .summary-icon img { display: block; max-width: 100%; max-height: 100%; }
-.summary-icon:has(img[src$="linear.svg"], img[src$="hubspot.svg"]) { width: 11px; }
-.summary-fold .summary-fold .summary-list { padding-top: 8px; }
-.conversation-summary .summary-more { margin-top: 10px; gap: 4px; }
-.summary-more .summary-chevron { width: 11px; height: 11px; transform: rotate(90deg); }
+.conversation-summary .summary-more { margin-top: 8px; gap: 4px; }
+.summary-more .summary-chevron { transform: rotate(90deg); }
 .summary-more[aria-expanded="true"] .summary-chevron { transform: rotate(-90deg); }
 @media (prefers-reduced-motion: reduce) {
   .main:has(.conversation-summary), .conversation-summary, .conversation-index-toggle, .summary-fold, .summary-fold[inert], .summary-chevron { transition: none; }
