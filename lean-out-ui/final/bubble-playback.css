@@ -85,3 +85,6 @@
 
 .bubble-typing[hidden] { display: none; }
 .is-animation-paused .bubble-typing span { animation-play-state: paused; }
+
+/* Align progress icons with the inset text of assistant bubbles. */
+.bubble-typing-group > .bubble-work-status { margin-inline-start: 13px; }
