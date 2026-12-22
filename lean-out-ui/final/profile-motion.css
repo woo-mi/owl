@@ -12,30 +12,17 @@
 /* Move the original artwork as one piece. Removing progress resets the pose. */
 @media (prefers-reduced-motion: no-preference) {
   body:has(#messages:not(.is-animation-paused) .bubble-work-status:not([hidden])) #chief-profile .pet-head {
-    animation: owl-motion 12s ease-in-out infinite;
+    animation: owl-motion 16s ease-in-out infinite;
   }
 }
 
 @keyframes owl-motion {
-  0%, 6%, 25%, 30%, 48%, 53%, 72%, 76%, 87%, 95%, 100% {
+  0%, 16%, 21%, 43%, 50%, 68%, 74%, 95%, 100% {
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
-  3% { transform: translateX(-9%) rotate(1deg); }
-  9%, 12% { transform: translateX(3%) rotate(-6deg) scale(1.2); }
-  15% { transform: translateX(-8%) rotate(1deg); }
-  18%, 19% { transform: translateX(-7%) rotate(-8deg); }
-  22% { transform: translateX(1%) rotate(1deg); }
-  33%, 36% { transform: translateX(-3%) rotate(7deg) scale(.72); }
-  39% { transform: translateX(3%) rotate(-4deg) scale(.9); }
-  43%, 45% { transform: translateX(5%) rotate(-6deg) scale(1.25); }
-  56% { transform: translateY(2%) rotate(-6deg); }
-  59% { transform: rotate(1deg); }
-  63% { transform: translate(5%, -4%) rotate(-4deg); }
-  66% { transform: rotate(1deg); }
-  69% { transform: translateX(3%) rotate(-3deg); }
-  79%, 82% { transform: translateX(-7%) rotate(4deg); }
-  85% { transform: translateX(2%) rotate(-1deg); }
-  89% { transform: translateY(-6%) scale(1.15); }
-  91%, 92% { transform: translateY(10%) scale(.86); }
-  94% { transform: translateY(-2%); }
+  8% { transform: translate(0, -2%) rotate(0deg) scale(1.04); }
+  30%, 32% { transform: translate(-2%, 1%) rotate(-3deg) scale(.97); }
+  58% { transform: translate(1%, -2%) rotate(2deg) scale(1.05); }
+  82% { transform: translate(0, 2%) rotate(0deg) scale(.96); }
+  90% { transform: translate(0, -1%) rotate(0deg) scale(1.015); }
 }
