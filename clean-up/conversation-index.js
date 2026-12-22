@@ -61,9 +61,11 @@
       : `<li>${icon('thread.svg')}${title}</li>`);
     const moreThreads = ['revenue', 'delivery'].map(key =>
       `<li><button type="button" data-thread="${key}">${icon('thread.svg')}<span></span></button></li>`);
-    const artifactList = `<ul class="summary-list">${artifacts.map(([name, type]) => `<li>
-      <button type="button" data-tab="artifacts">${icon('bubble-3.svg')}${name}<span>${type}</span></button>
-    </li>`).join('')}</ul>`;
+    function artifactSection(id, title, items) {
+      return section(id, title, items.length, `<ul class="summary-list">${items.map(([name, type]) => `<li>
+        <button type="button" data-tab="artifacts">${icon('bubble-3.svg')}${name}<span>${type}</span></button>
+      </li>`).join('')}</ul>`);
+    }
     panel.innerHTML = `
       <h2 id="summary-title">Summary</h2>
       <div class="summary-scroll">
@@ -73,9 +75,9 @@
           </ul>`)}
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
         ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads), 'Tasks')}
-        ${section('chat', 'Chat', artifacts.length, artifactList)}
-        ${section('agent-reports', 'Agent Reports', artifacts.length, artifactList)}
-        ${section('live-apps', 'Live Apps', artifacts.length, artifactList)}
+        ${artifactSection('chat', 'Chat', artifacts)}
+        ${artifactSection('agent-reports', 'Agent Reports', artifacts.filter(([, type]) => type === 'Report'))}
+        ${artifactSection('live-apps', 'Live Apps', artifacts)}
       </div>`;
     panel.addEventListener('click', event => {
       const control = event.target.closest('button[aria-controls]');
