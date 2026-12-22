@@ -14,6 +14,8 @@ body[data-prototype-view="latest-oct-28"] .fsw-dialog[data-section=memory][data-
 .profile-owl-hover-badge img{display:block;width:16px;height:16px;opacity:.32;filter:brightness(0) invert(.153)}
 .profile-owl:hover .profile-owl-hover-badge,.profile-owl:focus-visible .profile-owl-hover-badge{visibility:visible}
 .profile-name{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px;max-width:100%}
+/* Balance the edit button so the name shares the avatar centerline. */
+.profile-name::before{content:"";flex:0 0 28px}
 .profile-name h3{font:600 20px/28px Inter,system-ui,sans-serif;overflow-wrap:anywhere;text-align:center}
 .profile-handle{margin-top:11px!important;color:#999;font:400 11px/16px Inter,system-ui,sans-serif}
 .profile-showcase{margin-top:33px;display:flex;flex-direction:column;gap:12px}
