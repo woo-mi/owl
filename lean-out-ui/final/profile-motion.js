@@ -28,8 +28,13 @@
   let enabled = false;
   let pageActive = true;
 
+  const messages = document.getElementById('messages');
+  if (!messages) return;
+
   function canAnimate() {
-    return pageActive && !document.hidden && !reducedMotion.matches && !!overlay && eyes.length === 2;
+    return pageActive && !document.hidden && !reducedMotion.matches && !!overlay && eyes.length === 2
+      && !messages.classList.contains('is-animation-paused')
+      && !!messages.querySelector('.bubble-work-status:not([hidden])');
   }
   function neutralize() {
     clearTimeout(timer);
@@ -101,6 +106,10 @@
     sync();
   }
   new MutationObserver(bindAvatar).observe(mark, { childList: true });
+  // The last progress row stays mounted after scripted playback finishes.
+  new MutationObserver(sync).observe(messages, {
+    childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'],
+  });
   document.addEventListener('visibilitychange', sync);
   reducedMotion.addEventListener('change', sync);
   window.addEventListener('pagehide', () => { pageActive = false; sync(); });
