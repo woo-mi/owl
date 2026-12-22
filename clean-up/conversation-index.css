@@ -96,9 +96,11 @@
   color: #828386;
   transition: opacity 120ms, transform 180ms ease;
 }
-.summary-heading[aria-expanded="true"] .summary-chevron { opacity: 0; transform: rotate(90deg); }
-.summary-heading:is(:hover,:focus-visible)[aria-expanded="true"] .summary-chevron { opacity: 1; }
-.summary-heading:hover, .summary-more:hover { color: #17191c; }
+.summary-heading[aria-expanded="true"] .summary-chevron { transform: rotate(90deg); }
+@media (hover: hover) {
+  .summary-heading:not(:hover, :focus-visible) .summary-chevron { opacity: 0; }
+}
+.summary-more:hover { color: #17191c; }
 .summary-fold {
   display: grid;
   grid-template-rows: 1fr;
