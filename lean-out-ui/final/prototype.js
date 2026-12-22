@@ -436,8 +436,17 @@
         else bubblePlayback.wait(() => {
           bubblePlayback.finish();
           if (automatic && isFollowUp && currentStateKey === sentFromState) {
+            const checks = steps.filter(status => status.icon === 'github');
+            let index = 0;
+            function cycleChecks() {
+              const status = checks[index];
+              bubblePlayback.setStatus(status.label, status.icon);
+              index = (index + 1) % checks.length;
+              bubblePlayback.wait(cycleChecks, 1500);
+            }
+            bubblePlayback.hold();
             bubblePlayback.showTyping();
-            bubblePlayback.setStatus('Checking pull request', 'github');
+            cycleChecks();
             scrollToBottom(ui['chat-scroll']);
           }
         }, 700);
