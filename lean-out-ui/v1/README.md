@@ -4,7 +4,7 @@ Prototype URL: https://woo-mi.github.io/owl/lean-out-ui/v1/
 
 The original Lean-out UI, preserved here on December 7, 2026 when v3 became the default. Its layout, sample conversation, playback, typing dots, auto-scroll, composer, workspace, and customization are unchanged.
 
-Use the bottom-right version selector to switch between v1, v2, and v3. The main https://woo-mi.github.io/owl/lean-out-ui/ link now opens v3.
+Use the bottom-right version selector to switch between all six versions. The main https://woo-mi.github.io/owl/lean-out-ui/ link now opens Final.
 
 This directory owns its prototype files and assets. Shared navigation loads from `../lean-out-versions.js` and `../lean-out-versions.css`; shared timeline and workspace dependencies load from `../../animation-optimization/` and `../../reply-ux-pattern/`.
 
