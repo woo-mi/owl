@@ -1,0 +1,145 @@
+/* The report prototype's dark palette, scoped to the onboarding embed only. */
+html[data-intro-preview="1"][data-theme="dark"] {
+  --preview-background: #17191d;
+  --preview-surface: #202328;
+  --preview-raised: #272b31;
+  --preview-control: #2e333a;
+  --preview-hover: #363c45;
+  --preview-border: #414750;
+  --preview-text: #f0f1f3;
+  --preview-muted: #b7bbc3;
+  --preview-faint: #a0a6b0;
+  --preview-link: #80b8ff;
+  --preview-positive: #78d79a;
+  --line: var(--preview-border);
+  --composer-border: var(--preview-border);
+  --composer-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+  color-scheme: dark;
+  color: var(--preview-text);
+  background: var(--preview-background);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] :is(body, #main) {
+  color: var(--preview-text);
+  background: var(--preview-background);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #messages,
+html[data-intro-preview="1"][data-theme="dark"] #messages :is(.ftux-flow, .ftux-introduction, .ftux-turns) {
+  color: var(--preview-text);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #messages .timeline-bubble.ftux-bubble,
+html[data-intro-preview="1"][data-theme="dark"] .bubble-typing {
+  background: var(--preview-raised);
+  color: var(--preview-text);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #messages .timeline-bubble.ftux-user-bubble {
+  background: #1E86FC;
+  color: #fff;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] :is(.timeline-date, .timeline-stamp, .unfurl-read, .bubble-work-status, .agent-profile-status) {
+  color: var(--preview-muted);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .bubble-typing span {
+  background: var(--preview-muted);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .agent-profile-status[data-status-icon="active"]::before {
+  background-color: var(--preview-positive);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] :is(.agent-profile-status, .bubble-work-status)[data-status-icon="working"]::before {
+  border-color: var(--preview-border);
+  border-top-color: var(--preview-muted);
+}
+
+/* These native status images are monochrome; retain their shapes and motion. */
+html[data-intro-preview="1"][data-theme="dark"] .bubble-work-status:is([data-status-icon="domains"], [data-status-icon="pipeline"], [data-status-icon="summary"], [data-status-icon="routine"])::before {
+  filter: brightness(1.6);
+}
+
+/* The exported header has inline light colors, so only those need !important. */
+html[data-intro-preview="1"][data-theme="dark"] .agent-profile-avatar {
+  background-color: var(--preview-surface) !important;
+  outline-color: var(--preview-surface) !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%) !important;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .agent-profile-label {
+  background-color: var(--preview-raised) !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 24%) !important;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .agent-profile-name {
+  color: var(--preview-text) !important;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .agent-profile-chevron path {
+  stroke: var(--preview-muted);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-form.composer {
+  background: var(--preview-surface);
+  outline-color: var(--preview-border);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-input {
+  background: transparent;
+  color: var(--preview-text);
+  caret-color: var(--preview-text);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-input::placeholder {
+  color: var(--preview-faint);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-form :is(.composer-attach, .composer-actions > .icon-button) {
+  color: var(--preview-muted);
+  background: transparent;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-form .send-button {
+  color: var(--preview-background);
+  background: var(--preview-text);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] #message-form .send-button:disabled {
+  color: var(--preview-faint);
+  background: var(--preview-control);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .intro-preview-link {
+  color: var(--preview-link);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .intro-preview-opening .owl-chat-approval-card {
+  color: var(--preview-text);
+  background: var(--preview-surface);
+  border-color: var(--preview-border);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .owl-chat-approval-card .request-source {
+  background: var(--preview-raised);
+  border-bottom-color: var(--preview-border);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .owl-chat-approval-card .request-field dt {
+  color: var(--preview-muted);
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .owl-chat-approval-card .action.secondary {
+  color: var(--preview-text);
+  background: var(--preview-control);
+  border-color: var(--preview-border);
+  box-shadow: none;
+}
+
+html[data-intro-preview="1"][data-theme="dark"] .owl-chat-approval-card .action.primary {
+  color: var(--preview-background);
+  background: var(--preview-text);
+  box-shadow: none;
+}
