@@ -21,8 +21,8 @@
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
   8% { transform: translate(0, -2%) rotate(0deg) scale(1.07); }
-  30%, 32% { transform: translate(-2%, 1%) rotate(-3deg) scale(.95); }
-  58% { transform: translate(1%, -2%) rotate(2deg) scale(1.09); }
+  30%, 32% { transform: translate(-2%, 1%) rotate(-5deg) scale(.95); }
+  58% { transform: translate(1%, -2%) rotate(4deg) scale(1.09); }
   82% { transform: translate(0, 2%) rotate(0deg) scale(.93); }
   90% { transform: translate(0, -1%) rotate(0deg) scale(1.025); }
 }
