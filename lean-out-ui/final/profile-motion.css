@@ -20,9 +20,9 @@
   0%, 16%, 21%, 43%, 50%, 68%, 74%, 95%, 100% {
     transform: translate(0, 0) rotate(0deg) scale(1);
   }
-  8% { transform: translate(0, -2%) rotate(0deg) scale(1.04); }
-  30%, 32% { transform: translate(-2%, 1%) rotate(-3deg) scale(.97); }
-  58% { transform: translate(1%, -2%) rotate(2deg) scale(1.05); }
-  82% { transform: translate(0, 2%) rotate(0deg) scale(.96); }
-  90% { transform: translate(0, -1%) rotate(0deg) scale(1.015); }
+  8% { transform: translate(0, -2%) rotate(0deg) scale(1.07); }
+  30%, 32% { transform: translate(-2%, 1%) rotate(-3deg) scale(.95); }
+  58% { transform: translate(1%, -2%) rotate(2deg) scale(1.09); }
+  82% { transform: translate(0, 2%) rotate(0deg) scale(.93); }
+  90% { transform: translate(0, -1%) rotate(0deg) scale(1.025); }
 }
