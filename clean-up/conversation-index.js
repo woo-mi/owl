@@ -24,8 +24,7 @@
       'The "ga new" connection have new...',
       'Should the next refresh returning user',
       'Approve publishing the issues',
-      'Sign in to Linear',
-      'Sign in to Hubspot and ...'
+      'Sign in to Linear'
     ];
     const artifacts = [
       ['Growth − 2026-12-10: 2 actions', 'Report'],
