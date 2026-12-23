@@ -68,7 +68,7 @@
           <ul class="summary-list summary-tools" aria-label="Connected tools">
             ${connections.map(name => `<li>${name}</li>`).join('')}
           </ul>`)}
-        ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
+        ${section('tasks', 'Action required', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
         ${section('threads', 'Unread threads', threads.length, `<ul class="summary-list">${threadRows.join('')}</ul>`)}
         ${artifactSection('chat', 'Recent artifacts', artifacts)}
       </div>`;
