@@ -8,7 +8,7 @@
     const tasks = [
       ['traffic.png', 'The "ga new" connection have new...'],
       ['refresh.png', 'Should the next refresh returning user'],
-      ['revenue.png', 'Approve publishing the dramatic issues'],
+      ['revenue.png', 'Approve publishing the issues'],
       ['linear.svg', 'Sign in to Linear'],
       ['hubspot.svg', 'Sign in to Hubspot and ...'],
       ['revenue.png', 'Deal follow-ups (6)'],
@@ -23,7 +23,7 @@
     const threads = [
       'The "ga new" connection have new...',
       'Should the next refresh returning user',
-      'Approve publishing the dramatic issues',
+      'Approve publishing the issues',
       'Sign in to Linear',
       'Sign in to Hubspot and ...'
     ];
