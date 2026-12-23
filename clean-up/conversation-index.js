@@ -6,9 +6,9 @@
     const arrow = '<svg class="summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
     const connections = ['Google Calendar', 'Gmail', 'Slack'];
     const tasks = [
-      ['traffic.png', 'The "ga new" connection h...'],
-      ['refresh.png', 'Should the next refresh re...'],
-      ['revenue.png', 'Approve publishing the dra...'],
+      ['traffic.png', 'The "ga new" connection have new...'],
+      ['refresh.png', 'Should the next refresh returning user'],
+      ['revenue.png', 'Approve publishing the dramatic issues'],
       ['linear.svg', 'Sign in to Linear'],
       ['hubspot.svg', 'Sign in to Hubspot and ...'],
       ['revenue.png', 'Deal follow-ups (6)'],
