@@ -22,10 +22,7 @@
     ];
     const threads = [
       'The "ga new" connection have new...',
-      'Should the next refresh returning user',
-      'Approve publishing the dramatic issues',
-      'Sign in to Linear',
-      'Sign in to Hubspot and ...'
+      'Should the next refresh returning user'
     ];
     const artifacts = [
       ['Growth − 2026-12-10: 2 actions', 'Report'],
@@ -57,9 +54,7 @@
         </button>`;
     }
     const taskRows = tasks.map(([file, title]) => `<li>${icon(file)}${title}</li>`);
-    const threadRows = threads.map((title, i) => i < 2
-      ? `<li>${icon('thread-unread.svg')}<strong>${title}</strong></li>`
-      : `<li>${icon('thread.svg')}${title}</li>`);
+    const threadRows = threads.map(title => `<li>${icon('thread-unread.svg')}<strong>${title}</strong></li>`);
     const moreThreads = ['revenue', 'delivery'].map(key =>
       `<li><button type="button" data-thread="${key}">${icon('thread.svg')}<span></span></button></li>`);
     function artifactSection(id, title, items) {
@@ -76,7 +71,7 @@
             ${connections.map(name => `<li>${name}</li>`).join('')}
           </ul>`)}
         ${section('tasks', 'Tasks', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
-        ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
+        ${section('threads', 'Unread threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
         ${artifactSection('chat', 'Recent artifacts', artifacts)}
       </div>`;
     panel.addEventListener('click', event => {
