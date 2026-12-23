@@ -134,6 +134,7 @@
   background: #219855;
   border-radius: 50%;
 }
+.summary-tools li[data-tool="Slack"]::before { background: #dc3545; }
 .conversation-summary [data-tab] { color: #1b66c4; }
 .summary-section-header [data-tab]:hover, .summary-list button:enabled:hover { text-decoration: underline; text-underline-offset: 2px; }
 .summary-list li, .summary-list button { display: flex; align-items: center; gap: var(--summary-icon-gap); min-width: 0; }
