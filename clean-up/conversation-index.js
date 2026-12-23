@@ -76,7 +76,7 @@
             ${connections.map(name => `<li data-tool="${name}">${name}</li>`).join('')}
           </ul>`)}
         ${section('tasks', 'Action required', tasks.length, list('tasks', taskRows.slice(0, 5), taskRows.slice(5)))}
-        ${section('threads', 'Threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
+        ${section('threads', 'Recent threads', threads.length + moreThreads.length, list('threads', threadRows, moreThreads))}
         ${artifactSection('chat', 'Recent artifacts', artifacts)}
       </div>`;
     panel.addEventListener('click', event => {
