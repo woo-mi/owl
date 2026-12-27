@@ -33,6 +33,7 @@
     let activeThread = null;
     let activeThreadMode = 'replies';
     const threadActivity = new Map();
+    const deliveredGroups = new WeakSet();
     const threadTitles = new Map();
     const viewStates = new Map();
     const replyViews = Object.freeze({
@@ -45,7 +46,7 @@
     const replyThreads = Object.freeze({
       revenue: Object.freeze({
         origin: '[data-source-id="tf-user-revenue"]', initialScroll: 'start',
-        initialReplies: 2, initialUnread: 1, unreadSelector: '[data-thread-unread="revenue"]'
+        unreadSelector: '[data-thread-unread="revenue"]'
       }),
       ...(window.CleanUpReplyPattern?.threads || {})
     });
@@ -173,12 +174,32 @@
 
     function activityFor(key, baseView = replyBase() || currentView) {
       const stateKey = `${viewPresentation(baseView).key}::thread:${key}`;
-      if (!threadActivity.has(stateKey)) threadActivity.set(stateKey, {
-        replies: replyThreads[key]?.initialReplies || 0,
-        unread: replyThreads[key]?.initialUnread || 0
-      });
+      if (!threadActivity.has(stateKey)) threadActivity.set(stateKey, { replies: 0, unread: 0 });
       return threadActivity.get(stateKey);
     }
+
+    // One response can span several bubbles. Count it once, even after returning from a thread.
+    function recordReply(group, base = replyBase()) {
+      const key = group.dataset.threadReplyGroup;
+      if (!replyThreads[key] || deliveredGroups.has(group)) return;
+      deliveredGroups.add(group);
+      const activity = activityFor(key, base);
+      activity.replies += 1;
+      if (group.dataset.threadUnread === key) activity.unread += 1;
+    }
+    function recordTranscript(root, base = replyBase()) {
+      root.querySelectorAll('[data-thread-reply-group]').forEach(group => recordReply(group, base));
+    }
+    ui.messages.addEventListener('thread-reply-arrived', event => {
+      recordReply(event.detail);
+      syncReplyLinks();
+    });
+    ui.messages.addEventListener('animation-playback-state', () => {
+      if (ui.messages.dataset.playback || freshConversation || isReplyView()) return;
+      // Skipping playback reveals all remaining replies at once.
+      recordTranscript(ui.messages);
+      syncReplyLinks();
+    });
 
     function threadSnapshot() {
       if (freshConversation || !replyBase()) return [];
@@ -252,8 +273,11 @@
         if (unread) {
           link.dataset.replyMode = 'unread';
           link.hidden = activity.unread === 0;
+          link.textContent = activity.replies === 1 ? '• Unread' : `• ${activity.unread} Unread`;
           link.setAttribute('aria-label', `Open ${activity.unread} unread ${activity.unread === 1 ? 'reply' : 'replies'}`);
         } else {
+          const footer = link.closest('.clean-thread-footer');
+          if (footer) footer.hidden = activity.replies === 0;
           link.textContent = `${activity.replies} ${activity.replies === 1 ? 'Reply' : 'Replies'}`;
           link.setAttribute('aria-label', `Open ${activity.replies} ${activity.replies === 1 ? 'reply' : 'replies'}`);
         }
@@ -688,13 +712,15 @@
       if (nextThread && !viewStates.has(mainPresentation.key)) {
         const parent = document.createElement('template');
         parent.innerHTML = mainPresentation.html;
+        recordTranscript(parent.content, baseView);
         viewStates.set(mainPresentation.key, {
           nodes: [...parent.content.childNodes], draft: '', attachments: [], files: [],
           scrollTop: 0, scrollState: { top: 0, following: false }, listening: false, mode: 'Thinking'
         });
       }
       const previous = viewStates.get(presentation.key);
-      const playInitialReport = !previous && nextView === 'latest-oct-28' && !location.hash;
+      const playInitialReport = !previous && nextView === 'latest-oct-28' && !location.hash &&
+        !reducedMotion.matches && Boolean(bubblePlayback);
       if (previous) ui.messages.replaceChildren(...previous.nodes);
       else ui.messages.innerHTML = presentation.html;
       currentView = nextView;
@@ -703,6 +729,7 @@
       activeThreadMode = nextThread ? threadMode : 'replies';
       ui.messages.dataset.view = nextView;
       const repliesOpen = Boolean(nextThread);
+      if (!repliesOpen && !playInitialReport && !freshConversation) recordTranscript(ui.messages, baseView);
       document.body.classList.toggle('replies-open', repliesOpen);
       syncReplyPopup(repliesOpen);
       closeRepliesButton.hidden = !repliesOpen;
@@ -733,7 +760,7 @@
       }
       expandAgentHeader();
       document.title = `clean up · ${repliesOpen ? 'Clicked replies' : label || definition?.label || 'Text only'}`;
-      if (playInitialReport) bubblePlayback?.play();
+      if (playInitialReport) bubblePlayback.play();
       if (repliesOpen && !leavingReplies && !reducedMotion.matches) {
         replyVeil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
         ui['chat-scroll'].querySelector('.conversation').animate([
@@ -757,6 +784,7 @@
       closingHistory = false;
       activeThread = null;
       activeThreadMode = 'replies';
+      freshConversation = true;
       threadActivity.clear();
       outsidePointer = null;
       clearThreadLocation();
@@ -765,7 +793,6 @@
       viewStates.clear();
       replyOpeners.clear();
       sources.clear();
-      freshConversation = true;
       window.MVPFullscreenWorkspace?.close({ restoreFocus: false, immediate: true });
       window.MVPWorkspace?.close();
       const preservedHistoryState = { ...history.state };

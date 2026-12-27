@@ -301,12 +301,14 @@
       if (!sequence) return;
       const node = sequence.units[sequence.stage];
       const replyGroup = node.closest('[data-thread-reply-group]');
-      const contextNodes = replyGroup?.querySelector(UNITS) === node
+      const startsReply = replyGroup?.querySelector(UNITS) === node;
+      const contextNodes = startsReply
         ? [...replyGroup.querySelectorAll(':scope > .clean-new-divider, :scope > .clean-thread-reference')] : [];
       updateLayout(() => {
         hideTyping();
         node.hidden = false;
         contextNodes.forEach(context => { context.hidden = false; });
+        if (startsReply) messages.dispatchEvent(new CustomEvent('thread-reply-arrived', {detail: replyGroup}));
       });
       const chunkTimes = sequence.chunkTimes.get(node) || [];
       enter(node, { onComplete: () => completeChunkTimes(chunkTimes) });

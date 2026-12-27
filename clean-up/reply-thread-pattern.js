@@ -54,12 +54,12 @@
   const threads = Object.freeze({
     revenue: Object.freeze({
       origin: '[data-source-id="tf-user-revenue"]',
-      initialReplies: 2, initialUnread: 1, initialScroll: 'start',
+      initialScroll: 'start',
       unreadSelector: '[data-thread-unread="revenue"]'
     }),
     delivery: Object.freeze({
       origin: '[data-source-id="tf-user-app"]',
-      initialReplies: 1, initialUnread: 1, initialScroll: 'start',
+      initialScroll: 'start',
       unreadSelector: '[data-thread-unread="delivery"]'
     })
   });
@@ -106,17 +106,16 @@
       if (!turn.querySelector('.clean-thread-footer')) {
         const footer = document.createElement('div');
         footer.className = 'clean-thread-footer';
+        footer.hidden = true;
         const unread = document.createElement('a');
         unread.className = 'unfurl-thread-unread';
         unread.dataset.replyThread = key;
         unread.dataset.replyMode = 'unread';
         unread.href = `?view=latest-oct-28&thread=${key}&thread-mode=unread`;
-        unread.textContent = thread.initialReplies === 1 ? '• Unread' : `• ${thread.initialUnread} Unread`;
         const replies = document.createElement('a');
         replies.className = 'unfurl-reply-count';
         replies.dataset.replyThread = key;
         replies.href = `?view=latest-oct-28&thread=${key}`;
-        replies.textContent = `${thread.initialReplies} ${thread.initialReplies === 1 ? 'Reply' : 'Replies'}`;
         footer.append(unread, replies);
         turn.append(footer);
       }
