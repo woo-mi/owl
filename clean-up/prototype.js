@@ -10,6 +10,7 @@
       'thinking-menu', 'mic-button', 'sidebar-toggle', 'sidebar-backdrop',
       'sidebar', 'sidebar-close', 'toast',
     ].map((id) => [id, byId(id)]));
+    const messageLabel = ui['message-input'].getAttribute('aria-label') || 'Message';
     const sources = new Map();
     let pendingReply = false;
     const mobile = window.matchMedia('(max-width: 900px)');
@@ -705,7 +706,7 @@
       document.body.classList.toggle('replies-open', repliesOpen);
       syncReplyPopup(repliesOpen);
       closeRepliesButton.hidden = !repliesOpen;
-      ui['message-input'].setAttribute('aria-label', repliesOpen ? `Reply in ${nextThread} thread` : 'Message');
+      ui['message-input'].setAttribute('aria-label', repliesOpen ? `Reply in ${nextThread} thread` : messageLabel);
       ui['message-send'].setAttribute('aria-label', repliesOpen ? 'Send reply' : 'Send message');
       syncReplyLinks();
       sources.clear();
@@ -783,7 +784,7 @@
       ui.messages.replaceChildren(welcome);
       ui['chat-scroll'].querySelectorAll('.conversation > .new-divider, .conversation > .date-stamp').forEach(node => { node.hidden = true; });
       ui['message-input'].value = '';
-      ui['message-input'].setAttribute('aria-label', 'Message');
+      ui['message-input'].setAttribute('aria-label', messageLabel);
       ui['message-send'].setAttribute('aria-label', 'Send message');
       if (ui['attachment-input']) ui['attachment-input'].value = '';
       attachmentNames = [];

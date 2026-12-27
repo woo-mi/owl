@@ -19,7 +19,7 @@
     {id:'phone',label:'Phone',connected:false}
   ];
   const initialState = {
-    name:'Minimi',
+    name:'Tommy',
     memory:'Requested a revenue analysis app, report, and slide deck for leadership.',
     personality:'Proactive, thoughtful, and direct. Clear updates and practical next steps.',
     activity:'daily',

@@ -26,7 +26,7 @@
     const items = () => [...panel.querySelectorAll('button')];
     function label() {
       trigger.setAttribute('aria-label', `${panel.hidden ? 'Open' : 'Close'} unread replies, ${total} unread ${total === 1 ? 'reply' : 'replies'}`);
-      const name = owl.querySelector('.nav-label')?.textContent.trim() || 'Minimi';
+      const name = owl.querySelector('.nav-label')?.textContent.trim() || 'Tommy';
       const suffix = total ? `, ${total} unread ${total === 1 ? 'reply' : 'replies'}` : '';
       owl.setAttribute('aria-label', name + suffix);
       owl.title = name + suffix;
