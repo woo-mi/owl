@@ -29,7 +29,8 @@
 .bubble-work-status {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  /* Hang the 16px icon and 6px gap left of the bubble's 13px text inset. */
+  margin-inline-start: -9px;
   gap: 6px;
   max-width: 100%;
   color: #8e8e93;
