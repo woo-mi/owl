@@ -3,7 +3,7 @@
  *
  *    0ms   a typing indicator or reply extends the bottom of the conversation
  *  0–780ms follow that bottom with a critically damped, non-bouncing glide
- *  780ms   finish at the exact bottom; an interrupted glide stops immediately
+ *  780ms   finish at the bottom or the requested reading position
  *
  * New arrivals retarget the same clock from the current position and velocity.
  */
@@ -26,6 +26,7 @@
     let glide = null;
     let stackOffset = 0;
     const maxScroll = () => Math.max(0, scroll.scrollHeight - scroll.clientHeight);
+    const destination = stopAt => Math.min(maxScroll(), stopAt ?? Infinity);
     const nearBottom = () => maxScroll() - scroll.scrollTop <= SCROLL.bottomThreshold;
     scroll.classList.add('has-smooth-follow');
 
@@ -59,12 +60,12 @@
     function cancel() { stop(false); }
 
     function settle() {
-      if (following && !touching && !document.hidden) writeScroll(maxScroll());
+      if (following && !touching && !document.hidden) writeScroll(destination(glide?.stopAt));
       stop(true);
     }
 
     function retarget(now) {
-      const target = maxScroll();
+      const target = destination(glide.stopAt);
       if (Math.abs(target - glide.target) > SCROLL.positionEpsilon) {
         glide.target = target;
         glide.deadline = now + TIMING.settle;
@@ -105,11 +106,11 @@
       frame = requestAnimationFrame(tick);
     }
 
-    function followLatest({ force = false, shift = 0 } = {}) {
+    function followLatest({ force = false, shift = 0, stopAt } = {}) {
       if (force) following = true;
       if (!following || touching || document.hidden) return Promise.resolve(false);
       if (reducedMotion.matches) {
-        writeScroll(maxScroll());
+        writeScroll(destination(stopAt));
         stop(true);
         return Promise.resolve(true);
       }
@@ -120,17 +121,19 @@
         if (glide) glide.deadline = now + TIMING.settle;
       }
       if (glide) {
+        // Clicking the chip mid-arrival continues the same glide to the bottom.
+        glide.stopAt = stopAt;
         retarget(now);
         return glide.finished;
       }
-      const target = maxScroll();
+      const target = destination(stopAt);
       if (target - currentTop() <= SCROLL.positionEpsilon) {
         writeScroll(target);
         return Promise.resolve(true);
       }
       let resolve;
       const finished = new Promise(done => { resolve = done; });
-      glide = { target, velocity: 0, lastTime: now, deadline: now + TIMING.settle, finished, resolve };
+      glide = { target, stopAt, velocity: 0, lastTime: now, deadline: now + TIMING.settle, finished, resolve };
       frame = requestAnimationFrame(tick);
       return finished;
     }

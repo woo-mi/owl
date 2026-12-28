@@ -127,6 +127,7 @@
     latest.innerHTML = '<span></span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l5 5 5-5"/></svg>';
     dock.prepend(latest);
     let messageItems = [];
+    let newBatch = null;
     let returningToLatest = false;
     let entries = [], buttons = [], active = 0, previewIndex = -1;
     let refreshFrame = 0, scrollFrame = 0, closeTimer = 0;
@@ -227,8 +228,17 @@
       active = index; paint(); queueScroll();
     }
     function syncLatest() {
-      let count = 0;
-      if (!returningToLatest && messageItems.length && scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 1) {
+      const atBottom = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+      if (atBottom && newBatch) {
+        newBatch.divider.dataset.seen = 'true';
+        newBatch = null;
+      }
+      if (returningToLatest || !messageItems.length || atBottom) {
+        latest.hidden = true;
+        return;
+      }
+      let count = newBatch?.count || 0;
+      if (!count) {
         const edge = dock.getBoundingClientRect().top;
         // Count only messages completely below the reading area.
         for (let i = messageItems.length - 1; i >= 0; i--) {
@@ -238,10 +248,11 @@
       }
       latest.hidden = count === 0;
       if (!count) return;
-      const label = count === 1 ? 'See more' : `${count} messages`;
+      const label = newBatch ? `${count} new ${count === 1 ? 'message' : 'messages'}`
+        : count === 1 ? 'See more' : `${count} messages`;
       if (latest.firstElementChild.textContent !== label) {
         latest.firstElementChild.textContent = label;
-        latest.setAttribute('aria-label', `${label} below. Jump to latest message`);
+        latest.setAttribute('aria-label', `${label}${newBatch ? '' : ' below'}. Jump to latest message`);
       }
     }
     latest.addEventListener('click', event => {
@@ -272,6 +283,10 @@
       const complete = !messages.dataset.playback && document.body.dataset.owlWorking !== 'true';
       messageItems = available && complete
         ? [...messages.querySelectorAll('article.message, .unfurl-card')].filter(visible) : [];
+      // Count the whole NEW reply once, excluding its preview card. The divider
+      // stays with the saved conversation when a thread is opened and closed.
+      const divider = messageItems.length && messages.querySelector('.clean-new-divider:not([hidden]):not([data-seen])');
+      newBatch = divider ? { divider, count: divider.parentElement.querySelectorAll('.pen-bubble').length } : null;
       toggle.hidden = unavailable();
       rail.hidden = !available;
       if (document.body.classList.contains('clean-up-index-ready') !== available) document.body.classList.toggle('clean-up-index-ready', available);

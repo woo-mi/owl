@@ -8,7 +8,9 @@ The conversation content and original reply interactions are preserved. The defa
 
 Messages use the [After 3](../animation-optimization/after-3/) motion. Each bubble rises immediately over 360 ms. A single 780 ms glide moves the date and messages up from the composer and continues into scrolling as the conversation fills the screen. Scrolling up pauses automatic following and returning to the bottom resumes it. Reduced-motion preferences skip entrance and scroll animation. The input grows for multiline drafts while its attach, microphone, and send controls stay anchored.
 
-Once the conversation finishes, scrolling up shows a blue chip above the composer. It reads “See more” for one message below the viewport and shows the count for two or more. Selecting it fades the chip and smoothly scrolls to the latest message. Scrolling back up interrupts the glide. With reduced motion enabled, the return is immediate.
+The final revenue update under NEW arrives all at once. Its five bubbles count toward the blue “5 new messages” chip above the composer. The report preview arrives with them. The chat shows the start of the update unless the reader has scrolled back, in which case it keeps their place.
+
+Selecting the chip fades it and smoothly scrolls to the latest message. Scrolling up interrupts the glide. With reduced motion enabled, the return is immediate. After reaching the bottom, scrolling up shows the usual “See more” chip for one message below the viewport or the count for two or more.
 
 The Tommy header opens a centered workspace modal matching the for-dev layout, with Profile selected, left-side tabs, a dimmed chat backdrop, and X/Escape/outside-click dismissal. The sidebar Tommy item returns to chat; New Chat resets the conversation. Goals and settings have independent browser-storage keys for this copy.
 

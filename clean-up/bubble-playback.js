@@ -10,7 +10,7 @@
  * +650ms   emoji bounces and tilts into place, then stays for another 1500ms
  * +650ms   curved connector draws toward the reply, then holds for 400ms
  *          only then does the next reply begin typing and arrive
- *          follow new messages until the reader scrolls back
+ *          the final NEW reply arrives together, stopping at its first message
  */
 (() => {
   'use strict';
@@ -297,6 +297,21 @@
       else continueSequence(delay);
     }
 
+    function revealFinalReply(group, divider) {
+      const { following } = scrollFollow.getState();
+      // The remaining bubbles, preview, reference and timestamp arrive in one paint.
+      finish();
+      if (!following) return;
+
+      // Show the start of the update, leaving the follow-up and card for the chip.
+      const viewport = scroll.getBoundingClientRect();
+      const style = getComputedStyle(scroll);
+      const start = divider.getBoundingClientRect().top - viewport.top - parseFloat(style.scrollPaddingTop);
+      const request = group.querySelector('.pen-request');
+      const end = request ? request.getBoundingClientRect().top - viewport.bottom + parseFloat(style.scrollPaddingBottom) : start;
+      followLatest({ stopAt: scroll.scrollTop + Math.max(0, Math.min(start, end)) });
+    }
+
     function reveal() {
       if (!sequence) return;
       const node = sequence.units[sequence.stage];
@@ -304,6 +319,11 @@
       const startsReply = replyGroup?.querySelector(UNITS) === node;
       const contextNodes = startsReply
         ? [...replyGroup.querySelectorAll(':scope > .clean-new-divider, :scope > .clean-thread-reference')] : [];
+      const divider = contextNodes.find(context => context.matches('.clean-new-divider'));
+      if (divider && replyGroup.contains(sequence.units.at(-1))) {
+        revealFinalReply(replyGroup, divider);
+        return;
+      }
       updateLayout(() => {
         hideTyping();
         node.hidden = false;
