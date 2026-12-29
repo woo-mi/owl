@@ -180,7 +180,7 @@
 .wg-compact strong { font-size:16px; font-weight:500; line-height:28px; margin:6px 0; }
 .wg-summary { color:#696c70; margin-bottom:18px; }
 .wg-values { margin-top:auto; display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; width:100%; line-height:24px; color:#74757c; }
-.wg-values b { font-size:17px; font-weight:500; color:#161616; }
+.wg-values b { font-size:14px; font-weight:500; color:#161616; }
 .wg-values small { font-size:13px; }
 .wg-values span { margin-left:auto; }
 .wg-compact-track { width:100%; background:#dedee3; margin-top:6px; border-radius:4px; overflow:hidden; }
