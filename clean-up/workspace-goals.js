@@ -48,16 +48,41 @@
     if (Array.isArray(item.references)) patch.references = [...new Set(item.references.filter(ref => typeof ref === 'string' && ref.trim()).map(ref => ref.trim().slice(0, 200)))].slice(0, 40);
     return patch;
   }
-  function loadGoals(id, fallback) {
-    let goals = sourceGoals.map(goal => ({...goal, references:[...goal.references]}));
+  const cardGoals = [
+    {...sourceGoals[2], target:'',
+      update:'Departure Dec 20 is two days out, with the Dec 24 transfer go-ahead and Christmas dinner adults-only check still open.'},
+    {...sourceGoals[1], id:'interfaces', title:'Clearer product interfaces',
+      instruction:'Review product changes for usability before release.', metric:'Interface clarity',
+      current:'74', baseline:'71', target:'90', references:[], progress:33,
+      update:'Interface clarity is up 3 percentage points. The gray-text fix is still in draft, and the latest release needs a usability check.'},
+    {...sourceGoals[0], id:'adoption', title:'Consistent customer adoption reporting',
+      instruction:'Track customer adoption and reduce the time between reports.', metric:'Reporting time',
+      startDate:'', targetDate:'', references:[], progress:52,
+      update:'Reporting time is down 7 days. The latest check found no new activity report or significant app changes.'},
+    {...sourceGoals[3], update:'All six APAC sales roles are still open. Resume this goal in Owl Chat to continue hiring.'}
+  ];
+  function loadGoals(id) {
+    let goals = (id === 'v2' ? cardGoals : sourceGoals).map(goal => ({...goal, references:[...goal.references]}));
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey(id)) || 'null');
-      if (!Array.isArray(saved)) return fallback || goals;
+      if (!Array.isArray(saved)) return goals;
       goals = goals.map(goal => {
         const existing = saved.find(item => item && item.id === goal.id);
-        return existing ? {...goal, ...savedFields(existing)} : goal;
+        if (!existing) return goal;
+        const patch = savedFields(existing);
+        if (id === 'v2' && goal.id === 'upcoming-renewals' && patch.target === sourceGoals[2].target) delete patch.target;
+        return {...goal, ...patch};
       });
       const knownIds = new Set(goals.map(goal => goal.id));
+      // Keep previously edited V2 goals from the split-view prototype.
+      if (id === 'v2') {
+        for (const original of sourceGoals.filter(g => !knownIds.has(g.id))) {
+          const old = saved.find(g => g?.id === original.id);
+          if (old && JSON.stringify(savedFields(old)) !== JSON.stringify(savedFields(original))) {
+            goals.push({...original, ...savedFields(old)});
+          }
+        }
+      }
       for (const item of saved.slice(0, 204)) {
         if (!item || typeof item.id !== 'string' || !/^custom-[a-zA-Z0-9-]{1,80}$/.test(item.id) || knownIds.has(item.id)) continue;
         const patch = savedFields(item);
@@ -72,7 +97,7 @@
   function activateVersion(id) {
     version = id;
     if (!snapshots[id]) {
-      snapshots[id] = loadGoals(id, structuredClone(snapshots.v1));
+      snapshots[id] = loadGoals(id);
       try { localStorage.setItem(storageKey(id), JSON.stringify(snapshots[id])); } catch (_) {}
     }
     return snapshots[id];
@@ -165,13 +190,33 @@
     const heading = `<h3 id="wg-goal-title">${esc(goal.title)}</h3>`;
     return `<div class="wg-detail-column wg-layout-${version}"><article class="wg-card" aria-labelledby="wg-goal-title"><div class="wg-card-heading">${heading}${actions}</div><section class="wg-copy-group"><h4>Instruction</h4><p>${esc(goal.instruction)}</p></section>${measure(goal)}${references(goal, version)}</article></div>`;
   }
+  let openCard = '';
+  function goalCard(g) {
+    const paused = g.lifecycle === 'paused';
+    const suffix = g.unit === '%' ? '%' : g.unit === 'days' ? ' days' : '';
+    const baseline = g.unit === 'roles' ? 'roles filled' : g.baseline ? 'from ' + g.baseline + suffix : 'No baseline';
+    return `<button type="button" class="wg-compact" data-tone="${paused ? 'paused' : g.tone}" data-wg-action="card" data-wg-id="${g.id}">
+      <span class="wg-indicator">${paused ? 'Paused' : esc(g.status)}</span>
+      <strong>${esc(g.title)}</strong>
+      <span class="wg-summary">${esc(g.update || g.instruction)}</span>
+      <span class="wg-values">${g.current ? '<b>' + esc(g.current + suffix) + '</b>' : ''}<small>${esc(baseline)}</small><span>${esc(g.target ? g.target + suffix : '')}</span></span>
+      <span class="wg-compact-track" aria-hidden="true"><span style="width:${g.progress || 0}%"></span></span>
+    </button>`;
+  }
   function render() {
-    const visible = visibleGoals();
+    const visible = version === 'v2' ? goals : visibleGoals();
     if (!visible.some(goal => goal.id === selectedId)) selectedId = visible[0]?.id || '';
     const selected = visible.find(goal => goal.id === selectedId);
-    return `<div class="wg-versions" role="group" aria-label="Goals version">
+    const selector = `<div class="wg-versions" role="group" aria-label="Goals version">
       ${['v1','v2'].map(id => `<button type="button" data-wg-action="version" data-wg-version="${id}" aria-pressed="${id === version}">${id.toUpperCase()}</button>`).join('')}
-    </div><div class="workspace-goals" data-version="${version}"><aside class="wg-navigator" aria-label="Goal navigator"><input class="wg-search" type="search" placeholder="Search goals" aria-label="Search goals" value="${esc(query)}" autocomplete="off"><div class="wg-filters" aria-label="Filter goals">${['all','active','paused','closed'].map(value => `<button type="button" data-wg-action="filter" data-wg-filter="${value}" aria-pressed="${filter === value}">${value[0].toUpperCase() + value.slice(1)}</button>`).join('')}</div><ul class="wg-goal-list">${visible.map(goal => `<li><button type="button" class="wg-goal-item" data-wg-action="select" data-wg-id="${goal.id}" aria-current="${goal.id === selectedId ? 'true' : 'false'}"><span class="wg-goal-title">${esc(goal.title)}</span><span class="wg-goal-assessment">${statusPill(goal)}${goal.lifecycle === 'paused' ? '<span class="wg-paused">Paused</span>' : ''}</span></button></li>`).join('')}</ul>${!visible.length ? `<p class="wg-list-empty">${filter === 'closed' ? 'No closed goals' : 'No goals found'}</p>` : ''}<button type="button" class="wg-closed-link" data-wg-action="filter" data-wg-filter="closed">Closed goals ${chevron}</button></aside>${detail(selected)}</div>`;
+    </div>`;
+    if (version === 'v2') {
+      const current = goals.find(g => g.id === openCard);
+      return selector + `<div class="workspace-goals wg-cards" data-version="v2">${current
+        ? `<div><button class="wg-return" type="button" data-wg-action="back">← All goals</button>${detail(current)}</div>`
+        : goals.map(goalCard).join('')}</div>`;
+    }
+    return selector + `<div class="workspace-goals" data-version="v1"><aside class="wg-navigator" aria-label="Goal navigator"><input class="wg-search" type="search" placeholder="Search goals" aria-label="Search goals" value="${esc(query)}" autocomplete="off"><div class="wg-filters" aria-label="Filter goals">${['all','active','paused','closed'].map(value => `<button type="button" data-wg-action="filter" data-wg-filter="${value}" aria-pressed="${filter === value}">${value[0].toUpperCase() + value.slice(1)}</button>`).join('')}</div><ul class="wg-goal-list">${visible.map(goal => `<li><button type="button" class="wg-goal-item" data-wg-action="select" data-wg-id="${goal.id}" aria-current="${goal.id === selectedId ? 'true' : 'false'}"><span class="wg-goal-title">${esc(goal.title)}</span><span class="wg-goal-assessment">${statusPill(goal)}${goal.lifecycle === 'paused' ? '<span class="wg-paused">Paused</span>' : ''}</span></button></li>`).join('')}</ul>${!visible.length ? `<p class="wg-list-empty">${filter === 'closed' ? 'No closed goals' : 'No goals found'}</p>` : ''}<button type="button" class="wg-closed-link" data-wg-action="filter" data-wg-filter="closed">Closed goals ${chevron}</button></aside>${detail(selected)}</div>`;
   }
   function refresh(api, focusSelector) {
     api.rerender('goals');
@@ -202,9 +247,16 @@
     if (action === 'version') {
       const id = control.dataset.wgVersion;
       if (id === version || !['v1','v2'].includes(id)) return;
+      openCard = '';
       goals = activateVersion(id);
       try { localStorage.setItem(versionKey, version); } catch (_) {}
       refresh(api, `[data-wg-version="${version}"]`);
+    } else if (action === 'card') {
+      selectedId = openCard = control.dataset.wgId;
+      refresh(api, '.wg-return');
+    } else if (action === 'back') {
+      openCard = '';
+      refresh(api, `[data-wg-id="${selectedId}"]`);
     } else if (action === 'filter') {
       filter = control.dataset.wgFilter;
       refresh(api, `.wg-filters [data-wg-filter="${filter}"]`);
@@ -280,6 +332,7 @@
       if (creating) {
         goals.push(goal);
         selectedId = goal.id;
+        if (version === 'v2') openCard = goal.id;
         filter = 'all';
         query = '';
       }
