@@ -173,7 +173,7 @@
 .wg-compact[data-tone=blocked] { --accent:#ea0028; --halo:#ffcdd5; }
 .wg-compact[data-tone=at-risk] { --accent:#ba6300; --halo:#ffe5c5; }
 .wg-compact[data-tone=on-track] { --accent:#279542; --halo:#d4f3dc; }
-.wg-cards .wg-compact:hover { border-color:#c5c5cc; box-shadow:0 2px 8px #00000008; }
+.wg-cards .wg-compact:hover { background:#f5f5f5; }
 .wg-compact:focus-visible { outline:2px solid #1b66c4; outline-offset:-2px; }
 .wg-indicator { display:flex; align-items:center; gap:8px; color:#696c70; margin-left:-2px; }
 .wg-indicator::before { content:""; width:8px; height:8px; box-sizing:content-box; border:8px solid var(--halo); background:var(--accent); border-radius:50%; }
