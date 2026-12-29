@@ -141,3 +141,22 @@
 @media(max-width:900px) { .workspace-goals { grid-template-columns:minmax(0,1fr); } .wg-goal-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); } .wg-closed-link { padding-block:0; } }
 @media(max-width:480px) { .wg-goal-list { grid-template-columns:minmax(0,1fr); } .wg-card { padding:16px; gap:20px; } .wg-measure-labels { gap:7px; font-size:10px; } .wg-editor { width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:16px; border-radius:20px; } .wg-editor-setting input { max-width:58%; } }
 @media(prefers-reduced-motion:reduce) { .wg-switch span { transition:none; } }
+
+/* Keep the selector anchored to the modal while the goal list scrolls. */
+.workspace-modal[data-section="goals"] .fsw-main { padding-bottom:60px; }
+.wg-versions {
+  position:absolute; right:20px; bottom:14px; display:flex; gap:2px;
+  padding:3px; border-radius:10px; background:#efefef; z-index:2;
+}
+.wg-versions button {
+  width:40px; height:28px; border:0; border-radius:7px; cursor:pointer;
+  background:transparent; color:#696c70; font:500 13px/1 var(--fsw-font-family,Inter,sans-serif);
+}
+.wg-versions button:hover { color:#161616; }
+.wg-versions button[aria-pressed=true] { background:white; color:#161616; box-shadow:0 1px 3px #0001; }
+.wg-versions button:focus-visible { outline:2px solid #1b66c4; }
+@media (hover:hover) and (pointer:fine) {
+  .wg-versions { opacity:0; }
+  .wg-versions::before { content:""; position:absolute; inset:-12px -20px -14px -16px; z-index:-1; }
+  .wg-versions:hover, .wg-versions:has(:focus-visible) { opacity:1; }
+}

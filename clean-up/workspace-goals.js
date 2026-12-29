@@ -2,7 +2,12 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'owl-clean-up-goals-v1';
+  const versionKey = 'owl-clean-up-goals-version';
+  const storageKey = version => 'owl-clean-up-goals-' + version;
+  let version = 'v1';
+  try {
+    if (localStorage.getItem(versionKey) === 'v2') version = 'v2';
+  } catch (_) { /* Storage is optional. */ }
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
   const closeIcon = icon('m6 6 12 12M6 18 18 6');
@@ -43,10 +48,11 @@
     if (Array.isArray(item.references)) patch.references = [...new Set(item.references.filter(ref => typeof ref === 'string' && ref.trim()).map(ref => ref.trim().slice(0, 200)))].slice(0, 40);
     return patch;
   }
-  let goals = sourceGoals.map(goal => ({...goal, references:[...goal.references]}));
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    if (Array.isArray(saved)) {
+  function loadGoals(id, fallback) {
+    let goals = sourceGoals.map(goal => ({...goal, references:[...goal.references]}));
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey(id)) || 'null');
+      if (!Array.isArray(saved)) return fallback || goals;
       goals = goals.map(goal => {
         const existing = saved.find(item => item && item.id === goal.id);
         return existing ? {...goal, ...savedFields(existing)} : goal;
@@ -59,9 +65,19 @@
         goals.push({...emptyGoal(), ...patch, id:item.id});
         knownIds.add(item.id);
       }
+    } catch (_) { /* A private browsing session can keep its changes in memory. */ }
+    return goals;
+  }
+  const snapshots = {v1: loadGoals('v1')};
+  function activateVersion(id) {
+    version = id;
+    if (!snapshots[id]) {
+      snapshots[id] = loadGoals(id, structuredClone(snapshots.v1));
+      try { localStorage.setItem(storageKey(id), JSON.stringify(snapshots[id])); } catch (_) {}
     }
-  } catch (_) { /* A private browsing session can keep its changes in memory. */ }
-
+    return snapshots[id];
+  }
+  let goals = activateVersion(version);
   let filter = 'all';
   let query = '';
   let referenceQuery = '';
@@ -76,7 +92,7 @@
   let activeApi = {};
 
   function persist() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(goals)); } catch (_) { /* The current session still retains the update. */ }
+    try { localStorage.setItem(storageKey(version), JSON.stringify(goals)); } catch (_) { /* The current session still retains the update. */ }
   }
   function visibleGoals() {
     const search = query.trim().toLocaleLowerCase();
@@ -153,7 +169,9 @@
     const visible = visibleGoals();
     if (!visible.some(goal => goal.id === selectedId)) selectedId = visible[0]?.id || '';
     const selected = visible.find(goal => goal.id === selectedId);
-    return `<div class="workspace-goals"><aside class="wg-navigator" aria-label="Goal navigator"><input class="wg-search" type="search" placeholder="Search goals" aria-label="Search goals" value="${esc(query)}" autocomplete="off"><div class="wg-filters" aria-label="Filter goals">${['all','active','paused','closed'].map(value => `<button type="button" data-wg-action="filter" data-wg-filter="${value}" aria-pressed="${filter === value}">${value[0].toUpperCase() + value.slice(1)}</button>`).join('')}</div><ul class="wg-goal-list">${visible.map(goal => `<li><button type="button" class="wg-goal-item" data-wg-action="select" data-wg-id="${goal.id}" aria-current="${goal.id === selectedId ? 'true' : 'false'}"><span class="wg-goal-title">${esc(goal.title)}</span><span class="wg-goal-assessment">${statusPill(goal)}${goal.lifecycle === 'paused' ? '<span class="wg-paused">Paused</span>' : ''}</span></button></li>`).join('')}</ul>${!visible.length ? `<p class="wg-list-empty">${filter === 'closed' ? 'No closed goals' : 'No goals found'}</p>` : ''}<button type="button" class="wg-closed-link" data-wg-action="filter" data-wg-filter="closed">Closed goals ${chevron}</button></aside>${detail(selected)}</div>`;
+    return `<div class="wg-versions" role="group" aria-label="Goals version">
+      ${['v1','v2'].map(id => `<button type="button" data-wg-action="version" data-wg-version="${id}" aria-pressed="${id === version}">${id.toUpperCase()}</button>`).join('')}
+    </div><div class="workspace-goals" data-version="${version}"><aside class="wg-navigator" aria-label="Goal navigator"><input class="wg-search" type="search" placeholder="Search goals" aria-label="Search goals" value="${esc(query)}" autocomplete="off"><div class="wg-filters" aria-label="Filter goals">${['all','active','paused','closed'].map(value => `<button type="button" data-wg-action="filter" data-wg-filter="${value}" aria-pressed="${filter === value}">${value[0].toUpperCase() + value.slice(1)}</button>`).join('')}</div><ul class="wg-goal-list">${visible.map(goal => `<li><button type="button" class="wg-goal-item" data-wg-action="select" data-wg-id="${goal.id}" aria-current="${goal.id === selectedId ? 'true' : 'false'}"><span class="wg-goal-title">${esc(goal.title)}</span><span class="wg-goal-assessment">${statusPill(goal)}${goal.lifecycle === 'paused' ? '<span class="wg-paused">Paused</span>' : ''}</span></button></li>`).join('')}</ul>${!visible.length ? `<p class="wg-list-empty">${filter === 'closed' ? 'No closed goals' : 'No goals found'}</p>` : ''}<button type="button" class="wg-closed-link" data-wg-action="filter" data-wg-filter="closed">Closed goals ${chevron}</button></aside>${detail(selected)}</div>`;
   }
   function refresh(api, focusSelector) {
     api.rerender('goals');
@@ -181,7 +199,13 @@
     if (!control) return;
     activeApi = api;
     const action = control.dataset.wgAction;
-    if (action === 'filter') {
+    if (action === 'version') {
+      const id = control.dataset.wgVersion;
+      if (id === version || !['v1','v2'].includes(id)) return;
+      goals = activateVersion(id);
+      try { localStorage.setItem(versionKey, version); } catch (_) {}
+      refresh(api, `[data-wg-version="${version}"]`);
+    } else if (action === 'filter') {
       filter = control.dataset.wgFilter;
       refresh(api, `.wg-filters [data-wg-filter="${filter}"]`);
     } else if (action === 'select') {
