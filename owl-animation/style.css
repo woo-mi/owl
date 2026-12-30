@@ -1,0 +1,65 @@
+body {
+  margin: 0;
+  background: #fff;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  width: min(100%, 880px);
+  height: clamp(500px, 100svh, 1080px);
+  display: grid;
+  grid-template-rows: 39fr 29fr 32fr;
+}
+
+button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 2px solid #b8cfff;
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+
+svg { overflow: visible; pointer-events: none; }
+.solo svg { width: min(49vw, 26svh, 268px); }
+.team { gap: min(6vw, 6svh, 62px); }
+.team svg { width: min(17vw, 11svh, 116px); }
+.shuffle svg { width: min(32vw, 16svh, 164px); }
+
+/* Keep the playback affordance out of the artwork. */
+button::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #737981 3px, transparent 3px 6px, #737981 6px)
+    center / 9px 10px no-repeat #f5f6f7;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+@media (hover: hover) {
+  button:hover::after { opacity: 1; }
+}
+
+button:focus-visible::after { opacity: 1; }
+button.paused::after {
+  opacity: 1;
+  background: #f5f6f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M11 8.5 20 14 11 19.5Z' fill='%23737981'/%3E%3C/svg%3E") center / contain no-repeat;
+}
