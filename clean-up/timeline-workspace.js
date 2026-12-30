@@ -107,16 +107,16 @@
         detail:{visible:dialog.open && !closing && section === 'goals'}
       }));
     }
-    function updateTitle() {
-      title.textContent = section === 'goals' && host('goals').querySelector('.workspace-goals[data-version="v2"]')
-        ? 'What Owl works toward' : sectionLabel(section);
+    function updateHeading(isDetail = false) {
+      const compact = section === 'goals' && !!host('goals').querySelector('.workspace-goals[data-version="v2"]');
+      newGoalButton.hidden = section !== 'goals' || isDetail || compact;
+      title.textContent = compact ? 'What Owl works toward' : sectionLabel(section);
     }
     function setHeader(isDetail = false) {
-      updateTitle();
+      updateHeading(isDetail);
       dialog.dataset.section = section;
       dialog.dataset.detail = String(isDetail);
       composer.hidden = section !== 'memory';
-      newGoalButton.hidden = section !== 'goals' || isDetail;
       back.hidden = !isDetail;
       back.setAttribute('aria-label', `Back to ${sectionLabel(section)}`);
       syncLayoutControl();
@@ -130,7 +130,7 @@
         : id === 'artifacts' && isLatest() ? window.LatestArtifacts.render()
         : id === 'history' ? history.render() : content.render(id);
       if (id === 'goals' && section === 'goals') {
-        updateTitle();
+        updateHeading();
         const nextGoal = selectedGoal();
         scroll.scrollTop = previousGoal === nextGoal ? reading : goalScroll.get(goalKey(nextGoal)) || 0;
         if (previousGoal && previousGoal !== nextGoal) fadeContent(host(id).querySelector('.wg-detail-column, .wg-empty-detail'));
