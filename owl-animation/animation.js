@@ -1,14 +1,19 @@
-import { Owl, clamp, lerp } from './owl.js?v=3';
-import { PlushOwl } from './plush.js?v=3';
+import { Owl, clamp, lerp } from './owl.js?v=4';
+import { PlushOwl } from './plush.js?v=4';
 
 /*
  * ANIMATION STORYBOARD — milliseconds before each row's playback rate
- * Solo      0–2400   cycle through looks       8500–9900   squeeze and spring
- *           17600    wind up                   17900–18600 turn, then settle
+ * Solo      0–17000  spaced turns and blinks   8500–9900   squeeze and spring
+ *           17500    wind up                   17900–18600 turn to next look
  * Team      2700     change looks left to right, then back at 9600
  * Shuffle   0–3100   quick changes             4100, 6450  look right, blink
  */
-const SOLO = { duration: 20128, swaps: 7, interval: 320, spin: 17900, spinLength: 690 };
+const SOLO = {
+  duration: 20128, transition: 650, spin: 17900, spinLength: 690,
+  // Cue centers coincide with a closed blink, the spring's low point, or the back of the spin.
+  changes: [1750, 4190, 6660, 9120, 11450, 13840, 16140, 18245],
+  angles: [14, -16, 11, 0, -13, 16, -10, 0],
+};
 const TEAM = { duration: 16000, morph: 520, stagger: 550, first: 2700, second: 9600 };
 const SHUFFLE = {
   duration: 7578,
@@ -26,8 +31,8 @@ function look(head, eye, mask, feathered, color) {
 }
 
 // Relatively prime cycles let the shuffle visit every allowed combination.
-function wardrobe(i) {
-  return look(i % 3, (i + Math.floor(i / 3)) % 3, (3 * i + 1) % 5, i % 4 === 1, colors[i % colors.length]);
+function wardrobe(i, palette = colors) {
+  return look(i % 3, (i + Math.floor(i / 3)) % 3, (3 * i + 1) % 5, i % 4 === 1, palette[i % palette.length]);
 }
 
 const TAU = 2 * Math.PI;
@@ -53,10 +58,8 @@ const soloLooks = [
   look(0, 1, 1, false, '#A58AF7'), look(1, 0, 2, false, '#FA70AB'),
   look(0, 2, 3, false, '#1E86FC'), look(2, 1, 4, false, '#15B8A3'),
 ];
-const soloGaze = [[0, 0], [1050, 0], [1270, 0.78], [3150, 0.78], [3320, -0.86],
-  [5300, -0.86], [5500, 0.1], [6960, 0.1], [7110, 0.8], [8400, 0.8], [8790, 0],
-  [11300, 0], [11500, -0.87], [14000, -0.87], [14190, 0.74], [16850, 0.74],
-  [17600, -0.45], [18100, 0], [18700, 0.8], [19950, 0.8], [20128, 0]];
+// Move between neighboring hues during the longer, visible color blends.
+const soloPalette = [0, 7, 11, 10, 8, 9, 16, 5, 6, 14, 1, 12, 15, 3, 2, 4, 13].map(i => colors[i]);
 const shrink = [[0, 1], [8480, 1], [8670, 1.06], [9080, 0.025], [9170, 0.025],
   [9510, 1.1], [9700, 0.965], [9880, 1]];
 const plushLooks = [look(0, 0, 1, false, '#2B63DC'), ...soloLooks.slice(1), soloLooks[0]];
@@ -75,30 +78,35 @@ function watchPointer(button) {
 
 function solo([owl], t, lap, delta, pointer) {
   const looks = owl instanceof PlushOwl ? plushLooks : soloLooks;
-  const rise = owl instanceof PlushOwl ? 3 : 10;
-  const index = Math.min(SOLO.swaps, Math.floor(t / SOLO.interval));
-  const style = n => n === SOLO.swaps ? looks[lap % looks.length] :
-    n < 0 ? looks[(lap + looks.length - 1) % looks.length] : wardrobe(lap * SOLO.swaps + n);
-  const mix = ramp(t - index * SOLO.interval, 0, 150);
+  const swaps = SOLO.changes.length - 1;
+  const cue = Math.max(0, SOLO.changes.findLastIndex(center => t >= center - 800));
+  const offset = t - SOLO.changes[cue];
+  const from = cue === 0 ? looks[lap % looks.length] : wardrobe(lap * swaps + cue, soloPalette);
+  const to = cue === swaps ? looks[(lap + 1) % looks.length] : wardrobe(lap * swaps + cue + 1, soloPalette);
+  const mix = ramp(offset, -SOLO.transition / 2, SOLO.transition);
+
+  // Eyes lead the head. Ease into a partial turn, then settle more slowly.
+  const angle = SOLO.angles[cue];
+  const glance = ramp(offset, -710, 240) - ramp(offset, 160, 570);
+  const arc = ramp(offset, -520, 520) - ramp(offset, 0, 730);
   const spin = ramp(t, SOLO.spin, SOLO.spinLength);
   const windup = track(t, [[0, 0], [17500, 0], [17900, -0.36], [18100, 0],
     [18590, 0.29], [18840, -0.12], [19150, 0]]);
   const breath = Math.sin(TAU * t * 6 / SOLO.duration);
   const turn = Math.sin(TAU * t * 3 / SOLO.duration);
-  const tilt = track(t, [[0, 0], [1300, 9], [1620, 5], [3140, 5], [3550, -8],
-    [5400, -5], [6150, 1], [8070, 6], [9200, -12], [9640, 4], [10800, -2],
-    [14000, -5], [14450, 7], [17000, 3], [17900, -8], [18590, 6], [20128, 0]]);
+  const tilt = track(t, [[0, 0], [8500, 0], [9150, -7], [9650, 3], [10400, 0],
+    [17400, 0], [17900, -6], [18590, 5], [20128, 0]]);
   pointer.strength = lerp(pointer.strength, Number(pointer.active), 1 - Math.exp(-delta / 110));
   owl.render({
-    from: style(index - 1), to: style(index), mix,
-    y: -rise * (1 - ramp(t, 0, 1270)) + 1.3 * breath - rise * ramp(t, 19800, 328),
-    x: 1.2 * turn, tilt: tilt + 1.2 * turn,
-    squash: 1 + 0.012 * breath - 0.055 * Math.sin(mix * Math.PI),
+    from, to, mix, blendFeatures: true, maskInset: Math.abs(angle) * arc * 0.005,
+    y: 0.8 * breath + 1.1 * arc,
+    x: 0.75 * turn, tilt: tilt + 1.5 * turn + angle * arc * 0.27,
+    squash: 1 + 0.008 * breath - 0.012 * arc,
     scale: track(t, shrink),
-    yaw: TAU * spin + windup,
-    gazeX: lerp(track(t, soloGaze), pointer.x, pointer.strength),
-    gazeY: lerp(0.4 * turn, pointer.y, pointer.strength),
-    blink: Math.max(blink(t, [1440, 3270, 6540, 6790, 12500, 14100, 17800, 19200]), blink(t, [10090], 390)),
+    yaw: TAU * spin + windup + angle * arc * Math.PI / 180,
+    gazeX: lerp(0.26 * turn + angle * glance / 28, pointer.x, pointer.strength),
+    gazeY: lerp(0.2 * turn + 0.22 * arc, pointer.y, pointer.strength),
+    blink: Math.max(blink(t, SOLO.changes, 160), blink(t, [10090, 19200], 205)),
   });
 }
 
@@ -205,7 +213,7 @@ function tick(time) {
   else previous = null;
 }
 const scenes = [
-  { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, rate: 0.65, still: 2400 },
+  { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, rate: 0.65, still: 0 },
   { id: 'team', name: 'Four Owls', scene: team, duration: TEAM.duration, rate: 0.65, still: 1020, count: 4 },
   { id: 'shuffle', name: 'Owl wardrobe shuffle', scene: shuffle, duration: SHUFFLE.duration, rate: 0.5, still: 4600 },
 ];

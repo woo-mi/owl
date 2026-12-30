@@ -1,4 +1,4 @@
-import { Owl } from './owl.js?v=3';
+import { Owl, lerp, mixColor } from './owl.js?v=4';
 
 // Onboarding's Soft Owl textures are authored on a 68-unit stage. Use the
 // blank heads so the mask, beak, and both eyes can turn and blink separately.
@@ -6,6 +6,8 @@ const assets = new URL('../new-onboarding/assets/', import.meta.url);
 const source = name => new URL(name + '.png', assets).href;
 const blue = source('owl-soft-blue');
 const fur = head => source('owl-soft-' + head + '-blank-blue');
+const furColor = color => color === '#2B63DC' ? '#414DEA' : color;
+const patchLight = color => color === '#2B63DC' ? 0.66 : 0.55;
 const plumes = head => source('owl-soft-' + head + '-feathered-blue');
 const details = new Image();
 details.src = blue;
@@ -99,6 +101,7 @@ export class PlushOwl extends Owl {
     // Keep a complete face visible even on a cold connection. Replace the
     // temporary vector features once the shared eye and beak texture arrives.
     if (!details.complete) details.addEventListener('load', () => {
+      this.profiles.clear();
       const look = this.look;
       if (look) {
         this.look = null;
@@ -107,21 +110,33 @@ export class PlushOwl extends Owl {
     }, { once: true });
   }
 
-  paint(color, { head }) {
-    // The motion studies also use intermediate colors between Studio swatches.
-    const swatch = color === '#2B63DC' ? '#414DEA' : color;
+  paint(color, { head }, transition) {
+    const { from, to, mix } = transition || {};
+    const swatch = transition ? mixColor(furColor(from.color), furColor(to.color), mix) : furColor(color);
     this.base.setAttribute('fill', swatch);
     this.tint.setAttribute('values', tint(swatch));
-    this.pale.setAttribute('opacity', color === '#2B63DC' ? 0.66 : 0.55);
-    const texture = fur(head);
+    this.pale.setAttribute('opacity', transition
+      ? lerp(patchLight(from.color), patchLight(to.color), mix) : patchLight(color));
+    const texture = fur(from?.head ?? head);
     if (this.texture.getAttribute('href') !== texture) this.texture.setAttribute('href', texture);
+    if (transition && from.head !== to.head) {
+      if (!this.nextTexture) {
+        this.nextTexture = this.texture.cloneNode(false);
+        this.texture.after(this.nextTexture);
+      }
+      const next = fur(to.head);
+      if (this.nextTexture.getAttribute('href') !== next) this.nextTexture.setAttribute('href', next);
+      this.nextTexture.setAttribute('opacity', mix);
+    } else if (this.nextTexture) {
+      this.nextTexture.setAttribute('opacity', 0);
+    }
   }
 
   layers(look) {
     const id = this.id;
     const layers = super.layers(look);
     // Match the shorter heart-shaped patch of the complete onboarding Owl.
-    this.maskScale = look.goggles === 'classic' ? 1 : 0.93;
+    layers.maskScale = look.goggles === 'classic' ? 1 : 0.93;
     if (look.goggles === 'classic') {
       layers.face = '<path d="M34 20 C50 12 61 20 61 34 C61 47 49 57.5 34 57.5 C19 57.5 7 47 7 34 C7 20 18 12 34 20Z"/>';
     }
