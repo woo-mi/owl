@@ -200,3 +200,5 @@
     animation-timing-function:cubic-bezier(.25,.55,.4,1);
   }
 }
+
+.wg-compact[data-tone="paused"] .wg-indicator::before { border:0; margin:7px; }
