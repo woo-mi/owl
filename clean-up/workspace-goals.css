@@ -231,7 +231,7 @@
 .wg-info h4 { text-transform:uppercase; font-size:13px; margin:0 0 10px; }
 .wg-info ol { list-style:none; padding:0; margin:0 0 20px; }
 .wg-info li { position:relative; padding:0 0 10px 34px; font-size:14.5px; }
-.wg-info li strong { display:block; font-size:15px; font-weight:600; }
+.wg-info li strong { display:block; font-size:15px; font-weight:500; }
 .wg-info li svg,.wg-info a svg { position:absolute; left:2px; top:3px; width:16px; height:16px; }
 .wg-info li svg { color:#008600; }
 .wg-info li:not(:last-child)::after { content:""; position:absolute; left:9.5px; top:23px; bottom:1px; width:1px; background:#dcdfe0; }
