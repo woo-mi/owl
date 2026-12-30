@@ -1,5 +1,3 @@
-import { TOOLS } from './tools.js';
-
 const artwork = window.OwlStudioArtwork;
 const NS = 'http://www.w3.org/2000/svg';
 const MID = 34;
@@ -22,7 +20,7 @@ function transform(node, x, y, angle = 0, sx = 1, sy = sx, cx = MID, cy = MID) {
     'translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + sx + ' ' + sy + ') translate(' + -cx + ' ' + -cy + ')');
 }
 
-// Give every Studio head and tool the same number of points, going clockwise
+// Give every Studio head the same number of points, going clockwise
 // from the top center. This keeps the outline continuous between unlike shapes.
 const contours = new Map();
 function contour(markup) {
@@ -55,10 +53,9 @@ function outline(points) {
 
 const shapes = new Map();
 function shape(look, heads) {
-  const id = look.tool || look.head;
-  const key = heads?.[id] || id;
+  const key = heads?.[look.head] || look.head;
   if (!shapes.has(key)) {
-    const markup = heads?.[id] || (look.tool ? '<path d="' + TOOLS[id].shape + '"/>' : artwork.getLayers(look).head);
+    const markup = heads?.[look.head] || artwork.getLayers(look).head;
     const points = contour(markup);
     shapes.set(key, { points, d: outline(points) });
   }
@@ -97,13 +94,12 @@ export class Owl {
             <g class="beak"></g>
             <g class="eyes"></g>
           </g>
-          <g class="ink" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
         </g>
         <g class="hat"></g>
       </g>`;
     this.body = svg.querySelector('.pose');
     this.head = svg.querySelector('#' + headId);
-    for (const name of ['features', 'mask', 'beak', 'eyes', 'ink', 'hat']) {
+    for (const name of ['features', 'mask', 'beak', 'eyes', 'hat']) {
       this[name] = svg.querySelector('.' + name);
     }
   }
@@ -136,13 +132,12 @@ export class Owl {
     });
   }
 
-  drawFace(look, zoom, { gazeX, gazeY, blink, wink = 0, yaw = 0 }) {
+  drawFace(look, { gazeX, gazeY, blink, wink = 0, yaw = 0 }) {
     this.setFace(look);
     const angle = yaw % (2 * Math.PI) ? Math.atan2(0.68 * Math.sin(yaw), Math.cos(yaw)) : 0;
     const center = project(MID, angle);
     const front = clamp(1 - (Math.abs(angle) - 1.65) / 1.05);
-    this.features.setAttribute('opacity', front * clamp(zoom * 2));
-    transform(this.features, MID, MID, 0, zoom);
+    this.features.setAttribute('opacity', front);
     const mask = angle && this.maskPoints.length
       ? outline(this.maskPoints.map(p => ({ x: project(p.x, angle).x, y: p.y })))
       : this.maskPath;
@@ -163,26 +158,11 @@ export class Owl {
         pupil.setAttribute('transform', 'translate(' + gazeX * distance + ' ' + gazeY * distance + ')');
       }
     }
-    this.hat.setAttribute('opacity', clamp(zoom * 2) * clamp(center.width * 2));
-    transform(this.hat, center.x + gazeX, 12 + gazeY, 0, center.width * zoom, zoom, MID, 12);
+    this.hat.setAttribute('opacity', clamp(center.width * 2));
+    transform(this.hat, center.x + gazeX, 12 + gazeY, 0, center.width, 1, MID, 12);
   }
 
-  drawIcon(tool, color, progress) {
-    if (this.tool !== tool) {
-      this.tool = tool;
-      this.ink.innerHTML = TOOLS[tool].lines.map(d =>
-        '<path pathLength="1" stroke-dasharray="1" d="' + d + '"/>').join('');
-      this.ink.setAttribute('stroke', mixColor(color, '#151225', 0.62));
-    }
-    const strokes = this.ink.children;
-    for (let i = 0; i < strokes.length; i++) {
-      const drawn = clamp(progress * (1 + (strokes.length - 1) * 0.48) - i * 0.48);
-      strokes[i].setAttribute('stroke-dashoffset', 1 - drawn);
-      strokes[i].setAttribute('opacity', drawn ? 1 : 0);
-    }
-  }
-
-  render({ from, to = from, mix = 1, draw = 1, ...pose }) {
+  render({ from, to = from, mix = 1, ...pose }) {
     const { x = 0, y, tilt, scale = 1, squash = 1, yaw = 0 } = pose;
     const depth = Math.hypot(Math.cos(yaw), 0.68 * Math.sin(yaw));
     transform(this.body, MID + x, MID + y, tilt, scale * depth / squash, scale * squash);
@@ -193,19 +173,11 @@ export class Owl {
       this.lastHead = path;
     }
     const face = mix < 0.5 ? from : to;
-    const surface = face.tool || face.head;
-    if (color !== this.lastColor || this.surface !== surface) {
+    if (color !== this.lastColor || this.surface !== face.head) {
       this.paint(color, face);
       this.lastColor = color;
-      this.surface = surface;
+      this.surface = face.head;
     }
-    this.features.style.display = this.hat.style.display = face.tool ? 'none' : '';
-    this.ink.style.display = face.tool ? '' : 'none';
-    if (face.tool) {
-      this.drawIcon(face.tool, color, draw);
-    } else {
-      const zoom = from.tool || to.tool ? Math.abs(mix * 2 - 1) : 1;
-      this.drawFace(face, zoom, pose);
-    }
+    this.drawFace(face, pose);
   }
 }

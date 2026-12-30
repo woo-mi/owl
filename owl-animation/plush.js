@@ -1,4 +1,4 @@
-import { Owl } from './owl.js?v=plush';
+import { Owl } from './owl.js?v=3';
 
 // Onboarding's Soft Owl textures are authored on a 68-unit stage. Use the
 // blank heads so the mask, beak, and both eyes can turn and blink separately.
@@ -49,7 +49,7 @@ function materials(id) {
     </radialGradient>
     <g id="${id}-fur">
       <rect width="68" height="68" class="base"/>
-      <image class="texture" width="68" height="68" filter="url(#${id}-tint)"/>
+      <image class="texture" width="68" height="68" transform="translate(-.68 -.68) scale(1.02)" filter="url(#${id}-tint)"/>
       <rect width="68" height="68" fill="url(#${id}-rim)"/>
     </g>
     <pattern id="${id}-body" patternUnits="userSpaceOnUse" width="68" height="68">
@@ -93,7 +93,7 @@ export class PlushOwl extends Owl {
     this.pale = defs.querySelector('.pale');
     this.head.setAttribute('fill', 'url(#' + id + '-body)');
     this.mask.setAttribute('fill', 'url(#' + id + '-mask)');
-    for (const part of [this.mask, this.eyes, this.beak, this.ink]) {
+    for (const part of [this.mask, this.eyes, this.beak]) {
       part.setAttribute('filter', 'url(#' + id + '-lift)');
     }
     // Keep a complete face visible even on a cold connection. Replace the
@@ -107,15 +107,14 @@ export class PlushOwl extends Owl {
     }, { once: true });
   }
 
-  paint(color, { head, tool }) {
+  paint(color, { head }) {
     // The motion studies also use intermediate colors between Studio swatches.
     const swatch = color === '#2B63DC' ? '#414DEA' : color;
     this.base.setAttribute('fill', swatch);
     this.tint.setAttribute('values', tint(swatch));
     this.pale.setAttribute('opacity', color === '#2B63DC' ? 0.66 : 0.55);
-    const texture = fur(tool ? 'rounded' : head);
+    const texture = fur(head);
     if (this.texture.getAttribute('href') !== texture) this.texture.setAttribute('href', texture);
-    this.texture.setAttribute('transform', tool ? 'translate(-10.2 -10.2) scale(1.3)' : 'translate(-.68 -.68) scale(1.02)');
   }
 
   layers(look) {

@@ -1,16 +1,15 @@
-import { Owl, clamp, lerp } from './owl.js?v=plush';
-import { PlushOwl } from './plush.js?v=2';
+import { Owl, clamp, lerp } from './owl.js?v=3';
+import { PlushOwl } from './plush.js?v=3';
 
 /*
  * ANIMATION STORYBOARD — milliseconds before each row's playback rate
  * Solo      0–2400   cycle through looks       8500–9900   squeeze and spring
  *           17600    wind up                   17900–18600 turn, then settle
- * Team      2150     start drawing tools       5300        return in pairs
- *           9500     draw final set            11700       turn back into Owls
+ * Team      2700     change looks left to right, then back at 9600
  * Shuffle   0–3100   quick changes             4100, 6450  look right, blink
  */
 const SOLO = { duration: 20128, swaps: 7, interval: 320, spin: 17900, spinLength: 690 };
-const TEAM = { duration: 16000, morph: 420, stroke: 510 };
+const TEAM = { duration: 16000, morph: 520, stagger: 550, first: 2700, second: 9600 };
 const SHUFFLE = {
   duration: 7578,
   changes: [0, 240, 510, 760, 1050, 1320, 1590, 1880, 2170, 2430, 2730, 3060, 4100, 6450],
@@ -103,48 +102,30 @@ function solo([owl], t, lap, delta, pointer) {
   });
 }
 
-// Each track preserves its own color. The silhouette reshapes before the ink
-// draws on, and the previous strokes erase before the next transformation.
-const crew = [
-  { color: '#A68AF6', changes: [[2150, 'inbox'], [4600, 'mail'], [7860, null], [9500, 'send'], [11700, null]] },
-  { color: '#F66CA5', changes: [[2300, 'calendar'], [5300, null], [7300, 'replies'], [9350, 'chat'], [12100, null]] },
-  { color: '#02AFF4', changes: [[3800, 'globe'], [6230, 'cross'], [8170, null], [10000, 'check'], [11850, null]] },
-  { color: '#F6BD05', changes: [[2400, 'search'], [5610, null], [7520, 'file'], [10550, 'plus'], [12300, null]] },
-];
+const crewColors = ['#A68AF6', '#F66CA5', '#02AFF4', '#F6BD05'];
 const teamGaze = [[0, 0.7], [975, 0.7], [1130, -0.9], [2740, -0.9], [2890, 0.9],
   [5500, 0.9], [5890, -0.8], [6910, -0.8], [7060, 0.85], [8690, 0.85], [9010, -0.7],
   [12000, -0.7], [12990, -0.7], [13200, 0.95], [14100, 0.95], [14300, -0.65], [15500, -0.65], [15700, 0.7]];
 
 function team(owls, t, lap) {
   owls.forEach((owl, i) => {
-    const { changes, color } = crew[i];
-    const face = n => look((i + n) % 3, (i * 2 + n + 1) % 3, 1 + (i + n) % 4, (i + n) % 4 === 2, color);
-    let to = face(lap * 2);
-    let from = to;
-    let start = -1000;
-    let count = 0;
-    for (const [beat, tool] of changes) {
-      if (beat > t) break;
-      from = to;
-      to = tool ? { tool, color } : face(lap * 2 + ++count);
-      start = beat;
-    }
-    const elapsed = t - start;
-    const mix = ramp(elapsed, 0, TEAM.morph);
+    const face = n => look((i + n) % 3, (i * 2 + n + 1) % 3, 1 + (i + n) % 4, (i + n) % 4 === 2, crewColors[i]);
+    const returning = t >= TEAM.second;
+    const start = returning ? TEAM.second + (owls.length - 1 - i) * TEAM.stagger : TEAM.first + i * TEAM.stagger;
+    const index = lap * 2 + Number(returning);
+    const mix = ramp(t, start, TEAM.morph);
     const kick = Math.sin(mix * Math.PI);
     const phase = TAU * t / TEAM.duration;
     const sway = Math.sin(phase * 5 + i * 1.8);
     const eyesTime = t - i * 53;
     const gazeX = track(eyesTime, teamGaze);
-    const faceWeight = lerp(from.tool ? 0 : 1, to.tool ? 0 : 1, mix);
     owl.render({
-      from, to, mix,
-      draw: mix < 0.5 ? 1 - ramp(mix, 0, 0.5) : ramp(elapsed, TEAM.morph * 0.5, TEAM.stroke),
-      x: 1.3 * sway, y: 1.45 * Math.sin(phase * 7 + i) - 3.7 * kick,
-      tilt: lerp(2.3 * sway, 6 * sway + 5 * gazeX, faceWeight) + (i % 2 ? -11 : 11) * kick,
-      squash: 1 - 0.14 * kick + 0.014 * sway, scale: 1 - 0.09 * kick,
+      from: face(index), to: face(index + 1), mix,
+      x: 1.3 * sway, y: 1.45 * Math.sin(phase * 7 + i) - 2.5 * kick,
+      tilt: 6 * sway + 5 * gazeX + (i % 2 ? -5 : 5) * kick,
+      squash: 1 - 0.07 * kick + 0.014 * sway, scale: 1 - 0.05 * kick,
       gazeX, gazeY: 0.48 * Math.sin(phase * 4 + i * 0.4),
-      blink: blink(eyesTime, [780, 1870, 5880, 8320, 12740, 14390, 14650]),
+      blink: Math.max(blink(eyesTime, [780, 1870, 5880, 8320, 12740, 14390, 14650]), blink(t, [start + TEAM.morph / 2])),
       wink: i === 2 ? blink(t, [3020], 430) : 0,
     });
   });
@@ -225,7 +206,7 @@ function tick(time) {
 }
 const scenes = [
   { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, rate: 0.65, still: 2400 },
-  { id: 'team', name: 'Owls turning into tools', scene: team, duration: TEAM.duration, rate: 0.65, still: 1020, count: 4 },
+  { id: 'team', name: 'Four Owls', scene: team, duration: TEAM.duration, rate: 0.65, still: 1020, count: 4 },
   { id: 'shuffle', name: 'Owl wardrobe shuffle', scene: shuffle, duration: SHUFFLE.duration, rate: 0.5, still: 4600 },
 ];
 const players = [Owl, PlushOwl].flatMap((Renderer, i) => {
