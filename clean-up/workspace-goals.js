@@ -49,7 +49,7 @@
     return patch;
   }
   const cardGoals = [
-    {...sourceGoals[2], target:'',
+    {...sourceGoals[2], target:'', references:[],
       update:'Departure Dec 20 is two days out, with the Dec 24 transfer go-ahead and Christmas dinner adults-only check still open.'},
     {...sourceGoals[1], id:'interfaces', title:'Clearer product interfaces',
       instruction:'Review product changes for usability before release.', metric:'Interface clarity',
@@ -70,7 +70,10 @@
         const existing = saved.find(item => item && item.id === goal.id);
         if (!existing) return goal;
         const patch = savedFields(existing);
-        if (id === 'v2' && goal.id === 'upcoming-renewals' && patch.target === sourceGoals[2].target) delete patch.target;
+        if (id === 'v2' && goal.id === 'upcoming-renewals') {
+          if (patch.target === sourceGoals[2].target) delete patch.target;
+          if (patch.references) patch.references = patch.references.filter(ref => ref !== 'Churn watch');
+        }
         return {...goal, ...patch};
       });
       const knownIds = new Set(goals.map(goal => goal.id));
