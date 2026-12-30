@@ -267,13 +267,14 @@
 ];
   function showCard(goal, trigger) {
     const renewal = goal.id === 'upcoming-renewals';
+    const summary = () => renewal && goal.instruction === cardGoals[0].instruction ? renewalSummary : goal.instruction;
     const history = renewal ? renewalHistory : [[goal.updated || 'Today', [[goal.status, goal.update || goal.instruction]]]];
     const activity = history.map(([date, items]) => `<h4>${esc(date)}</h4>
       <ol>${items.map(([title, copy]) => `<li>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 12l3 3 5-6')}<strong>${esc(title)}</strong>${esc(copy)}</li>`).join('')}</ol>`).join('');
     const links = renewal ? renewalLinks : goal.id === 'interfaces' ? renewalLinks.slice(0,3) : [];
-    const references = links.map(([title,url]) => `<a href="https://${url}" target="_blank" rel="noopener noreferrer">
+    const renderSources = () => links.map(([title,url]) => `<a href="https://${url}" target="_blank" rel="noopener noreferrer">
       ${icon('M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71')}
-      ${esc(title)}<small>${esc(url)}</small></a>`).join('') ||
+      ${esc(title)}<small>${esc(url)}</small></a>`).join('') +
       goal.references.map(ref => `<p>${esc(ref)}</p>`).join('') || '<p>No references yet.</p>';
     const modal = document.createElement('dialog');
     modal.className = 'wg-info';
@@ -282,15 +283,17 @@
       <div class="wg-reading">
         ${trigger.querySelector('.wg-indicator').outerHTML}
         <h3 id="wg-info-title">${esc(goal.title)}</h3>
-        <p>${esc(renewal ? renewalSummary : goal.instruction)}</p>
+        <p>${esc(summary())}</p>
         <div class="wg-modes"><div role="tablist" aria-label="Goal details">
           <button id="wg-ac" role="tab" aria-selected="true" aria-controls="wg-activity">Activity</button>
           <button id="wg-ref" role="tab" aria-selected="false" aria-controls="wg-sources" tabindex="-1">Reference</button>
         </div><small>${renewal ? 'Set Dec 18 · 19 mins ago' : esc(goal.updated)}</small></div>
         <section role="tabpanel" id="wg-activity" aria-labelledby="wg-ac" tabindex="0">${activity}</section>
-        <section role="tabpanel" id="wg-sources" aria-labelledby="wg-ref" tabindex="0" hidden>${references}</section>
+        <section role="tabpanel" id="wg-sources" aria-labelledby="wg-ref" tabindex="0" hidden>${renderSources()}</section>
       </div>
-      <footer>Only Owl edits its goals. Ask Owl in chat, like “Pause the pipeline goal until January.”</footer>`;
+      <footer><span>You can also ask Owl in chat, like “Pause the pipeline goal until January.”</span>
+        <button type="button" class="wg-info-edit" aria-haspopup="dialog">Edit</button>
+      </footer>`;
     const status = modal.querySelector('.wg-indicator');
     const colors = getComputedStyle(trigger);
     for (const key of ['--accent','--halo']) status.style.setProperty(key, colors.getPropertyValue(key));
@@ -326,7 +329,21 @@
       const r = modal.getBoundingClientRect();
       if (event.target === modal && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dismiss();
     };
-    modal.onclose = () => { modal.remove(); trigger.focus({preventScroll:true}); };
+    const edit = modal.querySelector('.wg-info-edit');
+    edit.onclick = () => {
+      selectedId = goal.id;
+      showEditor(goal, edit, activeApi, 'edit');
+      editor.addEventListener('close', () => {
+        modal.querySelector('h3').textContent = goal.title;
+        modal.querySelector('.wg-reading > p').textContent = summary();
+        panels[1].innerHTML = renderSources();
+        edit.focus({preventScroll:true});
+      }, {once:true});
+    };
+    modal.onclose = () => {
+      modal.remove();
+      document.querySelector(`#fsw-section-goals [data-wg-id="${goal.id}"]`)?.focus({preventScroll:true});
+    };
     document.body.append(modal);
     modal.showModal();
   }
