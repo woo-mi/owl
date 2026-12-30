@@ -190,12 +190,153 @@
     const heading = `<h3 id="wg-goal-title">${esc(goal.title)}</h3>`;
     return `<div class="wg-detail-column wg-layout-${version}"><article class="wg-card" aria-labelledby="wg-goal-title"><div class="wg-card-heading">${heading}${actions}</div><section class="wg-copy-group"><h4>Instruction</h4><p>${esc(goal.instruction)}</p></section>${measure(goal)}${references(goal, version)}</article></div>`;
   }
-  let openCard = '';
+  const renewalSummary = "December 21 change records add an Owl Overview grouping Needs you, Threads and recent work, plus updated thread navigation for enabled accounts. December 22 working-chat identity and request backlinks are not on a release branch. Existing releases document thread-only replies and Unread links, but no usability results establish easier conversation or thread finding; the success signal remains unconfirmed.";
+  const renewalHistory = [
+  [
+    "Today",
+    [
+      [
+        "Renewal blockers reviewed",
+        "Outstanding approvals are still blocking upcoming renewals."
+      ],
+      [
+        "Follow-up priorities updated",
+        "Accounts with the nearest renewal dates are first in line for follow-up."
+      ],
+      [
+        "Pricing exceptions flagged",
+        "Two renewal quotes need a pricing review before they can go out."
+      ],
+      [
+        "Approval reminders drafted",
+        "Drafts include the renewal date and the decision needed from each approver."
+      ]
+    ]
+  ],
+  [
+    "Dec 29",
+    [
+      [
+        "Renewal dates checked",
+        "The review flagged upcoming renewals that still need confirmation."
+      ],
+      [
+        "Account owners contacted",
+        "The team asked account owners to confirm next steps for each renewal."
+      ],
+      [
+        "Contract terms checked",
+        "The team compared notice periods against upcoming renewal dates."
+      ],
+      [
+        "Renewal tracker updated",
+        "Each account now lists the next step, the owner and the due date."
+      ]
+    ]
+  ]
+];
+  const renewalLinks = [
+  [
+    "Dated thread navigation and reply release history",
+    "app.notion.com/p/3fb5affbeac68162a122d3d34ab4ce4d"
+  ],
+  [
+    "Owl interaction design feedback and prototypes",
+    "app.notion.com/p/4105affbeac680b4a07ed3c56d2ade0d"
+  ],
+  [
+    "Current December Owl thread-related work plan",
+    "app.notion.com/p/4295affbeac681f3bd5fccfb12eec245"
+  ],
+  [
+    "Unreleased Owl chat identity and request backlinks",
+    "app.notion.com/p/43e5affbeac68195a7c9d9fedf384cdf"
+  ],
+  [
+    "Unreleased Chat Log and Work navigation changes",
+    "app.notion.com/p/43e5affbeac6812db0fecabae39c4e67"
+  ],
+  [
+    "December 21 Overview groups attention and threads",
+    "app.notion.com/p/43d5affbeac6815db67ac39753f16322"
+  ],
+  [
+    "December 21 thread navigation change",
+    "app.notion.com/p/43b5affbeac681c9abc3e530037cbd6b"
+  ]
+];
+  function showCard(goal, trigger) {
+    const renewal = goal.id === 'upcoming-renewals';
+    const history = renewal ? renewalHistory : [[goal.updated || 'Today', [[goal.status, goal.update || goal.instruction]]]];
+    const activity = history.map(([date, items]) => `<h4>${esc(date)}</h4>
+      <ol>${items.map(([title, copy]) => `<li>${icon('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 12l3 3 5-6')}<strong>${esc(title)}</strong>${esc(copy)}</li>`).join('')}</ol>`).join('');
+    const links = renewal ? renewalLinks : goal.id === 'interfaces' ? renewalLinks.slice(0,3) : [];
+    const references = links.map(([title,url]) => `<a href="https://${url}" target="_blank" rel="noopener noreferrer">
+      ${icon('M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71')}
+      ${esc(title)}<small>${esc(url)}</small></a>`).join('') ||
+      goal.references.map(ref => `<p>${esc(ref)}</p>`).join('') || '<p>No references yet.</p>';
+    const modal = document.createElement('dialog');
+    modal.className = 'wg-info';
+    modal.setAttribute('aria-labelledby','wg-info-title');
+    modal.innerHTML = `<button class="wg-dismiss" aria-label="Close goal details">${closeIcon}</button>
+      <div class="wg-reading">
+        ${trigger.querySelector('.wg-indicator').outerHTML}
+        <h3 id="wg-info-title">${esc(goal.title)}</h3>
+        <p>${esc(renewal ? renewalSummary : goal.instruction)}</p>
+        <div class="wg-modes"><div role="tablist" aria-label="Goal details">
+          <button id="wg-ac" role="tab" aria-selected="true" aria-controls="wg-activity">Activity</button>
+          <button id="wg-ref" role="tab" aria-selected="false" aria-controls="wg-sources" tabindex="-1">Reference</button>
+        </div><small>${renewal ? 'Set Dec 18 · 19 mins ago' : esc(goal.updated)}</small></div>
+        <section role="tabpanel" id="wg-activity" aria-labelledby="wg-ac" tabindex="0">${activity}</section>
+        <section role="tabpanel" id="wg-sources" aria-labelledby="wg-ref" tabindex="0" hidden>${references}</section>
+      </div>
+      <footer>Only Owl edits its goals. Ask Owl in chat, like “Pause the pipeline goal until January.”</footer>`;
+    const status = modal.querySelector('.wg-indicator');
+    const colors = getComputedStyle(trigger);
+    for (const key of ['--accent','--halo']) status.style.setProperty(key, colors.getPropertyValue(key));
+    modal.dataset.tone = trigger.dataset.tone;
+    const tabs = [...modal.querySelectorAll('[role=tab]')];
+    const panels = modal.querySelectorAll('[role=tabpanel]');
+    function select(index) {
+      modal.classList.toggle('is-reference', index === 1);
+      tabs.forEach((tab,i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+        panels[i].scrollTop = 0;
+      });
+      tabs[index].focus({preventScroll:true});
+    }
+    tabs.forEach((tab,i) => {
+      tab.onclick = () => select(i);
+      tab.onkeydown = event => {
+        if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+        event.preventDefault();
+        select(event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-i);
+      };
+    });
+    function dismiss() {
+      if (modal.classList.contains('leaving')) return;
+      modal.classList.add('leaving');
+      Promise.allSettled(modal.getAnimations().map(animation => animation.finished)).then(() => modal.close());
+    }
+    modal.querySelector('.wg-dismiss').onclick = dismiss;
+    modal.oncancel = event => { event.preventDefault(); dismiss(); };
+    modal.onclick = event => {
+      const r = modal.getBoundingClientRect();
+      if (event.target === modal && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dismiss();
+    };
+    modal.onclose = () => { modal.remove(); trigger.focus({preventScroll:true}); };
+    document.body.append(modal);
+    modal.showModal();
+  }
+
+
   function goalCard(g) {
     const paused = g.lifecycle === 'paused';
     const suffix = g.unit === '%' ? '%' : g.unit === 'days' ? ' days' : '';
     const baseline = g.unit === 'roles' ? 'roles filled' : g.baseline ? 'from ' + g.baseline + suffix : 'No baseline';
-    return `<button type="button" class="wg-compact" data-tone="${paused ? 'paused' : g.tone}" data-wg-action="card" data-wg-id="${g.id}">
+    return `<button type="button" class="wg-compact" aria-haspopup="dialog" data-tone="${paused ? 'paused' : g.tone}" data-wg-action="card" data-wg-id="${g.id}">
       <span class="wg-indicator">${paused ? 'Paused' : esc(g.status)}</span>
       <strong>${esc(g.title)}</strong>
       <span class="wg-summary">${esc(g.update || g.instruction)}</span>
@@ -211,10 +352,7 @@
       ${['v1','v2'].map(id => `<button type="button" data-wg-action="version" data-wg-version="${id}" aria-pressed="${id === version}">${id.toUpperCase()}</button>`).join('')}
     </div>`;
     if (version === 'v2') {
-      const current = goals.find(g => g.id === openCard);
-      return selector + `<div class="workspace-goals wg-cards" data-version="v2">${current
-        ? `<div><button class="wg-return" type="button" data-wg-action="back">← All goals</button>${detail(current)}</div>`
-        : goals.map(goalCard).join('')}</div>`;
+      return selector + `<div class="workspace-goals wg-cards" data-version="v2">${goals.map(goalCard).join('')}</div>`;
     }
     return selector + `<div class="workspace-goals" data-version="v1"><aside class="wg-navigator" aria-label="Goal navigator"><input class="wg-search" type="search" placeholder="Search goals" aria-label="Search goals" value="${esc(query)}" autocomplete="off"><div class="wg-filters" aria-label="Filter goals">${['all','active','paused','closed'].map(value => `<button type="button" data-wg-action="filter" data-wg-filter="${value}" aria-pressed="${filter === value}">${value[0].toUpperCase() + value.slice(1)}</button>`).join('')}</div><ul class="wg-goal-list">${visible.map(goal => `<li><button type="button" class="wg-goal-item" data-wg-action="select" data-wg-id="${goal.id}" aria-current="${goal.id === selectedId ? 'true' : 'false'}"><span class="wg-goal-title">${esc(goal.title)}</span><span class="wg-goal-assessment">${statusPill(goal)}${goal.lifecycle === 'paused' ? '<span class="wg-paused">Paused</span>' : ''}</span></button></li>`).join('')}</ul>${!visible.length ? `<p class="wg-list-empty">${filter === 'closed' ? 'No closed goals' : 'No goals found'}</p>` : ''}<button type="button" class="wg-closed-link" data-wg-action="filter" data-wg-filter="closed">Closed goals ${chevron}</button></aside>${detail(selected)}</div>`;
   }
@@ -247,16 +385,12 @@
     if (action === 'version') {
       const id = control.dataset.wgVersion;
       if (id === version || !['v1','v2'].includes(id)) return;
-      openCard = '';
       goals = activateVersion(id);
       try { localStorage.setItem(versionKey, version); } catch (_) {}
       refresh(api, `[data-wg-version="${version}"]`);
     } else if (action === 'card') {
-      selectedId = openCard = control.dataset.wgId;
-      refresh(api, '.wg-return');
-    } else if (action === 'back') {
-      openCard = '';
-      refresh(api, `[data-wg-id="${selectedId}"]`);
+      const goal = goals.find(item => item.id === control.dataset.wgId);
+      if (goal) showCard(goal, control);
     } else if (action === 'filter') {
       filter = control.dataset.wgFilter;
       refresh(api, `.wg-filters [data-wg-filter="${filter}"]`);
@@ -332,13 +466,12 @@
       if (creating) {
         goals.push(goal);
         selectedId = goal.id;
-        if (version === 'v2') openCard = goal.id;
         filter = 'all';
         query = '';
       }
       persist();
       closeEditor({restoreFocus:false});
-      refresh(activeApi, '[data-wg-action="edit"]');
+      refresh(activeApi, version === 'v2' ? `[data-wg-id="${selectedId}"]` : '[data-wg-action="edit"]');
       activeApi.announce(creating ? 'Goal created.' : 'Goal updated.');
     });
   }
