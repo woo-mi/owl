@@ -276,6 +276,7 @@
     const follow = () => window.dispatchEvent(new Event('clean-up-follow-latest'));
     function show(content, focus = 'h2') {
       card.innerHTML = content;
+      if (!card.isConnected) return;
       card.querySelector(focus)?.focus({preventScroll:true});
       follow();
     }
@@ -358,8 +359,8 @@
       }
     };
     for (const previous of messages.querySelectorAll('.goal-clarify:not(.gc-done)')) previous.querySelector('[data-cancel]')?.click();
-    messages.append(card);
     choose();
+    messages.dispatchEvent(new CustomEvent('goal-edit-request', {detail:{title:goal.title, card}}));
   }
 
   function showCard(goal, trigger) {

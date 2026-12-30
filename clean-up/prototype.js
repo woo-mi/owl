@@ -530,6 +530,22 @@
       ui.attachments.hidden = !attachmentNames.length;
     }
 
+    // Use the normal outgoing bubble without submitting the composer or generating a second reply.
+    ui.messages.addEventListener('goal-edit-request', event => {
+      const { title, card } = event.detail;
+      const message = makeMessage('user', `I want to edit ${title}`);
+      bubblePlayback.appendMessage(message);
+      card.hidden = true;
+      ui.messages.append(card);
+      scrollToBottom(ui['chat-scroll'], {force:true});
+      Promise.allSettled(message.getAnimations().map(a => a.finished)).then(() => {
+        card.hidden = false;
+        if (!card.isConnected) return;
+        if (document.activeElement === document.body) card.querySelector('h2')?.focus({preventScroll:true});
+        scrollToBottom(ui['chat-scroll'], {force:true});
+      });
+    });
+
     function sendMain(event) {
       event?.preventDefault();
       const value = ui['message-input']?.value.trim() || '';
