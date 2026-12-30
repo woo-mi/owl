@@ -1,4 +1,5 @@
-import { Owl, clamp, lerp } from './owl.js';
+import { Owl, clamp, lerp } from './owl.js?v=plush';
+import { PlushOwl } from './plush.js';
 
 /*
  * ANIMATION STORYBOARD — time in milliseconds, one clock per row
@@ -15,19 +16,19 @@ const SHUFFLE = {
   changes: [0, 240, 510, 760, 1050, 1320, 1590, 1880, 2170, 2430, 2730, 3060, 4100, 6450],
 };
 
-const { heads, eyes, goggles, horns } = window.OwlStudioArtwork.options;
+const { heads, eyes, goggles } = window.OwlStudioArtwork.options;
 const colors = [
   '#1E86FC', '#D6C54D', '#15B8A3', '#30B178', '#31B5D1', '#FE6A10',
   '#F69312', '#7D82DB', '#FA70AB', '#FB2C3F', '#E76DD8', '#905AFA',
   '#B7B9B7', '#2B63DC', '#A16C39', '#13C16F', '#D95C30',
 ];
-const hats = [0, 1, 0, 2, 0, 1, 0, 3];
+const accessories = ['none', 'feathered', 'santa'];
+const hats = [0, 1, 0, 2, 0, 1, 0, 0];
 function look(head, eye, mask, hat, color) {
-  return { head: heads[head].id, eyes: eyes[eye].id, goggles: goggles[mask].id, horns: horns[hat].id, color };
+  return { head: heads[head].id, eyes: eyes[eye].id, goggles: goggles[mask].id, horns: accessories[hat], color };
 }
 
-// Relatively prime cycles let the shuffle visit every combination, including
-// the two costumes, without repeating the same short sequence on each loop.
+// Relatively prime cycles let the shuffle visit every allowed combination.
 function wardrobe(i) {
   return look(i % 3, (i + Math.floor(i / 3)) % 3, (3 * i + 1) % 5, hats[i % hats.length], colors[i % colors.length]);
 }
@@ -61,21 +62,26 @@ const soloGaze = [[0, 0], [1050, 0], [1270, 0.78], [3150, 0.78], [3320, -0.86],
   [17600, -0.45], [18100, 0], [18700, 0.8], [19950, 0.8], [20128, 0]];
 const shrink = [[0, 1], [8480, 1], [8670, 1.06], [9080, 0.025], [9170, 0.025],
   [9510, 1.1], [9700, 0.965], [9880, 1]];
-const pointer = { x: 0, y: 0, strength: 0, active: false };
-const soloButton = document.querySelector('.solo');
-soloButton.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch') return;
-  const box = soloButton.getBoundingClientRect();
-  pointer.x = 2 * (event.clientX - box.left) / box.width - 1;
-  pointer.y = 2 * (event.clientY - box.top) / box.height - 1;
-  pointer.active = true;
-});
-soloButton.addEventListener('pointerleave', () => { pointer.active = false; });
+const plushLooks = [look(0, 0, 1, 0, '#2B63DC'), ...soloLooks.slice(1), soloLooks[0]];
+function watchPointer(button) {
+  const pointer = { x: 0, y: 0, strength: 0, active: false };
+  button.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const box = button.getBoundingClientRect();
+    pointer.x = 2 * (event.clientX - box.left) / box.width - 1;
+    pointer.y = 2 * (event.clientY - box.top) / box.height - 1;
+    pointer.active = true;
+  });
+  button.addEventListener('pointerleave', () => { pointer.active = false; });
+  return pointer;
+}
 
-function solo([owl], t, lap, delta) {
+function solo([owl], t, lap, delta, pointer) {
+  const looks = owl instanceof PlushOwl ? plushLooks : soloLooks;
+  const rise = owl instanceof PlushOwl ? 3 : 10;
   const index = Math.min(SOLO.swaps, Math.floor(t / SOLO.interval));
-  const style = n => n === SOLO.swaps ? soloLooks[lap % soloLooks.length] :
-    n < 0 ? soloLooks[(lap + soloLooks.length - 1) % soloLooks.length] : wardrobe(lap * SOLO.swaps + n);
+  const style = n => n === SOLO.swaps ? looks[lap % looks.length] :
+    n < 0 ? looks[(lap + looks.length - 1) % looks.length] : wardrobe(lap * SOLO.swaps + n);
   const mix = ramp(t - index * SOLO.interval, 0, 116);
   const spin = ramp(t, SOLO.spin, SOLO.spinLength);
   const windup = track(t, [[0, 0], [17500, 0], [17900, -0.36], [18100, 0],
@@ -88,7 +94,7 @@ function solo([owl], t, lap, delta) {
   pointer.strength = lerp(pointer.strength, Number(pointer.active), 1 - Math.exp(-delta / 110));
   owl.render({
     from: style(index - 1), to: style(index), mix,
-    y: -10 * (1 - ramp(t, 0, 1270)) + 1.3 * breath - 10 * ramp(t, 19800, 328),
+    y: -rise * (1 - ramp(t, 0, 1270)) + 1.3 * breath - rise * ramp(t, 19800, 328),
     x: 1.2 * turn, tilt: tilt + 1.2 * turn,
     squash: 1 + 0.012 * breath - 0.055 * Math.sin(mix * Math.PI),
     scale: track(t, shrink),
@@ -165,28 +171,44 @@ function shuffle([owl], t, lap) {
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function player(selector, scene, duration, still) {
-  const button = document.querySelector(selector);
-  const owls = Array.from(button.querySelectorAll('svg'), (svg, i) => new Owl(svg, selector.slice(1) + i));
+function player(section, Renderer, { id, name, scene, duration, still, count = 1 }) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = id;
+  section.append(button);
+  const owls = Array.from({ length: count }, (_, i) => {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 68 68');
+    svg.setAttribute('aria-hidden', 'true');
+    button.append(svg);
+    return new Renderer(svg, section.id + '-' + id + i);
+  });
+  const pointer = scene === solo ? watchPointer(button) : null;
   let elapsed = reducedMotion.matches ? still : 0;
   let paused;
+  let visible = false;
   function setPaused(value) {
     paused = value;
     button.classList.toggle('paused', paused);
-    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + button.dataset.name);
+    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + (Renderer === PlushOwl ? '3D ' : '') + name);
     if (!paused) schedule();
   }
   function render(delta) {
     elapsed += delta;
-    scene(owls, elapsed % duration, Math.floor(elapsed / duration), delta);
+    scene(owls, elapsed % duration, Math.floor(elapsed / duration), delta, pointer);
   }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio > 0;
+    if (visible && !paused) schedule();
+  }, { threshold: 0.01 });
+  observer.observe(button);
   button.addEventListener('click', () => setPaused(!paused));
   reducedMotion.addEventListener('change', event => setPaused(event.matches));
   setPaused(reducedMotion.matches);
   render(0);
   return delta => {
-    if (!paused) render(delta);
-    return !paused;
+    if (!paused && visible) render(delta);
+    return !paused && visible;
   };
 }
 
@@ -203,11 +225,15 @@ function tick(time) {
   if (playing.some(Boolean)) schedule();
   else previous = null;
 }
-const players = [
-  player('.solo', solo, SOLO.duration, 2400),
-  player('.team', team, TEAM.duration, 1020),
-  player('.shuffle', shuffle, SHUFFLE.duration, 4600),
+const scenes = [
+  { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, still: 2400 },
+  { id: 'team', name: 'Owls turning into tools', scene: team, duration: TEAM.duration, still: 1020, count: 4 },
+  { id: 'shuffle', name: 'Owl wardrobe shuffle', scene: shuffle, duration: SHUFFLE.duration, still: 4600 },
 ];
+const players = [Owl, PlushOwl].flatMap((Renderer, i) => {
+  const section = document.querySelectorAll('main > section')[i];
+  return scenes.map(scene => player(section, Renderer, scene));
+});
 document.addEventListener('visibilitychange', () => {
   previous = null;
   if (!document.hidden) schedule();

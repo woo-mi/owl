@@ -9,9 +9,15 @@ body {
 
 main {
   width: min(100%, 880px);
-  height: clamp(500px, 100svh, 1080px);
+}
+
+section {
+  height: max(500px, 100svh);
   display: grid;
   grid-template-rows: 39fr 29fr 32fr;
+  align-content: center;
+  box-sizing: border-box;
+  padding-block: max(0px, 50svh - 540px);
 }
 
 button {
@@ -33,11 +39,11 @@ button:focus-visible {
   border-radius: 16px;
 }
 
-svg { overflow: visible; pointer-events: none; }
-.solo svg { width: min(49vw, 26svh, 268px); }
+button > svg { overflow: visible; pointer-events: none; }
+.solo > svg { width: min(49vw, 26svh, 268px); }
 .team { gap: min(6vw, 6svh, 62px); }
-.team svg { width: min(17vw, 11svh, 116px); }
-.shuffle svg { width: min(32vw, 16svh, 164px); }
+.team > svg { width: min(17vw, 11svh, 116px); }
+.shuffle > svg { width: min(32vw, 16svh, 164px); }
 
 /* Keep the playback affordance out of the artwork. */
 button::after {

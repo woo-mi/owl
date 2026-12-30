@@ -35,6 +35,13 @@ function contour(markup) {
   const length = path.getTotalLength();
   const points = Array.from({ length: 160 }, (_, i) => path.getPointAtLength(i * length / 160));
   svg.remove();
+  // SVG assets can trace the same shape in either direction. Opposite
+  // windings would fold the surface in half midway through a morph.
+  const area = points.reduce((sum, p, i) => {
+    const next = points[(i + 1) % points.length];
+    return sum + p.x * next.y - p.y * next.x;
+  }, 0);
+  if (area < 0) points.reverse();
   const cost = point => Math.abs(point.x - MID) + point.y * 0.18;
   const start = points.reduce((best, p, i) => cost(p) < cost(points[best]) ? i : best, 0);
   const result = points.slice(start).concat(points.slice(0, start));
@@ -47,14 +54,15 @@ function outline(points) {
 }
 
 const shapes = new Map();
-function shape(look) {
+function shape(look, heads) {
   const id = look.tool || look.head;
-  if (!shapes.has(id)) {
-    const markup = look.tool ? '<path d="' + TOOLS[id].shape + '"/>' : artwork.getLayers(look).head;
+  const key = heads?.[id] || id;
+  if (!shapes.has(key)) {
+    const markup = heads?.[id] || (look.tool ? '<path d="' + TOOLS[id].shape + '"/>' : artwork.getLayers(look).head);
     const points = contour(markup);
-    shapes.set(id, { points, d: outline(points) });
+    shapes.set(key, { points, d: outline(points) });
   }
-  return shapes.get(id);
+  return shapes.get(key);
 }
 
 function morph(a, b, t) {
@@ -100,11 +108,20 @@ export class Owl {
     }
   }
 
+  layers(look) {
+    return artwork.getLayers(look);
+  }
+
+  paint(color) {
+    this.head.setAttribute('fill', color);
+    this.mask.setAttribute('fill', mixColor(color, '#ffffff', 0.46));
+  }
+
   setFace(look) {
     if (this.look && this.look.head === look.head && this.look.eyes === look.eyes &&
         this.look.goggles === look.goggles && this.look.horns === look.horns) return;
     this.look = look;
-    const layers = artwork.getLayers(look);
+    const layers = this.layers(look);
     this.hat.innerHTML = layers.horns;
     this.beak.innerHTML = layers.beak;
     this.maskPoints = layers.face ? contour(layers.face) : [];
@@ -115,18 +132,17 @@ export class Owl {
       const wrapper = document.createElementNS(NS, 'g');
       this.eyes.append(wrapper);
       wrapper.append(eye);
-      return { x, wrapper, pupil: eye.querySelector('ellipse:last-child') };
+      return { x, wrapper, pupil: eye.querySelector('ellipse:last-child, .pupil') };
     });
   }
 
-  drawFace(look, color, zoom, { gazeX, gazeY, blink, wink = 0, yaw = 0 }) {
+  drawFace(look, zoom, { gazeX, gazeY, blink, wink = 0, yaw = 0 }) {
     this.setFace(look);
     const angle = yaw % (2 * Math.PI) ? Math.atan2(0.68 * Math.sin(yaw), Math.cos(yaw)) : 0;
     const center = project(MID, angle);
     const front = clamp(1 - (Math.abs(angle) - 1.65) / 1.05);
     this.features.setAttribute('opacity', front * clamp(zoom * 2));
     transform(this.features, MID, MID, 0, zoom);
-    this.mask.setAttribute('fill', mixColor(color, '#ffffff', 0.46));
     const mask = angle && this.maskPoints.length
       ? outline(this.maskPoints.map(p => ({ x: project(p.x, angle).x, y: p.y })))
       : this.maskPath;
@@ -134,7 +150,7 @@ export class Owl {
       this.mask.setAttribute('d', mask);
       this.lastMask = mask;
     }
-    transform(this.mask, MID + gazeX * 1.4, MID + gazeY * 1.2);
+    transform(this.mask, MID + gazeX * 1.4, MID + gazeY * 1.2, 0, this.maskScale ?? 1);
     transform(this.beak, center.x + gazeX * 2.6, MID + gazeY * 2.2, 0, center.width, 1);
 
     for (const { x, wrapper, pupil } of this.pair) {
@@ -142,7 +158,10 @@ export class Owl {
       const open = 1 - 0.94 * Math.max(blink, x > MID ? wink : 0);
       const travel = pupil ? 2 : 3.3;
       transform(wrapper, eye.x + gazeX * travel, MID + gazeY * travel, 0, eye.width, open, x, MID);
-      if (pupil) pupil.setAttribute('transform', 'translate(' + gazeX * 3.6 + ' ' + gazeY * 3.6 + ')');
+      if (pupil) {
+        const distance = this.pupilTravel ?? 3.6;
+        pupil.setAttribute('transform', 'translate(' + gazeX * distance + ' ' + gazeY * distance + ')');
+      }
     }
     this.hat.setAttribute('opacity', clamp(zoom * 2) * clamp(center.width * 2));
     transform(this.hat, center.x + gazeX, 12 + gazeY, 0, center.width * zoom, zoom, MID, 12);
@@ -168,24 +187,25 @@ export class Owl {
     const depth = Math.hypot(Math.cos(yaw), 0.68 * Math.sin(yaw));
     transform(this.body, MID + x, MID + y, tilt, scale * depth / squash, scale * squash);
     const color = mix === 1 || from.color === to.color ? to.color : mixColor(from.color, to.color, mix);
-    const path = morph(shape(from), shape(to), mix);
+    const path = morph(shape(from, this.heads), shape(to, this.heads), mix);
     if (path !== this.lastHead) {
       this.head.setAttribute('d', path);
       this.lastHead = path;
     }
-    if (color !== this.lastColor) {
-      this.head.setAttribute('fill', color);
-      this.lastColor = color;
-    }
-
     const face = mix < 0.5 ? from : to;
+    const surface = face.tool || face.head;
+    if (color !== this.lastColor || this.surface !== surface) {
+      this.paint(color, face);
+      this.lastColor = color;
+      this.surface = surface;
+    }
     this.features.style.display = this.hat.style.display = face.tool ? 'none' : '';
     this.ink.style.display = face.tool ? '' : 'none';
     if (face.tool) {
       this.drawIcon(face.tool, color, draw);
     } else {
       const zoom = from.tool || to.tool ? Math.abs(mix * 2 - 1) : 1;
-      this.drawFace(face, color, zoom, pose);
+      this.drawFace(face, zoom, pose);
     }
   }
 }
