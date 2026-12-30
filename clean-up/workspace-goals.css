@@ -199,7 +199,7 @@
   }
 }
 
-.wg-compact[data-tone="paused"] .wg-indicator::before { border:0; margin:7px; }
+.wg-compact[data-tone="paused"] .wg-indicator::before { border:0; margin:7px 0 7px 7px; }
 
 .wg-info {
   position:fixed; inset:0; margin:auto; padding:0; border:0; border-radius:38px;
@@ -215,7 +215,7 @@
 .wg-dismiss svg { width:20px; height:20px; }
 .wg-reading { padding:36px 29px 20px; min-height:0; flex:1; display:flex; flex-direction:column; overflow-wrap:anywhere; }
 .wg-info .wg-indicator { margin:0; }
-.wg-info[data-tone=paused] .wg-indicator::before { border:0; margin:7px; }
+.wg-info[data-tone=paused] .wg-indicator::before { border:0; margin:7px 0 7px 7px; }
 .wg-info h3 { font:600 23px/30px Inter,sans-serif; margin:12px 0 8px; }
 .wg-info p { margin:0; color:#60636a; font-size:16px; }
 .wg-modes { display:flex; align-items:center; gap:16px; margin:26px 0 14px; }
