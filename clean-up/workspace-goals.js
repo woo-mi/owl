@@ -389,7 +389,7 @@
         <section role="tabpanel" id="wg-sources" aria-labelledby="wg-ref" tabindex="0" hidden>${renderSources()}</section>
       </div>
       <footer><span>You can also ask Owl in chat, like “Pause the pipeline goal until January.”</span>
-        <button type="button" class="wg-info-edit" aria-haspopup="dialog">Edit</button>
+        <button type="button" class="wg-info-edit">Edit goal</button>
       </footer>`;
     const status = modal.querySelector('.wg-indicator');
     const colors = getComputedStyle(trigger);
