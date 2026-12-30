@@ -176,7 +176,7 @@
 .wg-cards .wg-compact:hover { background:#f5f5f5; }
 .wg-compact:focus-visible { outline:2px solid #1b66c4; outline-offset:-2px; }
 .wg-indicator { display:flex; align-items:center; gap:8px; color:#696c70; margin-left:-2px; }
-.wg-indicator::before { content:""; width:8px; height:8px; box-sizing:content-box; border:6px solid var(--halo); background:var(--accent); border-radius:50%; }
+.wg-indicator::before { content:""; width:6px; height:6px; box-sizing:content-box; border:7px solid var(--halo); background:var(--accent); border-radius:50%; }
 .wg-compact strong { font-size:16px; font-weight:500; line-height:28px; margin:6px 0; }
 .wg-summary { color:#696c70; margin-bottom:18px; }
 .wg-values { margin-top:auto; display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; width:100%; line-height:24px; color:#74757c; }
@@ -186,3 +186,17 @@
 .wg-compact-track { width:100%; background:#dedee3; margin-top:6px; border-radius:4px; overflow:hidden; }
 .wg-compact-track span { display:block; background:var(--accent); height:6px; min-width:3px; border-radius:4px; }
 @media(max-width:960px) { .workspace-goals.wg-cards { grid-template-columns:minmax(0,1fr); } }
+
+@keyframes wg-halo {
+  0% { box-shadow:0 0 0 0 var(--halo); }
+  52%, 78% { box-shadow:0 0 0 7px var(--halo); }
+  100% { box-shadow:0 0 0 7px transparent; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .wg-compact:not([data-tone="paused"]) .wg-indicator::before {
+    border:0;
+    margin:7px;
+    animation:wg-halo 2.5s infinite;
+    animation-timing-function:cubic-bezier(.25,.55,.4,1);
+  }
+}
