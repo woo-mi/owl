@@ -44,7 +44,7 @@
     if (!headerName || !headerMark) return;
     const showV2Name = document.body.dataset.prototypeView === 'latest-oct-28' && activeVariant() === 'v2';
     headerName.textContent = active || showV2Name ? state.name : originalName;
-    headerMark.innerHTML = active ? artwork() : originalMark;
+    headerMark.innerHTML = active ? `<span class="pet-head">${artwork()}</span>` : originalMark;
     const trigger = document.getElementById('chief-profile');
     trigger.setAttribute('aria-label', `${trigger.getAttribute('aria-expanded') === 'true' ? 'Close' : 'Open'} ${headerName.textContent} workspace`);
     document.querySelector('.fsw-composer textarea')?.setAttribute('aria-label', `Message ${headerName.textContent} in workspace`);
