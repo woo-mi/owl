@@ -310,8 +310,16 @@
   .goal-clarify input,.goal-clarify textarea { font-size:16px; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .goal-clarify,.goal-clarify form,.gc-done p { animation:wg-enter 180ms ease-out; }
+  .goal-clarify:not(.gc-waiting) { animation:gc-reveal 380ms cubic-bezier(.2,.8,.2,1); }
+  .goal-clarify .bubble-typing,.gc-done p { animation:wg-enter 200ms ease-out; }
 }
 
 .gc-actions .gc-skip { color:#969696; }
 .gc-actions .gc-skip:hover,.gc-actions .gc-skip:focus-visible { color:#60636a; }
+
+#messages .goal-clarify.gc-waiting { padding:0; background:none; border:0; }
+.goal-clarify.gc-waiting > :not(.bubble-typing) { display:none; }
+@keyframes gc-reveal {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}

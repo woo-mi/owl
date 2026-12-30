@@ -534,16 +534,49 @@
     ui.messages.addEventListener('goal-edit-request', event => {
       const { title, card } = event.detail;
       const message = makeMessage('user', `I want to edit ${title}`);
+      message.querySelector('.message-meta').remove();
+      message.setAttribute('aria-label', 'You');
       bubblePlayback.appendMessage(message);
       card.hidden = true;
       ui.messages.append(card);
       scrollToBottom(ui['chat-scroll'], {force:true});
-      Promise.allSettled(message.getAnimations().map(a => a.finished)).then(() => {
+
+      // Keep the response in its original conversation even if the user navigates away.
+      function updateTurn(change) {
+        const top = ui.messages.offsetTop;
+        change();
+        if (card.isConnected) bubblePlayback.followLatest({shift: Math.max(0, top - ui.messages.offsetTop)});
+      }
+      if (reducedMotion.matches) {
         card.hidden = false;
-        if (!card.isConnected) return;
-        if (document.activeElement === document.body) card.querySelector('h2')?.focus({preventScroll:true});
-        scrollToBottom(ui['chat-scroll'], {force:true});
-      });
+        requestAnimationFrame(() => {
+          if (card.isConnected) scrollToBottom(ui['chat-scroll'], {force:true});
+        });
+        return;
+      }
+      const dots = document.createElement('div');
+      dots.className = 'bubble-typing';
+      dots.setAttribute('role', 'status');
+      dots.setAttribute('aria-label', 'Owl is typing');
+      dots.innerHTML = '<span></span><span></span><span></span>';
+      setTimeout(() => {
+        if (!card.isConnected || card.classList.contains('gc-done')) {
+          card.hidden = false;
+          return;
+        }
+        updateTurn(() => {
+          card.classList.add('gc-waiting');
+          card.prepend(dots);
+          card.hidden = false;
+        });
+        setTimeout(() => {
+          updateTurn(() => {
+            dots.remove();
+            card.classList.remove('gc-waiting');
+          });
+          if (card.isConnected && document.activeElement === document.body) card.querySelector('h2')?.focus({preventScroll:true});
+        }, 1450);
+      }, 520);
     });
 
     function sendMain(event) {
