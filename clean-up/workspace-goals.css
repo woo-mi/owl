@@ -218,6 +218,7 @@
 .wg-info[data-tone=paused] .wg-indicator::before { border:0; margin:7px 0 7px 7px; }
 .wg-info h3 { font:600 23px/30px Inter,sans-serif; margin:12px 0 8px; }
 .wg-info p { margin:0; color:#60636a; font-size:16px; }
+.wg-reading > p { text-wrap:pretty; }
 .wg-modes { display:flex; align-items:center; gap:16px; margin:26px 0 14px; }
 .wg-modes small { font-size:14px; color:#85888d; }
 .is-reference .wg-modes small { visibility:hidden; }
