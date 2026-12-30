@@ -210,9 +210,9 @@
 .wg-info[open] { display:flex; flex-direction:column; }
 .wg-info::backdrop { background:#0002; }
 .wg-info button { border:0; background:none; font:inherit; color:inherit; cursor:pointer; padding:0; }
-.wg-info .wg-dismiss { position:absolute; z-index:2; top:18px; right:18px; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; }
-.wg-dismiss:hover { background:#eee; }
-.wg-dismiss svg { width:20px; height:20px; }
+.wg-info .wg-dismiss { position:absolute; z-index:2; top:16px; right:16px; width:32px; height:32px; border-radius:8px; color:#303030; display:grid; place-items:center; }
+.wg-info .wg-dismiss:hover { background:#f4f4f4; }
+.wg-dismiss svg { width:16px; height:16px; }
 .wg-reading { padding:36px 29px 20px; min-height:0; flex:1; display:flex; flex-direction:column; overflow-wrap:anywhere; }
 .wg-info .wg-indicator { margin:0; }
 .wg-info[data-tone=paused] .wg-indicator::before { border:0; margin:7px 0 7px 7px; }
