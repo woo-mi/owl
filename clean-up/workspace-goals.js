@@ -116,8 +116,8 @@
   let opener;
   let activeApi = {};
 
-  function persist() {
-    try { localStorage.setItem(storageKey(version), JSON.stringify(goals)); } catch (_) { /* The current session still retains the update. */ }
+  function persist(id = version) {
+    try { localStorage.setItem(storageKey(id), JSON.stringify(snapshots[id])); } catch (_) { /* The current session still retains the update. */ }
   }
   function visibleGoals() {
     const search = query.trim().toLocaleLowerCase();
@@ -265,6 +265,103 @@
     "app.notion.com/p/43b5affbeac681c9abc3e530037cbd6b"
   ]
 ];
+  function startChatEdit(goal, api) {
+    const messages = document.getElementById('messages');
+    const card = document.createElement('article');
+    card.className = 'goal-clarify';
+    card.dataset.demoMessage = 'true';
+    card.setAttribute('aria-label', 'Owl · Edit goal');
+    const question = `What would you like to change about “${goal.title}”?`;
+    let custom = '';
+    const follow = () => window.dispatchEvent(new Event('clean-up-follow-latest'));
+    function show(content, focus = 'h2') {
+      card.innerHTML = content;
+      card.querySelector(focus)?.focus({preventScroll:true});
+      follow();
+    }
+    function choose() {
+      show(`<form>
+        <h2 tabindex="-1">${esc(question)}</h2>
+        <button class="gc-option" type="button" data-choice="details">
+          <span><b>Edit goal details</b><span>Change the goal name, instructions, or references.</span></span><em>Recommended</em>
+        </button>
+        <button class="gc-option" type="button" data-choice="measure">
+          <span><b>Update measure</b><span>Adjust the metric, baseline, target, or dates.</span></span>
+        </button>
+        <input name="custom" aria-label="New goal instructions" placeholder="Type new instructions" maxlength="5000" value="${esc(custom)}">
+        <div class="gc-actions"><button type="button" data-cancel>Cancel</button><button type="submit" ${custom.trim() ? '' : 'hidden'}>Continue</button></div>
+      </form>`);
+      const form = card.querySelector('form');
+      form.oninput = () => {
+        custom = form.elements.custom.value;
+        form.querySelector('[type=submit]').hidden = !custom.trim();
+      };
+      form.onsubmit = event => { event.preventDefault(); if (custom.trim()) edit('details', custom.trim()); };
+    }
+    function edit(choice, instruction = goal.instruction) {
+      const fields = choice === 'details'
+        ? {title:'Goal name', instruction:'Instructions', references:'References (one per line)'}
+        : {metric:'Metric', baseline:'Starting value', target:'Target', startDate:'Starting date', targetDate:'Target date'};
+      const values = {...goal, instruction, references:goal.references.join('\n')};
+      const inputs = Object.entries(fields).map(([key,label]) => {
+        const value = esc(values[key]);
+        const field = key === 'instruction' || key === 'references'
+          ? `<textarea name="${key}" rows="${key === 'instruction' ? 3 : 2}" maxlength="${key === 'instruction' ? 5000 : 8040}" ${key === 'instruction' ? 'required' : ''}>${value}</textarea>`
+          : `<input name="${key}" maxlength="250" value="${value}" ${key === 'title' ? 'required' : ''}>`;
+        return `<label>${label}${field}</label>`;
+      }).join('');
+      show(`<form><h2 tabindex="-1">${choice === 'details' ? 'Edit goal details' : 'Update measure'} · ${esc(goal.title)}</h2>
+        ${inputs}<div class="gc-actions"><button type="button" data-back>Back</button><button type="button" data-cancel>Cancel</button><button type="submit">Save changes</button></div></form>`);
+      const form = card.querySelector('form');
+      form.oninput = e => e.target.setCustomValidity('');
+      form.onsubmit = event => {
+        event.preventDefault();
+        const patch = {};
+        for (const [key,raw] of new FormData(form)) {
+          const value = raw.trim();
+          const field = form.elements[key];
+          if (field.required && !value) {
+            field.setCustomValidity('Enter a value.');
+            return field.reportValidity();
+          }
+          if (key === 'references') {
+            const refs = [...new Set(value.split('\n').map(s => s.trim()).filter(Boolean))];
+            if (refs.length > 40 || refs.some(ref => ref.length > 200)) {
+              field.setCustomValidity('Use up to 40 references, each 200 characters or fewer.');
+              return field.reportValidity();
+            }
+            patch.references = refs;
+          } else patch[key] = value;
+        }
+        Object.assign(goal,patch);
+        persist('v2');
+        api.rerender('goals');
+        finish(`Saved changes to “${goal.title}”.`);
+      };
+    }
+    function finish(text) {
+      card.classList.add('gc-done');
+      show(`<h2 tabindex="-1">${esc(question)}</h2><p>${esc(text)}</p>`);
+    }
+    card.onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.dataset.choice) edit(button.dataset.choice);
+      if (button.hasAttribute('data-back')) choose();
+      if (button.hasAttribute('data-cancel')) finish('Canceled. No changes saved.');
+    };
+    card.onkeydown = event => {
+      if (event.key === 'Escape' && card.querySelector('form')) {
+        event.preventDefault();
+        event.stopPropagation();
+        finish('Canceled. No changes saved.');
+      }
+    };
+    for (const previous of messages.querySelectorAll('.goal-clarify:not(.gc-done)')) previous.querySelector('[data-cancel]')?.click();
+    messages.append(card);
+    choose();
+  }
+
   function showCard(goal, trigger) {
     const renewal = goal.id === 'upcoming-renewals';
     const summary = () => renewal && goal.instruction === cardGoals[0].instruction ? renewalSummary : goal.instruction;
@@ -329,19 +426,18 @@
       const r = modal.getBoundingClientRect();
       if (event.target === modal && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dismiss();
     };
-    const edit = modal.querySelector('.wg-info-edit');
-    edit.onclick = () => {
-      selectedId = goal.id;
-      showEditor(goal, edit, activeApi, 'edit');
-      editor.addEventListener('close', () => {
-        modal.querySelector('h3').textContent = goal.title;
-        modal.querySelector('.wg-reading > p').textContent = summary();
-        panels[1].innerHTML = renderSources();
-        edit.focus({preventScroll:true});
-      }, {once:true});
+    let editing = false;
+    modal.querySelector('.wg-info-edit').onclick = () => {
+      editing = true;
+      dismiss();
     };
     modal.onclose = () => {
       modal.remove();
+      if (editing) {
+        window.MVPFullscreenWorkspace.close({restoreFocus:false, immediate:true});
+        startChatEdit(goal, activeApi);
+        return;
+      }
       document.querySelector(`#fsw-section-goals [data-wg-id="${goal.id}"]`)?.focus({preventScroll:true});
     };
     document.body.append(modal);

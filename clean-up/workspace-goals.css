@@ -272,3 +272,43 @@
 @media (prefers-reduced-motion:no-preference) {
   .wg-info-edit:active { transform:scale(.97); }
 }
+
+/* In-chat goal clarification, following UI Optimization. */
+#messages .goal-clarify {
+  box-sizing:border-box; position:relative; flex:none; align-self:flex-start;
+  width:100%; max-width:605px; padding:14px; border:1px solid #e4e6ea; border-radius:16px;
+  background:white; color:#24242a; font:400 14px/21px Inter,system-ui,sans-serif;
+  text-align:left; overflow-wrap:anywhere; white-space:normal;
+}
+.goal-clarify * { box-sizing:border-box; }
+.goal-clarify form { display:flex; flex-direction:column; gap:12px; margin:0; }
+.goal-clarify h2 { margin:0; font:600 14px/21px Inter,system-ui,sans-serif; outline:none; }
+.goal-clarify button { color:inherit; background:white; border:0; font:inherit; cursor:pointer; }
+.goal-clarify .gc-option,.goal-clarify input,.goal-clarify textarea {
+  width:100%; min-width:0; padding:12px 14px; border:1px solid #e8e8ea; border-radius:16px;
+  background:white; color:#24242a; font:400 14px/21px Inter,system-ui,sans-serif; text-align:left;
+}
+.gc-option { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.gc-option b { display:block; font-weight:500; }
+.gc-option span span,.goal-clarify input::placeholder { color:#24242a99; }
+.gc-option em { color:#0069e0; font-style:normal; font-weight:500; }
+.goal-clarify .gc-option:hover { background:#fafafa; border-color:#cbd0d8; }
+.goal-clarify label { display:grid; gap:4px; font-weight:500; }
+.goal-clarify textarea { resize:vertical; }
+.goal-clarify :is(input,textarea):focus { background:#f5f5f5; }
+.goal-clarify :is(button,input,textarea):focus-visible { outline:2px solid #0069e0; outline-offset:2px; }
+.gc-actions { display:flex; justify-content:flex-end; gap:6px; }
+.gc-actions button { border-radius:24px; padding:6px 10px; font:500 12px/17px Inter,sans-serif; }
+.gc-actions button:hover { background:#eee; }
+.gc-actions [data-back] { margin-right:auto; }
+.gc-actions [type=submit] { background:#333444; color:white; }
+.gc-actions [type=submit]:hover { background:#454658; }
+.gc-done h2 { color:#73767e; font-weight:500; }
+.gc-done p { margin:12px 0 0; font-weight:500; }
+@media(max-width:600px) {
+  .gc-option { flex-direction:column; align-items:flex-start; gap:6px; }
+  .goal-clarify input,.goal-clarify textarea { font-size:16px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .goal-clarify,.goal-clarify form,.gc-done p { animation:wg-enter 180ms ease-out; }
+}
