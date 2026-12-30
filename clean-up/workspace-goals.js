@@ -290,7 +290,7 @@
           <span><b>Update measure</b><span>Adjust the metric, baseline, target, or dates.</span></span>
         </button>
         <input name="custom" aria-label="New goal instructions" placeholder="Type new instructions" maxlength="5000" value="${esc(custom)}">
-        <div class="gc-actions"><button type="button" data-cancel>Cancel</button><button type="submit" ${custom.trim() ? '' : 'hidden'}>Continue</button></div>
+        <div class="gc-actions"><button type="button" data-cancel class="gc-skip">Skip</button><button type="submit" ${custom.trim() ? '' : 'hidden'}>Continue</button></div>
       </form>`);
       const form = card.querySelector('form');
       form.oninput = () => {
@@ -349,7 +349,7 @@
       if (!button) return;
       if (button.dataset.choice) edit(button.dataset.choice);
       if (button.hasAttribute('data-back')) choose();
-      if (button.hasAttribute('data-cancel')) finish('Canceled. No changes saved.');
+      if (button.hasAttribute('data-cancel')) finish(button.classList.contains("gc-skip") ? "Skipped." : "Canceled. No changes saved.");
     };
     card.onkeydown = event => {
       if (event.key === 'Escape' && card.querySelector('form')) {

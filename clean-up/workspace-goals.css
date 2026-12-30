@@ -312,3 +312,6 @@
 @media(prefers-reduced-motion:no-preference) {
   .goal-clarify,.goal-clarify form,.gc-done p { animation:wg-enter 180ms ease-out; }
 }
+
+.gc-actions .gc-skip { color:#969696; }
+.gc-actions .gc-skip:hover,.gc-actions .gc-skip:focus-visible { color:#60636a; }
