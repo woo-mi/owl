@@ -220,7 +220,7 @@
 .wg-info p { margin:0; color:#60636a; font-size:16px; }
 .wg-reading > p { text-wrap:pretty; }
 .wg-modes { display:flex; align-items:center; gap:16px; margin:26px 0 14px; }
-.wg-modes small { font-size:14px; color:#85888d; }
+.wg-modes small { font-size:14px; color:#85888d; opacity:0.8; }
 .is-reference .wg-modes small { visibility:hidden; }
 .wg-modes [role=tablist] { position:relative; display:flex; flex:none; padding:2px; gap:2px; background:#efefef; border-radius:10px; }
 .wg-modes [role=tablist]::before { content:""; position:absolute; width:67px; height:32px; border-radius:8px; background:white; }
