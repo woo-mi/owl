@@ -5,7 +5,6 @@ import { Owl } from './owl.js?v=plush';
 const assets = new URL('../new-onboarding/assets/', import.meta.url);
 const source = name => new URL(name + '.png', assets).href;
 const blue = source('owl-soft-blue');
-const santa = source('santa-hat-plush');
 const fur = head => source('owl-soft-' + head + '-blank-blue');
 const plumes = head => source('owl-soft-' + head + '-feathered-blue');
 const details = new Image();
@@ -137,8 +136,6 @@ export class PlushOwl extends Owl {
       layers.horns = `<g clip-path="url(#${id}-brows)">
         <image href="${plumes(look.head)}" width="68" height="68" filter="url(#${id}-dark)"/>
       </g>`;
-    } else if (look.horns === 'santa') {
-      layers.horns = `<image href="${santa}" x="0" y="-16" width="73" height="48.667"/>`;
     }
     return layers;
   }

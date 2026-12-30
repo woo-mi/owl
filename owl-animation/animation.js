@@ -1,15 +1,15 @@
 import { Owl, clamp, lerp } from './owl.js?v=plush';
-import { PlushOwl } from './plush.js';
+import { PlushOwl } from './plush.js?v=2';
 
 /*
- * ANIMATION STORYBOARD — time in milliseconds, one clock per row
- * Solo      0–1300   tumble through looks      8500–9900   squeeze and spring
+ * ANIMATION STORYBOARD — milliseconds before each row's playback rate
+ * Solo      0–2400   cycle through looks       8500–9900   squeeze and spring
  *           17600    wind up                   17900–18600 turn, then settle
  * Team      2150     start drawing tools       5300        return in pairs
  *           9500     draw final set            11700       turn back into Owls
  * Shuffle   0–3100   quick changes             4100, 6450  look right, blink
  */
-const SOLO = { duration: 20128, swaps: 7, interval: 180, spin: 17900, spinLength: 690 };
+const SOLO = { duration: 20128, swaps: 7, interval: 320, spin: 17900, spinLength: 690 };
 const TEAM = { duration: 16000, morph: 420, stroke: 510 };
 const SHUFFLE = {
   duration: 7578,
@@ -22,15 +22,13 @@ const colors = [
   '#F69312', '#7D82DB', '#FA70AB', '#FB2C3F', '#E76DD8', '#905AFA',
   '#B7B9B7', '#2B63DC', '#A16C39', '#13C16F', '#D95C30',
 ];
-const accessories = ['none', 'feathered', 'santa'];
-const hats = [0, 1, 0, 2, 0, 1, 0, 0];
-function look(head, eye, mask, hat, color) {
-  return { head: heads[head].id, eyes: eyes[eye].id, goggles: goggles[mask].id, horns: accessories[hat], color };
+function look(head, eye, mask, feathered, color) {
+  return { head: heads[head].id, eyes: eyes[eye].id, goggles: goggles[mask].id, horns: feathered ? 'feathered' : 'none', color };
 }
 
 // Relatively prime cycles let the shuffle visit every allowed combination.
 function wardrobe(i) {
-  return look(i % 3, (i + Math.floor(i / 3)) % 3, (3 * i + 1) % 5, hats[i % hats.length], colors[i % colors.length]);
+  return look(i % 3, (i + Math.floor(i / 3)) % 3, (3 * i + 1) % 5, i % 4 === 1, colors[i % colors.length]);
 }
 
 const TAU = 2 * Math.PI;
@@ -53,8 +51,8 @@ function blink(t, beats, length = 190) {
 }
 
 const soloLooks = [
-  look(0, 1, 1, 0, '#A58AF7'), look(1, 0, 2, 0, '#FA70AB'),
-  look(0, 2, 3, 0, '#1E86FC'), look(2, 1, 4, 0, '#15B8A3'),
+  look(0, 1, 1, false, '#A58AF7'), look(1, 0, 2, false, '#FA70AB'),
+  look(0, 2, 3, false, '#1E86FC'), look(2, 1, 4, false, '#15B8A3'),
 ];
 const soloGaze = [[0, 0], [1050, 0], [1270, 0.78], [3150, 0.78], [3320, -0.86],
   [5300, -0.86], [5500, 0.1], [6960, 0.1], [7110, 0.8], [8400, 0.8], [8790, 0],
@@ -62,7 +60,7 @@ const soloGaze = [[0, 0], [1050, 0], [1270, 0.78], [3150, 0.78], [3320, -0.86],
   [17600, -0.45], [18100, 0], [18700, 0.8], [19950, 0.8], [20128, 0]];
 const shrink = [[0, 1], [8480, 1], [8670, 1.06], [9080, 0.025], [9170, 0.025],
   [9510, 1.1], [9700, 0.965], [9880, 1]];
-const plushLooks = [look(0, 0, 1, 0, '#2B63DC'), ...soloLooks.slice(1), soloLooks[0]];
+const plushLooks = [look(0, 0, 1, false, '#2B63DC'), ...soloLooks.slice(1), soloLooks[0]];
 function watchPointer(button) {
   const pointer = { x: 0, y: 0, strength: 0, active: false };
   button.addEventListener('pointermove', event => {
@@ -82,7 +80,7 @@ function solo([owl], t, lap, delta, pointer) {
   const index = Math.min(SOLO.swaps, Math.floor(t / SOLO.interval));
   const style = n => n === SOLO.swaps ? looks[lap % looks.length] :
     n < 0 ? looks[(lap + looks.length - 1) % looks.length] : wardrobe(lap * SOLO.swaps + n);
-  const mix = ramp(t - index * SOLO.interval, 0, 116);
+  const mix = ramp(t - index * SOLO.interval, 0, 150);
   const spin = ramp(t, SOLO.spin, SOLO.spinLength);
   const windup = track(t, [[0, 0], [17500, 0], [17900, -0.36], [18100, 0],
     [18590, 0.29], [18840, -0.12], [19150, 0]]);
@@ -120,7 +118,7 @@ const teamGaze = [[0, 0.7], [975, 0.7], [1130, -0.9], [2740, -0.9], [2890, 0.9],
 function team(owls, t, lap) {
   owls.forEach((owl, i) => {
     const { changes, color } = crew[i];
-    const face = n => look((i + n) % 3, (i * 2 + n + 1) % 3, 1 + (i + n) % 4, (i + n) % 4 === 2 ? 1 : 0, color);
+    const face = n => look((i + n) % 3, (i * 2 + n + 1) % 3, 1 + (i + n) % 4, (i + n) % 4 === 2, color);
     let to = face(lap * 2);
     let from = to;
     let start = -1000;
@@ -171,7 +169,7 @@ function shuffle([owl], t, lap) {
 }
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-function player(section, Renderer, { id, name, scene, duration, still, count = 1 }) {
+function player(section, Renderer, { id, name, scene, duration, rate, still, count = 1 }) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = id;
@@ -194,7 +192,7 @@ function player(section, Renderer, { id, name, scene, duration, still, count = 1
     if (!paused) schedule();
   }
   function render(delta) {
-    elapsed += delta;
+    elapsed += delta * rate;
     scene(owls, elapsed % duration, Math.floor(elapsed / duration), delta, pointer);
   }
   const observer = new IntersectionObserver(([entry]) => {
@@ -226,9 +224,9 @@ function tick(time) {
   else previous = null;
 }
 const scenes = [
-  { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, still: 2400 },
-  { id: 'team', name: 'Owls turning into tools', scene: team, duration: TEAM.duration, still: 1020, count: 4 },
-  { id: 'shuffle', name: 'Owl wardrobe shuffle', scene: shuffle, duration: SHUFFLE.duration, still: 4600 },
+  { id: 'solo', name: 'Owl spin', scene: solo, duration: SOLO.duration, rate: 0.65, still: 2400 },
+  { id: 'team', name: 'Owls turning into tools', scene: team, duration: TEAM.duration, rate: 0.65, still: 1020, count: 4 },
+  { id: 'shuffle', name: 'Owl wardrobe shuffle', scene: shuffle, duration: SHUFFLE.duration, rate: 0.5, still: 4600 },
 ];
 const players = [Owl, PlushOwl].flatMap((Renderer, i) => {
   const section = document.querySelectorAll('main > section')[i];
