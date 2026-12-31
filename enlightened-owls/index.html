@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <title>Enlightened Owls</title>
-  <link rel="stylesheet" href="studio.css?v=navbar">
+  <link rel="stylesheet" href="studio.css?v=owl-grid">
   <link rel="preload" href="../new-onboarding/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="artwork.js">
-  <script type="module" src="studio.js?v=presets"></script>
+  <script type="module" src="studio.js?v=owl-grid"></script>
 </head>
 <body>
   <header>
@@ -72,16 +72,9 @@
     </section>
   </main>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
-  <dialog id="presets" aria-labelledby="presetTitle" aria-describedby="presetSource">
+  <dialog id="presets" aria-label="Choose an owl preset">
     <div class="presetHeader">
-      <div class="dialogBar">
-        <div>
-          <h2 id="presetTitle">Choose a preset</h2>
-          <p id="presetSource">Brand palette · Black · E00 · 65 owls</p>
-        </div>
-        <button class="round close" aria-label="Close presets"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
-      </div>
-      <div id="patternLabels" aria-hidden="true"></div>
+      <button class="round close" aria-label="Close presets"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
     </div>
     <div id="presetGrid"></div>
   </dialog>

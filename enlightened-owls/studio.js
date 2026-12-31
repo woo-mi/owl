@@ -228,23 +228,10 @@ window.addEventListener('hashchange',() => {
 const presetDialog = byId('presets');
 const presetGrid = byId('presetGrid');
 function buildPresets() {
-  byId('patternLabels').innerHTML = parts[1].names.map((name,i) =>
-    `<span>${partCode(parts[1],i)}<small>${name}</small></span>`).join('');
-  presetGrid.innerHTML = parts[0].names.map((name,h) =>
-    `<section class="presetRow" aria-labelledby="row${h}">
-      <h3 id="row${h}">${partCode(parts[0],h)}<span>${name}</span></h3>
-    </section>`).join('');
-  for (const [i,p] of presets.entries()) {
-    const [head, pattern, mask, beak] = parts.map(part=>partCode(part,p[part.key]));
-    const label = [head,pattern,'E00',mask,beak,p.code].join(' · ');
-    const desc = parts.map(part=>part.names[p[part.key]]).join(', ');
-    presetGrid.children[p.head].insertAdjacentHTML('beforeend',
-      `<button class="presetTile" data-index="${i}" title="${label}" aria-label="${label}, ${desc}">
-        ${owl(p)}
-        <span class="faceCodes">${mask} · ${beak}</span>
-        <span class="mobilePattern">${pattern}</span>
-      </button>`);
-  }
+  presetGrid.innerHTML = presets.map((p,i) => {
+    const description = parts.map(part=>part.names[p[part.key]]).join(', ');
+    return `<button class="presetTile" data-index="${i}" aria-label="Owl ${i+1}, ${description}, ${p.code}">${owl(p)}</button>`;
+  }).join('');
 }
 byId('preset').onclick = () => {
   if (!presetGrid.childElementCount) buildPresets();
@@ -276,16 +263,8 @@ presetGrid.onkeydown = event => {
     case 'End': dest=buttons.length-1; break;
     case 'ArrowUp':
     case 'ArrowDown': {
-      // On narrow screens, a head row wraps onto several lines.
-      const down = event.key==='ArrowDown';
-      const here = event.target.getBoundingClientRect();
-      const candidates = buttons.map((button,i)=>({i,box:button.getBoundingClientRect()}))
-        .filter(({box})=>down ? box.top>here.bottom : box.bottom<here.top);
-      const row = down ? candidates[0] : candidates.at(-1);
-      if (!row) break;
-      const nearest = candidates.filter(({box})=>box.top===row.box.top)
-        .sort((a,b)=>Math.abs(a.box.left-here.left)-Math.abs(b.box.left-here.left));
-      dest = nearest[0].i;
+      const columns = getComputedStyle(presetGrid).gridTemplateColumns.split(' ').length;
+      dest = current + (event.key==='ArrowDown' ? columns : -columns);
       break;
     }
     default: return;
