@@ -13,7 +13,7 @@
   --line: #e6e5e0;
   --active: #fff6c8;
   --paper: #f7f7f3;
-  --bar: 58px;
+  --bar: clamp(66px, 8svh, 78px);
   --cell: 44px;
   --gutter: 7px;
   --spacing: 11px;
@@ -39,20 +39,23 @@ button>svg:not(.art):not(.symbol){
   stroke-linejoin:round;stroke-linecap:round;
 }
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-body{padding-top:clamp(0px,calc((100svh - 680px) * .18),56px)}
-.topbar,main{width:calc(100% - 28px);max-width:var(--column);margin-inline:auto}
+header{border-bottom:1px solid var(--line)}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;height:var(--bar);
+  max-width:1660px;margin:auto;padding:0 clamp(26px,3.7vw,80px);
 }
 .wordmark,.actions{display:flex;align-items:center}
-.wordmark{font-size:18px;font-weight:680;letter-spacing:-.64px;gap:8px}
-#brand{width:30px}
-.actions{gap:14px;font-weight:550;font-size:13px;letter-spacing:-.2px}
-#reset{padding:10px 4px}
-.pill{border-radius:100px;letter-spacing:-.2px;min-height:36px;padding:0 14px;gap:7px}
+.wordmark{font-size:21px;font-weight:680;letter-spacing:-.85px;gap:11px}
+#brand{width:36px}
+.actions{gap:24px;font-weight:550;font-size:14px;letter-spacing:-.2px}
+#preset,#reset{padding:10px 4px}
+.pill{border-radius:100px;letter-spacing:-.2px;min-height:44px;padding:0 21px}
 #download{background:var(--ink);color:white}
-main{padding:4px 0 18px}
-.topbar button>svg,.stage button>svg{max-width:16px;max-height:16px}
+main{
+  width:calc(100% - 28px);max-width:var(--column);margin-inline:auto;
+  padding:clamp(12px,2.7svh,32px) 0 18px;
+}
+.stage button>svg{max-width:16px;max-height:16px}
 .stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:8px;z-index:3;height:var(--preview);
@@ -126,7 +129,7 @@ body:has(dialog[open]){overflow:hidden}
 #large{width:78%;margin:11% auto}
 @media(hover:hover){
   #download:hover{background:#39382d}
-  #reset:hover,#allColors:hover{color:#69675c}
+  #preset:hover,#reset:hover,#allColors:hover{color:#69675c}
   .history button:enabled:hover,.close:hover,#expand:hover{background:#efeee8}
   #shuffle:hover{background:#ffdc24}
   .tile:not([aria-checked=true]):hover,.variant:not([aria-pressed=true]):hover{
@@ -135,44 +138,59 @@ body:has(dialog[open]){overflow:hidden}
   .color:not([aria-checked=true]):hover{box-shadow:inset 0 0 0 1px #aaa99f}
 }
 @media(min-width:480px) and (max-height:630px){
-  :root{--preview:138px;--spacing:8px;--bar:50px;--cell:40px;--gutter:6px}
+  :root{--preview:138px;--spacing:8px;--cell:40px;--gutter:6px}
   .controls{padding-top:10px}
 }
 @media(max-width:900px){
+  :root{--bar:68px}
+  .topbar{padding:0 22px}
+  .actions{gap:14px}
+  .wordmark{font-size:19px}
   .variant{scroll-margin-top:84px}
   #gallery{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media(max-width:479px){
-  :root{--preview:clamp(132px,18svh,156px);--bar:52px;--column:366px;--gutter:6px;--spacing:10px}
-  body{padding-top:0}
+  :root{--preview:clamp(132px,18svh,156px);--column:366px;--gutter:6px;--spacing:10px}
+  main{padding-top:10px}
   .toolbar{flex-direction:column;padding:1px 0}
   .previewTools{flex-direction:column-reverse}
   .toolbar button{width:36px;height:36px}
   .controls{padding-top:12px}
   .group{display:block}
   .label{height:auto;flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-  .wordmark{gap:7px;font-size:17px;letter-spacing:-.6px}
-  #brand{width:27px}
-  .actions{gap:7px;font-size:13px}
-  #reset{width:34px}
-  #reset span,.format{display:none}
-  #download{min-height:34px;gap:6px;padding:0 12px}
   h1{font-size:20px}
 }
 @media(max-width:600px){
+  :root{--bar:62px}
+  .topbar{padding:0 16px}
+  .wordmark{gap:7px;font-size:17px;letter-spacing:-.6px}
+  #brand{width:29px}
+  .actions{gap:7px;font-size:13px}
+  #preset{gap:5px}
+  #reset{width:34px}
+  #reset span,.format{display:none}
+  #download{min-height:36px;gap:6px;padding:0 14px}
+  #download>svg:not(.art){width:16px}
   .dialogBar{padding:14px 16px}
   .dialogBar h2{font-size:20px}
   #gallery{padding:2px 14px 18px;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
   .variant{gap:5px;font-size:11px;border-radius:9px;padding:7px 0}
   #zoom .close{top:8px;right:8px}
 }
-@media(max-width:359px){
-  .wordmark{font-size:16px}
-  #download{font-size:0;gap:0;width:36px;padding:0}
+@media(max-width:460px){
+  #download{width:36px;padding:0}
+  #download span{display:none}
+}
+@media(max-width:365px){
+  .topbar{padding:0 clamp(10px,calc(15vw - 38px),16px)}
+  .wordmark{font-size:clamp(15px,4.6vw,16px);gap:5px}
+  #brand{width:24px}
+  .actions{gap:4px}
+  h1{font-size:19px}
 }
 @media(max-width:479px) and (max-height:700px){
   :root{--preview:116px;--spacing:8px}
-  main{padding-bottom:10px}
+  main{padding:8px 0 6px}
   .controls{padding-top:10px}
   .label{margin-bottom:3px}
 }
@@ -184,13 +202,6 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 /* The full Pen sheet is five head rows with thirteen pattern columns. */
-.controlHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#preset{
-  gap:6px;min-height:34px;border-radius:100px;padding:0 12px;
-  font-size:13px;font-weight:550;letter-spacing:-.2px;
-  box-shadow:inset 0 0 0 1px #d9d8d0,0 1px 2px #1d1c1208;
-}
-#preset>svg:not(.art){width:17px;height:17px}
 #presets{
   --inset:clamp(16px,2vw,32px);
   --cols:48px repeat(13,minmax(0,1fr));
@@ -226,7 +237,6 @@ body:has(dialog[open]){overflow:hidden}
 .presetTile[aria-pressed=true]:focus-visible{outline:none}
 .presetRow h3 span,.presetTile .mobilePattern{display:none}
 @media(hover:hover){
-  #preset:hover{background:var(--paper);box-shadow:inset 0 0 0 1px #b9b8ae}
   .presetTile[aria-pressed=false]:hover{background:var(--paper);box-shadow:inset 0 0 0 1px #d9d8d0}
 }
 @media(min-width:901px) and (max-width:1130px){
@@ -250,8 +260,4 @@ body:has(dialog[open]){overflow:hidden}
   #presets{--cols:repeat(5,minmax(0,1fr));--inset:14px;border-radius:20px}
   #presetSource{font-size:12px}
   .presetTile{padding:7px 0;border-radius:9px}
-}
-@media(max-width:365px){
-  .controlHeading h1{font-size:19px}
-  #preset{padding:0 10px}
 }
