@@ -204,3 +204,78 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   *,*::after,*::before{animation:none!important;transition:none!important}
 }
+
+/* The full Pen sheet is five head rows with thirteen pattern columns. */
+.controlHeading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#preset{
+  gap:8px;min-height:40px;border-radius:100px;padding:0 16px;
+  font-size:14px;font-weight:550;letter-spacing:-.2px;
+  box-shadow:inset 0 0 0 1px #d9d8d0,0 1px 2px #1d1c1208;
+}
+#preset>svg:not(.art){width:17px;height:17px}
+#presets{
+  --inset:clamp(16px,2vw,32px);
+  --cols:48px repeat(13,minmax(0,1fr));
+  --grid-gap:clamp(4px,.55vw,9px);
+  width:1320px;max-width:calc(100vw - 56px);max-height:92svh;
+  scroll-padding-block:150px 14px;
+}
+.presetHeader{position:sticky;z-index:1;top:0;background:white}
+#presets .dialogBar{position:static;padding:24px var(--inset) 18px}
+#presetSource{margin:5px 0 0;color:#6d6c64;font-size:13px;letter-spacing:-.1px}
+#patternLabels,.presetRow{
+  display:grid;grid-template-columns:var(--cols);column-gap:var(--grid-gap);align-items:center;
+  margin:0 var(--inset);
+}
+#patternLabels{
+  padding:6px 0 12px;text-align:center;font-size:12px;font-weight:620;
+  border-bottom:1px solid #cdccc3;
+}
+#patternLabels span:first-child{grid-column:2}
+#patternLabels small{display:block;font-size:11px;font-weight:450;color:#68675e;margin-top:4px;letter-spacing:-.2px}
+.presetRow{padding:8px 0}
+.presetRow+.presetRow{border-top:1px solid var(--line)}
+.presetRow h3{margin:0;font-size:13px;font-weight:620}
+#presetGrid{padding-bottom:10px}
+.presetTile{
+  position:relative;min-width:0;flex-direction:column;gap:6px;
+  padding:8px 0;border-radius:12px;font-size:11px;line-height:1.2;
+  color:#6d6c64;font-weight:480;font-variant-numeric:tabular-nums;
+}
+.presetTile .art{width:77%;max-width:clamp(50px,7.5svh,72px);pointer-events:none}
+.presetTile[aria-pressed=true]{color:var(--ink);background:var(--active);box-shadow:inset 0 0 0 2px var(--ink)}
+.presetTile:focus-visible{outline-offset:1px}
+.presetTile[aria-pressed=true]:focus-visible{outline:none}
+.presetRow h3 span,.presetTile .mobilePattern{display:none}
+@media(hover:hover){
+  #preset:hover{background:var(--paper);box-shadow:inset 0 0 0 1px #b9b8ae}
+  .presetTile[aria-pressed=false]:hover{background:var(--paper);box-shadow:inset 0 0 0 1px #d9d8d0}
+}
+@media(min-width:901px) and (max-width:1130px){
+  #preset{padding:0 12px;font-size:13px;min-height:36px;gap:6px}
+  #presets{--cols:36px repeat(13,minmax(0,1fr));max-width:calc(100vw - 26px)}
+  #patternLabels small{font-size:10px;letter-spacing:-.32px;margin-inline:-3px;white-space:nowrap}
+  .presetTile{font-size:10px;letter-spacing:-.25px}
+}
+@media(max-width:900px){
+  #presets{--cols:repeat(7,minmax(0,1fr));--grid-gap:6px;scroll-padding-top:102px;max-width:calc(100vw - 24px)}
+  #patternLabels,.presetTile .faceCodes{display:none}
+  .presetHeader{border-bottom:1px solid var(--line)}
+  #presets .dialogBar{padding:18px var(--inset) 14px}
+  .presetRow{padding:14px 0;row-gap:6px}
+  .presetRow h3{grid-column:1/-1;margin:0 0 4px;font-size:14px}
+  .presetRow h3 span{display:inline;font-weight:460;color:#6d6c64;margin-left:6px}
+  .presetTile{box-shadow:inset 0 0 0 1px var(--line);padding:8px 0;gap:5px}
+  .presetTile .mobilePattern{display:block}
+}
+@media(max-width:600px){
+  #preset{font-size:13px;min-height:36px;padding:0 12px;gap:6px}
+  #preset>svg:not(.art){width:16px;height:16px}
+  #presets{--cols:repeat(5,minmax(0,1fr));--inset:14px;border-radius:20px}
+  #presetSource{font-size:12px}
+  .presetTile{padding:7px 0;border-radius:9px}
+}
+@media(max-width:365px){
+  .controlHeading h1{font-size:21px}
+  #preset{padding:0 10px}
+}

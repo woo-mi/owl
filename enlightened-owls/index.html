@@ -7,10 +7,10 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <title>Enlightened Owls</title>
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=presets">
   <link rel="preload" href="../new-onboarding/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="artwork.js">
-  <script type="module" src="studio.js"></script>
+  <script type="module" src="studio.js?v=presets"></script>
 </head>
 <body>
   <header>
@@ -48,7 +48,18 @@
       </button>
     </section>
     <section class="controls" aria-labelledby="heading">
-      <h1 id="heading">Customize your owl</h1>
+      <div class="controlHeading">
+        <h1 id="heading">Customize your owl</h1>
+        <button id="preset" type="button" aria-haspopup="dialog" aria-controls="presets">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          Preset
+        </button>
+      </div>
       <div id="options"></div>
       <section class="group">
         <div class="label">
@@ -62,6 +73,19 @@
     </section>
   </main>
   <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="presets" aria-labelledby="presetTitle" aria-describedby="presetSource">
+    <div class="presetHeader">
+      <div class="dialogBar">
+        <div>
+          <h2 id="presetTitle">Choose a preset</h2>
+          <p id="presetSource">Brand palette · Black · E00 · 65 owls</p>
+        </div>
+        <button class="round close" aria-label="Close presets"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button>
+      </div>
+      <div id="patternLabels" aria-hidden="true"></div>
+    </div>
+    <div id="presetGrid"></div>
+  </dialog>
   <dialog id="palette" aria-labelledby="paletteTitle">
     <div class="dialogBar">
       <h2 id="paletteTitle">Choose a color set</h2>

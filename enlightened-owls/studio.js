@@ -14,10 +14,33 @@ const parts = [
 const partCode = (p, index) => p.prefix + String(index + 1).padStart(2, '0');
 const initial = { head:0, pattern:0, mask:0, beak:0, color:0 };
 const swatches = [0, 2, 3, 11, 4, 24, 23];
+// Source codes in the order of the Black E00 frame, one row per head.
+// Some distinct presets share colors, so retain each source code.
+const presetRows = [
+  ["M01-B01-01A","M02-B03-01B","M03-B05-01C","M04-B02-02D","M05-B04-02B","M01-B01-03A","M02-B03-03B","M03-B05-03D","M04-B02-04C","M05-B04-04B","M06-B01-05C","M07-B03-05B","M03-B05-05A"],
+  ["M03-B02-06B","M04-B04-06C","M05-B01-06D","M01-B03-07B","M02-B05-07A","M03-B02-08C","M04-B04-08D","M05-B01-08B","M01-B03-09B","M02-B05-09C","M06-B02-10D","M07-B04-10A","M05-B01-10B"],
+  ["M05-B03-11A","M06-B05-11B","M07-B02-11C","M01-B04-12D","M02-B01-12B","M03-B03-13A","M04-B05-13B","M05-B02-13D","M06-B04-14C","M07-B01-14B","M01-B03-15C","M02-B05-15B","M03-B02-15A"],
+  ["M07-B04-16B","M01-B01-16C","M02-B03-16D","M03-B05-17B","M04-B02-17A","M05-B04-18C","M06-B01-18D","M07-B03-18B","M01-B05-19B","M02-B02-19C","M03-B04-20D","M04-B01-20A","M05-B03-20B"],
+  ["M04-B05-21A","M05-B02-21B","M01-B04-21C","M02-B01-22D","M03-B03-22B","M04-B05-23A","M05-B02-23B","M01-B04-23D","M02-B01-24C","M03-B03-24B","M06-B05-25C","M07-B02-25B","M01-B04-25A"]
+];
+const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
+  const [mask,beak,code] = spec.split('-');
+  return {
+    head, pattern, mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
+    color:colorSets.findIndex(set=>set.codes.includes(code)), code
+  };
+}));
+function matchingPreset(s) {
+  const item = presets[s.head * patterns[s.head].length + s.pattern];
+  return item.mask===s.mask && item.beak===s.beak && item.color===s.color ? item : null;
+}
+function colorCode(s) {
+  return matchingPreset(s)?.code ?? colorSets[s.color].codes[0];
+}
 const previous = [], next = [];
 let state = readLink();
 function identifier(s) {
-  return [...parts.map(p => partCode(p, s[p.key])), colorSets[s.color].codes[0]].join('-');
+  return [...parts.map(p => partCode(p, s[p.key])), colorCode(s)].join('-');
 }
 function readLink() {
   const tokens = location.hash.slice(1).toUpperCase().split('-');
@@ -124,7 +147,7 @@ function paintColors() {
   const colors = byId('colors');
   const hadFocus = colors.contains(document.activeElement);
   const visible = swatches.includes(state.color) ? swatches : [...swatches.slice(0,-1),state.color];
-  byId('setName').textContent = colorSets[state.color].codes[0];
+  byId('setName').textContent = colorCode(state);
   if (colors.dataset.set !== visible.join()) {
     colors.dataset.set = visible.join();
     colors.innerHTML = visible.map(i => {
@@ -138,7 +161,7 @@ function paintColors() {
   if (hadFocus) colors.querySelector('[aria-checked=true]').focus({preventScroll:true});
 }
 function render(writeURL=true) {
-  const desc = parts.map(p=>p.label + ' ' + p.names[state[p.key]]).join(', ') + ', Color set ' + colorSets[state.color].codes[0];
+  const desc = parts.map(p=>p.label + ' ' + p.names[state[p.key]]).join(', ') + ', Color set ' + colorCode(state);
   byId('owl').innerHTML = owl(state);
   byId('owl').setAttribute('aria-label',desc);
   if (byId('mask').dataset.fit !== String(state.head)) {
@@ -202,13 +225,85 @@ window.addEventListener('hashchange',() => {
   next.length = previous.length = 0;
   render(false);
 });
+const presetDialog = byId('presets');
+const presetGrid = byId('presetGrid');
+function buildPresets() {
+  byId('patternLabels').innerHTML = parts[1].names.map((name,i) =>
+    `<span>${partCode(parts[1],i)}<small>${name}</small></span>`).join('');
+  presetGrid.innerHTML = parts[0].names.map((name,h) =>
+    `<section class="presetRow" aria-labelledby="row${h}">
+      <h3 id="row${h}">${partCode(parts[0],h)}<span>${name}</span></h3>
+    </section>`).join('');
+  for (const [i,p] of presets.entries()) {
+    const [head, pattern, mask, beak] = parts.map(part=>partCode(part,p[part.key]));
+    const label = [head,pattern,'E00',mask,beak,p.code].join(' · ');
+    const desc = parts.map(part=>part.names[p[part.key]]).join(', ');
+    presetGrid.children[p.head].insertAdjacentHTML('beforeend',
+      `<button class="presetTile" data-index="${i}" title="${label}" aria-label="${label}, ${desc}">
+        ${owl(p)}
+        <span class="faceCodes">${mask} · ${beak}</span>
+        <span class="mobilePattern">${pattern}</span>
+      </button>`);
+  }
+}
+byId('preset').onclick = () => {
+  if (!presetGrid.childElementCount) buildPresets();
+  const selected = matchingPreset(state);
+  const buttons = presetGrid.querySelectorAll('button');
+  buttons.forEach((button,i) => button.setAttribute('aria-pressed',presets[i]===selected));
+  const target = selected ? buttons[presets.indexOf(selected)] : buttons[0];
+  presetDialog.showModal();
+  presetDialog.scrollTop = 0;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'nearest'});
+};
+presetGrid.onclick = event => {
+  const btn = event.target.closest('button');
+  if (!btn) return;
+  const {head,pattern,mask,beak,color} = presets[Number(btn.dataset.index)];
+  apply({head,pattern,mask,beak,color});
+  presetDialog.close();
+};
+presetGrid.onkeydown = event => {
+  if (!event.target.matches('.presetTile')) return;
+  const buttons = [...presetGrid.querySelectorAll('button')];
+  const current = buttons.indexOf(event.target);
+  let dest;
+  switch (event.key) {
+    case 'ArrowLeft': dest=current-1; break;
+    case 'ArrowRight': dest=current+1; break;
+    case 'Home': dest=0; break;
+    case 'End': dest=buttons.length-1; break;
+    case 'ArrowUp':
+    case 'ArrowDown': {
+      // On narrow screens, a head row wraps onto several lines.
+      const down = event.key==='ArrowDown';
+      const here = event.target.getBoundingClientRect();
+      const candidates = buttons.map((button,i)=>({i,box:button.getBoundingClientRect()}))
+        .filter(({box})=>down ? box.top>here.bottom : box.bottom<here.top);
+      const row = down ? candidates[0] : candidates.at(-1);
+      if (!row) break;
+      const nearest = candidates.filter(({box})=>box.top===row.box.top)
+        .sort((a,b)=>Math.abs(a.box.left-here.left)-Math.abs(b.box.left-here.left));
+      dest = nearest[0].i;
+      break;
+    }
+    default: return;
+  }
+  event.preventDefault();
+  buttons[dest]?.focus();
+};
+
 const palette = byId('palette');
 byId('allColors').onclick = () => {
   const gallery = byId('gallery');
-  gallery.innerHTML = colorSets.map(({codes},i) =>
-    `<button class="variant" aria-pressed="${i===state.color}" data-index="${i}" aria-label="Color set ${codes[0]}" title="${codes.join(' · ')}">
-      ${owl({...state,color:i})}${codes[0]}
-    </button>`).join('');
+  gallery.innerHTML = colorSets.map(({codes},i) => {
+    const option = {...state, color:i};
+    const code = colorCode(option);
+    return `<button class="variant" aria-pressed="${i===state.color}" data-index="${i}" aria-label="Color set ${code}" title="${codes.join(' · ')}">
+      ${owl(option)}${code}
+    </button>`;
+  }).join('');
   palette.showModal();
   const active = gallery.querySelector('[aria-pressed=true]');
   active.focus({preventScroll:true});
