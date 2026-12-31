@@ -13,7 +13,7 @@
   --line: #e6e5e0;
   --active: #fff6c8;
   --paper: #f7f7f3;
-  --bar: clamp(66px, 8svh, 78px);
+  --bar: 42px;
   --cell: 44px;
   --gutter: 7px;
   --spacing: 11px;
@@ -39,23 +39,26 @@ button>svg:not(.art):not(.symbol){
   stroke-linejoin:round;stroke-linecap:round;
 }
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-header{border-bottom:1px solid var(--line)}
+header{box-shadow:inset 0 -1px var(--line)}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;height:var(--bar);
   max-width:1660px;margin:auto;padding:0 clamp(26px,3.7vw,80px);
 }
 .wordmark,.actions{display:flex;align-items:center}
-.wordmark{font-size:21px;font-weight:680;letter-spacing:-.85px;gap:11px}
-#brand{width:36px}
-.actions{gap:24px;font-weight:550;font-size:14px;letter-spacing:-.2px}
-#preset,#reset{padding:10px 4px}
-.pill{border-radius:100px;letter-spacing:-.2px;min-height:44px;padding:0 21px}
+.wordmark{font-size:17px;font-weight:680;letter-spacing:-.6px;gap:8px}
+#brand{width:26px}
+.actions{gap:18px;font-weight:550;font-size:13px;letter-spacing:-.2px}
+.actions button{gap:7px}
+.actions button>svg:not(.art){width:16px;height:16px}
+.actions button:focus-visible{outline-offset:1px}
+#preset,#reset{height:36px;padding:0 4px}
+.pill{border-radius:100px;letter-spacing:-.2px;height:30px;padding:0 14px}
 #download{background:var(--ink);color:white}
 main{
   width:calc(100% - 28px);max-width:var(--column);margin-inline:auto;
   display:flex;flex-direction:column;justify-content:center;
-  min-height:calc(100svh - var(--bar) - 1px);
-  min-height:calc(100dvh - var(--bar) - 1px);
+  min-height:calc(100svh - var(--bar));
+  min-height:calc(100dvh - var(--bar));
   padding:12px 0;
 }
 .stage button>svg{max-width:16px;max-height:16px}
@@ -145,10 +148,8 @@ body:has(dialog[open]){overflow:hidden}
   .controls{padding-top:10px}
 }
 @media(max-width:900px){
-  :root{--bar:68px}
   .topbar{padding:0 22px}
   .actions{gap:14px}
-  .wordmark{font-size:19px}
   .variant{scroll-margin-top:84px}
   #gallery{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
@@ -164,16 +165,13 @@ body:has(dialog[open]){overflow:hidden}
   h1{font-size:20px}
 }
 @media(max-width:600px){
-  :root{--bar:62px}
   .topbar{padding:0 16px}
-  .wordmark{gap:7px;font-size:17px;letter-spacing:-.6px}
-  #brand{width:29px}
-  .actions{gap:7px;font-size:13px}
+  .wordmark{gap:7px}
+  .actions{gap:7px}
   #preset{gap:5px}
   #reset{width:34px}
   #reset span,.format{display:none}
-  #download{min-height:36px;gap:6px;padding:0 14px}
-  #download>svg:not(.art){width:16px}
+  #download{height:32px;gap:6px;padding:0 12px}
   .dialogBar{padding:14px 16px}
   .dialogBar h2{font-size:20px}
   #gallery{padding:2px 14px 18px;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -181,7 +179,7 @@ body:has(dialog[open]){overflow:hidden}
   #zoom .close{top:8px;right:8px}
 }
 @media(max-width:460px){
-  #download{width:36px;padding:0}
+  #download{width:32px;padding:0}
   #download span{display:none}
 }
 @media(max-width:365px){
