@@ -13,7 +13,6 @@
   --line: #e6e5e0;
   --active: #fff6c8;
   --paper: #f7f7f3;
-  --dots: radial-gradient(circle, #deded5 .85px, transparent 1px);
   --bar: 58px;
   --cell: 44px;
   --gutter: 7px;
@@ -54,14 +53,12 @@ body{padding-top:clamp(0px,calc((100svh - 680px) * .18),56px)}
 #download{background:var(--ink);color:white}
 main{padding:4px 0 18px}
 .topbar button>svg,.stage button>svg{max-width:16px;max-height:16px}
-.stage::after,#zoom{background:var(--dots) center / 16px 16px, var(--paper)}
+.stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:8px;z-index:3;height:var(--preview);
   display:grid;place-items:center;isolation:isolate;border-radius:16px;
 }
-.stage::before,.stage::after{content:"";position:absolute;pointer-events:none}
-.stage::before{inset:-8px -4px -10px;z-index:-2;background:white}
-.stage::after{inset:0;z-index:-1;border-radius:inherit}
+.stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -10px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
 #owl{
   width:min(48%,calc(var(--preview) * .8));display:grid;place-items:center;
