@@ -53,7 +53,10 @@ header{border-bottom:1px solid var(--line)}
 #download{background:var(--ink);color:white}
 main{
   width:calc(100% - 28px);max-width:var(--column);margin-inline:auto;
-  padding:clamp(12px,2.7svh,32px) 0 18px;
+  display:flex;flex-direction:column;justify-content:center;
+  min-height:calc(100svh - var(--bar) - 1px);
+  min-height:calc(100dvh - var(--bar) - 1px);
+  padding:12px 0;
 }
 .stage button>svg{max-width:16px;max-height:16px}
 .stage,#zoom{background:#fff}
@@ -72,15 +75,15 @@ main{
   background:white;box-shadow:0 1px 3px #1d1c120a,0 0 0 1px #1d1c120d;
 }
 .round{width:40px;height:40px;border-radius:50%}
-.toolbar{position:absolute;top:12px;z-index:1;display:flex;border-radius:24px;padding:0 2px}
+.toolbar{position:absolute;top:50%;transform:translateY(-50%);z-index:1;display:flex;border-radius:24px;padding:0 2px}
 .toolbar button{width:34px;height:34px;border-radius:50%}
 .history{left:12px}
 .previewTools{right:12px}
 .controls{padding-top:14px}
 .controls button{scroll-margin-top:calc(var(--preview) + 24px)}
 h1{font-size:22px;letter-spacing:-.045em;line-height:1.2;font-weight:630}
-.group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);margin-top:var(--spacing)}
-.label{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;height:var(--cell)}
+.group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center;margin-top:var(--spacing)}
+.label{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .label h2{font-size:14px;font-weight:610;line-height:18px;letter-spacing:-.3px}
 .label small{font-size:12px;font-weight:460;letter-spacing:0;color:#6d6c64;margin-left:5px}
 .value,#allColors{font-size:12px;line-height:17px;font-weight:460;color:#6d6c64;letter-spacing:-.1px}
@@ -151,13 +154,13 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:479px){
   :root{--preview:clamp(132px,18svh,156px);--column:366px;--gutter:6px;--spacing:10px}
-  main{padding-top:10px}
+  main{padding-block:10px}
   .toolbar{flex-direction:column;padding:1px 0}
   .previewTools{flex-direction:column-reverse}
   .toolbar button{width:36px;height:36px}
   .controls{padding-top:12px}
   .group{display:block}
-  .label{height:auto;flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+  .label{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
   h1{font-size:20px}
 }
 @media(max-width:600px){
@@ -190,7 +193,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:479px) and (max-height:700px){
   :root{--preview:116px;--spacing:8px}
-  main{padding:8px 0 6px}
+  main{padding-block:7px}
   .controls{padding-top:10px}
   .label{margin-bottom:3px}
 }
