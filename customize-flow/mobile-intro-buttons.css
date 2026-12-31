@@ -1,0 +1,123 @@
+/* Wisdom Design Primary XL: preserve the footer geometry and the hit target. */
+body[data-intro-version="claude-style"][data-intro-device="mobile"] .owl-intro-mobile-footer {
+  --mobile-intro-button-bg: oklch(.23075 0 0);
+  --mobile-intro-button-fg: oklch(.979129 0 0);
+  --mobile-intro-button-hover: oklch(.321093 0 0);
+  --mobile-intro-button-pressed: oklch(.40912 0 0);
+  --mobile-intro-button-focus: oklch(.401667 0 0);
+  --mobile-intro-button-shadow: 0 2px 3px -1px rgb(29 29 29 / 3%);
+  --mobile-intro-button-press-scale: .99;
+  --mobile-intro-button-press-ease: cubic-bezier(.2, .8, .2, 1);
+  flex: 0 0 90px;
+}
+
+body[data-theme="dark"][data-intro-version="claude-style"][data-intro-device="mobile"] .owl-intro-mobile-footer {
+  --mobile-intro-button-bg: oklch(.91887 0 0);
+  --mobile-intro-button-fg: oklch(.168416 0 0);
+  --mobile-intro-button-hover: oklch(.839014 0 0);
+  --mobile-intro-button-pressed: oklch(.760393 0 0);
+  --mobile-intro-button-focus: oklch(.801517 0 0);
+  --mobile-intro-button-shadow: 0 2px 3px -1px rgb(0 0 0 / 3%);
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next {
+  position: relative;
+  isolation: isolate;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--mobile-intro-button-fg);
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  cursor: pointer;
+  user-select: none;
+  transition: color 120ms ease;
+}
+
+/* Only the surface and label shrink; the button itself remains full width. */
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  background: var(--mobile-intro-button-bg);
+  box-shadow: var(--mobile-intro-button-shadow);
+  pointer-events: none;
+  transform: none;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 160ms var(--mobile-intro-button-press-ease);
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-button-label {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  pointer-events: none;
+  transform: none;
+  transition: transform 160ms var(--mobile-intro-button-press-ease);
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next:not(:disabled):not([aria-disabled="true"]):hover::before {
+  background: var(--mobile-intro-button-hover);
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next:not(:disabled):not([aria-disabled="true"]):active::before {
+  background: var(--mobile-intro-button-pressed);
+  transform: scale(var(--mobile-intro-button-press-scale));
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next:not(:disabled):not([aria-disabled="true"]):active > .owl-intro-button-label {
+  transform: scale(var(--mobile-intro-button-press-scale));
+}
+
+body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next:focus-visible {
+  outline: 2px solid var(--mobile-intro-button-focus);
+  outline-offset: 3px;
+}
+
+/* 40px button + 37px gap keeps the home indicator at its original position. */
+body[data-intro-version="claude-style"][data-intro-device="mobile"] .owl-intro-mobile-home {
+  margin-top: 37px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] .owl-intro-mobile-footer {
+    --mobile-intro-button-press-scale: 1;
+  }
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next,
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next::before,
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-button-label {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next {
+    color: ButtonText;
+  }
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next::before {
+    border-color: ButtonText;
+  }
+  body[data-intro-version="claude-style"][data-intro-device="mobile"] #main #intro-onboarding .owl-intro-mobile-footer .owl-intro-claude-next:focus-visible {
+    outline-color: Highlight;
+  }
+}

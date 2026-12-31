@@ -1,0 +1,128 @@
+/* Shared report-prototype palette across the complete onboarding flow. */
+html[data-theme="dark"] { background: #17191d; color-scheme: dark; }
+body[data-theme="dark"] {
+  --intro-dark-bg: #17191d;
+  --intro-dark-surface: #202328;
+  --intro-dark-raised: #272b31;
+  --intro-dark-control: #2e333a;
+  --intro-dark-hover: #363c45;
+  --intro-dark-border: #414750;
+  --intro-dark-text: #f0f1f3;
+  --intro-dark-muted: #b7bbc3;
+  --intro-dark-faint: #a0a6b0;
+  --intro-dark-link: #80b8ff;
+  --line: var(--intro-dark-border);
+  --muted: var(--intro-dark-muted);
+  --ink: var(--intro-dark-text);
+  --green: #78d79a;
+  --onboarding-button-bg: #e4e4e4;
+  --onboarding-button-fg: #0f0f0f;
+  --onboarding-button-hover: #cacaca;
+  --onboarding-button-pressed: #b1b1b1;
+  color-scheme: dark;
+  color: var(--intro-dark-text);
+  background: var(--intro-dark-bg);
+}
+body[data-theme="dark"] #main {
+  --wisdom-fg-primary: var(--intro-dark-text);
+  --wisdom-fg-secondary: var(--intro-dark-muted);
+  --wisdom-fg-accent-gray: var(--intro-dark-muted);
+  background: var(--intro-dark-bg);
+  color: var(--intro-dark-text);
+}
+body[data-theme="dark"] #main > .onboarding > .heading {
+  --wisdom-fg-primary: var(--intro-dark-text);
+  --wisdom-fg-secondary: var(--intro-dark-muted);
+}
+body[data-theme="dark"] #main .flow-footer::before { background: var(--intro-dark-bg); }
+body[data-theme="dark"] #main .flow-footer .progress::after { color: var(--intro-dark-muted); }
+body[data-theme="dark"] #main :is(.footer-action.secondary, .start-chatting),
+body[data-theme="dark"] .grok-app-dialog .onboarding-button.secondary {
+  --onboarding-button-bg: var(--intro-dark-control);
+  --onboarding-button-fg: var(--intro-dark-text);
+  --onboarding-button-border: var(--intro-dark-border);
+  --onboarding-button-hover: var(--intro-dark-hover);
+  --onboarding-button-pressed: var(--intro-dark-border);
+  --onboarding-button-border-pressed: var(--intro-dark-muted);
+}
+body[data-theme="dark"] #main :is(.owl-intro-continue, .hatch-owl, .footer-action, .start-chatting):is(:disabled, [aria-disabled="true"]) {
+  background: var(--intro-dark-control);
+  color: var(--intro-dark-faint);
+}
+body[data-theme="dark"] :is(button, a, input, textarea, select):focus-visible { outline-color: var(--intro-dark-link); }
+body[data-theme="dark"] #main :is(.owl-intro-continue, .hatch-owl, .footer-action, .start-chatting):focus-visible { outline-color: var(--intro-dark-link); }
+body[data-theme="dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select) {
+  color: var(--intro-dark-text);
+  background-color: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  caret-color: var(--intro-dark-text);
+}
+body[data-theme="dark"] :is(input, textarea)::placeholder { color: var(--intro-dark-faint); }
+body[data-theme="dark"] dialog {
+  background: var(--intro-dark-surface);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 40%);
+}
+body[data-theme="dark"] dialog::backdrop { background: rgb(0 0 0 / 56%); }
+body[data-theme="dark"] dialog p { color: var(--intro-dark-muted); }
+body[data-theme="dark"] .dialog-close { color: var(--intro-dark-muted); }
+body[data-theme="dark"] .dialog-close:hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.permission-note, .dialog-button) { background: var(--intro-dark-control); border-color: var(--intro-dark-border); color: var(--intro-dark-text); }
+body[data-theme="dark"] .dialog-button.primary { background: #e4e4e4; border-color: #e4e4e4; color: #0f0f0f; }
+body[data-theme="dark"] :is(.skip-link, .notice) { background: var(--intro-dark-raised); color: var(--intro-dark-text); }
+
+/* One theme control moves with the visible step's version selector. */
+.flow-theme-controls { display: flex; align-items: center; gap: 6px; }
+#onboarding-theme-controls {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  z-index: 150;
+}
+body.sidebar-open #onboarding-theme-controls { display: none; }
+.flow-theme-controls .intro-theme-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e5e5e7;
+  border-radius: 50%;
+  background: #fff;
+  color: #62636a;
+}
+.flow-theme-controls .intro-theme-toggle:hover { background: #f4f4f5; }
+.flow-theme-controls .intro-theme-toggle:focus-visible { outline: 2px solid #1e86fc; outline-offset: 3px; }
+body[data-theme="dark"] :is(.flow-theme-controls, #pet-version-picker) { color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.connections-version-trigger, .pet-version-trigger, .flow-theme-controls .intro-theme-toggle, .owl-intro-animation-control) {
+  background: var(--intro-dark-control);
+  border-color: var(--intro-dark-border);
+  color: var(--intro-dark-text);
+}
+body[data-theme="dark"] :is(.connections-version-trigger, .pet-version-trigger, .flow-theme-controls .intro-theme-toggle, .owl-intro-animation-control):hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.connections-version-menu, .pet-version-menu) { background: var(--intro-dark-raised); border-color: var(--intro-dark-border); color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.connections-version-menu, .pet-version-menu) :is(button, a):is(:hover, :focus-visible) { background: var(--intro-dark-hover); }
+
+body[data-theme="dark"] .pet-sidebar { background: var(--intro-dark-surface); border-color: var(--intro-dark-border); color: var(--intro-dark-muted); }
+body[data-theme="dark"] .pet-sidebar :is(.nav-item, .recent-item, .recent-heading, .brand .icon-button, .profile-name, .profile-chevron) { color: var(--intro-dark-muted); }
+body[data-theme="dark"] .pet-sidebar :is(.nav-item.is-active, .nav-item:hover, .recent-item:hover, #recent-search-button:hover, .brand .icon-button:hover) { background: var(--intro-dark-hover); }
+body[data-theme="dark"] .pet-sidebar .brand-logo { filter: invert(1); }
+body[data-theme="dark"] .pet-sidebar svg [stroke="#626268"] { stroke: var(--intro-dark-muted); }
+body[data-theme="dark"] .pet-sidebar svg [fill="#626268"] { fill: var(--intro-dark-muted); }
+body[data-theme="dark"] .owl-profile-menu { background: var(--intro-dark-raised); border-color: var(--intro-dark-border); color: var(--intro-dark-text); box-shadow: 0 8px 28px rgb(0 0 0 / 24%); }
+body[data-theme="dark"] .owl-profile-name { color: var(--intro-dark-text); }
+body[data-theme="dark"] :is(.owl-profile-email, .owl-profile-icon, .owl-profile-row:disabled, .owl-profile-section-title) { color: var(--intro-dark-muted); }
+body[data-theme="dark"] .owl-profile-divider { background: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-profile-row:not(:disabled):hover { background: var(--intro-dark-hover); }
+body[data-theme="dark"] :is(.owl-profile-theme-row, .owl-profile-theme-options) { border-color: var(--intro-dark-border); }
+body[data-theme="dark"] .owl-profile-theme-options { background: var(--intro-dark-control); }
+body[data-theme="dark"] .owl-profile-theme-options .is-selected { background: var(--intro-dark-hover); }
+.owl-profile-theme-options button:not(:disabled) { cursor: pointer; }
+
+/* Earlier introduction versions share the same canvas and semantic copy. */
+body[data-theme="dark"] #intro-onboarding { --wisdom-fg-primary: var(--intro-dark-text); --wisdom-fg-secondary: var(--intro-dark-muted); }
+body[data-theme="dark"] #intro-onboarding :is(.owl-intro-title, .owl-intro-heading) { color: var(--intro-dark-text); }
+body[data-theme="dark"] #intro-onboarding :is(.owl-intro-description, .owl-intro-subtitle) { color: var(--intro-dark-muted); }
+body[data-theme="dark"] :is(.owl-intro-interface-window, .owl-intro-dots-canvas) { background: var(--intro-dark-bg); border-color: var(--intro-dark-border); }

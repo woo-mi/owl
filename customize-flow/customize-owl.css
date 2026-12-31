@@ -1,0 +1,138 @@
+/* Pen uLe8O: 728px content, with the egg group moved up 24px. */
+body[data-flow-step="customize"] #main.connections-main {
+  margin-left:var(--sidebar-width,48px)!important;
+  margin-right:0!important;
+}
+.onboarding.customize-onboarding {
+  width:776px;
+  min-width:0;
+  padding:60px 24px 40px;
+}
+.egg-stage {
+  display:grid;
+  place-items:center;
+  width:100%;
+  aspect-ratio:728 / 491;
+  margin-top:33px;
+  background:transparent;
+}
+.hatched-owl-stage svg { width:240px;max-width:100%;height:auto; }
+.owl-personalization {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-top:-2px;
+}
+/* The SVG includes transparent space below the intact egg. Its measured
+   inset keeps the name field 56px below the shell at every viewport size. */
+#egg-stage:not([hidden]) ~ .owl-personalization {
+  margin-top:calc(56px - var(--owl-egg-bottom-space,98.3px));
+}
+.owl-name-field {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  max-width:100%;
+  min-height:36px;
+  padding:0 32px;
+}
+.owl-name {
+  field-sizing:content;
+  width:auto;
+  min-width:8ch;
+  max-width:min(400px,calc(100vw - 144px));
+  height:36px;
+  padding:0 0 2px;
+  border:0;
+  border-bottom:1px dotted #888e88;
+  border-radius:0;
+  outline-offset:5px;
+  background:transparent;
+  color:#1a1a16;
+  font:600 18px/36px Inter,system-ui,sans-serif;
+  text-align:center;
+}
+.owl-name:placeholder-shown { font-weight:400; }
+.owl-name::placeholder { color:#8b8d88;font-weight:400;opacity:1; }
+#customize-view[aria-busy="true"] .owl-name { border-bottom:0; }
+#customize-view[aria-busy="true"] :is(.edit-owl-name,.shuffle-owl-name) { display:none; }
+:is(.edit-owl-name,.shuffle-owl-name) {
+  position:absolute;
+  right:0;
+  top:2px;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  min-height:32px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:var(--wisdom-fg-secondary,oklch(.558969 0 0));
+  box-shadow:none;
+  cursor:pointer;
+  transition:background-color 120ms ease,color 120ms ease,transform 160ms cubic-bezier(.2,.8,.2,1);
+}
+.edit-owl-name svg { display:none; }
+:is(.edit-owl-name,.shuffle-owl-name)::before {
+  content:"";
+  display:block;
+  width:16px;
+  height:16px;
+  background:currentColor;
+  mask:url("assets/central-icons/pencil-1.5.svg") center / 16px 16px no-repeat;
+  pointer-events:none;
+}
+.shuffle-owl-name { display:none; }
+.shuffle-owl-name::before { mask-image:url("assets/icon-shuffle.svg"); }
+/* Equal space on both sides keeps the name centered beneath the egg. */
+body[data-connections-version="grok-style"] .owl-name-field { padding-inline:64px; }
+body[data-connections-version="grok-style"] .owl-name { max-width:min(400px,calc(100vw - 208px)); }
+body[data-connections-version="grok-style"] .edit-owl-name { right:32px; }
+body[data-connections-version="grok-style"] .shuffle-owl-name { display:grid; }
+:is(.edit-owl-name,.shuffle-owl-name):hover { background:color-mix(in srgb,oklch(0 0 0) 6%,transparent); }
+:is(.edit-owl-name,.shuffle-owl-name):active { background:oklch(.900601 0 0);transform:scale(.99); }
+:is(.edit-owl-name,.shuffle-owl-name):focus-visible { outline:2px solid oklch(.401667 0 0);outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) { :is(.edit-owl-name,.shuffle-owl-name) { transition:none; } }
+@media(forced-colors:active) {
+  :is(.edit-owl-name,.shuffle-owl-name) { border-color:ButtonText;color:ButtonText; }
+  :is(.edit-owl-name,.shuffle-owl-name)::before { forced-color-adjust:none; }
+}
+.hatch-owl {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  height:48px;
+  margin-top:24px;
+  padding:0 16px;
+  border-radius:8px;
+  background:#171717;
+  color:#fff;
+  font-size:14px;
+  font-weight:500;
+  line-height:20px;
+}
+.hatch-owl:hover { background:#303030; }
+.hatch-owl:disabled { cursor:wait; }
+.owl-appearance-preview { position:relative;z-index:1; }
+.hatch-owl span { font-size:17px;line-height:20px; }
+.start-chatting {
+  margin-top:12px;
+  padding:4px 8px;
+  color:#4d4d4d;
+  font-size:13px;
+  line-height:20px;
+  border-radius:6px;
+}
+.start-chatting:hover { text-decoration:underline;text-underline-offset:3px; }
+@media(max-width:700px) {
+  .onboarding.customize-onboarding { padding:80px 16px 32px; }
+  .egg-stage { aspect-ratio:auto;min-height:320px;margin-top:0; }
+  .owl-personalization { margin-top:-8px; }
+  #egg-stage:not([hidden]) ~ .owl-personalization { margin-top:calc(56px - var(--owl-egg-bottom-space,54.2px)); }
+  .owl-name { font-size:18px;line-height:34px; }
+}

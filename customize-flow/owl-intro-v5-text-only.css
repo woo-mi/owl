@@ -1,0 +1,44 @@
+.owl-intro-v5-text-only-content {
+  align-items: center;
+  text-align: center;
+}
+:is([data-v5-title-variant="v5-text-only-yellow"], [data-v5-title-variant="v5-text-only-yellow-small"], [data-v5-title-variant="v5-text-only-yellow-jump"]) .owl-intro-description {
+  margin-top: 22px;
+}
+body[data-flow-step="intro"]:is([data-intro-version="v5-text-only"], [data-intro-version="v5-text-only-black"], [data-intro-version="v5-text-only-silver"], [data-intro-version="v5-text-only-yellow"]) .pet-sidebar [data-nav="Owls"] .nav-icon {
+  filter: grayscale(1);
+}
+/* Wisdom Design heading typography, enlarged for this text-only introduction. */
+.owl-intro .owl-intro-v5-text-only-content h1.text-heading-l {
+  margin-top: 0;
+  font-family: "Inter Display", "Inter Variable", Inter, system-ui, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--wisdom-fg-primary, oklch(.200193 0 0));
+  line-height: 56px;
+  letter-spacing: -0.2px;
+}
+
+@media (max-width: 360px) {
+  .owl-intro .owl-intro-v5-text-only-content h1.text-heading-l {
+    width: calc(100vw - 48px);
+    max-width: none;
+  }
+}
+
+.owl-intro-v5-text-only-content h1 { position: relative; }
+.owl-intro-v5-word { white-space: nowrap; }
+.owl-intro-v5-word > span { display: inline-block; }
+.owl-intro-v5-rolling-owl {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--owl-intro-rolling-size);
+  height: var(--owl-intro-rolling-size);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+}
+.owl-intro-v5-rolling-owl > span,
+.owl-intro-v5-rolling-owl svg { display: block; width: 100%; height: 100%; }
+.owl-intro-v5-rolling-owl > span { transform-origin: 50% 50%; }

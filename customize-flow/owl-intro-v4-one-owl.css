@@ -1,0 +1,6 @@
+/* Scale only the V4 one-owl illustration, including its responsive limits. */
+.owl-intro-v4-one-owl .owl-intro-hero {
+  width: calc(var(--owl-intro-art-width) * .7);
+  max-width: 70%;
+  max-height: calc(min(var(--owl-intro-art-height), max(180px, calc(100dvh - 360px))) * .7);
+}

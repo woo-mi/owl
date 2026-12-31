@@ -1,0 +1,203 @@
+/* Grok style keeps connection status in the list and permissions in app details. */
+body[data-connections-version="grok-style"] #connections-view :is(#primary-account-heading, #current-heading, #suggested-heading) {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* Retain column labels for assistive technology without a visible header row. */
+body[data-connections-version="grok-style"] #connections-view .current-apps-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+body[data-connections-version="grok-style"] #connections-view #current-heading {
+  margin-bottom: 8px;
+}
+
+body[data-connections-version="grok-style"] #connections-view .current-apps-table .status-column {
+  width: 132px;
+}
+
+body[data-connections-version="grok-style"] #connections-view .current-apps-table .grok-app-cell {
+  padding: 0;
+}
+
+.grok-connection-row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #1d1d1d;
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Extend the hover background without moving the row contents. */
+.grok-connection-row::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -8px;
+  border-radius: inherit;
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 140ms ease;
+}
+.grok-connection-row:hover::before { background: #f7f7f7; }
+.grok-row-icon { width: 24px; height: 24px; object-fit: contain; flex: none; }
+.grok-row-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grok-connected-status { display: flex; align-items: center; flex: none; margin-left: auto; padding-left: 12px; }
+/* Wisdom Design Status chip, small: 28px height with a 6px green dot. */
+.grok-connected-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 12px;
+  gap: 4px;
+  border: 1px solid transparent;
+  border-radius: 32px;
+  background: transparent;
+  color: oklch(.200193 0 0);
+  font: 400 13.2px/20px Inter, system-ui, sans-serif;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+.grok-connected-dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: oklch(.68 .183176 146.737); }
+
+.grok-app-dialog {
+  width: min(780px, calc(100vw - 48px));
+  height: var(--grok-dialog-height, fit-content);
+  max-width: none;
+  max-height: min(840px, calc(100dvh - 48px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  background: #fff;
+  color: #1d1d1d;
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  box-shadow: 0 24px 80px #15171b26;
+}
+
+.grok-app-dialog[open] { display: flex; flex-direction: column; }
+.grok-app-dialog::backdrop { background: #15171b66; backdrop-filter: blur(2px); }
+.grok-app-dialog :is(h2, h3, p, dl, dt, dd, ul) { margin: 0; }
+.grok-app-dialog :is(button, input, select) { font: inherit; }
+.grok-app-dialog button { color: inherit; }
+
+.grok-dialog-close { position: absolute; z-index: 1; top: 12px; right: 12px; }
+.grok-icon-button { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: #fff; cursor: pointer; }
+.grok-icon-button svg { width: 18px; height: 18px; color: #63666d; }
+.grok-icon-button:hover { background: #f3f3f3; }
+
+.grok-dialog-body { flex: 1; min-height: 0; padding: 28px 28px 16px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.grok-dialog-actions { display: flex; justify-content: flex-end; align-items: center; flex: none; gap: 8px; padding: 8px 28px 24px; background: #fff; }
+.grok-dialog-actions .onboarding-button { text-decoration: none; }
+.grok-app-summary { display: flex; align-items: center; gap: 16px; padding-right: 28px; }
+.grok-app-icon { width: 44px; height: 44px; flex: none; object-fit: contain; }
+.grok-app-copy { flex: 1; min-width: 0; }
+.grok-app-summary .grok-app-name { min-width: 0; color: #262720; font-size: 20px; font-weight: 500; line-height: 28px; overflow-wrap: anywhere; }
+.grok-app-dialog .grok-app-description { margin-top: 2px; color: #63666d; font-size: 14px; line-height: 21px; }
+.grok-detail-section { margin-top: 28px; }
+.grok-app-dialog .grok-section-label { margin: 0 12px 8px; color: #858585; font-size: 13px; font-weight: 400; line-height: 20px; }
+.grok-detail-card { border: 1px solid #e9e9e9; border-radius: 14px; background: #fff; }
+.grok-account-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; padding: 16px; overflow-wrap: anywhere; }
+.grok-connected-badge { display: inline-flex; flex: none; }
+.grok-always-allow-row { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 16px; border: 1px solid #e9e9e9; border-radius: 14px; cursor: pointer; }
+.grok-always-allow-row:hover { background: #fafafa; }
+.grok-checkbox { display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin: 0; border: 1px solid #c7c7cc; border-radius: 4px; appearance: none; background: #fff; color: #fff; cursor: pointer; }
+.grok-checkbox::after { content: ""; width: 5px; height: 9px; margin-top: -2px; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); opacity: 0; }
+.grok-checkbox:checked { border-color: #1d1d1d; background: #1d1d1d; }
+.grok-checkbox:checked::after { opacity: 1; }
+.grok-always-allow-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.grok-always-allow-copy strong { flex: none; font-weight: 400; white-space: nowrap; }
+.grok-always-allow-copy small { margin: 0; color: #858585; font-size: 12px; line-height: 18px; }
+.grok-policy-group { margin-top: 12px; border: 1px solid #e9e9e9; border-radius: 14px; background: #fff; }
+.grok-policy-row { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; }
+.grok-policy-heading { display: flex; align-items: center; gap: 4px; flex: 1; min-width: 0; }
+.grok-policy-heading > :is(.permission-info, .grok-tool-count) { flex: none; }
+.grok-policy-expander { display: flex; align-items: center; gap: 14px; min-width: 0; min-height: 44px; flex: none; padding: 0; border: 0; border-radius: 6px; background: transparent; text-align: left; cursor: pointer; }
+.grok-policy-expander > svg { width: 16px; height: 16px; color: #858585; transition: transform 140ms ease; }
+.grok-policy-expander[aria-expanded="true"] > svg { transform: rotate(90deg); }
+.grok-tool-count { color: #858585; font-size: 13px; }
+.grok-app-dialog .grok-policy-trigger { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex: none; max-width: 160px; min-height: 40px; padding: 6px 4px 6px 8px; border: 0; border-radius: 6px; background: transparent; color: #747474; font: inherit; text-align: right; white-space: nowrap; cursor: pointer; }
+.grok-policy-trigger > svg { width: 16px; height: 16px; }
+.grok-policy-trigger:not(:disabled):hover, .grok-policy-trigger[aria-expanded="true"] { background: #f5f5f5; }
+.grok-app-dialog .grok-policy-trigger:disabled { color: #a0a0a0; cursor: not-allowed; }
+.grok-app-dialog .grok-tool-list { padding: 0 16px 12px 40px; list-style: none; color: #747474; }
+.grok-tool-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 4px 0; font-size: 13px; line-height: 20px; }
+.grok-tool-name { flex: 1; min-width: 0; color: #666; overflow-wrap: anywhere; }
+.grok-app-dialog .grok-tool-row .grok-policy-trigger { font-size: 13px; }
+.grok-policy-menu { position: fixed; inset: auto; width: 208px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e8e8e8; border-radius: 14px; background: #fff; color: #1d1d1d; font: 400 14px/20px Inter, system-ui, sans-serif; box-shadow: 0 5px 20px #1d1d1d24, 0 1px 4px #1d1d1d0a; }
+.grok-policy-menu:popover-open { display: grid; }
+.grok-policy-menu::backdrop { background: transparent; }
+.grok-policy-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 7px; background: transparent; color: #1d1d1d; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.grok-policy-option[aria-checked="true"], .grok-policy-option:hover { background: #f1f1f1; }
+.grok-policy-option > svg { width: 16px; height: 16px; flex: none; }
+.grok-policy-option[aria-checked="false"] > svg { visibility: hidden; }
+.grok-policy-menu .grok-policy-option:focus-visible { outline: 2px solid #484848; outline-offset: -2px; background: #f1f1f1; }
+.grok-information-list { padding: 6px 16px; }
+.grok-information-list > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.grok-information-list dt { font-weight: 400; }
+.grok-information-list dd { color: #858585; text-align: right; overflow-wrap: anywhere; }
+.grok-connection-row:focus-visible, .grok-app-dialog :is(button, input, select):focus-visible { outline: 2px solid #484848; outline-offset: 3px; }
+.grok-connection-row:focus-visible { outline-offset: -3px; }
+
+@media (max-width: 700px) {
+  body[data-connections-version="grok-style"] #connections-view #current-heading { margin-bottom: 12px; }
+}
+
+@media (max-width: 600px) {
+  .grok-app-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); border-radius: 18px; }
+  .grok-dialog-body { padding: 20px 16px 16px; }
+  .grok-dialog-actions { padding: 8px 16px 16px; }
+  .grok-detail-section { margin-top: 24px; }
+  .grok-account-row { align-items: flex-start; flex-wrap: wrap; padding: 14px; }
+  .grok-always-allow-row { padding: 14px; }
+  .grok-policy-row { padding: 10px 12px; gap: 6px; }
+  .grok-policy-heading { gap: 2px; }
+  .grok-policy-expander { gap: 16px; }
+  .grok-app-dialog .grok-policy-trigger { max-width: 144px; padding-left: 4px; font-size: 13px; }
+  .grok-app-dialog .grok-tool-list { padding-inline: 24px 12px; }
+  .grok-tool-row { gap: 8px; }
+  .grok-connection-row { gap: 10px; padding-inline: 4px; }
+  .grok-connected-status { padding-left: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grok-connection-row::before, .grok-policy-expander > svg { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .grok-app-dialog, .grok-detail-card, .grok-policy-group, .grok-always-allow-row, .grok-app-icon { border-color: CanvasText; }
+  .grok-connected-chip { border-color: transparent; color: CanvasText; }
+  .grok-connected-dot { background: CanvasText; }
+  .grok-checkbox { forced-color-adjust: none; border-color: ButtonText; background: Canvas; color: CanvasText; }
+  .grok-checkbox:checked { border-color: Highlight; background: Highlight; color: HighlightText; }
+  .grok-app-dialog .grok-policy-trigger:disabled { color: GrayText; }
+  .grok-policy-menu { border-color: CanvasText; }
+  .grok-policy-option[aria-checked="true"] { outline: 1px solid Highlight; outline-offset: -1px; }
+  .grok-policy-menu .grok-policy-option:focus-visible { outline-color: Highlight; }
+  .grok-connection-row:focus-visible, .grok-app-dialog :is(button, input, select):focus-visible { outline-color: Highlight; }
+}

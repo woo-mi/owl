@@ -1,0 +1,268 @@
+/* Per-app access choices for the Table style prototype. */
+body[data-connections-version="claude-style"] #connections-view :is(#primary-account-heading, #current-heading, #suggested-heading) {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: normal;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table {
+  min-width: 600px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-confirm-column {
+  width: 176px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-read-only-column {
+  width: 100px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .access-allow-column {
+  width: 108px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .status-column {
+  width: 48px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th {
+  height: 32px;
+  padding-bottom: 0;
+  font-size: 12px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table .app-access-heading {
+  padding-inline: 8px;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody :is(th, td) {
+  height: 64px;
+  padding-block: 10px;
+}
+
+body[data-connections-version="claude-style"] #connections-view .current-app-identity {
+  white-space: nowrap;
+}
+
+body[data-connections-version="claude-style"] #connections-view .app-access-cell {
+  text-align: center;
+}
+
+body[data-connections-version="claude-style"] #connections-view .app-access-cell .app-access-choice {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0;
+}
+
+body[data-connections-version="claude-style"] .app-access-options {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body[data-connections-version="claude-style"] .app-access-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 30px;
+  margin: 0;
+  padding: 4px 0;
+  color: var(--wisdom-fg-primary, #161616);
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox {
+  display: grid;
+  place-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--wisdom-border-default, #c7c7cc);
+  border-radius: 4px;
+  appearance: none;
+  background: var(--wisdom-bg-surface, #fff);
+  color: var(--wisdom-fg-on-action-primary, #f8f8f8);
+  cursor: pointer;
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0;
+}
+
+body[data-connections-version="claude-style"] .app-access-choice:hover .app-access-checkbox:not(:checked) {
+  border-color: var(--wisdom-border-strong, #aaaab0);
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox:checked {
+  border-color: var(--wisdom-bg-action-primary, #1d1d1d);
+  background: var(--wisdom-bg-action-primary, #1d1d1d);
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox:checked::after {
+  opacity: 1;
+}
+
+body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
+  outline: 2px solid var(--wisdom-focus-ring, #484848);
+  outline-offset: 3px;
+}
+
+/* Read and Write use the existing 24 × 16 permission-switch size. */
+body[data-connections-version="claude-style"] .app-access-switch {
+  position: relative;
+  display: block;
+  flex-basis: 24px;
+  width: 24px;
+  border: 0;
+  border-radius: 16px;
+  background: #1d1d1d0f;
+  transition: background-color 160ms ease;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px #1d1d1d14;
+  transform: none;
+  opacity: 1;
+  transition: transform 160ms cubic-bezier(.22, 1, .36, 1), background-color 160ms ease;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:checked {
+  background: var(--wisdom-bg-action-primary, #1d1d1d);
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:checked::after {
+  background: var(--wisdom-fg-on-action-primary, #f8f8f8);
+  transform: translateX(10px);
+}
+
+body[data-connections-version="claude-style"] .app-access-choice:has(input:disabled),
+body[data-connections-version="claude-style"] .app-access-switch:disabled {
+  cursor: not-allowed;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:disabled {
+  background: #ebebeb;
+}
+
+body[data-connections-version="claude-style"] .app-access-switch:disabled::after {
+  background: #aeaeae;
+  box-shadow: none;
+}
+
+body[data-connections-version="claude-style"] .app-access-option-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+body[data-connections-version="claude-style"] .connection-dialog .app-access-field {
+  margin-top: 20px;
+}
+
+body[data-connections-version="claude-style"] .app-access-field[hidden] {
+  display: none !important;
+}
+
+body[data-connections-version="claude-style"] .app-access-legend {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--wisdom-fg-primary, #161616);
+  font: 400 14px/20px Inter, system-ui, sans-serif;
+}
+
+@media (max-width: 700px) {
+  /* Keep app names visible while the three access columns scroll together. */
+  body[data-connections-version="claude-style"] #connections-view .current-apps-table thead th:first-child,
+  body[data-connections-version="claude-style"] #connections-view .current-apps-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--wisdom-bg-surface, #fff);
+    box-shadow: 1px 0 0 var(--line, #e8e8e8);
+  }
+}
+
+@media (forced-colors: active) {
+  body[data-connections-version="claude-style"] .app-access-checkbox {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background: Canvas;
+    color: ButtonText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-checkbox:checked {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-checkbox:focus-visible {
+    outline-color: Highlight;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch {
+    border: 1px solid ButtonText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch::after {
+    top: 2px;
+    left: 1px;
+    background: ButtonText;
+    box-shadow: none;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:checked::after {
+    background: HighlightText;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:disabled {
+    border-color: GrayText;
+    background: Canvas;
+  }
+
+  body[data-connections-version="claude-style"] .app-access-switch:disabled::after {
+    background: GrayText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-connections-version="claude-style"] .app-access-switch,
+  body[data-connections-version="claude-style"] .app-access-switch::after {
+    transition: none;
+  }
+}

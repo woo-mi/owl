@@ -1,0 +1,122 @@
+/* Wisdom Design XL (40px): Primary and onboarding Secondary. */
+/* Keep the action edges flush with each stage's content, at either sidebar width. */
+#main :is(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) > .flow-footer {
+  padding-inline: 0;
+  --wisdom-bg-action-primary-pressed: oklch(.40912 0 0);
+  --wisdom-fg-on-action-primary: oklch(.979129 0 0);
+}
+#main .flow-footer .progress li {
+  background: var(--wisdom-fg-on-action-primary);
+}
+#main .flow-footer .progress li:is(.is-current, [aria-current="step"]) {
+  background: var(--wisdom-bg-action-primary-pressed);
+}
+
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting),
+.grok-app-dialog .onboarding-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 8px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--onboarding-button-border, transparent);
+  border-radius: 12px;
+  background: var(--onboarding-button-bg, oklch(.23075 0 0));
+  color: var(--onboarding-button-fg, oklch(.979129 0 0));
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+  white-space: nowrap;
+  box-shadow: 0 2px 3px -1px color-mix(in srgb, oklch(.23075 0 0) 3%, transparent);
+  filter: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1);
+}
+
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):hover,
+.grok-app-dialog .onboarding-button:not(:disabled):not([aria-disabled="true"]):hover {
+  background: var(--onboarding-button-hover, oklch(.321093 0 0));
+}
+
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):not(:disabled):not([aria-disabled="true"]):active,
+.grok-app-dialog .onboarding-button:not(:disabled):not([aria-disabled="true"]):active {
+  background: var(--onboarding-button-pressed, oklch(.40912 0 0));
+  border-color: var(--onboarding-button-border-pressed, transparent);
+  transform: scale(.99);
+}
+
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):focus-visible,
+.grok-app-dialog .onboarding-button:focus-visible {
+  outline: 2px solid oklch(.401667 0 0);
+  outline-offset: 3px;
+}
+
+#main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting):is(:disabled, [aria-disabled="true"]),
+.grok-app-dialog .onboarding-button:is(:disabled, [aria-disabled="true"]) {
+  background: oklch(.94007 0 0);
+  border-color: transparent;
+  color: oklch(.750824 0 0);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+#main :is(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.primary {
+  width: max-content;
+  min-width: 0;
+  max-width: none;
+}
+
+:is(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary,
+.grok-app-dialog .onboarding-button.secondary {
+  --onboarding-button-bg: oklch(.994048 0 0);
+  --onboarding-button-fg: oklch(.200193 0 0);
+  --onboarding-button-border: color-mix(in srgb, oklch(.23075 0 0) 16%, transparent);
+  --onboarding-button-hover: linear-gradient(rgb(0 0 0 / 6%), rgb(0 0 0 / 6%)), oklch(.994048 0 0);
+  --onboarding-button-pressed: oklch(.900601 0 0);
+  --onboarding-button-border-pressed: color-mix(in srgb, oklch(.23075 0 0) 64%, transparent);
+}
+
+#main #customize-view :is(.hatch-owl, .start-chatting) {
+  margin-top: 0;
+  text-decoration: none;
+}
+
+/* Introductions V1–V4 use the Wisdom Design Primary XL shape in every version. */
+#main #intro-onboarding .owl-intro-pen-content .owl-intro-continue {
+  padding-inline: 10px;
+  border-radius: 12px;
+}
+
+#main .onboarding-button-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  /* Keep XL padding around the longer Skip label on narrow screens. */
+  :is(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .flow-footer { grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting),
+  .grok-app-dialog .onboarding-button { transition: none; }
+}
+
+@media (forced-colors: active) {
+  #main :is(.owl-intro-continue, .hatch-owl, .footer-action.primary, :where(#connections-view, #customize-view, #appearance-view, #personality-view, #ready-view) .footer-action.secondary, :where(#customize-view) .start-chatting),
+  .grok-app-dialog .onboarding-button { border-color: ButtonText; }
+  .grok-app-dialog .onboarding-button:focus-visible { outline-color: Highlight; }
+}
+
+@media (max-width: 360px) {
+  #main #customize-view .flow-footer { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  #main #customize-view .flow-footer .footer-action { max-width: 100%; padding-inline: 6px; white-space: normal; text-align: center; }
+}

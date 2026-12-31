@@ -1,0 +1,482 @@
+body[data-intro-version="claude-style"] #intro-onboarding {
+  --claude-text-primary: #292826;
+  --claude-text-secondary: #625f58;
+  --claude-border: #e0ddd5;
+  --claude-focus: #817c72;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 24px 36px;
+  color: var(--claude-text-primary);
+}
+
+.owl-intro-claude-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 1220px;
+  max-width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.owl-intro-claude-layout {
+  display: grid;
+  /* Reserve one stage for every step so the action below it does not move. */
+  height: 598px;
+  min-height: 598px;
+  grid-template-columns: minmax(0, 550fr) minmax(0, 600fr);
+  align-items: center;
+  gap: 30px;
+}
+
+.owl-intro-claude-hero {
+  min-width: 0;
+  align-self: center;
+}
+
+#intro-onboarding .owl-intro-claude-hero h1 {
+  min-height: 0;
+  margin: 0;
+  color: var(--claude-text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+}
+
+.owl-intro-claude-hero > p {
+  width: 440px;
+  max-width: 100%;
+  margin: 20px 0 0;
+  color: var(--claude-text-secondary);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.owl-intro-claude-chat {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  width: 577px;
+  max-width: 100%;
+  height: 598px;
+  justify-self: center;
+  margin: 0 auto;
+}
+
+.owl-intro-claude-chat .owl-intro-interface-window {
+  border-color: var(--claude-border);
+  border-radius: 28px;
+  box-shadow: none;
+}
+
+.owl-intro-claude-card {
+  min-width: 0;
+  padding: 20px 24px;
+  border: 1px solid var(--claude-border);
+  border-radius: 28px;
+  background: #fff;
+}
+
+.owl-intro-claude-feature {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--claude-border);
+}
+
+.owl-intro-claude-feature + .owl-intro-claude-feature {
+  padding-top: 12px;
+}
+
+.owl-intro-claude-feature:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.owl-intro-claude-feature summary {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 16px;
+  align-items: center;
+  column-gap: 20px;
+  min-height: 24.7px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.owl-intro-claude-feature summary::-webkit-details-marker {
+  display: none;
+}
+
+.owl-intro-claude-feature summary:focus-visible {
+  outline: 2px solid var(--claude-focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.owl-intro-claude-icon,
+.owl-intro-claude-icon > span,
+.owl-intro-claude-chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.owl-intro-claude-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--claude-icon-background);
+}
+
+.owl-intro-claude-icon > span {
+  width: 18px;
+  height: 18px;
+}
+
+.owl-intro-claude-icon img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 18px;
+  max-height: 18px;
+}
+
+.owl-intro-claude-feature-title {
+  grid-column: 2;
+  align-self: start;
+  color: var(--claude-text-primary);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.owl-intro-claude-chevron {
+  grid-column: 3;
+  width: 16px;
+  height: 16px;
+}
+
+.owl-intro-claude-chevron img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 16px;
+  max-height: 16px;
+  transform: rotate(-90deg);
+}
+
+.owl-intro-claude-feature[open] .owl-intro-claude-chevron img {
+  transform: none;
+}
+
+.owl-intro-claude-feature > p {
+  margin: 6px 0 0 56px;
+  color: var(--claude-text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.owl-intro-claude-feature:not([open]) summary {
+  min-height: 36px;
+}
+
+.owl-intro-claude-projects {
+  margin: 44px 0 0 56px;
+}
+
+.owl-intro-claude-projects-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.owl-intro-claude-projects-heading label {
+  color: var(--claude-text-primary);
+  font-size: 17px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.owl-intro-claude-switch {
+  position: relative;
+  flex: 0 0 80px;
+  width: 80px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 17px;
+  background: #d9d5cc;
+  cursor: pointer;
+}
+
+.owl-intro-claude-switch::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 31px;
+  height: 28px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  content: '';
+}
+
+.owl-intro-claude-switch:checked {
+  background: #3a3935;
+}
+
+.owl-intro-claude-switch:checked::before {
+  left: 46px;
+}
+
+.owl-intro-claude-switch:focus-visible {
+  outline: 2px solid var(--claude-focus);
+  outline-offset: 4px;
+}
+
+.owl-intro-claude-projects > p {
+  margin: 15px 0 0;
+  color: var(--claude-text-secondary);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.owl-intro-claude-projects-link {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--claude-text-secondary);
+  font-size: 16px;
+  line-height: 1.3;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.owl-intro-claude-projects-link:hover {
+  color: var(--claude-text-primary);
+  text-decoration: underline;
+}
+
+/* Use the same shared primary button as Interface — Blue. */
+#main #intro-onboarding .owl-intro-claude-next {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding-inline: 10px;
+  border-radius: 12px;
+}
+
+.owl-intro-claude-progress {
+  display: flex;
+  align-self: center;
+  align-items: center;
+  gap: 8.68px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.owl-intro-claude-progress-item {
+  position: relative;
+  width: 24px;
+  height: 8px;
+}
+
+.owl-intro-claude-progress-item button {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.owl-intro-claude-progress-item button > span {
+  width: 8px;
+  height: 8px;
+  display: block;
+  border-radius: 4px;
+  background: #d9d6cf;
+}
+
+.owl-intro-claude-progress-item.is-current {
+  width: 56px;
+}
+
+.owl-intro-claude-progress-item.is-current button > span {
+  width: 40px;
+  background: var(--claude-text-primary);
+}
+
+.owl-intro-claude-progress-item button:hover > span { opacity: .7; }
+.owl-intro-claude-progress-item button:focus-visible { outline: 2px solid #1e86fc; outline-offset: 2px; }
+
+.owl-intro-claude-artwork {
+  width: 600px;
+  max-width: 100%;
+  justify-self: center;
+  margin: 0 auto;
+}
+
+.owl-intro-claude-artwork img {
+  width: 100%;
+  height: auto;
+}
+
+.owl-intro-claude-artwork object[data-intro-workflow-image] {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 560;
+  pointer-events: none;
+}
+
+.owl-intro-claude-content[data-claude-screen="2"] .owl-intro-claude-artwork {
+  width: 578.24px;
+}
+
+@media (min-width: 1001px) and (max-height: 800px) {
+  body[data-intro-version="claude-style"] #intro-onboarding {
+    padding-block: 16px;
+  }
+
+  .owl-intro-claude-content {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .owl-intro-claude-layout {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 24px;
+  }
+
+  .owl-intro-claude-feature summary {
+    column-gap: 14px;
+  }
+
+  .owl-intro-claude-feature > p,
+  .owl-intro-claude-projects {
+    margin-left: 50px;
+  }
+}
+
+@media (max-width: 1000px) {
+  body[data-intro-version="claude-style"] #intro-onboarding {
+    padding: 64px 28px;
+  }
+
+  .owl-intro-claude-content {
+    width: 100%;
+    max-width: 690px;
+  }
+
+  .owl-intro-claude-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    min-height: 0;
+    gap: 40px;
+  }
+
+  .owl-intro-claude-hero {
+    align-self: stretch;
+    min-height: 240px;
+  }
+
+  .owl-intro-claude-chat {
+    min-height: 598px;
+  }
+
+  .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
+    display: flex;
+    align-items: center;
+    height: 598px;
+    /* Screen 2 uses height:auto while its animation changes content. */
+    min-height: 598px;
+    margin: 0 auto;
+  }
+  .owl-intro-claude-artwork img {
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 600px) {
+  .owl-intro-claude-hero {
+    min-height: 320px;
+  }
+
+  body[data-intro-version="claude-style"] #intro-onboarding {
+    padding: 64px 20px;
+  }
+
+  .owl-intro-claude-card {
+    padding: 20px 16px;
+    border-radius: 24px;
+  }
+
+  .owl-intro-claude-feature summary {
+    grid-template-columns: 36px minmax(0, 1fr) 16px;
+    column-gap: 12px;
+  }
+
+  .owl-intro-claude-feature-title {
+    font-size: 17px;
+  }
+
+  .owl-intro-claude-feature > p {
+    margin: 6px 0 0 48px;
+  }
+
+  .owl-intro-claude-projects {
+    margin-left: 0;
+  }
+
+  .owl-intro-claude-projects-heading {
+    gap: 12px;
+  }
+
+  .owl-intro-claude-switch {
+    flex-basis: 64px;
+    width: 64px;
+  }
+
+  .owl-intro-claude-switch:checked::before {
+    left: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .owl-intro-claude-hero {
+    min-height: 400px;
+  }
+
+  .owl-intro-claude-chat,
+  .owl-intro-claude-content[data-claude-screen] .owl-intro-claude-artwork {
+    min-height: 648px;
+  }
+}

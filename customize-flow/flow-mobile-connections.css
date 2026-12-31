@@ -1,0 +1,375 @@
+/* Mobile connections apply to both the desktop phone preview and native phones. */
+body[data-intro-device="mobile"] #connections-view .account {
+  margin-top: 28px;
+}
+
+body[data-intro-device="mobile"] #connections-view .account-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+}
+
+body[data-intro-device="mobile"] #connections-view .account-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"] #connections-view .google-apps {
+  grid-column: 2;
+  margin: 2px 0 0;
+  max-width: 100%;
+}
+
+body[data-intro-device="mobile"] #connections-view .integration-section,
+body[data-intro-device="mobile"] #connections-view .integration-section.suggested {
+  margin-top: 28px;
+}
+
+body[data-intro-device="mobile"] :is(#connections-view .integration-grid, #catalog-dialog .catalog-list) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+body[data-intro-device="mobile"] :is(#connections-view, #catalog-dialog) .integration-card {
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 12px;
+  gap: 12px;
+}
+
+body[data-intro-device="mobile"] :is(#connections-view, #catalog-dialog) .integration-card > .app-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+body[data-intro-device="mobile"] :is(#connections-view, #catalog-dialog) .integration-card > .app-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"] :is(#connections-view, #catalog-dialog) .integration-card > button.card-action {
+  height: 40px;
+  min-height: 40px;
+  padding-inline: 10px;
+  font-size: 13.2px;
+  line-height: 20px;
+}
+
+body[data-intro-device="mobile"] #connections-view .browse-all {
+  display: grid;
+  grid-template-columns: minmax(72px, 117.5px) minmax(0, 1fr) 40px;
+  align-items: center;
+  min-height: 64px;
+  padding: 12px;
+  gap: 12px;
+}
+
+body[data-intro-device="mobile"] #connections-view .more-logos {
+  width: 100%;
+  max-width: 117.5px;
+  height: auto;
+}
+
+body[data-intro-device="mobile"] #connections-view .browse-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"] #connections-view .browse-icon-button {
+  width: 40px;
+  height: 40px;
+  margin: 0;
+}
+
+/* Keep table, row, and column-header semantics; compact the actual columns. */
+body[data-intro-device="mobile"] #connections-view .current-apps-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-apps-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-apps-table .permission-column {
+  width: 52px;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-apps-table .status-column {
+  width: 24px;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view .current-apps-table {
+  min-width: 0;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view .access-confirm-column {
+  width: 64px;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view :is(.access-read-only-column, .access-allow-column) {
+  width: 52px;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view .status-column {
+  width: 24px;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-apps-table thead th {
+  height: 64px;
+  padding: 4px 0;
+  font-size: 12px;
+  line-height: 16px;
+  vertical-align: middle;
+  white-space: normal;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view .current-apps-table .app-access-heading {
+  padding-inline: 4px;
+}
+
+body[data-intro-device="mobile"] #connections-view .permission-column-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+body[data-intro-device="mobile"] #connections-view .permission-column-heading > .permission-info {
+  align-self: center;
+}
+
+body[data-intro-device="mobile"] .permission-info-button {
+  width: 40px;
+  height: 40px;
+  justify-items: center;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-app-identity {
+  gap: 8px;
+  padding-right: 8px;
+  white-space: normal;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-app-identity .app-icon {
+  flex: none;
+}
+
+body[data-intro-device="mobile"] #connections-view .current-app-identity .app-name {
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] #connections-view .current-apps-table :is(thead th:first-child, tbody th) {
+  position: static;
+  box-shadow: none;
+}
+
+body[data-intro-device="mobile"][data-connections-version="claude-style"] .app-access-choice {
+  min-height: 44px;
+}
+
+body[data-intro-device="mobile"] .permissions-row .permissions-switch {
+  overflow: visible;
+}
+
+/* Enlarge the touch target without changing the visible 24 × 16 switch. */
+body[data-intro-device="mobile"] .permissions-row .permissions-switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+}
+
+body[data-intro-device="mobile"] .connection-dialog .connection-always-allow {
+  min-height: 44px;
+}
+
+body[data-intro-device="mobile"] #connections-view .permission-trigger {
+  min-height: 40px;
+}
+
+body[data-intro-device="mobile"][data-connections-version="grok-style"] #connections-view .current-apps-table .status-column {
+  width: 112px;
+}
+
+body[data-intro-device="mobile"] #connections-view .grok-connection-row {
+  min-height: 64px;
+  padding-inline: 4px;
+  gap: 10px;
+}
+
+body[data-intro-device="mobile"] #connections-view .grok-connection-row::before {
+  inset-inline: -4px;
+}
+
+body[data-intro-device="mobile"] #connections-view .grok-row-name {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"] #connections-view .grok-connected-status {
+  padding-left: 4px;
+}
+
+body[data-intro-device="mobile"] .grok-connected-chip {
+  padding-inline: 8px;
+}
+
+/* Top-layer overlays have the same width constraint as the phone canvas. */
+body[data-intro-device="mobile"] :is(.connection-dialog, .grok-app-dialog, .permissions-settings-dialog) {
+  width: min(calc(var(--onboarding-mobile-visible-width, var(--onboarding-mobile-width, 430px)) - 24px), calc(100vw - 24px));
+  max-width: min(calc(var(--onboarding-mobile-visible-width, var(--onboarding-mobile-width, 430px)) - 24px), calc(100vw - 24px));
+  max-height: min(calc(var(--onboarding-mobile-visible-height, 100dvh) - 24px), calc(100dvh - 24px));
+  border-radius: 18px;
+}
+
+body[data-intro-device="mobile"] :is(.connection-dialog, .permissions-settings-dialog) {
+  padding: 24px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+body[data-intro-device="mobile"] :is(.dialog-close, .grok-dialog-close) {
+  width: 40px;
+  height: 40px;
+  top: 8px;
+  right: 8px;
+}
+
+body[data-intro-device="mobile"] #catalog-dialog .catalog-search {
+  height: 44px;
+  font-size: 16px;
+}
+
+body[data-intro-device="mobile"] #catalog-dialog .catalog-list {
+  max-height: min(560px, calc(100dvh - 220px));
+}
+
+body[data-intro-device="mobile"] :is(.dialog-actions, .permissions-settings-actions) {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body[data-intro-device="mobile"] :is(.dialog-actions, .permissions-settings-actions) > button {
+  min-height: 40px;
+}
+
+body[data-intro-device="mobile"] .grok-dialog-body {
+  padding: 24px 20px 16px;
+}
+
+body[data-intro-device="mobile"] .grok-dialog-actions {
+  flex-wrap: wrap;
+  padding: 8px 20px 20px;
+}
+
+body[data-intro-device="mobile"] .grok-app-summary {
+  align-items: flex-start;
+  gap: 12px;
+  padding-right: 20px;
+}
+
+body[data-intro-device="mobile"] .grok-detail-section {
+  margin-top: 24px;
+}
+
+body[data-intro-device="mobile"] :is(.grok-account-row, .grok-always-allow-row) {
+  flex-wrap: wrap;
+  padding: 12px;
+  gap: 10px;
+}
+
+body[data-intro-device="mobile"] .grok-account-email {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body[data-intro-device="mobile"] .grok-always-allow-copy {
+  flex: 1;
+}
+
+body[data-intro-device="mobile"] .grok-always-allow-copy strong {
+  white-space: normal;
+}
+
+body[data-intro-device="mobile"] .grok-always-allow-copy small {
+  flex-basis: 100%;
+}
+
+body[data-intro-device="mobile"] .grok-policy-row {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 8px 12px;
+}
+
+body[data-intro-device="mobile"] .grok-policy-heading {
+  flex: 1 1 156px;
+  gap: 4px;
+}
+
+body[data-intro-device="mobile"] .grok-policy-expander {
+  gap: 8px;
+}
+
+body[data-intro-device="mobile"] .grok-app-dialog .grok-policy-trigger {
+  max-width: 100%;
+  min-height: 40px;
+  margin-left: auto;
+  padding-inline: 6px;
+  font-size: 13px;
+  white-space: normal;
+}
+
+body[data-intro-device="mobile"] .grok-app-dialog .grok-tool-list {
+  padding: 0 12px 12px 24px;
+}
+
+body[data-intro-device="mobile"] .grok-tool-row {
+  flex-wrap: wrap;
+  gap: 0 8px;
+  padding-block: 6px;
+}
+
+body[data-intro-device="mobile"] .grok-tool-name {
+  flex: 1 1 120px;
+}
+
+body[data-intro-device="mobile"] .grok-information-list {
+  padding: 6px 12px;
+}
+
+body[data-intro-device="mobile"] .grok-information-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+body[data-intro-device="mobile"] .grok-information-list dd {
+  text-align: left;
+}
+
+body[data-intro-device="mobile"] :is(.grok-policy-menu, .permissions-popover, .permission-info-panel) {
+  max-width: min(calc(var(--onboarding-mobile-visible-width, var(--onboarding-mobile-width, 430px)) - 24px), calc(100vw - 24px));
+  left: 50% !important;
+  translate: -50% 0;
+}
+
+body[data-intro-device="mobile"] .grok-policy-option {
+  min-height: 44px;
+}

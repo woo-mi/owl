@@ -1,0 +1,290 @@
+/* Connection screen from onbarding-connection/v2, scoped to this flow step. */
+body[data-flow-step="connections"] #main.connections-main {
+  min-width: 0;
+  min-height: 100dvh;
+  margin: 0 0 0 var(--sidebar-width, 48px) !important;
+}
+
+#connections-view {
+  width: 728px;
+  max-width: 100%;
+  min-width: 0;
+  min-height: min(100dvh, 960px);
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  margin-block: auto;
+  padding: 60px 24px 72px;
+}
+#connections-view > * { flex-shrink: 0; }
+#connections-view > .heading { text-align: center; }
+
+#connections-view .account {
+  display: block;
+  min-height: 0;
+  margin-top: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#connections-view .account-row {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  gap: 12px;
+}
+#connections-view .account-logo { display: block; width: 20px; height: 20px; overflow: hidden; }
+/* Remove the source PNG's white inset inside the same 20px app-icon slot. */
+#connections-view .account-logo img { width: 30px; height: 30px; max-width: none; transform: translate(-4px, -5px); }
+#connections-view .account-copy,
+#connections-view .account-copy p { line-height: 18px; }
+#connections-view .google-apps { width: 105px; height: 21.66667px; }
+
+#connections-view .integration-section { margin-top: 40px; }
+#connections-view .integration-section h2 {
+  /* Match the Delivery section's text-label-s typography and content spacing. */
+  margin-bottom: 12px;
+  color: oklch(.558969 0 0);
+  font-size: 13.2px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: normal;
+}
+#connections-view .integration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+#connections-view .integration-card {
+  min-width: 0;
+  min-height: 54px;
+  padding: 9px 14px 9px 10px;
+  gap: 10px;
+}
+#connections-view .integration-card .app-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0 6.66667px;
+}
+
+/* Wisdom Secondary XS, shared by suggested integrations and Browse all. */
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, oklch(.23 .012907 274) 16%, transparent);
+  border-radius: 6px;
+  background: oklch(.994048 .00119 274);
+  color: var(--wisdom-fg-primary, oklch(.200193 0 0));
+  font-size: 12.4px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px color-mix(in srgb, oklch(.23 .012907 274) 4%, transparent);
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, scale 160ms cubic-bezier(.2, .8, .2, 1);
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:hover {
+  background: linear-gradient(color-mix(in srgb, oklch(.23 .012907 274) 6%, transparent), color-mix(in srgb, oklch(.23 .012907 274) 6%, transparent)), oklch(.994048 .00119 274);
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:active {
+  background: oklch(.9 .006963 274);
+  border-color: color-mix(in srgb, oklch(.23 .012907 274) 64%, transparent);
+  scale: .99;
+}
+:is(#connections-view, #catalog-dialog) .integration-card > button.card-action:focus-visible {
+  outline: 2px solid oklch(.4 .019811 274);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#connections-view, #catalog-dialog) .integration-card > button.card-action { transition: none; }
+}
+@media (forced-colors: active) {
+  :is(#connections-view, #catalog-dialog) .integration-card > button.card-action { border-color: ButtonText; }
+}
+
+/* Shared table columns keep permission headers, switches, and status aligned. */
+#connections-view .current-apps-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.current-apps-table .permission-column { width: 88px; }
+.current-apps-table .status-column { width: 48px; }
+#connections-view .current-apps-table th,
+#connections-view .current-apps-table td {
+  padding: 0;
+  vertical-align: middle;
+  text-align: left;
+  font-weight: 400;
+}
+#connections-view .current-apps-table thead th {
+  height: 32px;
+  padding-bottom: 8px;
+  color: var(--wisdom-fg-secondary, oklch(.558969 0 0));
+  font-size: 13.2px;
+  line-height: 20px;
+}
+#connections-view .current-apps-table tbody th,
+#connections-view .current-apps-table tbody td {
+  height: 64px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.current-app-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding-right: 12px;
+}
+#connections-view #current-apps .app-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+#connections-view #current-apps .is-connected {
+  width: 24px;
+  height: 24px;
+  margin-inline: auto;
+  border: 0;
+}
+@media (max-width: 700px) {
+  .current-apps-table .permission-column { width: 64px; }
+  .current-apps-table .status-column { width: 32px; }
+  .current-app-identity { gap: 8px; padding-right: 8px; }
+}
+#connections-view .card-action.is-connected,
+.connection-dialog .card-action.is-connected { color: #5c8616; background: transparent; }
+.card-action.is-connected .connected-check {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask: url('assets/central-icons/check-circle-2.svg?v=outline-1') center / contain no-repeat;
+  mask: url('assets/central-icons/check-circle-2.svg?v=outline-1') center / contain no-repeat;
+}
+#connections-view .permission-trigger {
+  height: 32px;
+  min-width: 0;
+  padding: 0;
+  gap: 6px;
+  border-color: transparent;
+  background: transparent;
+  color: #5c8616;
+  font-size: 14px;
+  line-height: 21px;
+  cursor: pointer;
+}
+#connections-view .permission-trigger:hover { color: #486c0f; }
+#connections-view .permission-chevron,
+.connection-dialog .permission-chevron {
+  width: 11px;
+  height: 11px;
+  color: #262720;
+}
+
+#connections-view .integration-section.suggested { margin-top: 40px; }
+body[data-connections-version="no"] #connections-view .integration-section.suggested {
+  margin-top: 40px;
+}
+#connections-view .browse-all {
+  min-height: 56px;
+  margin-top: 10px;
+  padding: 8px 10.83333px;
+  gap: 14.16667px;
+}
+#connections-view .more-logos { width: 117.5px; height: 23.33333px; }
+#connections-view .browse-copy,
+#connections-view .browse-copy span { line-height: 18px; }
+#connections-view .browse-all:hover { background: transparent; }
+/* Wisdom Tertiary icon button, M: 32px target, 16px icon, 8px radius. */
+#connections-view .browse-icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--wisdom-fg-primary, oklch(.200193 0 0));
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 160ms cubic-bezier(.2, .8, .2, 1);
+}
+#connections-view .browse-icon-button svg { width: 16px; height: 16px; }
+#connections-view .browse-icon-button:hover { background: color-mix(in srgb, oklch(0 0 0) 6%, transparent); }
+#connections-view .browse-icon-button:active { background: oklch(.900601 0 0); transform: scale(.99); }
+#connections-view .browse-icon-button:focus-visible { outline: 2px solid oklch(.401667 0 0); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #connections-view .browse-icon-button { transition: none; }
+}
+@media (forced-colors: active) {
+  #connections-view .browse-icon-button { border-color: ButtonText; color: ButtonText; }
+}
+
+#connections-view .footer-spacer { flex: 1; min-height: 0; }
+#connections-view .flow-footer {
+  min-height: 62px;
+  margin-top: 40px;
+  padding: 11px 20px;
+  border: 0;
+  box-shadow: none;
+}
+#connections-view .footer-action {
+  height: 40px;
+  border-radius: 8px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 20px;
+}
+#connections-view .footer-action.secondary,
+#connections-view .footer-action.primary { min-width: 112px; }
+#connections-view .progress { gap: 4px; }
+
+.connection-dialog .connection-always-allow {
+  --permissions-switch-duration: 160ms;
+  align-items: center;
+  min-height: 24px;
+  margin-top: 16px;
+  padding: 0;
+}
+.connection-dialog .connection-always-allow .permissions-switch { margin: 0; }
+.connection-dialog .connection-always-allow .permissions-label { cursor: pointer; }
+
+@media (max-width: 700px) {
+  #connections-view { padding: 80px 16px 24px; }
+  #connections-view .account { margin-top: 40px; padding: 0; }
+  #connections-view .account-row { flex-wrap: wrap; gap: 12px 8px; }
+  #connections-view .google-apps { margin-left: 28px; }
+  #connections-view .integration-grid { grid-template-columns: minmax(0, 1fr); }
+  #connections-view .integration-section,
+  #connections-view .integration-section.suggested,
+  body[data-connections-version="no"] #connections-view .integration-section.suggested {
+    margin-top: 40px;
+  }
+  #connections-view .integration-card { min-height: 64px; padding: 11px 12px; }
+  #connections-view .browse-all { gap: 12px; padding: 12px; margin-top: 10px; }
+  #connections-view .flow-footer { min-height: 72px; padding: 16px 0; column-gap: 4px; }
+  #connections-view .footer-action {
+    width: 100%;
+    max-width: 112px;
+    height: 40px;
+    padding: 0 8px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  #connections-view .footer-action.secondary,
+  #connections-view .footer-action.primary { min-width: 0; }
+}

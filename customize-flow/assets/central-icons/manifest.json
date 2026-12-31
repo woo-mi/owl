@@ -1,0 +1,103 @@
+{
+  "library": "central-icon-system-v1.35",
+  "fileKey": "DHvlntO88oQJCoiawCCr3d",
+  "export": "SVGs exported from Figma with path geometry and intrinsic dimensions preserved. Per-icon metadata records stroke and display adaptations.",
+  "icons": {
+    "magic-wand-2.svg": {
+      "component": "magic-wand-2, magic stick, star",
+      "nodeId": "13615:26427",
+      "sha256": "c61a2be96ff8ab5c3e1741067f6c67d8c2aed3aeba677719bd1479d51116f1b5",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedStroke": 2,
+      "renderedDimensions": {
+        "width": 28,
+        "height": 28
+      }
+    },
+    "electrocardiogram.svg": {
+      "component": "electrocardiogram, activity, notification, pulse, heartbeat, beat",
+      "nodeId": "5559:1938",
+      "sha256": "d847c310bd8cc8f1fff9603afb85a2b56881115e71f0171ec105c7f45e11ebfc",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedStroke": 2,
+      "renderedDimensions": {
+        "width": 28,
+        "height": 28
+      }
+    },
+    "pencil": {
+      "nodeId": "5753:62239",
+      "component": "pencil, edit, write",
+      "variant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "source": "pencil-source.svg",
+      "sourceSha256": "8dea83f74f9a101e5668084d0e750b35a72230a3eba189ab8b19158cfc2b9400",
+      "rendered": "pencil-1.5.svg",
+      "adaptation": "Original exported paths and 1.5 stroke preserved; non-scaling-stroke keeps the stroke 1.5 CSS px at the existing 16 px display size."
+    },
+    "target-2.svg": {
+      "component": "target-2, zoom, crosshair",
+      "nodeId": "5537:1175",
+      "source": "target-2.svg",
+      "sha256": "1f593901894d8421ae228a970e20761a34d420336ff625fd5603251a172ebeb7",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedDimensions": {
+        "width": 20,
+        "height": 20
+      },
+      "adaptation": "Unmodified SVG export from Figma. CSS mask applies the card icon color and requested 20px display size."
+    },
+    "check-circle-2.svg": {
+      "component": "check-circle-2, done, confirm, save, success",
+      "nodeId": "13609:26283",
+      "source": "check-circle-2.svg",
+      "sha256": "9d1c3e723b4cda76921213baa9990aeb74526dfe0d13af6b3d0f15cd13d22c44",
+      "dimensions": {
+        "width": 24,
+        "height": 24
+      },
+      "sourceVariant": {
+        "filled": "off",
+        "stroke": 1.5,
+        "radius": 2,
+        "join": "round"
+      },
+      "renderedDimensions": {
+        "width": 20,
+        "height": 20
+      },
+      "adaptation": "Unmodified SVG exported from the selected Figma variant. CSS mask applies the existing Connected status color (#5c8616)."
+    }
+  }
+}
