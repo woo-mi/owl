@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#ffffff">
   <title>Enlightened Owls</title>
-  <link rel="stylesheet" href="studio.css?v=toolbar-above">
+  <link rel="stylesheet" href="studio.css?v=eye-heading">
   <link rel="preload" href="../new-onboarding/assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="modulepreload" href="artwork.js?v=black65">
   <script type="module" src="studio.js?v=default-22d"></script>
@@ -53,7 +53,13 @@
       <button id="shuffle" class="round" title="Shuffle all five options" aria-label="Shuffle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2.1 0 3.4-1.4 4.8-3.5m4.4-5C15.6 7.4 17 6 19 6h2m-3-3 3 3-3 3"/></svg>
       </button>
-      <div id="activities" role="tablist" aria-label="Activity" aria-orientation="vertical"></div>
+      <div class="eye-options">
+        <div class="label">
+          <h2 id="eyeLabel">Eye</h2>
+          <span class="value" id="eyeDescription">Thinking process/<wbr>behaviors</span>
+        </div>
+        <div id="activities" role="tablist" aria-labelledby="eyeLabel" aria-describedby="eyeDescription" aria-orientation="vertical"></div>
+      </div>
       <div id="previewPanel" role="tabpanel" tabindex="0">
         <div id="owl" role="img" aria-label="Owl"></div>
       </div>
