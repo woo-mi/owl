@@ -65,7 +65,7 @@ main{
 .stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:8px;z-index:3;isolation:isolate;
-  display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;gap:var(--tool-gap) 10px;
+  display:grid;grid-template-columns:1fr max-content max-content;gap:var(--tool-gap) 10px;
 }
 .stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -6px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
@@ -80,7 +80,7 @@ main{
 }
 .round{width:40px;height:40px;border-radius:50%}
 .toolbar{display:flex;border-radius:24px;padding:0 2px}
-.history{margin-inline-end:22px}
+.history{justify-self:start}
 .stage button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
 .controls{padding-top:40px}
 .controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--tool-size) + 24px)}
