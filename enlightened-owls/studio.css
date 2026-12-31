@@ -210,17 +210,19 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 #presets{
-  width:1320px;max-width:calc(100vw - 48px);max-height:92svh;
-  scroll-padding-block:56px 16px;
+  --side:min(840px,92svh,100vw - 24px);
+  width:var(--side);height:var(--side);max-width:none;max-height:none;
+  overflow:auto;scroll-padding-block:54px 16px;
 }
+#presets[open]{display:flex;flex-direction:column}
 .presetHeader{
-  display:flex;justify-content:flex-end;position:sticky;z-index:1;top:0;
+  display:flex;flex:none;justify-content:flex-end;position:sticky;z-index:1;top:0;
   padding:10px 12px 6px;background:white;
 }
 .presetHeader .close{width:36px;height:36px;box-shadow:none}
 #presetGrid{
-  display:grid;grid-template-columns:repeat(13,minmax(0,1fr));
-  gap:clamp(5px,.72vw,10px);padding:0 clamp(16px,2vw,28px) clamp(16px,2vw,28px);
+  display:grid;flex:1 0 auto;grid-template-columns:repeat(9,minmax(0,1fr));
+  align-content:space-between;gap:clamp(5px,1svmin,9px);padding:0 2.5% 2.5%;
 }
 .presetTile{width:100%;min-width:0;aspect-ratio:1;border-radius:13px}
 .presetTile .art{width:82%;pointer-events:none}
@@ -230,8 +232,8 @@ body:has(dialog[open]){overflow:hidden}
 @media(hover:hover){
   .presetTile[aria-pressed=false]:hover{background:var(--paper)}
 }
-@media(max-width:799px){
-  #presets{width:472px;max-width:calc(100vw - 24px);border-radius:20px}
+@media(max-width:539px),(max-height:559px){
+  #presets{border-radius:20px;scroll-padding-top:46px}
   #presetGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:0 12px 16px}
   .presetTile{border-radius:10px}
   .presetHeader{padding:6px 6px 4px}
