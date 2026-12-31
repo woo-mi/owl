@@ -44,7 +44,7 @@ button>svg:not(.art):not(.symbol){
 header{box-shadow:inset 0 -1px var(--line)}
 .topbar{
   display:flex;align-items:center;justify-content:space-between;height:var(--bar);
-  max-width:1660px;margin:auto;padding:0 clamp(26px,3.7vw,80px);
+  width:100%;padding-inline:24px;
 }
 #brand{width:26px}
 .actions{display:flex;align-items:center;gap:18px;font-weight:550;font-size:13px;letter-spacing:-.2px}
@@ -150,7 +150,6 @@ body:has(dialog[open]){overflow:hidden}
   .controls{padding-top:20px}
 }
 @media(max-width:900px){
-  .topbar{padding:0 22px}
   .actions{gap:14px}
   .variant{scroll-margin-top:84px}
   #gallery{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -163,7 +162,6 @@ body:has(dialog[open]){overflow:hidden}
   .label{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
 }
 @media(max-width:600px){
-  .topbar{padding:0 16px}
   .actions{gap:7px}
   #preset{gap:5px}
   #reset{width:34px}
@@ -180,7 +178,6 @@ body:has(dialog[open]){overflow:hidden}
   #download span{display:none}
 }
 @media(max-width:365px){
-  .topbar{padding:0 clamp(10px,calc(15vw - 38px),16px)}
   #brand{width:24px}
   .actions{gap:4px}
 }
