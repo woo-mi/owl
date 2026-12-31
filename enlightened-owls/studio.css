@@ -24,6 +24,8 @@
   --tool-size: 34px;
   --tool-gap: 12px;
   --controls-drop: 80px;
+  --toolbar-lift: 32px;
+  --preview-gap: calc(var(--tool-gap) + var(--controls-drop) - var(--toolbar-lift));
   --column: calc(var(--label) + 7 * var(--cell) + 6 * var(--gutter));
 }
 *{box-sizing:border-box}
@@ -68,7 +70,8 @@ main{
 .stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:calc(8px + var(--owl-lift));z-index:3;isolation:isolate;
-  display:grid;grid-template-columns:1fr repeat(2,var(--tool-size));gap:calc(var(--tool-gap) + var(--controls-drop)) 10px;
+  display:grid;grid-template-columns:1fr repeat(2,var(--tool-size));gap:var(--preview-gap) 10px;
+  margin-bottom:var(--toolbar-lift);
 }
 .stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -6px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
@@ -109,7 +112,7 @@ main{
   /* Keep the preview centered as before, with room to scroll past the last row. */
   padding-block:40px 12px;margin-bottom:calc(-12px - var(--controls-drop));
 }
-.controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--controls-drop) + var(--tool-size) + 24px)}
+.controls button{scroll-margin-top:calc(var(--owl-size) + var(--preview-gap) + var(--tool-size) + 24px)}
 .group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
 .group + .group,#options + .group{margin-top:calc(2 * var(--spacing))}
 .group:has(> .pattern){grid-template-rows:repeat(2,1fr);row-gap:var(--gutter)}
