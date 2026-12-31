@@ -68,15 +68,14 @@ main{padding:4px 0 18px}
 }
 #owl .art{animation:appear .21s ease-out}
 @keyframes appear{from{transform:scale(.968)} to{transform:scale(1)}}
-.round,.history,#shuffle{
+.round,.toolbar{
   background:white;box-shadow:0 1px 3px #1d1c120a,0 0 0 1px #1d1c120d;
 }
-.round,.history button{width:40px;height:40px;border-radius:50%}
-.history,#expand,#shuffle{position:absolute;z-index:1}
-.history{top:12px;left:12px;display:flex;border-radius:24px;padding:0 2px}
-.stage button:not(#shuffle){width:34px;height:34px}
-#expand{top:12px;right:12px}
-#shuffle{bottom:12px;right:12px;min-height:34px;padding:0 12px;font-weight:560;font-size:13px;box-shadow:0 1px 4px #1d1c120f,0 0 0 1px #1d1c1214}
+.round{width:40px;height:40px;border-radius:50%}
+.toolbar{position:absolute;top:12px;z-index:1;display:flex;border-radius:24px;padding:0 2px}
+.toolbar button{width:34px;height:34px;border-radius:50%}
+.history{left:12px}
+.previewTools{right:12px}
 .controls{padding-top:14px}
 .controls button{scroll-margin-top:calc(var(--preview) + 24px)}
 h1{font-size:22px;letter-spacing:-.045em;line-height:1.2;font-weight:630}
@@ -149,9 +148,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:479px){
   :root{--preview:clamp(132px,18svh,156px);--bar:52px;--column:366px;--gutter:6px;--spacing:10px}
   body{padding-top:0}
-  .history{flex-direction:column;padding:1px 0}
-  .stage button:not(#shuffle),#shuffle{width:36px;height:36px;min-height:36px;padding:0}
-  #shuffle span{display:none}
+  .toolbar{flex-direction:column;padding:1px 0}
+  .previewTools{flex-direction:column-reverse}
+  .toolbar button{width:36px;height:36px}
   .controls{padding-top:12px}
   .group{display:block}
   .label{height:auto;flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
