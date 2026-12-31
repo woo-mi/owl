@@ -78,11 +78,14 @@ main{
 }
 #previewPanel:focus-visible{outline:2px solid #228060;outline-offset:4px;border-radius:14px}
 #activities{
-  grid-area:1 / 1 / 2 / -1;place-self:center end;display:grid;gap:3px;
+  --tab-height:34px;--tab-gap:3px;
+  grid-area:1 / 1 / 2 / -1;place-self:center end;display:grid;gap:var(--tab-gap);
   margin-top:calc(-1 * var(--owl-lift));
+  /* Fit the extra tab into the gap above the toolbar without moving the owl. */
+  margin-bottom:calc(0px - var(--tab-height) - var(--tab-gap));
 }
 #activities button{
-  justify-content:flex-start;gap:7px;padding:0 9px;height:34px;
+  justify-content:flex-start;gap:7px;padding:0 9px;height:var(--tab-height);
   font-size:12px;letter-spacing:-.15px;font-weight:540;color:#605f56;border-radius:10px;
 }
 #activities .symbol{width:21px}
@@ -190,8 +193,7 @@ body:has(dialog[open]){overflow:hidden}
   #activities button{font-size:10px;padding:0 4px}
 }
 @media(max-height:700px){
-  #activities{gap:2px}
-  #activities button{height:29px}
+  #activities{--tab-gap:2px;--tab-height:29px}
 }
 @media(max-width:600px){
   .actions{gap:7px}
@@ -222,15 +224,14 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:479px) and (max-height:700px){
   :root{--owl-size:clamp(60px,10.5svh,74px)}
-  #activities button{height:28px}
+  #activities{--tab-height:28px}
 }
 @media(max-width:479px) and (max-height:620px){
   :root{--spacing:5px}
   .label{margin-bottom:2px}
 }
 @media(max-width:479px) and (max-height:580px){
-  #activities{gap:1px}
-  #activities button{height:25px}
+  #activities{--tab-gap:1px;--tab-height:25px}
 }
 @media(max-height:500px){
   .stage{position:relative;top:auto}

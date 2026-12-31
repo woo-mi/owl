@@ -12,8 +12,8 @@ const parts = [
     names:['Teardrop','Triangle','Diamond','Spade','Leaf'] }
 ];
 const partCode = (p, index) => p.prefix + String(index + 1).padStart(2, '0');
-const activities = ['Analyzing', 'Thinking/working', 'Building', 'Researching'];
-const eyeCode = i => 'E0' + (i+1);
+const activities = ['Default', 'Analyzing', 'Thinking/working', 'Building', 'Researching'];
+const eyeCode = i => 'E0' + i;
 const initial = { head:0, pattern:0, eye:0, mask:0, beak:0, color:0 };
 const swatches = [0, 2, 3, 11, 4, 24, 23];
 // Source codes in the order of the Black frame, one row per head.
@@ -28,7 +28,7 @@ const presetRows = [
 const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
   const [eye,mask,beak,code] = spec.split('-');
   return {
-    head, pattern, eye:Number(eye.slice(1))-1, mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
+    head, pattern, eye:Number(eye.slice(1)), mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
     color:colorSets.findIndex(set=>set.codes.includes(code)), code
   };
 }));
@@ -65,19 +65,26 @@ function readLink() {
   return result;
 }
 
+// E00 has no outer pattern. Pen's patterned eye pairs start at E01.
+function eyePattern(eye, side, fill) {
+  if (eye === 0) return '';
+  return `<path d="${eyePatterns[eye-1][side]}" fill="${fill}" fill-rule="evenodd"/>`;
+}
+
 // All paths are in Pen's original frame coordinates. Drawing the fill over
 // a double-width stroke reproduces the outside alignment in the source.
 function owl(s, exporting = false) {
   const {head:h, pattern:p, mask:m, beak:b, color:c, eye} = s;
   const [body, pattern, face, ink, accent, bill] = colorSets[c].colors;
   const black = '#1D1C12';
-  const iris = face === black ? ink : accent;
+  const eyeInk = eye === 0 ? ink : black;
+  const iris = eye !== 0 && face === black ? ink : accent;
   const eyes = [35,85].map((x,i) => `
     <g ${exporting ? 'id="'+(i ? 'Right-eye' : 'Left-eye')+'"' : ''}>
-      <path d="${eyePatterns[eye][i]}" fill="${ink}" fill-rule="evenodd"/>
-      <circle cx="${x}" cy="53" r="13" fill="${black}"/>
+      ${eyePattern(eye,i,ink)}
+      <circle cx="${x}" cy="53" r="13" fill="${eyeInk}"/>
       <circle cx="${x}" cy="53" r="10" fill="${iris}"/>
-      <circle cx="${x}" cy="53" r="6" fill="${black}"/>
+      <circle cx="${x}" cy="53" r="6" fill="${eyeInk}"/>
       <path transform="translate(${x-12} 39)" d="M0 8q12-15 24 0-12-8-24 0z" fill="${ink}"/>
     </g>`).join('');
   const layer = name => exporting ? 'id="' + name + '"' : '';
@@ -105,7 +112,7 @@ function icon(key,i) {
 }
 
 function makeOptions() {
-  byId('brand').innerHTML = owl({head:3, pattern:0, eye:0, mask:6, beak:2, color:2});
+  byId('brand').innerHTML = owl({head:3, pattern:0, eye:1, mask:6, beak:2, color:2});
   byId('options').innerHTML = parts.map(p => `
     <section class="group">
       <div class="label">
@@ -218,7 +225,7 @@ const activityTabs = activities.map((label,eye)=>{
   tab.setAttribute('role','tab');
   tab.setAttribute('aria-controls','previewPanel');
   tab.innerHTML = `<svg class="symbol" viewBox="10 28 50 50" aria-hidden="true" fill="currentColor">
-    <path fill-rule="evenodd" d="${eyePatterns[eye][0]}"/>
+    ${eyePattern(eye,0,'currentColor')}
     <circle cx="35" cy="53" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/>
     <circle cx="35" cy="53" r="6"/>
   </svg>${label}`;
