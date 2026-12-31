@@ -82,6 +82,7 @@ main{
 }
 .round{width:40px;height:40px;border-radius:50%}
 .toolbar{display:flex;border-radius:24px;padding:0 2px}
+.history{margin-inline-end:22px}
 .stage button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
 .controls{padding-top:22px}
 .controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--tool-size) + 24px)}
