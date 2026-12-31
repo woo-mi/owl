@@ -63,7 +63,7 @@ main{
   min-height:calc(100dvh - var(--bar));
   padding:12px 0;
 }
-.stage button>svg{max-width:16px;max-height:16px}
+.stage button>svg:not(.symbol){max-width:16px;max-height:16px}
 .stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:calc(8px + var(--owl-lift));z-index:3;isolation:isolate;
@@ -71,10 +71,22 @@ main{
 }
 .stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -6px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
-#owl{
-  grid-column:1 / -1;justify-self:center;width:var(--owl-size);aspect-ratio:1;
+#previewPanel{
+  grid-area:1 / 1 / 2 / -1;place-self:center;width:var(--owl-size);aspect-ratio:1;
   translate:0 calc(-1 * var(--owl-lift));
-  display:grid;place-items:center;
+}
+#previewPanel:focus-visible{outline:2px solid #228060;outline-offset:4px;border-radius:14px}
+#activities{
+  grid-area:1 / 1 / 2 / -1;place-self:center end;display:grid;gap:3px;
+  margin-top:calc(-1 * var(--owl-lift));
+}
+#activities button{
+  justify-content:flex-start;gap:7px;padding:0 9px;height:34px;
+  font-size:12px;letter-spacing:-.15px;font-weight:540;color:#605f56;border-radius:10px;
+}
+#activities .symbol{width:21px}
+#activities button[aria-selected=true]{
+  background:var(--active);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);
 }
 #owl .art{animation:appear .21s ease-out}
 @keyframes appear{from{transform:scale(.968)} to{transform:scale(1)}}
@@ -84,7 +96,7 @@ main{
 .round{width:40px;height:40px;border-radius:50%}
 .toolbar{display:flex;border-radius:24px;padding:0 2px}
 .history{justify-self:start}
-.stage button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
+.stage .round,.history button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
 .controls{padding-top:40px}
 .controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--tool-size) + 24px)}
 .group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
@@ -141,7 +153,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(hover:hover){
   #download:hover{background:#39382d}
   #preset:hover,#reset:hover,#allColors:hover{color:#69675c}
-  .history button:enabled:hover,.close:hover,#expand:hover{background:#efeee8}
+  .history button:enabled:hover,.close:hover,#expand:hover,#activities button[aria-selected=false]:hover{background:#efeee8}
   #shuffle:hover{background:#ffdc24}
   .tile:not([aria-checked=true]):hover,.variant:not([aria-pressed=true]):hover{
     background:#faf9f5;box-shadow:inset 0 0 0 1px #aaa99f;
@@ -149,7 +161,7 @@ body:has(dialog[open]){overflow:hidden}
   .color:not([aria-checked=true]):hover{box-shadow:inset 0 0 0 1px #aaa99f}
 }
 @media(min-width:480px) and (max-height:630px){
-  :root{--owl-size:88px;--owl-lift:clamp(0px,50svh - 268px,40px);--tool-gap:8px;--spacing:8px;--cell:40px;--gutter:6px}
+  :root{--owl-size:88px;--owl-lift:clamp(0px,50svh - 282px,40px);--tool-gap:8px;--spacing:8px;--cell:40px;--gutter:6px}
   .controls{padding-top:20px}
 }
 @media(max-width:900px){
@@ -159,11 +171,23 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:479px){
   :root{--owl-size:clamp(84px,11.5svh,100px);--tool-size:36px;--column:366px;--gutter:6px;--spacing:10px}
-  :root{--owl-lift:clamp(0px,44svh - 316px,40px)}
+  :root{--owl-lift:clamp(0px,100svh - 780px,40px)}
   main{padding-block:10px}
+  #activities button{font-size:11px;padding:0 6px;gap:5px}
+  #activities .symbol{width:18px}
   .controls{padding-top:32px}
   .group{display:block}
   .label{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+}
+@media(max-width:389px),(max-width:479px) and (max-height:700px){
+  #activities .symbol{display:none}
+}
+@media(max-width:345px),(max-width:479px) and (max-height:630px){
+  #activities button{font-size:10px;padding:0 4px}
+}
+@media(max-height:700px){
+  #activities{gap:2px}
+  #activities button{height:29px}
 }
 @media(max-width:600px){
   .actions{gap:7px}
@@ -185,17 +209,24 @@ body:has(dialog[open]){overflow:hidden}
   #brand{width:24px}
   .actions{gap:4px}
 }
-@media(max-width:479px) and (max-height:700px){
-  :root{--owl-size:clamp(60px,10.5svh,74px);--tool-gap:8px;--tool-size:34px;--spacing:6px}
-  :root{--owl-lift:clamp(0px,50svh - 275px,12px)}
-  main{padding-block:6px;max-width:clamp(274px,100svh - 308px,var(--column))}
+@media(max-width:479px) and (max-height:775px){
+  :root{--tool-gap:8px;--tool-size:34px;--spacing:6px}
+  main{padding-block:6px;max-width:clamp(260px,100svh - 350px,var(--column))}
   .stage::before{top:-6px}
   .controls{padding-top:20px}
   .label{margin-bottom:3px}
 }
+@media(max-width:479px) and (max-height:700px){
+  :root{--owl-size:clamp(60px,10.5svh,74px)}
+  #activities button{height:28px}
+}
 @media(max-width:479px) and (max-height:620px){
   :root{--spacing:5px}
   .label{margin-bottom:2px}
+}
+@media(max-width:479px) and (max-height:580px){
+  #activities{gap:1px}
+  #activities button{height:25px}
 }
 @media(max-height:500px){
   .stage{position:relative;top:auto}

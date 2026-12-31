@@ -1,4 +1,4 @@
-import { heads, patterns, masks, maskByHead, beaks, colorSets } from './artwork.js';
+import { heads, patterns, masks, maskByHead, beaks, colorSets, eyePatterns } from './artwork.js?v=black65';
 
 const byId = id => document.getElementById(id);
 const parts = [
@@ -12,38 +12,45 @@ const parts = [
     names:['Teardrop','Triangle','Diamond','Spade','Leaf'] }
 ];
 const partCode = (p, index) => p.prefix + String(index + 1).padStart(2, '0');
-const initial = { head:0, pattern:0, mask:0, beak:0, color:0 };
+const activities = ['Analyzing', 'Thinking/working', 'Building', 'Researching'];
+const eyeCode = i => 'E0' + (i+1);
+const initial = { head:0, pattern:0, eye:0, mask:0, beak:0, color:0 };
 const swatches = [0, 2, 3, 11, 4, 24, 23];
-// Source codes in the order of the Black E00 frame, one row per head.
+// Source codes in the order of the Black frame, one row per head.
 // Some distinct presets share colors, so retain each source code.
 const presetRows = [
-  ["M01-B01-01A","M02-B03-01B","M03-B05-01C","M04-B02-02D","M05-B04-02B","M01-B01-03A","M02-B03-03B","M03-B05-03D","M04-B02-04C","M05-B04-04B","M06-B01-05C","M07-B03-05B","M03-B05-05A"],
-  ["M03-B02-06B","M04-B04-06C","M05-B01-06D","M01-B03-07B","M02-B05-07A","M03-B02-08C","M04-B04-08D","M05-B01-08B","M01-B03-09B","M02-B05-09C","M06-B02-10D","M07-B04-10A","M05-B01-10B"],
-  ["M05-B03-11A","M06-B05-11B","M07-B02-11C","M01-B04-12D","M02-B01-12B","M03-B03-13A","M04-B05-13B","M05-B02-13D","M06-B04-14C","M07-B01-14B","M01-B03-15C","M02-B05-15B","M03-B02-15A"],
-  ["M07-B04-16B","M01-B01-16C","M02-B03-16D","M03-B05-17B","M04-B02-17A","M05-B04-18C","M06-B01-18D","M07-B03-18B","M01-B05-19B","M02-B02-19C","M03-B04-20D","M04-B01-20A","M05-B03-20B"],
-  ["M04-B05-21A","M05-B02-21B","M01-B04-21C","M02-B01-22D","M03-B03-22B","M04-B05-23A","M05-B02-23B","M01-B04-23D","M02-B01-24C","M03-B03-24B","M06-B05-25C","M07-B02-25B","M01-B04-25A"]
+  ["E01-M01-B01-01A","E02-M02-B03-01B","E03-M03-B05-01C","E04-M04-B02-02D","E01-M05-B04-02B","E02-M01-B01-03A","E03-M02-B03-03B","E04-M03-B05-03D","E01-M04-B02-04C","E02-M05-B04-04B","E03-M06-B01-05C","E04-M07-B03-05B","E01-M03-B05-05A"],
+  ["E02-M03-B02-06B","E03-M04-B04-06C","E04-M05-B01-06D","E01-M01-B03-07B","E02-M02-B05-07A","E03-M03-B02-08C","E04-M04-B04-08D","E01-M05-B01-08B","E02-M01-B03-09B","E03-M02-B05-09C","E04-M06-B02-10D","E01-M07-B04-10A","E02-M05-B01-10B"],
+  ["E03-M05-B03-11A","E04-M06-B05-11B","E01-M07-B02-11C","E02-M01-B04-12D","E03-M02-B01-12B","E04-M03-B03-13A","E01-M04-B05-13B","E02-M05-B02-13D","E03-M06-B04-14C","E04-M07-B01-14B","E01-M01-B03-15C","E02-M02-B05-15B","E03-M03-B02-15A"],
+  ["E04-M07-B04-16B","E01-M01-B01-16C","E02-M02-B03-16D","E03-M03-B05-17B","E04-M04-B02-17A","E01-M05-B04-18C","E02-M06-B01-18D","E03-M07-B03-18B","E04-M01-B05-19B","E01-M02-B02-19C","E02-M03-B04-20D","E03-M04-B01-20A","E04-M05-B03-20B"],
+  ["E01-M04-B05-21A","E02-M05-B02-21B","E03-M01-B04-21C","E04-M02-B01-22D","E01-M03-B03-22B","E02-M04-B05-23A","E03-M05-B02-23B","E04-M01-B04-23D","E01-M02-B01-24C","E02-M03-B03-24B","E03-M06-B05-25C","E04-M07-B02-25B","E01-M01-B04-25A"]
 ];
 const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
-  const [mask,beak,code] = spec.split('-');
+  const [eye,mask,beak,code] = spec.split('-');
   return {
-    head, pattern, mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
+    head, pattern, eye:Number(eye.slice(1))-1, mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
     color:colorSets.findIndex(set=>set.codes.includes(code)), code
   };
 }));
-function matchingPreset(s) {
+function matchingDesign(s) {
   const item = presets[s.head * patterns[s.head].length + s.pattern];
   return item.mask===s.mask && item.beak===s.beak && item.color===s.color ? item : null;
 }
 function colorCode(s) {
-  return matchingPreset(s)?.code ?? colorSets[s.color].codes[0];
+  return matchingDesign(s)?.code ?? colorSets[s.color].codes[0];
 }
 const previous = [], next = [];
 let state = readLink();
 function identifier(s) {
-  return [...parts.map(p => partCode(p, s[p.key])), colorCode(s)].join('-');
+  const codes = parts.map(p => partCode(p, s[p.key]));
+  codes.splice(2,0,eyeCode(s.eye));
+  return [...codes,colorCode(s)].join('-');
 }
 function readLink() {
   const tokens = location.hash.slice(1).toUpperCase().split('-');
+  const eye = tokens.length === 6 ? activities.findIndex((_,i)=>eyeCode(i)===tokens[2]) : null;
+  if (eye === -1) return initial;
+  if (eye !== null) tokens.splice(2,1);
   if (tokens.length !== 5) return initial;
   const color = colorSets.findIndex(set => set.codes.includes(tokens[4]));
   if (color < 0) return initial;
@@ -53,29 +60,34 @@ function readLink() {
     if (index < 0) return initial;
     result[p.key] = index;
   }
+  // Links made before the activity tabs inherit the corresponding preset's eyes.
+  result.eye = eye ?? matchingDesign(result)?.eye ?? initial.eye;
   return result;
 }
 
 // All paths are in Pen's original frame coordinates. Drawing the fill over
 // a double-width stroke reproduces the outside alignment in the source.
 function owl(s, exporting = false) {
-  const {head:h, pattern:p, mask:m, beak:b, color:c} = s;
-  const [body, pattern, face, ink, iris, bill] = colorSets[c].colors;
+  const {head:h, pattern:p, mask:m, beak:b, color:c, eye} = s;
+  const [body, pattern, face, ink, accent, bill] = colorSets[c].colors;
+  const black = '#1D1C12';
+  const iris = face === black ? ink : accent;
   const eyes = [35,85].map((x,i) => `
     <g ${exporting ? 'id="'+(i ? 'Right-eye' : 'Left-eye')+'"' : ''}>
-      <circle cx="${x}" cy="53" r="13" fill="${ink}"/>
+      <path d="${eyePatterns[eye][i]}" fill="${ink}" fill-rule="evenodd"/>
+      <circle cx="${x}" cy="53" r="13" fill="${black}"/>
       <circle cx="${x}" cy="53" r="10" fill="${iris}"/>
-      <circle cx="${x}" cy="53" r="6" fill="${ink}"/>
+      <circle cx="${x}" cy="53" r="6" fill="${black}"/>
       <path transform="translate(${x-12} 39)" d="M0 8q12-15 24 0-12-8-24 0z" fill="${ink}"/>
     </g>`).join('');
   const layer = name => exporting ? 'id="' + name + '"' : '';
   const round = m >= 5 && (h < 2 || h === 4);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" ${exporting ? 'width="480" height="480"' : 'class="art" aria-hidden="true"'}>
-    ${exporting ? '<title>Enlightened Owl · E00 · ' + identifier(s) + '</title>' : ''}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" data-eye="${eyeCode(eye)}" ${exporting ? 'width="480" height="480"' : 'class="art" aria-hidden="true"'}>
+    ${exporting ? '<title>Enlightened Owl · ' + activities[eye] + ' · ' + identifier(s) + '</title>' : ''}
     <path ${layer('Head')} d="${heads[h]}" fill="${body}" stroke="${body}" stroke-width="3.4" paint-order="stroke fill"/>
     <path ${layer('Pattern')} d="${patterns[h][p]}" fill="${pattern}"/>
     <path ${layer('Eye-mask')} d="${masks[maskByHead[h][m]]}" fill="${face}" stroke="${ink}" stroke-linejoin="${round ? 'round' : 'miter'}" stroke-width="5" paint-order="stroke fill"/>
-    <g ${layer('Eyes-E00')}>${eyes}</g>
+    <g ${layer('Eyes-'+eyeCode(eye))}>${eyes}</g>
     <path ${layer('Beak')} d="${beaks[b]}" fill="${bill}" stroke="#1D1C12" stroke-linejoin="round" stroke-width="4" paint-order="stroke fill"/>
   </svg>`;
 }
@@ -93,7 +105,7 @@ function icon(key,i) {
 }
 
 function makeOptions() {
-  byId('brand').innerHTML = owl({head:3, pattern:0, mask:6, beak:2, color:2});
+  byId('brand').innerHTML = owl({head:3, pattern:0, eye:0, mask:6, beak:2, color:2});
   byId('options').innerHTML = parts.map(p => `
     <section class="group">
       <div class="label">
@@ -161,7 +173,12 @@ function paintColors() {
   if (hadFocus) colors.querySelector('[aria-checked=true]').focus({preventScroll:true});
 }
 function render(writeURL=true) {
-  const desc = parts.map(p=>p.label + ' ' + p.names[state[p.key]]).join(', ') + ', Color set ' + colorCode(state);
+  const desc = activities[state.eye] + ', ' + parts.map(p=>p.label + ' ' + p.names[state[p.key]]).join(', ') + ', Color set ' + colorCode(state);
+  activityTabs.forEach((tab,i)=>{
+    tab.setAttribute('aria-selected',i===state.eye);
+    tab.tabIndex = i===state.eye ? 0 : -1;
+  });
+  byId('previewPanel').setAttribute('aria-labelledby',activityTabs[state.eye].id);
   byId('owl').innerHTML = owl(state);
   byId('owl').setAttribute('aria-label',desc);
   if (byId('mask').dataset.fit !== String(state.head)) {
@@ -194,12 +211,36 @@ function step(from,to) {
   state = from.pop();
   render();
 }
+const activityTabs = activities.map((label,eye)=>{
+  const tab = document.createElement('button');
+  tab.id = 'activity-' + eyeCode(eye);
+  tab.type = 'button';
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-controls','previewPanel');
+  tab.innerHTML = `<svg class="symbol" viewBox="10 28 50 50" aria-hidden="true" fill="currentColor">
+    <path fill-rule="evenodd" d="${eyePatterns[eye][0]}"/>
+    <circle cx="35" cy="53" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="35" cy="53" r="6"/>
+  </svg>${label}`;
+  tab.onclick = ()=>apply({...state,eye});
+  byId('activities').append(tab);
+  return tab;
+});
+byId('activities').onkeydown = event=>{
+  const current = activityTabs.indexOf(event.target);
+  const count = activityTabs.length;
+  const dest = {ArrowDown:(current+1)%count, ArrowUp:(current+count-1)%count, Home:0, End:count-1}[event.key];
+  if (dest===undefined) return;
+  event.preventDefault();
+  activityTabs[dest].focus();
+  activityTabs[dest].click();
+};
 byId('reset').onclick = () => apply(initial);
 byId('undo').onclick = () => step(previous,next);
 byId('redo').onclick = () => step(next,previous);
 byId('shuffle').onclick = () => {
   const random = (size,old) => (old + 1 + Math.floor(Math.random() * (size - 1))) % size;
-  const result = {color:random(colorSets.length,state.color)};
+  const result = {eye:state.eye, color:random(colorSets.length,state.color)};
   for (const p of parts) result[p.key] = random(p.names.length,state[p.key]);
   apply(result);
 };
@@ -207,7 +248,7 @@ byId('download').onclick = () => {
   const svg = new Blob([owl(state,true)], {type:'image/svg+xml;charset=utf-8'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(svg);
-  a.download = 'enlightened-owl-E00-' + identifier(state) + '.svg';
+  a.download = 'enlightened-owl-' + identifier(state) + '.svg';
   document.body.append(a);
   a.click();
   a.remove();
@@ -230,12 +271,13 @@ const presetGrid = byId('presetGrid');
 function buildPresets() {
   presetGrid.innerHTML = presets.map((p,i) => {
     const description = parts.map(part=>part.names[p[part.key]]).join(', ');
-    return `<button class="presetTile" data-index="${i}" aria-label="Owl ${i+1}, ${description}, ${p.code}">${owl(p)}</button>`;
+    return `<button class="presetTile" data-index="${i}" aria-label="Owl ${i+1}, ${activities[p.eye]}, ${description}, ${p.code}">${owl(p)}</button>`;
   }).join('');
 }
 byId('preset').onclick = () => {
   if (!presetGrid.childElementCount) buildPresets();
-  const selected = matchingPreset(state);
+  const design = matchingDesign(state);
+  const selected = design?.eye===state.eye ? design : null;
   const buttons = presetGrid.querySelectorAll('button');
   buttons.forEach((button,i) => button.setAttribute('aria-pressed',presets[i]===selected));
   const target = selected ? buttons[presets.indexOf(selected)] : buttons[0];
@@ -247,8 +289,8 @@ byId('preset').onclick = () => {
 presetGrid.onclick = event => {
   const btn = event.target.closest('button');
   if (!btn) return;
-  const {head,pattern,mask,beak,color} = presets[Number(btn.dataset.index)];
-  apply({head,pattern,mask,beak,color});
+  const {head,pattern,eye,mask,beak,color} = presets[Number(btn.dataset.index)];
+  apply({head,pattern,eye,mask,beak,color});
   presetDialog.close();
 };
 presetGrid.onkeydown = event => {
