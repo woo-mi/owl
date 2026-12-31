@@ -14,7 +14,6 @@ const parts = [
 const partCode = (p, index) => p.prefix + String(index + 1).padStart(2, '0');
 const activities = ['Default', 'Analyzing', 'Thinking/working', 'Building', 'Researching'];
 const eyeCode = i => 'E0' + i;
-const initial = { head:0, pattern:0, eye:0, mask:0, beak:0, color:0 };
 const swatches = [0, 2, 3, 11, 4, 24, 23];
 // Source codes in the order of the Black frame, one row per head.
 // Some distinct presets share colors, so retain each source code.
@@ -39,6 +38,7 @@ function matchingDesign(s) {
 function colorCode(s) {
   return matchingDesign(s)?.code ?? colorSets[s.color].codes[0];
 }
+const initial = presets.find(p => p.code === '22D');
 const previous = [], next = [];
 let state = readLink();
 function identifier(s) {
@@ -60,8 +60,8 @@ function readLink() {
     if (index < 0) return initial;
     result[p.key] = index;
   }
-  // Links made before the activity tabs inherit the corresponding preset's eyes.
-  result.eye = eye ?? matchingDesign(result)?.eye ?? initial.eye;
+  // Older links use their preset's eyes or plain E00 for custom designs.
+  result.eye = eye ?? matchingDesign(result)?.eye ?? 0;
   return result;
 }
 
