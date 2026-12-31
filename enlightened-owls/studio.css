@@ -68,7 +68,7 @@ main{
 .stage,#zoom{background:#fff}
 .stage{
   position:sticky;top:calc(8px + var(--owl-lift));z-index:3;isolation:isolate;
-  display:grid;grid-template-columns:1fr max-content max-content;gap:calc(var(--tool-gap) + var(--controls-drop)) 10px;
+  display:grid;grid-template-columns:1fr repeat(2,var(--tool-size));gap:calc(var(--tool-gap) + var(--controls-drop)) 10px;
 }
 .stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -6px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
@@ -83,6 +83,10 @@ main{
   margin-top:calc(-1 * var(--owl-lift));
   /* Fit the extra tab into the gap above the toolbar without moving the owl. */
   margin-bottom:calc(0px - var(--tab-height) - var(--tab-gap));
+}
+/* Start the tabs in the Expand column when the labels fit to its right. */
+@media(min-width:640px){
+  #activities{grid-column-start:2;justify-self:start;width:max-content}
 }
 #activities button{
   justify-content:flex-start;gap:7px;padding:0 9px;height:var(--tab-height);
