@@ -20,7 +20,7 @@
   --label: 116px;
   --owl-size: clamp(98px,14svh,120px);
   --owl-lift: clamp(0px,50svh - 310px,40px);
-  --tool-size: 34px;
+  --preview-inset: 34px;
   --eye-list-height: calc(5 * var(--cell) + 4 * var(--gutter) + 44px);
   --controls-gap: clamp(12px,10svh - 56px,28px);
   --preview-gap: clamp(12px,25svh - 205px,80px);
@@ -68,16 +68,23 @@ main{
 .stage button>svg:not(.symbol){max-width:16px;max-height:16px}
 .stage,#zoom{background:#fff}
 .stage{
-  /* Put the toolbar in the space above the owl, using the lower gap on short screens. */
-  --lift:min(var(--room-above),var(--owl-lift) + var(--tool-size) + var(--preview-gap));
+  /* Preserve the preview position independently of the action buttons. */
+  --lift:min(var(--room-above),var(--owl-lift) + var(--preview-inset) + var(--preview-gap));
   position:sticky;top:8px;z-index:3;isolation:isolate;
-  display:grid;grid-template-columns:1fr repeat(2,var(--tool-size));gap:var(--preview-gap) 10px;
+  display:grid;grid-template-rows:var(--preview-inset) auto;row-gap:var(--preview-gap);
   margin-top:calc(-1 * var(--lift));
 }
 .stage::before{content:"";position:absolute;pointer-events:none;inset:-8px -4px -6px;z-index:-1;background:inherit}
 .art{width:100%;height:auto;overflow:visible}
 #previewPanel{
   grid-area:2 / 1 / 3 / -1;place-self:center;width:var(--owl-size);aspect-ratio:1;
+  position:relative;
+}
+.preview-tools{
+  position:absolute;left:50%;top:calc(100% + 24px);
+  display:flex;width:max-content;gap:8px;
+  /* Center under the owl, leaving 12px clear of the Eye choices on narrow screens. */
+  transform:translateX(min(-50%,50vw - 14px - var(--eye-width,156px) - 12px - 100%));
 }
 .eye-options{
   grid-area:2 / 1 / 3 / -1;place-self:center end;display:grid;gap:8px;
@@ -100,13 +107,12 @@ main{
 }
 .round{width:40px;height:40px;border-radius:50%}
 .toolbar{display:flex;border-radius:24px;padding:0 2px}
-.history{justify-self:start}
-.stage .round,.history button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
+.preview-tools button{width:36px;height:36px;border-radius:50%}
 .controls{
   /* Keep the preview anchored while spacing the first row below the eyes. */
   padding-block:var(--controls-gap) 12px;margin-bottom:calc(-12px - var(--controls-gap));
 }
-.controls button{scroll-margin-top:calc(var(--eye-list-height) + var(--preview-gap) + var(--tool-size) + 24px)}
+.controls button{scroll-margin-top:calc(var(--eye-list-height) + var(--preview-gap) + var(--preview-inset) + 24px)}
 .group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
 .group + .group,#options + .group{margin-top:calc(2 * var(--spacing))}
 .group:has(> .pattern){grid-template-rows:repeat(2,1fr);row-gap:var(--gutter)}
@@ -177,11 +183,11 @@ body:has(dialog[open]){overflow:hidden}
   #gallery{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 @media(max-width:479px){
-  :root{--owl-size:clamp(84px,11.5svh,100px);--tool-size:36px;--column:366px;--gutter:6px;--spacing:10px}
+  :root{--owl-size:clamp(84px,11.5svh,100px);--preview-inset:36px;--column:366px;--gutter:6px;--spacing:10px}
   :root{--owl-lift:clamp(0px,100svh - 780px,40px);--room-above:max(0px,100svh - 940px);--controls-gap:14px}
   main{padding-block:10px}
-  .stage{container-type:inline-size}
-  .eye-options{width:min(156px,50vw - var(--owl-size) / 2 - 20px);--label-room:73px}
+  .stage{container-type:inline-size;--eye-width:min(156px,50vw - var(--owl-size) / 2 - 20px)}
+  .eye-options{width:var(--eye-width);--label-room:73px}
   #activities button{font-size:11px;gap:6px;min-width:0}
   #activities .tile{width:min((100cqw - 6 * var(--gutter)) / 7,100% - var(--label-room))}
   .group{display:block}
@@ -214,7 +220,7 @@ body:has(dialog[open]){overflow:hidden}
   .actions{gap:4px}
 }
 @media(max-width:479px) and (max-height:775px){
-  :root{--tool-size:34px;--spacing:6px;--controls-gap:8px}
+  :root{--preview-inset:34px;--spacing:6px;--controls-gap:8px}
   main{padding-block:6px;max-width:clamp(260px,100svh - 350px,var(--column))}
   .stage::before{top:-6px}
   .group .label{margin-bottom:3px}
