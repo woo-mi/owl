@@ -21,13 +21,10 @@
   --owl-size: clamp(98px,14svh,120px);
   --owl-lift: clamp(0px,50svh - 310px,40px);
   --tool-size: 34px;
-  --tab-height: 34px;
-  --tab-gap: 3px;
-  --eye-label-space: 44px;
-  --owl-offset: calc(var(--tab-height) + var(--tab-gap) + var(--owl-lift) + var(--eye-label-space));
+  --eye-list-height: calc(5 * var(--cell) + 4 * var(--gutter) + 44px);
   --controls-gap: clamp(12px,10svh - 56px,28px);
-  --preview-gap: clamp(12px,25svh - 190px,80px);
-  --room-above: max(0px,100svh - 720px);
+  --preview-gap: clamp(12px,25svh - 205px,80px);
+  --room-above: max(0px,100svh - 785px);
   --column: calc(var(--label) + 7 * var(--cell) + 6 * var(--gutter));
 }
 *{box-sizing:border-box}
@@ -81,23 +78,21 @@ main{
 .art{width:100%;height:auto;overflow:visible}
 #previewPanel{
   grid-area:2 / 1 / 3 / -1;place-self:center;width:var(--owl-size);aspect-ratio:1;
-  margin-block:calc(var(--owl-offset) / 2);
 }
-#previewPanel:focus-visible{outline:2px solid #228060;outline-offset:4px;border-radius:14px}
 .eye-options{
   grid-area:2 / 1 / 3 / -1;place-self:center end;display:grid;gap:8px;
   /* Keep the 14px page gutter when the full shift won't fit. */
   position:relative;left:clamp(0px,50vw - 50% - 14px,120px);
 }
-#activities{display:grid;gap:var(--tab-gap)}
+#activities{display:grid;gap:var(--gutter)}
 #activities button{
-  justify-content:flex-start;gap:7px;padding:0 9px;height:var(--tab-height);
-  font-size:12px;letter-spacing:-.15px;font-weight:540;color:#605f56;border-radius:10px;
+  justify-content:flex-start;gap:10px;text-align:left;border-radius:10px;
+  font-size:12px;letter-spacing:-.15px;font-weight:540;
 }
-#activities .symbol{width:21px}
-#activities button[aria-selected=true]{
-  background:var(--active);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);
+#activities .tile{
+  display:grid;place-items:center;flex:none;width:var(--cell);
 }
+#activities [aria-checked=false] .eye-name{color:#605f56}
 #owl .art{animation:appear .21s ease-out}
 @keyframes appear{from{transform:scale(.968)} to{transform:scale(1)}}
 .round,.toolbar{
@@ -108,10 +103,10 @@ main{
 .history{justify-self:start}
 .stage .round,.history button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
 .controls{
-  /* Keep the preview anchored while spacing the first row below the tabs. */
+  /* Keep the preview anchored while spacing the first row below the eyes. */
   padding-block:var(--controls-gap) 12px;margin-bottom:calc(-12px - var(--controls-gap));
 }
-.controls button{scroll-margin-top:calc(var(--owl-size) + var(--owl-offset) + var(--preview-gap) + var(--tool-size) + 24px)}
+.controls button{scroll-margin-top:calc(var(--eye-list-height) + var(--preview-gap) + var(--tool-size) + 24px)}
 .group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
 .group + .group,#options + .group{margin-top:calc(2 * var(--spacing))}
 .group:has(> .pattern){grid-template-rows:repeat(2,1fr);row-gap:var(--gutter)}
@@ -127,7 +122,7 @@ main{
   position:relative;aspect-ratio:1;min-width:0;min-height:0;
   background:#fff;border-radius:10px;box-shadow:inset 0 0 0 1px #e1e0da;
 }
-.tile[aria-checked=true],.variant[aria-pressed=true]{
+.tile[aria-checked=true],[aria-checked=true]>.tile,.variant[aria-pressed=true]{
   background:var(--active);box-shadow:inset 0 0 0 2px var(--ink);
 }
 .symbol{width:54%;height:auto;overflow:visible}
@@ -166,9 +161,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(hover:hover){
   #download:hover{background:#39382d}
   #preset:hover,#reset:hover,#allColors:hover{color:#69675c}
-  .history button:enabled:hover,.close:hover,#expand:hover,#activities button[aria-selected=false]:hover{background:#efeee8}
+  .history button:enabled:hover,.close:hover,#expand:hover{background:#efeee8}
   #shuffle:hover{background:#ffdc24}
-  .tile:not([aria-checked=true]):hover,.variant:not([aria-pressed=true]):hover{
+  .tile[aria-checked=false]:hover,[aria-checked=false]:hover>.tile,.variant:not([aria-pressed=true]):hover{
     background:#faf9f5;box-shadow:inset 0 0 0 1px #aaa99f;
   }
   .color:not([aria-checked=true]):hover{box-shadow:inset 0 0 0 1px #aaa99f}
@@ -183,24 +178,20 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:479px){
   :root{--owl-size:clamp(84px,11.5svh,100px);--tool-size:36px;--column:366px;--gutter:6px;--spacing:10px}
-  :root{--owl-lift:clamp(0px,100svh - 780px,40px);--room-above:max(0px,100svh - 870px);--controls-gap:14px}
+  :root{--owl-lift:clamp(0px,100svh - 780px,40px);--room-above:max(0px,100svh - 940px);--controls-gap:14px}
   main{padding-block:10px}
-  #activities button{font-size:11px;padding:0 6px;gap:5px}
-  #activities .symbol{width:18px}
+  .stage{container-type:inline-size}
+  .eye-options{width:min(156px,50vw - var(--owl-size) / 2 - 20px);--label-room:73px}
+  #activities button{font-size:11px;gap:6px;min-width:0}
+  #activities .tile{width:min((100cqw - 6 * var(--gutter)) / 7,100% - var(--label-room))}
   .group{display:block}
   .group .label{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-  .eye-options .label{contain:inline-size}
   #eyeDescription{font-size:11px;line-height:15px}
 }
-@media(max-width:389px),(max-width:479px) and (max-height:700px){
-  #activities .symbol{display:none}
-}
-@media(max-width:345px),(max-width:479px) and (max-height:630px){
-  #activities button{font-size:10px;padding:0 4px}
+@media(max-width:360px){
+  .eye-options{--label-room:63px}
+  #activities button{font-size:10px;gap:5px}
   #eyeDescription{font-size:10px}
-}
-@media(max-height:700px){
-  :root{--tab-gap:2px;--tab-height:29px}
 }
 @media(max-width:600px){
   .actions{gap:7px}
@@ -229,14 +220,11 @@ body:has(dialog[open]){overflow:hidden}
   .group .label{margin-bottom:3px}
 }
 @media(max-width:479px) and (max-height:700px){
-  :root{--owl-size:clamp(60px,10.5svh,74px);--tab-height:28px}
+  :root{--owl-size:clamp(60px,10.5svh,74px)}
 }
 @media(max-width:479px) and (max-height:620px){
   :root{--spacing:5px}
   .group .label{margin-bottom:2px}
-}
-@media(max-width:479px) and (max-height:580px){
-  :root{--tab-gap:1px;--tab-height:25px}
 }
 @media(max-height:500px){
   .stage{position:relative;top:auto}

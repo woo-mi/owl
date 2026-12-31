@@ -111,8 +111,23 @@ function icon(key,i) {
   </svg>`;
 }
 
+function eyeChoice(label, eye) {
+  return `<button id="activity-${eyeCode(eye)}" type="button" role="radio" data-index="${eye}">
+    <span class="tile">
+      <svg class="symbol" viewBox="10 28 50 50" aria-hidden="true" fill="currentColor">
+        ${eyePattern(eye,0,'currentColor')}
+        <circle cx="35" cy="53" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="35" cy="53" r="6"/>
+      </svg>
+    </span>
+    <span class="eye-name">${label.replace('/','/<wbr>')}</span>
+  </button>`;
+}
+
 function makeOptions() {
   byId('brand').innerHTML = owl({head:3, pattern:0, eye:1, mask:6, beak:2, color:2});
+  byId('activities').innerHTML = activities.map(eyeChoice).join('');
+  attachGroup(byId('activities'), 'eye');
   byId('options').innerHTML = parts.map(p => `
     <section class="group">
       <div class="label">
@@ -181,11 +196,7 @@ function paintColors() {
 }
 function render(writeURL=true) {
   const desc = activities[state.eye] + ', ' + parts.map(p=>p.label + ' ' + p.names[state[p.key]]).join(', ') + ', Color set ' + colorCode(state);
-  activityTabs.forEach((tab,i)=>{
-    tab.setAttribute('aria-selected',i===state.eye);
-    tab.tabIndex = i===state.eye ? 0 : -1;
-  });
-  byId('previewPanel').setAttribute('aria-labelledby',activityTabs[state.eye].id);
+  mark(byId('activities'),state.eye);
   byId('owl').innerHTML = owl(state);
   byId('owl').setAttribute('aria-label',desc);
   if (byId('mask').dataset.fit !== String(state.head)) {
@@ -218,30 +229,6 @@ function step(from,to) {
   state = from.pop();
   render();
 }
-const activityTabs = activities.map((label,eye)=>{
-  const tab = document.createElement('button');
-  tab.id = 'activity-' + eyeCode(eye);
-  tab.type = 'button';
-  tab.setAttribute('role','tab');
-  tab.setAttribute('aria-controls','previewPanel');
-  tab.innerHTML = `<svg class="symbol" viewBox="10 28 50 50" aria-hidden="true" fill="currentColor">
-    ${eyePattern(eye,0,'currentColor')}
-    <circle cx="35" cy="53" r="11.5" fill="none" stroke="currentColor" stroke-width="3"/>
-    <circle cx="35" cy="53" r="6"/>
-  </svg>${label}`;
-  tab.onclick = ()=>apply({...state,eye});
-  byId('activities').append(tab);
-  return tab;
-});
-byId('activities').onkeydown = event=>{
-  const current = activityTabs.indexOf(event.target);
-  const count = activityTabs.length;
-  const dest = {ArrowDown:(current+1)%count, ArrowUp:(current+count-1)%count, Home:0, End:count-1}[event.key];
-  if (dest===undefined) return;
-  event.preventDefault();
-  activityTabs[dest].focus();
-  activityTabs[dest].click();
-};
 byId('reset').onclick = () => apply(initial);
 byId('undo').onclick = () => step(previous,next);
 byId('redo').onclick = () => step(next,previous);
