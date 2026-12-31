@@ -86,8 +86,7 @@ main{
 .stage button{width:var(--tool-size);height:var(--tool-size);border-radius:50%}
 .controls{padding-top:40px}
 .controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--tool-size) + 24px)}
-h1{font-size:22px;letter-spacing:-.045em;line-height:1.2;font-weight:630}
-.group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center;margin-top:var(--spacing)}
+.group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
 .group + .group,#options + .group{margin-top:calc(2 * var(--spacing))}
 .group:has(> .pattern){grid-template-rows:repeat(2,1fr);row-gap:var(--gutter)}
 .choices.pattern{grid-row:span 2}
@@ -164,7 +163,6 @@ body:has(dialog[open]){overflow:hidden}
   .controls{padding-top:32px}
   .group{display:block}
   .label{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:4px}
-  h1{font-size:20px}
 }
 @media(max-width:600px){
   .topbar{padding:0 16px}
@@ -189,7 +187,6 @@ body:has(dialog[open]){overflow:hidden}
   .wordmark{font-size:clamp(15px,4.6vw,16px);gap:5px}
   #brand{width:24px}
   .actions{gap:4px}
-  h1{font-size:19px}
 }
 @media(max-width:479px) and (max-height:700px){
   :root{--owl-size:clamp(60px,10.5svh,74px);--tool-gap:8px;--tool-size:34px;--spacing:6px}
