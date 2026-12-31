@@ -88,6 +88,8 @@ main{
 .controls button{scroll-margin-top:calc(var(--owl-size) + var(--tool-gap) + var(--tool-size) + 24px)}
 h1{font-size:22px;letter-spacing:-.045em;line-height:1.2;font-weight:630}
 .group{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center;margin-top:var(--spacing)}
+.group:has(> .pattern){grid-template-rows:repeat(2,1fr);row-gap:var(--gutter)}
+.choices.pattern{grid-row:span 2}
 .label{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
 .label h2{font-size:14px;font-weight:610;line-height:18px;letter-spacing:-.3px}
 .label small{font-size:12px;font-weight:460;letter-spacing:0;color:#6d6c64;margin-left:5px}
