@@ -38,7 +38,7 @@ function matchingDesign(s) {
 function colorCode(s) {
   return matchingDesign(s)?.code ?? colorSets[s.color].codes[0];
 }
-const initial = presets.find(p => p.code === '22D');
+const initial = parseDesign('H05-P05-E04-M02-B01-11C');
 const previous = [], next = [];
 let state = readLink();
 function identifier(s) {
@@ -47,17 +47,20 @@ function identifier(s) {
   return [...codes,colorCode(s)].join('-');
 }
 function readLink() {
-  const tokens = location.hash.slice(1).toUpperCase().split('-');
+  return parseDesign(location.hash.slice(1)) ?? initial;
+}
+function parseDesign(code) {
+  const tokens = code.toUpperCase().split('-');
   const eye = tokens.length === 6 ? activities.findIndex((_,i)=>eyeCode(i)===tokens[2]) : null;
-  if (eye === -1) return initial;
+  if (eye === -1) return null;
   if (eye !== null) tokens.splice(2,1);
-  if (tokens.length !== 5) return initial;
+  if (tokens.length !== 5) return null;
   const color = colorSets.findIndex(set => set.codes.includes(tokens[4]));
-  if (color < 0) return initial;
+  if (color < 0) return null;
   const result = {color};
   for (const [i,p] of parts.entries()) {
     const index = p.names.findIndex((_, n) => partCode(p,n) === tokens[i]);
-    if (index < 0) return initial;
+    if (index < 0) return null;
     result[p.key] = index;
   }
   // Older links use their preset's eyes or plain E00 for custom designs.
