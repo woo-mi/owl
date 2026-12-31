@@ -190,9 +190,9 @@ body:has(dialog[open]){overflow:hidden}
   h1{font-size:19px}
 }
 @media(max-width:479px) and (max-height:700px){
-  :root{--preview:116px;--spacing:8px}
-  main{padding-block:7px}
-  .controls{padding-top:10px}
+  :root{--preview:116px;--spacing:6px}
+  main{padding-block:6px}
+  .controls{padding-top:8px}
   .label{margin-bottom:3px}
 }
 @media(max-height:500px){
