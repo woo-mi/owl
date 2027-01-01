@@ -116,7 +116,7 @@
     // One clock for both fades, independent of SVG redraws during customization.
     const frames = [{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.91},{opacity:0}];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cycle = stage.querySelector('.eye-activity').animate(reduced ? [{opacity:1},{opacity:1}] : frames,eye === 0 ? 4000 : 5000);
+    cycle = stage.querySelector('.eye-activity').animate(reduced ? [{opacity:1},{opacity:1}] : frames,eye === 0 ? 3000 : 5000);
     cycle.onfinish = ()=>{
       if (screen.hidden) return stopCycle();
       eye = (eye+1)%activities.length;
