@@ -395,3 +395,26 @@ body[data-intro-device="mobile"] #appearance-view #appearance-options .owl-appea
   font-size: clamp(8px,2.5vw,10px);
   line-height: 11px;
 }
+
+/* Center the editor between the heading and the fixed footer. */
+body:not([data-intro-device="mobile"]) #main > #appearance-view {
+  min-height: 100dvh;
+  padding-bottom: calc(var(--onboarding-footer-bottom) + 60px);
+}
+@media (min-height:961px) and (min-width:901px) {
+  body:not([data-intro-device="mobile"]) #main > #appearance-view {
+    padding-top: calc(60px + (100dvh - 960px) / 2);
+  }
+}
+body:not([data-intro-device="mobile"]) #appearance-view > .heading { margin-bottom: 20px; }
+body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-identity { margin-top: auto; }
+body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls {
+  margin-bottom: auto;
+  padding-bottom: 0;
+  flex: none;
+}
+body:not([data-intro-device="mobile"]) #appearance-view > .footer-spacer { display:none; }
+/* Keep the tab bar stationary when the active panel has fewer rows. */
+body:not([data-intro-device="mobile"]) #appearance-view #appearance-options {
+  min-height: calc(3.5 * var(--tile-height) + 3 * var(--tile-gap));
+}
