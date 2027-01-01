@@ -95,7 +95,7 @@
     // Activity is temporary. Preserve the user's design and plain preset eyes.
     preview.innerHTML = art.render({...draft.studio,eye});
     const label = screen.querySelector('.eye-activity');
-    label.textContent = activities[eye]+'...';
+    label.textContent = eye === 0 ? '' : activities[eye]+'...';
     label.title = cycle ? 'Pause eye animation' : 'Play eye animation';
     label.setAttribute('aria-label',activities[eye]+'. '+label.title);
     preview.classList.toggle('eyes-paused',!cycle);
