@@ -58,6 +58,7 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
 }
 
 .onboarding-owl > svg { display: block; width: 100%; height: 100%; }
+.onboarding-owl > svg[data-eye] { scale: .85; }
 
 #onboarding-title {
   margin: 0;

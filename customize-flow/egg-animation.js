@@ -123,7 +123,7 @@
     hatchAngles:[0,-1.8,1.35,0],
     pushIn:.025,
   };
-  const OWL = {x:130.64,y:190.64,size:148.72,rise:43,startScale:.91,overshoot:1.014};
+  const OWL = {x:141.794,y:201.794,size:126.412,rise:43,startScale:.91,overshoot:1.014};
   const SHELL = {
     sections:[
       {id:'cap',origin:[126.1,300],dx:-30,dy:-48,lift:9,turn:-18,
