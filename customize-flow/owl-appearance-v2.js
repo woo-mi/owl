@@ -101,7 +101,7 @@
     preview.classList.toggle('eyes-paused',!cycle);
     if (cycle) {
       for (const pattern of preview.querySelectorAll('svg > g > g > path:first-child')) {
-        const fade = pattern.animate(cycle.effect.getKeyframes(),2800);
+        const fade = pattern.animate(cycle.effect.getKeyframes(),5000);
         fade.startTime = cycle.startTime ?? document.timeline.currentTime;
       }
     }
@@ -116,7 +116,7 @@
     // One clock for both fades, independent of SVG redraws during customization.
     const frames = [{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.91},{opacity:0}];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    cycle = stage.querySelector('.eye-activity').animate(reduced ? [{opacity:1},{opacity:1}] : frames,2800);
+    cycle = stage.querySelector('.eye-activity').animate(reduced ? [{opacity:1},{opacity:1}] : frames,5000);
     cycle.onfinish = ()=>{
       if (screen.hidden) return stopCycle();
       eye = (eye+1)%activities.length;
@@ -187,7 +187,7 @@
     currentTab = 'head';
     editingName = false;
     clearNameError();
-    eye = design.eye;
+    eye = 0;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playCycle();
     window.addEventListener('owl-flow:change', event=>{
       if (event.detail.step !== 'appearance') stopCycle();

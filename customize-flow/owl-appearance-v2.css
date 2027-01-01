@@ -469,7 +469,7 @@ body[data-intro-device="mobile"] #appearance-view .eye-stage { margin-bottom:34p
     background-size:250% 100%;
     background-clip:text;
     -webkit-text-fill-color:transparent;
-    animation:activity-shimmer 2.8s ease-in-out infinite;
+    animation:activity-shimmer 5s ease-in-out infinite;
   }
   @keyframes activity-shimmer {
     0%,12% { background-position:100% center; }
