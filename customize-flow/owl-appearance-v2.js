@@ -88,7 +88,7 @@
     nameInput.addEventListener('input', clearNameError, {signal:events.signal});
     nameInput.addEventListener('blur', () => finishName(), {signal:events.signal});
   }
-  const activities = ['Default','Analyzing','Thinking/working','Building','Researching'];
+  const activities = ['Default','Analyzing','Thinking · Working','Building','Researching'];
   let eye = 0, cycle;
   function paintEyes() {
     const preview = screen.querySelector('.owl-appearance-preview');
