@@ -38,7 +38,7 @@
     const icon = sidebarOwl?.querySelector('.nav-icon');
     if (!icon) return;
     const art = window.Owl3DArtwork;
-    icon.innerHTML = art.render(appearance?.studio || {...art.defaults,horns:'none'},appearance?.color || '#959595');
+    icon.innerHTML = art.render(appearance?.studio || window.Enlightened.defaults,appearance?.color || '#959595');
     const name = appearance?.name?.trim() || 'Owls';
     sidebarOwl.querySelector('.nav-label').textContent = name;
     sidebarOwl.setAttribute('aria-label',name);
@@ -390,7 +390,7 @@
       });
     }
     try {
-      const artwork = window.OwlStudioArtwork.render(window.OwlStudioArtwork.defaults,window.OwlStudioArtwork.defaultColor);
+      const artwork = window.Enlightened.render(window.Enlightened.defaults);
       const result = await window.OwlEgg.hatch({artwork});
       if (request !== hatchRequest || currentStep !== 'customize') return;
       if (!result.completed) { clearTransition();return; }

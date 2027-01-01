@@ -18,16 +18,18 @@
     let appearance;
     const handoff = new URLSearchParams(location.hash.slice(1));
     try {
-      const stored = handoff.get('owl') || localStorage.getItem('new-onboarding-appearance');
+      const stored = handoff.get('owl') || localStorage.getItem('customize-flow-appearance');
       if (stored) appearance = JSON.parse(stored);
     } catch {
-      // Direct visits still show the original V2 Owl when nothing was saved.
+      // Use the default heart when storage is unavailable.
     }
     if (handoff.has('owl')) {
       handoff.delete('owl');
       history.replaceState(history.state, '', location.pathname + location.search + (handoff.size ? '#' + handoff : ''));
     }
-    if (!appearance || typeof appearance !== 'object' || Array.isArray(appearance)) return;
+    if (!appearance || typeof appearance !== 'object' || Array.isArray(appearance)) {
+      appearance = {studio:window.Enlightened.defaults, color:'#1D1C12'};
+    }
     const name = typeof appearance.name === 'string' ? appearance.name.trim().slice(0, 32) : '';
     const color = /^#[0-9a-f]{6}$/i.test(appearance.color) ? appearance.color : art.defaultColor;
     const studio = art.normalize(appearance.studio);
@@ -51,7 +53,10 @@
     }
     if (name) document.getElementById('onboarding-title').textContent = name;
     try {
-      localStorage.setItem('new-onboarding-appearance', JSON.stringify({name, color, studio}));
+      const key = Number.isInteger(studio.pattern) ? 'customize-flow-appearance' : 'new-onboarding-appearance';
+      localStorage.setItem(key, JSON.stringify({name, color, studio}));
+      const previous = JSON.parse(sessionStorage.getItem('owl-ready-chat-handoff') || '{}');
+      sessionStorage.setItem('owl-ready-chat-handoff', JSON.stringify({...previous,name,color,studio}));
     } catch {
       // The URL handoff also supports storage-blocked browser sessions.
     }
