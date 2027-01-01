@@ -304,3 +304,15 @@ body[data-connections-version="grok-style"] .owl-appearance-preview {
     gap: 6px;
   }
 }
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(4, var(--owl-color-size));
+  gap: 11.62px;
+}
+[data-more-colors] { font-size: 13px; color: #62676a; padding: 6px; }
+[data-more-colors]:hover { color: #191c1f; }
+.owl-appearance-option-art { color: #1d1c12; }
+.owl-appearance-option-art svg { overflow: hidden; }
+.owl-appearance-preview svg { overflow: visible; }
+.owl-appearance-option { padding-inline: 2px; }

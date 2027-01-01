@@ -34,25 +34,26 @@
       </footer>
     `;
   let events;
-  const art = window.Owl3DArtwork;
-  const optionArt = window.OwlStudioArtwork;
-  const tabs = [
-    {id:'heads',key:'head',label:'Heads',guidance:'Choose a head style.'},
-    {id:'eyes',key:'eyes',label:'Eyes',guidance:'Choose an eye style.'},
-    {id:'goggles',key:'goggles',label:'Goggle',guidance:'Choose a goggle style.'},
-    {id:'horns',key:'horns',label:'Horn',guidance:'Choose a horn style.'}
-  ];
-  // Representative casing midtones sampled from the supplied eight-color
-  // reference after converting its embedded display profile to sRGB.
-  const colors = [
-    ['Cyan','#31B5D1'],['Silver','#B7B9B7'],
-    ['Pink','#E76DD8'],['Green','#30B178'],
-    ['Blue','#2B63DC'],['Orange','#D95C30'],
-    ['Lavender','#7D82DB'],['Yellow','#D6C54D']
-  ];
-  const defaultColor = () => !['connected','no','claude-style'].includes(new URL(location.href).searchParams.get('version')) ? '#2B63DC' : '#D6C54D';
+  const art = window.Enlightened;
+  const tabs = art.parts.map(part => ({...part,id:part.key,guidance:'Choose a '+part.label.toLowerCase()+' style.'}));
+  const featured = [...new Set([0,2,3,11,4,art.defaults.color,23,1])];
+  let expanded = false;
+  function palette() {
+    const active = draft.studio.color;
+    const visible = expanded ? art.colorSets.map((_,i)=>i) : featured.includes(active) ? featured : [...featured.slice(0,-1),active];
+    const button = i => {
+      const {colors:[base,accent,face,ink,iris,bill],codes} = art.colorSets[i];
+      const stripe = [base,accent,face,face === '#1D1C12' ? ink : iris,bill];
+      const stops = [0,24,45,76,90,100];
+      const gradient = stripe.map((hex,j)=>hex+' '+stops[j]+'% '+stops[j+1]+'%').join(',');
+      return `<button type="button" class="owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes[0]}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
+    };
+    const container = screen.querySelector('.owl-appearance-palette');
+    container.hidden = currentTab !== 'head';
+    container.innerHTML = `<div class="set-grid">${visible.map(button).join('')}</div><button type="button" data-more-colors aria-expanded="${expanded}">${expanded?'Show fewer':'View all '+art.colorSets.length}</button>`;
+  }
   let nameButton, nameInput, nameError;
-  let draft, original, currentTab = 'heads', editingName = false;
+  let draft, original, currentTab = 'head', editingName = false;
   const copy = value => ({name:value.name,color:value.color,studio:{...value.studio}});
   function build() {
     screen.innerHTML = template;
@@ -61,8 +62,6 @@
     nameInput = screen.querySelector('#appearance-name');
     nameError = screen.querySelector('#appearance-name-error');
     screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="appearance-options" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
-    const colorButton = ([label,color]) => `<button type="button" class="owl-appearance-color" data-appearance-color="${color}" aria-label="${label}" aria-pressed="false" title="${label}"><span style="background:${color}"></span></button>`;
-    screen.querySelector('.owl-appearance-palette').innerHTML = [colors.slice(0,4),colors.slice(4)].map(row => `<div class="owl-appearance-color-row">${row.map(colorButton).join('')}</div>`).join('');
     screen.addEventListener('click', onClick, {signal:events.signal});
     screen.addEventListener('keydown', onKeydown, {signal:events.signal});
     nameInput.addEventListener('input', clearNameError, {signal:events.signal});
@@ -110,23 +109,22 @@
     screen.querySelector('#appearance-guidance').textContent = tab.guidance;
     const choices = screen.querySelector('.owl-appearance-options');
     choices.setAttribute('aria-labelledby',`appearance-tab-${currentTab}`);
-    const optionColor = currentTab === 'goggles' ? '#' + [1,3,5].map(index => Math.round(parseInt(draft.color.slice(index,index+2),16)*.65+255*.35).toString(16).padStart(2,'0')).join('') : draft.color;
-    choices.innerHTML = art.options[currentTab].map(({id,label}) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${optionArt.renderOption(currentTab,id,optionColor)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
-    screen.querySelector('.owl-appearance-palette').hidden = currentTab !== 'heads';
-    screen.querySelectorAll('[data-appearance-color]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.appearanceColor === draft.color)));
+    choices.innerHTML = tab.names.map((label,id) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${art.icon(tab.key,id,draft.studio)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
+    palette();
     const preview = screen.querySelector('.owl-appearance-preview');
-    preview.innerHTML = art.render(draft.studio,draft.color,{preserveBodySize:true});
-    const colorName = colors.find(([,color]) => color === draft.color)?.[0] || 'Yellow';
-    preview.setAttribute('aria-label',`${colorName} Owl: ${tabs.map(item => art.options[item.id].find(option => option.id === draft.studio[item.key]).label + ' ' + item.label.toLowerCase()).join(', ')}`);
+    preview.innerHTML = art.render(draft.studio);
+    preview.setAttribute('aria-label','Owl: '+tabs.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+art.colorSets[draft.studio.color].codes[0]);
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
   }
   function open({name,studio,color} = {}, {initialAppearance} = {}) {
     close();
     build();
-    draft = {name:name?.trim() || "Ayush's Owl",color:colors.some(([,value]) => value === color) ? color : defaultColor(),studio:art.normalize(studio)};
+    expanded = false;
+    const design = art.normalize(studio);
+    draft = {name:name?.trim() || "Ayush's Owl",color:art.colorSets[design.color].colors[0],studio:design};
     original = copy(initialAppearance || draft);
-    currentTab = 'heads';
+    currentTab = 'head';
     editingName = false;
     clearNameError();
     render();
@@ -146,13 +144,25 @@
     const option = event.target.closest('[data-appearance-option]');
     if (option) {
       const id = option.dataset.appearanceOption;
-      draft.studio[tabs.find(item => item.id === currentTab).key] = id;
+      draft.studio[tabs.find(item => item.id === currentTab).key] = Number(id);
       render({notify:true});
       screen.querySelector(`[data-appearance-option="${id}"]`).focus({preventScroll:true});
       return;
     }
     const color = event.target.closest('[data-appearance-color]');
-    if (color) { draft.color = color.dataset.appearanceColor;render({notify:true});return; }
+    if (event.target.closest('[data-more-colors]')) {
+      expanded = !expanded;
+      palette();
+      screen.querySelector('[data-more-colors]').focus({preventScroll:true});
+      return;
+    }
+    if (color) {
+      draft.studio.color = Number(color.dataset.appearanceColor);
+      draft.color = art.colorSets[draft.studio.color].colors[0];
+      render({notify:true});
+      screen.querySelector('[data-appearance-color="'+draft.studio.color+'"]').focus({preventScroll:true});
+      return;
+    }
     if (event.target.closest('#appearance-continue')) {
       if (!finishName({focus:true})) return;
       window.dispatchEvent(new CustomEvent('owl-appearance:save',{detail:copy(draft)}));
