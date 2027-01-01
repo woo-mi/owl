@@ -242,7 +242,7 @@ const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
     color:colorSets.findIndex(set=>set.codes.includes(code)), code
   };
 }));
-const defaults = {eye:4,head:4,pattern:5,mask:1,beak:0,color:colorSets.findIndex(set=>set.codes.includes('11C'))};
+const defaults = {eye:0,head:4,pattern:8,mask:1,beak:0,color:colorSets.findIndex(set=>set.codes.includes('03D'))};
 const normalize = value => {
   const result = {...defaults};
   for (const part of parts) {
