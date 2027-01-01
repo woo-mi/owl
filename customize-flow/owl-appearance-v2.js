@@ -19,7 +19,7 @@
         <div class="owl-appearance-tabs" role="tablist" aria-label="Customize owl features"></div>
         <p id="appearance-guidance" class="sr-only"></p>
         <div id="appearance-options" class="owl-appearance-options" role="tabpanel" aria-describedby="appearance-guidance"></div>
-        <div class="owl-appearance-palette" role="group" aria-label="Owl color"></div>
+        <div class="owl-appearance-palette" id="appearance-colors" role="tabpanel" aria-labelledby="appearance-tab-color"></div>
       </div>
       <div class="footer-spacer"></div>
       <footer class="flow-footer">
@@ -36,6 +36,7 @@
   let events;
   const art = window.Enlightened;
   const tabs = art.parts.map(part => ({...part,id:part.key,guidance:'Choose a '+part.label.toLowerCase()+' style.'}));
+  tabs.push({id:'color',label:'Color set',guidance:'Choose a color set.',names:[]});
   const featured = [...new Set([0,2,3,11,4,art.defaults.color,23,1])];
   let expanded = false;
   function palette() {
@@ -49,7 +50,7 @@
       return `<button type="button" class="owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes[0]}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
     };
     const container = screen.querySelector('.owl-appearance-palette');
-    container.hidden = currentTab !== 'head';
+    container.hidden = currentTab !== 'color';
     container.innerHTML = `<div class="set-grid">${visible.map(button).join('')}</div><button type="button" data-more-colors aria-expanded="${expanded}">${expanded?'Show fewer':'View all '+art.colorSets.length}</button>`;
   }
   let nameButton, nameInput, nameError;
@@ -61,7 +62,7 @@
     nameButton = screen.querySelector('#appearance-edit-name');
     nameInput = screen.querySelector('#appearance-name');
     nameError = screen.querySelector('#appearance-name-error');
-    screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="appearance-options" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
+    screen.querySelector('.owl-appearance-tabs').innerHTML = tabs.map(tab => `<button type="button" id="appearance-tab-${tab.id}" role="tab" data-appearance-tab="${tab.id}" aria-controls="${tab.id === 'color' ? 'appearance-colors' : 'appearance-options'}" aria-selected="false" tabindex="-1">${tab.label}</button>`).join('');
     screen.addEventListener('click', onClick, {signal:events.signal});
     screen.addEventListener('keydown', onKeydown, {signal:events.signal});
     nameInput.addEventListener('input', clearNameError, {signal:events.signal});
@@ -109,11 +110,12 @@
     screen.querySelector('#appearance-guidance').textContent = tab.guidance;
     const choices = screen.querySelector('.owl-appearance-options');
     choices.setAttribute('aria-labelledby',`appearance-tab-${currentTab}`);
+    choices.hidden = currentTab === 'color';
     choices.innerHTML = tab.names.map((label,id) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${art.icon(tab.key,id,draft.studio)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
     palette();
     const preview = screen.querySelector('.owl-appearance-preview');
     preview.innerHTML = art.render(draft.studio);
-    preview.setAttribute('aria-label','Owl: '+tabs.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+art.colorSets[draft.studio.color].codes[0]);
+    preview.setAttribute('aria-label','Owl: '+art.parts.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+art.colorSets[draft.studio.color].codes[0]);
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
   }
