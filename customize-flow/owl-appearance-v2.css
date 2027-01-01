@@ -355,8 +355,8 @@ body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls .owl-
   max-width: 442px;
   margin-top: 18px;
   align-content: start;
-  /* Four complete tiles, four gaps and half the next tile. */
-  max-height: calc(4.5 * var(--tile-height) + 4 * var(--tile-gap));
+  /* Three complete tiles, three gaps and half the next tile. */
+  max-height: calc(3.5 * var(--tile-height) + 3 * var(--tile-gap));
   overflow-y: auto;
   scrollbar-width: none;
   flex: none;
