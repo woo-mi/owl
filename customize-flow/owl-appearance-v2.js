@@ -95,22 +95,34 @@
     // Activity is temporary. Preserve the user's design and plain preset eyes.
     preview.innerHTML = art.render({...draft.studio,eye});
     const label = screen.querySelector('.eye-activity');
-    label.textContent = activities[eye];
+    label.textContent = activities[eye]+'...';
     label.title = cycle ? 'Pause eye animation' : 'Play eye animation';
     label.setAttribute('aria-label',activities[eye]+'. '+label.title);
     preview.classList.toggle('eyes-paused',!cycle);
+    if (cycle) {
+      for (const pattern of preview.querySelectorAll('svg > g > g > path:first-child')) {
+        const fade = pattern.animate(cycle.effect.getKeyframes(),2800);
+        fade.startTime = cycle.startTime ?? document.timeline.currentTime;
+      }
+    }
   }
   function stopCycle() {
-    clearInterval(cycle);
+    cycle?.cancel();
     cycle = null;
   }
   function playCycle() {
     stopCycle();
-    cycle = setInterval(()=>{
-      if (document.hidden || screen.hidden) return;
+    const stage = screen.querySelector('.eye-stage');
+    // One clock for both fades, independent of SVG redraws during customization.
+    const frames = [{opacity:0},{opacity:1,offset:.09},{opacity:1,offset:.91},{opacity:0}];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cycle = stage.querySelector('.eye-activity').animate(reduced ? [{opacity:1},{opacity:1}] : frames,2800);
+    cycle.onfinish = ()=>{
+      if (screen.hidden) return stopCycle();
       eye = (eye+1)%activities.length;
+      cycle.play();
       paintEyes();
-    }, 2800);
+    };
   }
   function close() {
     stopCycle();
