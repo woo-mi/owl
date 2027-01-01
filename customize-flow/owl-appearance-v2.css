@@ -433,6 +433,7 @@ body:not([data-intro-device="mobile"]) #appearance-view > .footer-spacer { displ
 
 .eye-stage { position:relative; }
 .eye-activity {
+  height:24px;
   position:absolute;
   top:calc(100% + 12px);
   left:50%;
@@ -482,4 +483,12 @@ body[data-intro-device="mobile"] #appearance-view .eye-stage { margin-bottom:34p
 body:not([data-intro-device="mobile"]) #appearance-view > :is(.owl-appearance-identity, .owl-appearance-controls) {
   position: relative;
   top: 8px;
+}
+/* Match the upper gap, including the 8px preview offset and 36px caption.
+   Short desktops already reserve 42px above the tabs. */
+body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls {
+  top: 52px;
+}
+@media(min-width:701px) and (max-height:860px) {
+  body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls { top:10px; }
 }
