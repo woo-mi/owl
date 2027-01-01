@@ -1,0 +1,8 @@
+@media (hover:hover) and (pointer:fine) {
+  :is(.onboarding-prototype-controls,.flow-theme-controls,#pet-version-picker,nav[id$="version-picker"]) {
+    transition:opacity 150ms ease;
+  }
+  :is(.onboarding-prototype-controls,.flow-theme-controls,#pet-version-picker,nav[id$="version-picker"]):not(:hover,:has(:focus-visible,[aria-expanded="true"])) {
+    opacity:0;
+  }
+}
