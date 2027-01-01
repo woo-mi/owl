@@ -406,15 +406,27 @@ body:not([data-intro-device="mobile"]) #main > #appearance-view {
     padding-top: calc(60px + (100dvh - 960px) / 2);
   }
 }
-body:not([data-intro-device="mobile"]) #appearance-view > .heading { margin-bottom: 20px; }
-body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-identity { margin-top: auto; }
 body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls {
   margin-bottom: auto;
   padding-bottom: 0;
   flex: none;
 }
-body:not([data-intro-device="mobile"]) #appearance-view > .footer-spacer { display:none; }
 /* Keep the tab bar stationary when the active panel has fewer rows. */
 body:not([data-intro-device="mobile"]) #appearance-view #appearance-options {
   min-height: calc(3.5 * var(--tile-height) + 3 * var(--tile-gap));
+}
+
+/* Split the spare height equally above the tabs and below the grid.
+   Center the preview within the upper space. */
+body:not([data-intro-device="mobile"]) #appearance-view > .heading { margin-bottom:0; }
+body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-identity {
+  flex: 1 0 auto;
+  justify-content: center;
+  margin: 0;
+  padding-block: 35px;
+}
+body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls { margin-block:0; }
+body:not([data-intro-device="mobile"]) #appearance-view > .footer-spacer { display:block; flex:1 0 0; }
+@media(min-width:701px) and (max-height:860px) {
+  body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-identity { padding-block:21px; }
 }
