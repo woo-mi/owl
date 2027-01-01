@@ -242,7 +242,17 @@ const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
     color:colorSets.findIndex(set=>set.codes.includes(code)), code
   };
 }));
-const defaults = {eye:0,head:4,pattern:8,mask:1,beak:0,color:colorSets.findIndex(set=>set.codes.includes('03D'))};
+// The featured round 01A preset uses the Thinking eye rings.
+presets[0].eye = 2;
+const defaults = {eye:2,head:0,pattern:0,mask:0,beak:0,color:0};
+function restoreDesign(value) {
+  const old = value?.studio;
+  if (old?.head===4 && old.pattern===8 && old.mask===1 && old.beak===0 && old.eye===0 &&
+      colorSets[old.color]?.codes.includes('03D') && !value.designVersion) {
+    return {...value,studio:{...defaults}};
+  }
+  return value;
+}
 const normalize = value => {
   const result = {...defaults};
   for (const part of parts) {
@@ -254,7 +264,7 @@ const normalize = value => {
   return result;
 };
 const render = value => owl(normalize(value));
-window.Enlightened = {presets, parts, colorSets, normalize, render, icon, defaults};
+window.Enlightened = {restoreDesign, presets, parts, colorSets, normalize, render, icon, defaults};
 // Preserve the selected design in shared onboarding previews.
 for (const key of ['OwlStudioArtwork','Owl3DArtwork']) {
   const base = window[key];

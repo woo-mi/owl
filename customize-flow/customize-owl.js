@@ -46,26 +46,7 @@
   }
 
   function introSidebarAppearance() {
-    if (document.body.dataset.introVersion === 'dots') return {
-      name:'Owls', color:'#B7B9B7',
-      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
-    };
-    if (['interface', 'claude-style'].includes(document.body.dataset.introVersion)) return {
-      name:'Owls', color:'#1E86FC',
-      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
-    };
-    if (['v5-text-only-yellow-small', 'v5-text-only-yellow-jump'].includes(document.body.dataset.introVersion)) return {
-      name:'Owls', color:'#D6C54D',
-      studio:{head:'round',eyes:'solid',goggles:'classic',horns:'none'}
-    };
-    if (document.body.dataset.introVersion === 'v1-animation') return {
-      name:'Owls', color:'#2B63DC',
-      studio:{head:'rounded',eyes:'solid',goggles:'classic',horns:'feathered'}
-    };
-    return hasCustomizedThisVisit ? savedSetup || savedOwl : {
-      name:'Owls', color:window.Owl3DArtwork.defaultColor,
-      studio:{...window.Owl3DArtwork.defaults,horns:'none'}
-    };
+    return hasCustomizedThisVisit ? savedSetup || savedOwl : undefined;
   }
 
   function normalizeAppearance(value) {
@@ -82,7 +63,7 @@
   function readAppearance() {
     try {
       const stored = window.localStorage.getItem(APPEARANCE_STORAGE_KEY);
-      return stored ? normalizeAppearance(JSON.parse(stored)) : undefined;
+      return stored ? normalizeAppearance(window.Enlightened.restoreDesign(JSON.parse(stored))) : undefined;
     } catch {
       return undefined;
     }
@@ -98,7 +79,7 @@
     // Keep setup details while replacing any older appearance saved with them.
     if (savedSetup) savedSetup = {...savedSetup,...appearance,studio:{...appearance.studio}};
     try {
-      window.localStorage.setItem(APPEARANCE_STORAGE_KEY,JSON.stringify(appearance));
+      window.localStorage.setItem(APPEARANCE_STORAGE_KEY,JSON.stringify({...appearance,designVersion:2}));
     } catch {
       // The current flow still works when browser storage is unavailable.
     }
@@ -188,9 +169,9 @@
 
   function saveChatSetup() {
     if (currentStep === 'personality') savedPreferences = {...window.OwlPersonality.snapshot()};
-    const appearance = normalizeAppearance({...savedOwl, name:currentName()});
+    const appearance = normalizeAppearance({studio:window.Enlightened.defaults,...savedOwl, name:currentName()});
     saveAppearance(appearance);
-    const setup = {...window.OwlReady.snapshot(), ...appearance, preferences:{...savedPreferences}};
+    const setup = {designVersion:2,...window.OwlReady.snapshot(), ...appearance, preferences:{...savedPreferences}};
     try {
       sessionStorage.setItem('owl-ready-chat-handoff', JSON.stringify(setup));
     } catch {
@@ -280,11 +261,11 @@
         renderSidebarOwl(window.OwlAppearance.snapshot());
       }
       if (step === 'personality') {
-        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
+        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.Enlightened.defaults}};
         window.OwlPersonality.open({...savedOwl,name:currentName()});
       }
       if (step === 'ready') {
-        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.OwlStudioArtwork.defaults}};
+        savedOwl ||= {name:currentName(),color:window.OwlStudioArtwork.defaultColor,studio:{...window.Enlightened.defaults}};
         window.OwlReady.open({...savedOwl,name:currentName(),preferences:savedPreferences});
       }
       if (step === '00') window.OwlHome.open({name:savedSetup?.name || nameInput.value.trim() || savedOwl?.name || defaultName,color:savedSetup?.color || savedOwl?.color,studio:savedSetup?.studio || savedOwl?.studio});

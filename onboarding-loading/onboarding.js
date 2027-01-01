@@ -19,7 +19,7 @@
     const handoff = new URLSearchParams(location.hash.slice(1));
     try {
       const stored = handoff.get('owl') || localStorage.getItem('customize-flow-appearance');
-      if (stored) appearance = JSON.parse(stored);
+      if (stored) appearance = handoff.has('owl') ? JSON.parse(stored) : window.Enlightened.restoreDesign(JSON.parse(stored));
     } catch {
       // Use the default heart when storage is unavailable.
     }
@@ -54,9 +54,9 @@
     if (name) document.getElementById('onboarding-title').textContent = name;
     try {
       const key = Number.isInteger(studio.pattern) ? 'customize-flow-appearance' : 'new-onboarding-appearance';
-      localStorage.setItem(key, JSON.stringify({name, color, studio}));
+      localStorage.setItem(key, JSON.stringify({name, color, studio,designVersion:2}));
       const previous = JSON.parse(sessionStorage.getItem('owl-ready-chat-handoff') || '{}');
-      sessionStorage.setItem('owl-ready-chat-handoff', JSON.stringify({...previous,name,color,studio}));
+      sessionStorage.setItem('owl-ready-chat-handoff', JSON.stringify({...previous,name,color,studio,designVersion:2}));
     } catch {
       // The URL handoff also supports storage-blocked browser sessions.
     }

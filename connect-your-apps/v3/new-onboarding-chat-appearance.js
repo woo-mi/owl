@@ -16,9 +16,10 @@
       const handoff = new URL(location.href).searchParams.get('chatVersion') !== 'live'
         ? window.OwlChatReady?.readHandoff() : null;
       const isV3 = new URL(location.href).searchParams.get('chatVersion') === 'v3';
-      const saved = handoff?.studio ? handoff : isV3
+      let saved = handoff?.studio ? handoff : isV3
         ? JSON.parse(localStorage.getItem('customize-flow-appearance')) || {studio:window.Enlightened.defaults,color:'#1D1C12'}
         : JSON.parse(localStorage.getItem('new-onboarding-appearance'));
+      if (isV3) saved = window.Enlightened.restoreDesign(saved);
       if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return null;
       const features = saved.studio && typeof saved.studio === 'object' && !Array.isArray(saved.studio) ? saved.studio : {};
       const studio = art.normalize(features);

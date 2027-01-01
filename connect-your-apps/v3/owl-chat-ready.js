@@ -29,7 +29,7 @@
     try {
       const saved = JSON.parse(sessionStorage.getItem(storageKey));
       if (!isRecord(saved)) return null;
-      const snapshot = {identity:cleanIdentity(saved.identity),selection:cleanSelection(saved.selection)};
+      const snapshot = {designVersion:saved.designVersion,identity:cleanIdentity(saved.identity),selection:cleanSelection(saved.selection)};
       if (typeof saved.name === 'string' && saved.name.trim()) snapshot.name = saved.name.trim().slice(0,32);
       if (typeof saved.color === 'string' && /^#[0-9a-f]{6}$/i.test(saved.color)) snapshot.color = saved.color;
       if (isRecord(saved.studio)) snapshot.studio = {...saved.studio};

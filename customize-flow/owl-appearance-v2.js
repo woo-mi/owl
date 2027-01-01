@@ -187,7 +187,7 @@
     currentTab = 'head';
     editingName = false;
     clearNameError();
-    eye = 0;
+    eye = design.eye;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playCycle();
     window.addEventListener('owl-flow:change', event=>{
       if (event.detail.step !== 'appearance') stopCycle();
@@ -215,6 +215,7 @@
     const preset = event.target.closest('[data-preset]');
     if (preset) {
       draft.studio = art.normalize(art.presets[Number(preset.dataset.preset)]);
+      eye = draft.studio.eye;
       draft.color = art.colorSets[draft.studio.color].colors[0];
       render({notify:true});
       return;
