@@ -478,3 +478,8 @@ body[data-intro-device="mobile"] #appearance-view .eye-stage { margin-bottom:34p
 @media(min-width:701px) and (max-height:860px) {
   body:not([data-intro-device="mobile"]) #appearance-view > .owl-appearance-controls { margin-top:42px; }
 }
+
+body:not([data-intro-device="mobile"]) #appearance-view > :is(.owl-appearance-identity, .owl-appearance-controls) {
+  position: relative;
+  top: 8px;
+}
