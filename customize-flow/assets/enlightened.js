@@ -234,10 +234,11 @@ const presetRows = [
   ["E04-M07-B04-16B","E01-M01-B01-16C","E02-M02-B03-16D","E03-M03-B05-17B","E04-M04-B02-17A","E01-M05-B04-18C","E02-M06-B01-18D","E03-M07-B03-18B","E04-M01-B05-19B","E01-M02-B02-19C","E02-M03-B04-20D","E03-M04-B01-20A","E04-M05-B03-20B"],
   ["E01-M04-B05-21A","E02-M05-B02-21B","E03-M01-B04-21C","E04-M02-B01-22D","E01-M03-B03-22B","E02-M04-B05-23A","E03-M05-B02-23B","E04-M01-B04-23D","E01-M02-B01-24C","E02-M03-B03-24B","E03-M06-B05-25C","E04-M07-B02-25B","E01-M01-B04-25A"]
 ];
+// Simple · Brand palette · Black · E00 · 65 owls. Preserve the source combinations with plain eyes.
 const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
-  const [eye,mask,beak,code] = spec.split('-');
+  const [,mask,beak,code] = spec.split('-');
   return {
-    head, pattern, eye:Number(eye.slice(1)), mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
+    head, pattern, eye:0, mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
     color:colorSets.findIndex(set=>set.codes.includes(code)), code
   };
 }));
@@ -248,7 +249,7 @@ const normalize = value => {
     const index = value?.[part.key];
     if (Number.isInteger(index) && part.names[index]) result[part.key] = index;
   }
-  if ([1,2,3,4].includes(value?.eye)) result.eye = value.eye;
+  if ([0,1,2,3,4].includes(value?.eye)) result.eye = value.eye;
   if (Number.isInteger(value?.color) && colorSets[value.color]) result.color = value.color;
   return result;
 };
