@@ -312,8 +312,8 @@ body[data-connections-version="grok-style"] .owl-appearance-preview {
 
 #appearance-view .owl-appearance-preview {
   --owl-size: clamp(98px,14svh,120px);
-  width: calc(var(--owl-size) * .85) !important;
-  height: calc(var(--owl-size) * .85) !important;
+  width: var(--owl-size) !important;
+  height: var(--owl-size) !important;
 }
 @media (min-width:480px) and (max-height:630px) {
   #appearance-view .owl-appearance-preview { --owl-size:88px; }
