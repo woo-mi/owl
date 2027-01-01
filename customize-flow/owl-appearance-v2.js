@@ -54,21 +54,22 @@
       button.setAttribute('aria-pressed',String(selected));
     });
   }
-  const featured = [...new Set([0,2,3,11,4,art.defaults.color,23,1])];
-  let expanded = false;
   function palette() {
     const active = draft.studio.color;
-    const visible = expanded ? art.colorSets.map((_,i)=>i) : featured.includes(active) ? featured : [...featured.slice(0,-1),active];
     const button = i => {
       const {colors:[base,accent,face,ink,iris,bill],codes} = art.colorSets[i];
       const stripe = [base,accent,face,face === '#1D1C12' ? ink : iris,bill];
       const stops = [0,24,45,76,90,100];
       const gradient = stripe.map((hex,j)=>hex+' '+stops[j]+'% '+stops[j+1]+'%').join(',');
-      return `<button type="button" class="owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes.join(' · ')}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
+      return `<button type="button" class="owl-appearance-option owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes.join(' · ')}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
     };
     const container = screen.querySelector('.owl-appearance-palette');
+    const opening = container.hidden;
     container.hidden = currentTab !== 'color';
-    container.innerHTML = `<div class="set-grid">${visible.map(button).join('')}</div><button type="button" data-more-colors aria-expanded="${expanded}">${expanded?'Show fewer':'View all '+art.colorSets.length}</button>`;
+    if (container.hidden) return;
+    if (opening) container.scrollTop = 0;
+    if (!container.childElementCount) container.innerHTML = art.colorSets.map((_,i)=>button(i)).join('');
+    Array.from(container.children).forEach((tile,i)=>tile.setAttribute('aria-pressed',String(i===active)));
   }
   let nameButton, nameInput, nameError;
   let draft, original, currentTab = 'head', editingName = false;
@@ -140,7 +141,7 @@
   function open({name,studio,color} = {}, {initialAppearance} = {}) {
     close();
     build();
-    expanded = false;
+
     const design = art.normalize(studio);
     draft = {name:name?.trim() || "Ayush's Owl",color:art.colorSets[design.color].colors[0],studio:design};
     original = copy(initialAppearance || draft);
@@ -177,12 +178,6 @@
       return;
     }
     const color = event.target.closest('[data-appearance-color]');
-    if (event.target.closest('[data-more-colors]')) {
-      expanded = !expanded;
-      palette();
-      screen.querySelector('[data-more-colors]').focus({preventScroll:true});
-      return;
-    }
     if (color) {
       draft.studio.color = Number(color.dataset.appearanceColor);
       draft.color = art.colorSets[draft.studio.color].colors[0];
