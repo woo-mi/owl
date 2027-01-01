@@ -3,17 +3,17 @@
 
   const assetBase = new URL('../new-onboarding/assets/', document.currentScript.src);
   const steps = [
-    {label:'Looking at your recent work', icon:'work'},
-    {label:'Looking at your past chats', icon:'chat'},
-    {label:'Looking at your agents', icon:'agents'},
-    {label:'Opening your connected apps', icon:'apps'},
-    {label:'Looking at your design docs', asset:'notion.svg'},
-    {label:"Checking this week's meetings", asset:'google-calendar.png'},
-    {label:'Reading your team discussions', asset:'slack.png'},
-    {label:'Going through issues assigned to you', asset:'linear.png'},
-    {label:'Reading your team wiki', icon:'wiki'},
-    {label:'Writing down what it learned', icon:'write'},
-    {label:'Double-checking its notes', icon:'check'}
+    {eye:1, label:'Looking at your recent work', icon:'work'},
+    {eye:4, label:'Looking at your past chats', icon:'chat'},
+    {eye:2, label:'Looking at your agents', icon:'agents'},
+    {eye:3, label:'Opening your connected apps', icon:'apps'},
+    {eye:4, label:'Looking at your design docs', asset:'notion.svg'},
+    {eye:1, label:"Checking this week's meetings", asset:'google-calendar.png'},
+    {eye:4, label:'Reading your team discussions', asset:'slack.png'},
+    {eye:2, label:'Going through issues assigned to you', asset:'linear.png'},
+    {eye:4, label:'Reading your team wiki', icon:'wiki'},
+    {eye:3, label:'Writing down what it learned', icon:'write'},
+    {eye:1, label:'Double-checking its notes', icon:'check'}
   ];
   const paths = {
     work:'<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v3h4v-3"/>',
@@ -91,6 +91,7 @@
     if (nextStep === activeStep) return;
     const firstRender = activeStep < 0;
     activeStep = nextStep;
+    host.dispatchEvent(new CustomEvent('loading-activity', {detail:steps[nextStep]}));
     rows.forEach((row, index) => {
       const age = nextStep - index;
       const visible = age >= 0 && age < visibleRows;

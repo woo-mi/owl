@@ -217,3 +217,22 @@ body[data-pet-version="v3"] [data-pencil-name="Owl affordance new"] {
     gap: 8px;
   }
 }
+
+/* The active checklist item changes every 1.7 seconds. */
+@media (prefers-reduced-motion:no-preference) {
+  .onboarding-owl svg[data-eye] > g > g { transform-box:fill-box; transform-origin:center; animation:owl-blink 1.7s ease-in-out infinite; }
+  .onboarding-owl svg[data-eye] > g > g > path:first-child {
+    transform-box:fill-box; transform-origin:center;
+    animation:owl-pulse 1.4s ease-in-out infinite;
+  }
+  .onboarding-owl svg[data-eye][data-eye="E02"] > g > g > path:first-child { animation:owl-turn 7s linear infinite; }
+  .onboarding-owl svg[data-eye][data-eye="E03"] > g > g > path:first-child { animation:owl-turn 5s linear infinite reverse; }
+  .onboarding-owl svg[data-eye][data-eye="E04"] > g > g > circle:last-of-type { animation:owl-scan 1.7s ease-in-out infinite; }
+  .eyes-paused .onboarding-owl svg[data-eye] * { animation-play-state:paused !important; }
+  @keyframes owl-blink { 0%,91%,100% {transform:scaleY(1)} 96% {transform:scaleY(.08)} }
+  @keyframes owl-pulse { 50% {transform:scale(.9)} }
+  @keyframes owl-turn { to {transform:rotate(360deg)} }
+  @keyframes owl-scan { 25% {transform:translateX(-2px)} 65% {transform:translateX(2px)} }
+  .onboarding-owl svg[data-eye] > g { animation:owl-arrive .2s ease-out; }
+  @keyframes owl-arrive { from {opacity:.25} }
+}

@@ -45,6 +45,12 @@
     loading.querySelector('.onboarding-owl').replaceWith(owl);
     const sidebarIcon = document.querySelector('#sidebar [data-nav="Owls"] .nav-icon');
     if (sidebarIcon) sidebarIcon.innerHTML = owl.innerHTML;
+    // Only the loading preview follows the current task. Keep the saved avatar intact.
+    if (Number.isInteger(studio.pattern)) {
+      details?.addEventListener('loading-activity', ({detail}) => {
+        owl.innerHTML = window.Enlightened.render({...studio,eye:detail.eye});
+      });
+    }
     if (name && sidebarIcon) {
       const sidebarOwl = sidebarIcon.closest('[data-nav="Owls"]');
       sidebarOwl.querySelector('.nav-label').textContent = name;
@@ -122,6 +128,7 @@
   }
 
   function updateAnimationVisibility() {
+    loading.classList.toggle('eyes-paused', manuallyPaused || document.hidden || loading.hidden);
     cancelAnimationFrame(animationFrame);
     animationFrame = 0;
     lastFrameTime = null;
