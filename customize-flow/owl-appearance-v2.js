@@ -13,7 +13,9 @@
           <input id="appearance-name" type="text" aria-label="Owl name" maxlength="32" autocomplete="off" spellcheck="false" hidden>
           <p id="appearance-name-error" role="alert" hidden>Enter an owl name.</p>
         </div>
-        <div class="owl-appearance-preview" role="img" aria-label="Your Owl preview"></div>
+        <div class="eye-stage"><div class="owl-appearance-preview" role="img" aria-label="Your Owl preview"></div>
+          <button type="button" class="eye-activity"></button>
+        </div>
       </div>
       <div class="owl-appearance-controls">
         <div class="owl-appearance-tabs" role="tablist" aria-label="Customize owl features"></div>
@@ -86,7 +88,32 @@
     nameInput.addEventListener('input', clearNameError, {signal:events.signal});
     nameInput.addEventListener('blur', () => finishName(), {signal:events.signal});
   }
+  const activities = ['Default','Analyzing','Thinking/working','Building','Researching'];
+  let eye = 0, cycle;
+  function paintEyes() {
+    const preview = screen.querySelector('.owl-appearance-preview');
+    // Activity is temporary. Preserve the user's design and plain preset eyes.
+    preview.innerHTML = art.render({...draft.studio,eye});
+    const label = screen.querySelector('.eye-activity');
+    label.textContent = activities[eye];
+    label.title = cycle ? 'Pause eye animation' : 'Play eye animation';
+    label.setAttribute('aria-label',activities[eye]+'. '+label.title);
+    preview.classList.toggle('eyes-paused',!cycle);
+  }
+  function stopCycle() {
+    clearInterval(cycle);
+    cycle = null;
+  }
+  function playCycle() {
+    stopCycle();
+    cycle = setInterval(()=>{
+      if (document.hidden || screen.hidden) return;
+      eye = (eye+1)%activities.length;
+      paintEyes();
+    }, 2800);
+  }
   function close() {
+    stopCycle();
     events?.abort();
   }
 
@@ -133,7 +160,7 @@
     else choices.innerHTML = tab.names.map((label,id) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${art.icon(tab.key,id,draft.studio)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
     palette();
     const preview = screen.querySelector('.owl-appearance-preview');
-    preview.innerHTML = art.render(draft.studio);
+    paintEyes();
     preview.setAttribute('aria-label','Owl: '+art.parts.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+(selectedPreset()?.code ?? art.colorSets[draft.studio.color].codes[0]));
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
@@ -148,9 +175,20 @@
     currentTab = 'head';
     editingName = false;
     clearNameError();
+    eye = 0;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) playCycle();
+    window.addEventListener('owl-flow:change', event=>{
+      if (event.detail.step !== 'appearance') stopCycle();
+    },{signal:events.signal});
     render();
   }
   function onClick(event) {
+    if (event.target.closest('.eye-activity')) {
+      if (cycle) stopCycle();
+      else playCycle();
+      paintEyes();
+      return;
+    }
     if (event.target.closest('#appearance-edit-name')) {
       editingName = true;
       nameInput.value = draft.name;
