@@ -37,6 +37,23 @@
   const art = window.Enlightened;
   const tabs = art.parts.map(part => ({...part,id:part.key,guidance:'Choose a '+part.label.toLowerCase()+' style.'}));
   tabs.push({id:'color',label:'Color set',guidance:'Choose a color set.',names:[]});
+  tabs.push({id:'preset',label:'Preset',guidance:'Choose a complete owl design.',names:[]});
+  function selectedPreset() {
+    return art.presets.find(design=>Object.keys(art.defaults).every(key=>design[key]===draft.studio[key]));
+  }
+  function renderPresets(choices) {
+    if (!choices.querySelector('[data-preset]')) {
+      choices.innerHTML = art.presets.map((design,i) => {
+        const description = art.parts.map(part=>part.names[design[part.key]]).join(', ');
+        return `<button type="button" class="owl-appearance-option" data-preset="${i}" aria-label="Owl ${i+1}, ${description}, ${design.code}" title="${description}, ${design.code}">${art.render(design)}</button>`;
+      }).join('');
+    }
+    const active = selectedPreset();
+    choices.querySelectorAll('[data-preset]').forEach((button,i)=>{
+      const selected = art.presets[i] === active;
+      button.setAttribute('aria-pressed',String(selected));
+    });
+  }
   const featured = [...new Set([0,2,3,11,4,art.defaults.color,23,1])];
   let expanded = false;
   function palette() {
@@ -47,7 +64,7 @@
       const stripe = [base,accent,face,face === '#1D1C12' ? ink : iris,bill];
       const stops = [0,24,45,76,90,100];
       const gradient = stripe.map((hex,j)=>hex+' '+stops[j]+'% '+stops[j+1]+'%').join(',');
-      return `<button type="button" class="owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes[0]}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
+      return `<button type="button" class="owl-appearance-color" data-appearance-color="${i}" aria-label="Color set ${codes.join(' · ')}" title="${codes.join(' · ')}" aria-pressed="${active===i}"><span style="background:linear-gradient(140deg,${gradient});box-shadow:inset 0 0 0 1px #0001"></span></button>`;
     };
     const container = screen.querySelector('.owl-appearance-palette');
     container.hidden = currentTab !== 'color';
@@ -111,11 +128,12 @@
     const choices = screen.querySelector('.owl-appearance-options');
     choices.setAttribute('aria-labelledby',`appearance-tab-${currentTab}`);
     choices.hidden = currentTab === 'color';
-    choices.innerHTML = tab.names.map((label,id) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${art.icon(tab.key,id,draft.studio)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
+    if (currentTab === 'preset') renderPresets(choices);
+    else choices.innerHTML = tab.names.map((label,id) => `<button type="button" class="owl-appearance-option" data-appearance-option="${id}" aria-pressed="${draft.studio[tab.key]===id}" aria-label="${label}"><span class="owl-appearance-option-art" aria-hidden="true">${art.icon(tab.key,id,draft.studio)}</span><span class="owl-appearance-option-label">${label}</span></button>`).join('');
     palette();
     const preview = screen.querySelector('.owl-appearance-preview');
     preview.innerHTML = art.render(draft.studio);
-    preview.setAttribute('aria-label','Owl: '+art.parts.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+art.colorSets[draft.studio.color].codes[0]);
+    preview.setAttribute('aria-label','Owl: '+art.parts.map(t=>t.names[draft.studio[t.key]]).join(', ')+', '+(selectedPreset()?.code ?? art.colorSets[draft.studio.color].codes[0]));
     renderName();
     if (notify) window.dispatchEvent(new CustomEvent('owl-appearance:change',{detail:copy(draft)}));
   }
@@ -143,6 +161,13 @@
     }
     const tab = event.target.closest('button[data-appearance-tab]');
     if (tab) { currentTab = tab.dataset.appearanceTab;render();return; }
+    const preset = event.target.closest('[data-preset]');
+    if (preset) {
+      draft.studio = art.normalize(art.presets[Number(preset.dataset.preset)]);
+      draft.color = art.colorSets[draft.studio.color].colors[0];
+      render({notify:true});
+      return;
+    }
     const option = event.target.closest('[data-appearance-option]');
     if (option) {
       const id = option.dataset.appearanceOption;

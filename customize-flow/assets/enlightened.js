@@ -227,18 +227,33 @@ function icon(key,i,state) {
 }
 
 
-const defaults = {head:4,pattern:5,mask:1,beak:0,color:colorSets.findIndex(set=>set.codes.includes('11C'))};
+const presetRows = [
+  ["E01-M01-B01-01A","E02-M02-B03-01B","E03-M03-B05-01C","E04-M04-B02-02D","E01-M05-B04-02B","E02-M01-B01-03A","E03-M02-B03-03B","E04-M03-B05-03D","E01-M04-B02-04C","E02-M05-B04-04B","E03-M06-B01-05C","E04-M07-B03-05B","E01-M03-B05-05A"],
+  ["E02-M03-B02-06B","E03-M04-B04-06C","E04-M05-B01-06D","E01-M01-B03-07B","E02-M02-B05-07A","E03-M03-B02-08C","E04-M04-B04-08D","E01-M05-B01-08B","E02-M01-B03-09B","E03-M02-B05-09C","E04-M06-B02-10D","E01-M07-B04-10A","E02-M05-B01-10B"],
+  ["E03-M05-B03-11A","E04-M06-B05-11B","E01-M07-B02-11C","E02-M01-B04-12D","E03-M02-B01-12B","E04-M03-B03-13A","E01-M04-B05-13B","E02-M05-B02-13D","E03-M06-B04-14C","E04-M07-B01-14B","E01-M01-B03-15C","E02-M02-B05-15B","E03-M03-B02-15A"],
+  ["E04-M07-B04-16B","E01-M01-B01-16C","E02-M02-B03-16D","E03-M03-B05-17B","E04-M04-B02-17A","E01-M05-B04-18C","E02-M06-B01-18D","E03-M07-B03-18B","E04-M01-B05-19B","E01-M02-B02-19C","E02-M03-B04-20D","E03-M04-B01-20A","E04-M05-B03-20B"],
+  ["E01-M04-B05-21A","E02-M05-B02-21B","E03-M01-B04-21C","E04-M02-B01-22D","E01-M03-B03-22B","E02-M04-B05-23A","E03-M05-B02-23B","E04-M01-B04-23D","E01-M02-B01-24C","E02-M03-B03-24B","E03-M06-B05-25C","E04-M07-B02-25B","E01-M01-B04-25A"]
+];
+const presets = presetRows.flatMap((row,head)=>row.map((spec,pattern)=>{
+  const [eye,mask,beak,code] = spec.split('-');
+  return {
+    head, pattern, eye:Number(eye.slice(1)), mask:Number(mask.slice(1))-1, beak:Number(beak.slice(1))-1,
+    color:colorSets.findIndex(set=>set.codes.includes(code)), code
+  };
+}));
+const defaults = {eye:4,head:4,pattern:5,mask:1,beak:0,color:colorSets.findIndex(set=>set.codes.includes('11C'))};
 const normalize = value => {
   const result = {...defaults};
   for (const part of parts) {
     const index = value?.[part.key];
     if (Number.isInteger(index) && part.names[index]) result[part.key] = index;
   }
+  if ([1,2,3,4].includes(value?.eye)) result.eye = value.eye;
   if (Number.isInteger(value?.color) && colorSets[value.color]) result.color = value.color;
   return result;
 };
-const render = value => owl({...normalize(value),eye:4});
-window.Enlightened = {parts, colorSets, normalize, render, icon, defaults};
+const render = value => owl(normalize(value));
+window.Enlightened = {presets, parts, colorSets, normalize, render, icon, defaults};
 // Preserve the selected design in shared onboarding previews.
 for (const key of ['OwlStudioArtwork','Owl3DArtwork']) {
   const base = window[key];

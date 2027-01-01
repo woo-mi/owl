@@ -334,10 +334,33 @@ body[data-connections-version="grok-style"] .owl-appearance-preview {
 #appearance-view #appearance-colors { margin-top: 20px; }
 #appearance-view [role="tabpanel"][hidden] { display:none !important; }
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls .owl-appearance-tabs {
-  grid-template-columns: repeat(5,auto);
+  grid-template-columns: repeat(6,auto);
   justify-content: space-between;
 }
 body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls .owl-appearance-tabs button {
   padding-inline: 0;
-  font-size: clamp(11px,3.4vw,13px);
+  font-size: clamp(10px,3.05vw,13px);
+}
+
+#appearance-view[data-appearance-tab="preset"] #appearance-options {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(72px,1fr));
+  gap:8px;
+  max-height:clamp(180px,32svh,360px);
+  overflow-y:auto;
+  padding:4px;
+  align-content:start;
+}
+#appearance-view #appearance-options [data-preset] {
+  width:100%;
+  min-height:0;
+  height:auto;
+  aspect-ratio:1;
+  padding:8px;
+}
+[data-preset] svg { width:100%; height:100%; overflow:visible; }
+@media(max-width:479px) {
+  body[data-intro-device="mobile"] #appearance-view .owl-appearance-controls .owl-appearance-tabs {
+    gap:2px;
+  }
 }
